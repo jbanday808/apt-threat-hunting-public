@@ -63,3 +63,10 @@ This index consolidates the sources cited in the [public-source report](public-t
 - [NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations](https://csrc.nist.gov/pubs/sp/800/61/r3/final) — CSF 2.0 incident response guidance.
 - [Microsoft Entra: Emergency user access revocation](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access)
 - [Microsoft Entra: Restrict device-code flow for Teams devices](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-teams-devices-device-code-flow)
+
+- [Microsoft: How to protect against CaptiveCrunch](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/#how-to-protect-against-captivecrunch-activity)
+- [Microsoft Entra: Block authentication flows with Conditional Access](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-authentication-flows)
+- [Microsoft Entra: Require phishing-resistant MFA for administrator roles](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa)
+- [Microsoft Entra ID Protection: Risk policies](https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies)
+- [Exchange Online: Role Based Access Control for Applications](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac)
+- [Microsoft Intune: Device compliance policies](https://learn.microsoft.com/en-us/intune/device-security/compliance/overview)

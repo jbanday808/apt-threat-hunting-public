@@ -49,6 +49,8 @@ ATT&CK reference: [T1189 Drive-by Compromise](https://attack.mitre.org/technique
 - **Corroborated unauthorized device or account activity:** Escalate under the approved incident process, preserve records, and coordinate targeted device restrictions and session revocation with Endpoint and Identity. Confirm that the suspect access stopped and that legitimate users can recover securely. Do not declare data disclosure without evidence.
 - **Reduce recurrence:** Update supported mobile operating systems and browsers, verify device compliance coverage, and review sensitive app/session access policies. Re-test logging and detection with approved benign or synthetic records. Follow the [full incident response lifecycle](incident-response-and-mitigation.md#full-incident-response-lifecycle) for preparation through post-incident review. These are proposed response steps, not actions performed in this public-source review.
 
+**Recommended controls:** See the [Microsoft-based mitigation checklist](incident-response-and-mitigation.md#microsoft-based-mitigation) for phased Entra device-code restrictions, phishing-resistant authentication, safer travel connectivity, OAuth and mailbox access review, and managed mobile compliance. These are proposed mitigations; this review did not change policies or apply containment.
+
 ## TheHive-style IR summary
 
 **Title:** APT29 public-source hunt review: November 2026 reporting  
