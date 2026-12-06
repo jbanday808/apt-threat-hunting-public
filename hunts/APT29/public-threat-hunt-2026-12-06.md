@@ -2,7 +2,7 @@
 
 **Review date:** December 6, 2026 (UTC)  
 **Record type:** Nonfictional public-intelligence review and proposed internal hunt  
-**Disposition:** Public research reviewed. Internal hunt not run; local exposure, impact, and attribution not assessed.  
+**Disposition:** Public-source review complete. Internal validation not performed; local exposure, compromise, and impact unassessed.  
 **Trigger:** Recent APT29 reporting, not an internal alert or confirmed security incident.
 
 ## Executive summary
@@ -43,11 +43,18 @@ ATT&CK reference: [T1189 Drive-by Compromise](https://attack.mitre.org/technique
 
 ## TheHive-style IR summary
 
-**Title:** APT29 public-source findings: November 2026  
-**Record type:** Threat intelligence review, not an internal incident  
-**Disposition:** Public reporting reviewed. Internal validation not performed.
+**Title:** APT29 public-source hunt review: November 2026 reporting  
+**Review completed:** December 6, 2026 (UTC)  
+**Record type:** Threat-intelligence hunt review. No internal incident was opened for this review.  
+**Disposition:** Public-source review complete. Internal validation not performed. Local exposure, compromise, and impact remain unassessed.
 
-- **November 28 sighting:** [CYFIRMA’s December 2 profile](https://www.cyfirma.com/research/adversary-unmasked-apt29/) records an APT29 sighting on November 28 under its **Crop Up** label. The profile provides no technical details for that sighting, so it cannot support an indicator search specific to Crop Up.
-- **Separate mobile investigation:** [Sekoia’s November 4 report](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) describes a campaign it uncovered in mid-October involving compromised or lookalike websites targeting iOS and Android visitors. Sekoia assessed the APT29 link with **moderate-to-high confidence**. The reviewed sources do not establish that this campaign and Crop Up were connected.
-- **Local finding:** None assessed. This review did not use internal logs. It cannot establish whether an organization’s devices or accounts were exposed, whether unauthorized access occurred, or whether data was disclosed.
-- **Recommended next step (not performed):** Confirm the mobile, network, and identity logs available for the relevant period. If those records show a credible exposure lead, verify the device and account mapping and review related identity and workload records before escalating.
+| IR field | Completed entry |
+| --- | --- |
+| Trigger and scope | Reviewed public APT29 campaign reports and distinguished observation dates from publication dates. The review did not access internal log sources or devices. |
+| Most recent public sighting found | [CYFIRMA’s December 2 report](https://www.cyfirma.com/research/adversary-unmasked-apt29/) records a November 28 sighting under its Crop Up label. It does not publish enough technical detail for a Crop Up-specific detection. |
+| Separate campaign with usable hunt detail | [Sekoia’s November 4 investigation](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) describes compromised or lookalike websites that targeted iOS and Android visitors. Sekoia assesses the APT29 link with moderate-to-high confidence. The sources reviewed do not connect this operation to Crop Up. |
+| Local findings and severity | Not assessed. No local matches, affected systems, data disclosure, or organizational severity can be established from this review. |
+| Response actions taken | Public reporting reviewed and documented. No internal containment, eradication, recovery, or notifications performed as part of this review. |
+| Handoff and escalation | Proposed owner: Mobile/Endpoint Security. Verify available mobile and network records, then ask Identity to validate any credible device-linked lead. Escalate if independent evidence corroborates unauthorized activity. |
+
+**Closure decision:** Close the public research task after recording the source findings and the proposed validation steps. Do not close an internal hunt or report “no matches” without searching approved telemetry and documenting its coverage.
