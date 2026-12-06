@@ -6,6 +6,10 @@
 
 [Read the December 2026 nonfictional APT29 hunt report](public-threat-hunt-2026-12-06.md). It separates the November 28 sighting from the detailed mobile campaign and explains how to validate local exposure. The original runbook below remains the CaptiveCrunch-informed cloud-identity hunt.
 
+## Evidence and validation
+
+Use the [MITRE ATT&CK mapping](mitre-attack-mapping.md) to choose evidence and distinguish hunt leads from observed techniques. Use the [validation and handoff checklist](hunt-validation-checklist.md) to record the checks, coverage gaps, and outcome.
+
 ## Run in this order
 
 For the endpoint-first route, follow the [Microsoft Defender Advanced Hunting walkthrough](defender-advanced-hunting.md).
