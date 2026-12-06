@@ -2,6 +2,8 @@
 
 The [CaptiveCrunch reference CSV](captivecrunch-iocs.csv) contains **17 published indicators: 7 domains, 8 IPv4 addresses, and 2 SHA-256 file hashes**. It is a defanged research list, not a Defender or Sentinel import template. This guide describes the portal paths; no tenant settings have been changed and no indicators have been uploaded.
 
+For the **separate mobile hunt**, use the [Poisoned Source IOC pack](poisoned-source.md) and [query 10](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql): 6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes. The numbered steps and batch counts below describe **CaptiveCrunch**; keep the mobile campaign in its own search or approved import batch.
+
 ## 1. Start in the right portal
 
 If you have both Azure Home and Advanced Hunting open, switch to the **Advanced hunting** tab in the [Microsoft Defender portal](https://security.microsoft.com).
