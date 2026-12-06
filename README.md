@@ -4,6 +4,12 @@ This public edition uses attributed public reporting and fictional practice data
 
 Defensive, hypothesis-driven APT hunts with response playbooks and synthetic incident examples. The first hunt is **APT29 / Midnight Blizzard**.
 
+## APT29 / Midnight Blizzard
+
+**APT29**, also called **Midnight Blizzard** or **Cozy Bear**, is a cyberespionage group linked to Russia’s Foreign Intelligence Service. It has targeted governments, diplomatic organizations, and technology providers. Public reporting describes impersonation, stolen sign-in credentials or tokens, and abuse of trusted cloud apps to reach email and other sensitive data. [MITRE ATT&CK](https://attack.mitre.org/groups/G0016/) · [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/)
+
+This repo shows how to look for related behavior in identity, mailbox, and endpoint logs. A match is a lead to investigate, not proof that APT29 was involved.
+
 - [Start the hunt](hunts/APT29/README.md), with KQL, SPL, commands, and a synthetic test.
 - [Download the Word runbook](hunts/APT29/APT29_Threat_Hunting_Runbook.docx).
 - [Incident response and mitigation playbook](hunts/APT29/incident-response-and-mitigation.md).
