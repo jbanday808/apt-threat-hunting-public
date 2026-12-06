@@ -36,6 +36,18 @@ Use this worksheet before interpreting results or reporting ATT&CK coverage. It 
 
 A good turnover lets the next threat hunt analyst resume from the last verified checkpoint, understand what the evidence supports, and know when to escalate. Use the approved case system as the source of truth. For active or high-priority leads, brief the incoming analyst directly and record who accepted the handoff.
 
+### The 5 Ws of threat hunt turnover
+
+Use the 5 Ws to open your handoff, then state the first action the incoming analyst should take. Separate verified facts from public reporting and identify what is still unknown.
+
+| W | What to hand off | APT29 example |
+| --- | --- | --- |
+| **Who** | Who performed the work, who owns the next step, and who or what was affected. Keep actor attribution separate from local findings. | The Cyber Threat Hunter completed the public review. Mobile/Endpoint Security is the proposed lead for internal validation. No local affected user or device has been established. |
+| **What** | What was reviewed, what was found, what was done, and the current disposition. | The maintainer reported adding all **18 published Poisoned Source indicators** to Sentinel threat intelligence. No internal logs were searched for the report, and no local result was established. |
+| **When** | Distinguish activity dates, reporting dates, the actual search window, and the next checkpoint. Use UTC for handoff timestamps. | Sekoia observed activity in mid-October and published on November 4, 2026. The public review finished December 6, 2026 (UTC). The local search window and checkpoint remain to be set. |
+| **Where** | Which sources and device groups were checked, which are missing, and where authorized evidence is stored. | The review used public reports. The reported indicator intake occurred in Sentinel through Defender’s Intel explorer. Internal mobile and network coverage is unverified. |
+| **Why** | The hypothesis, the risk it addresses, and why the next check matters. Do not imply a root cause without evidence. | Check whether monitored mobile devices contacted campaign-related destinations. A match would justify follow-up, but it would not by itself prove compromise or data loss. |
+
 ### Outgoing analyst checklist
 
 1. **Lead with status and risk.** Give the hunt reference, current disposition, business risk, affected scope if known, and the last verified time in UTC. Distinguish public intelligence, an unverified lead, corroborated unauthorized activity, no matches within verified coverage, and an inconclusive result.
@@ -52,6 +64,7 @@ Copy this into the approved case system and fill in the brackets. Leave open ite
 ```text
 Hunt reference / disposition:
 Outgoing analyst / incoming analyst / handoff time (UTC):
+Who / What / When / Where / Why (short summary):
 Last verified checkpoint (UTC) / operational risk:
 Authorized scope, exact UTC window, and coverage gaps:
 Queries run (file, commit, parameters) / results and evidence links:
