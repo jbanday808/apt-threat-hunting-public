@@ -19,6 +19,8 @@ Before opening the editor:
 
 ## 2. Open the Advanced Hunting editor
 
+If you land on **Threat intelligence → Overview**, that page is for research. Select the **Advanced hunting** shortcut or follow step 2 below to query your logs. See the [current Threat intelligence screenshot and IOC paths](iocs/defender-indicator-guide.md#4-find-the-right-place-from-threat-intelligence-overview).
+
 1. Sign in to the [Microsoft Defender portal](https://security.microsoft.com) with your authorized work or school account. Confirm the selected organization.
 2. Use **Investigation & response → Hunting → Advanced hunting**. If the menu is collapsed, expand it or search the navigation for **Advanced hunting**.
 3. Open a new **query** tab and select **Advanced mode** if prompted to choose between guided and advanced modes. Do not select Hunting graph for these tabular searches.

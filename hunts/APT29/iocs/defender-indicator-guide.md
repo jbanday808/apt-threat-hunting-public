@@ -14,7 +14,7 @@ If you have both Azure Home and Advanced Hunting open, switch to the **Advanced 
 | --- | --- | --- |
 | Look for the 17 indicators in past events | **Investigation & response → Hunting → Advanced hunting** | Read-only search against retained logs. No upload or policy change. |
 | Manage indicators for Defender for Endpoint | **Settings → Endpoints → Indicators**, under **Rules** | Creates or changes indicator policy for supported, in-scope devices. |
-| Keep an intelligence list for Microsoft Sentinel analytics | **Microsoft Sentinel → Threat management → Threat intelligence** | Stores indicators in the selected Sentinel workspace. This does not by itself block anything in Defender for Endpoint. |
+| Look up a campaign or manage Sentinel intelligence | **Threat intelligence → Intel explorer** | Searches intelligence and can manage Sentinel indicators when enabled and authorized. It does not by itself block anything in Defender for Endpoint. |
 
 **Recommended first step:** Run the historical search. Then decide, with the security owner, which indicators are still appropriate for ongoing monitoring or a policy change. A public list is not a recommendation to block every entry.
 
@@ -52,8 +52,15 @@ Use this path only when your change process authorizes a policy update. Check th
 
 References: [Defender Endpoint import and supported fields](https://learn.microsoft.com/en-us/defender-endpoint/indicator-manage), [IP and domain prerequisites](https://learn.microsoft.com/en-us/defender-endpoint/indicator-ip-domain), and [file indicator requirements](https://learn.microsoft.com/en-us/defender-endpoint/indicator-file).
 
-## 4. Optional: store the indicators in Microsoft Sentinel
+## 4. Find the right place from Threat intelligence overview
 
-If Sentinel is connected and you have workspace write permission, open **Microsoft Sentinel → Threat management → Threat intelligence → Import → Import using a file**. Select the workspace and download the **Sentinel** CSV template (or use its supported STIX JSON format). This is a different schema from Defender Endpoint’s. Assign an intelligible source and validate the imported records in the intended workspace. Analytics or automation must be configured and validated separately; a stored indicator is not a block.
+If your current screen is **Threat intelligence → Overview**, select **Intel explorer** in the same menu to look up a campaign, domain, or hash. The new Defender navigation groups those two pages together. The crop below shows the menu only, not an active IOC import.
 
-Use [Microsoft’s Sentinel import walkthrough and screenshot](https://learn.microsoft.com/en-us/azure/sentinel/indicators-bulk-file-import?tabs=defender-portal#select-an-import-template-for-your-threat-intelligence) to identify the import controls. The screenshots in this repo show the hunting controls only, not a successful import or any tenant’s policy settings.
+![Current Microsoft Defender menu showing Threat intelligence with Overview and Intel explorer](../assets/defender/threat-intelligence-navigation.png)
+
+- **Research an indicator:** In **Intel explorer**, use the search field inside Defender. A result from an intelligence source is not a match in your organization's telemetry. Use **Advanced hunting** for that check.
+- **Add one Sentinel intelligence object, if authorized:** Open **Intel explorer → Indicators → New**. This workflow depends on the connected Sentinel workspace and permissions. Microsoft documents the [current Intel explorer navigation and creation workflow](https://learn.microsoft.com/en-us/defender-xdr/threat-intelligence-explorer#create-a-stix-object).
+- **Bulk-import Sentinel intelligence, if authorized:** Use the file import controls where they are exposed in your Sentinel workspace and download that workspace's CSV or JSON template. [Microsoft’s bulk-file instructions](https://learn.microsoft.com/en-us/azure/sentinel/indicators-bulk-file-import?tabs=defender-portal#select-an-import-template-for-your-threat-intelligence) also show a Sentinel menu path that may not appear in the newer Defender layout. If you cannot see the relevant control, check workspace onboarding, the Threat Intelligence solution, and permissions with the workspace owner; don't substitute **Watchlist** or the Defender Endpoint import page.
+- **Set endpoint indicator policy:** Use **Settings → Endpoints → Indicators**, not **Overview** or **Intel explorer**. See [Microsoft's Endpoint indicator management guide](https://learn.microsoft.com/en-us/defender-endpoint/indicator-manage).
+
+The **Threat Intelligence Briefing Agent** card is separate from these workflows. Its availability is not a test of Advanced Hunting permissions or of whether you can manage indicators. The public screenshots do not show anyone’s tenant settings, query results, or a successful import.
