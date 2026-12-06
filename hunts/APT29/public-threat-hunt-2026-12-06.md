@@ -66,3 +66,7 @@ ATT&CK reference: [T1189 Drive-by Compromise](https://attack.mitre.org/technique
 | Handoff and escalation | Proposed owner: Mobile/Endpoint Security. Verify available mobile and network records, then ask Identity to validate any credible device-linked lead. Escalate if independent evidence corroborates unauthorized activity. |
 
 **Closure decision:** Close the public research task after recording the source findings and the proposed validation steps. Do not close an internal hunt or report “no matches” without searching approved telemetry and documenting its coverage.
+
+## References
+
+See the [consolidated APT29 references](references.md) for the original campaign reporting, IOC tables, platform documentation, ATT&CK mappings, and response guidance used in this hunt.
