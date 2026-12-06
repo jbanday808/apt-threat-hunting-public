@@ -27,3 +27,9 @@ This public portfolio shows how to turn threat intelligence into read-only hunts
 - [Public-source leadership briefing (PowerPoint)](hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx) and [reusable incident report template](templates/incident-report.md) with a [completed public-source example](templates/incident-report.md#complete-example-apt29-informed-incident-report).
 
 Use only on authorized telemetry. Do not commit credentials, customer logs, clinical data, or production incident artifacts. Match behavior to evidence before escalating; a technique match does not prove actor attribution.
+
+# Author
+
+**James Banday**
+
+Threat Hunting | Detection Engineering | Incident Response | SIEM Engineering | Network Defense | Zero Trust Architecture
