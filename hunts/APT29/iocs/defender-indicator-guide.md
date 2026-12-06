@@ -63,7 +63,7 @@ If your current screen is **Threat intelligence → Overview**, select **Intel e
 *This cropped Defender screenshot shows **Threat intelligence → Intel explorer → Indicators** and the **New** and **Import** controls. The browser details, indicator counts, and records are omitted. The Import menu is closed; this is not evidence of a completed import.*
 
 - **Research an indicator:** In **Intel explorer**, use the search field inside Defender. A result from an intelligence source is not a match in your organization's telemetry. Use **Advanced hunting** for that check.
-- **Add one Sentinel intelligence object, if authorized:** Open **Intel explorer → Indicators → New** and follow the screenshot walkthrough for [IPv4 addresses](#5-add-a-new-indicator-in-intel-explorer) or [domain names](#6-add-domain-indicators-in-intel-explorer). This workflow depends on the connected Sentinel workspace and permissions. Microsoft documents the [current Intel explorer navigation and creation workflow](https://learn.microsoft.com/en-us/defender-xdr/threat-intelligence-explorer#create-a-stix-object).
+- **Add one Sentinel intelligence object, if authorized:** Open **Intel explorer → Indicators → New** and follow the screenshot walkthrough for [IPv4 addresses](#5-add-a-new-indicator-in-intel-explorer), [domain names](#6-add-domain-indicators-in-intel-explorer), or [SHA-256 hashes](#7-add-sha-256-indicators-in-intel-explorer). This workflow depends on the connected Sentinel workspace and permissions. Microsoft documents the [current Intel explorer navigation and creation workflow](https://learn.microsoft.com/en-us/defender-xdr/threat-intelligence-explorer#create-a-stix-object).
 - **Bulk-import Sentinel intelligence, if authorized:** On the **Indicators** tab, open **Import**. If **Import using a file** is available, select it, confirm the authorized Sentinel workspace, and download the Sentinel file template. [Microsoft’s bulk-file instructions](https://learn.microsoft.com/en-us/azure/sentinel/indicators-bulk-file-import?tabs=defender-portal#select-an-import-template-for-your-threat-intelligence) also show a Sentinel menu path that may not appear in the newer Defender layout. If the Import control or file option is missing, check workspace onboarding, the Threat Intelligence solution, and permissions with the workspace owner; don't substitute **Watchlist** or the Defender Endpoint import page.
 - **Set endpoint indicator policy:** Use **Settings → Endpoints → Indicators**, not **Overview** or **Intel explorer**. See [Microsoft's Endpoint indicator management guide](https://learn.microsoft.com/en-us/defender-endpoint/indicator-manage).
 
@@ -146,3 +146,46 @@ Leave **Revoked** unchecked. Keep **Confidence → Is null** unless you have a s
 Confirm the workspace, hostnames, **OR** pattern and dates. Select **Add** only in the authorized workspace, then reopen the entry from **Indicators** to verify it was saved. **No conflict found** is a form check, not proof of a saved indicator or a local sighting. Saving this record doesn't block the domains. To search retained endpoint telemetry without importing anything, use [Poisoned Source query 10, Block 1](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql).
 
 ![Defender domain indicator review showing confidence, sharing label, severity, relationship fields and Add](../assets/defender/domain-indicator-review.png)
+
+## 7. Add SHA-256 indicators in Intel explorer
+
+Use the nine published SHA-256 values in the [Sekoia Poisoned Source IOC list](poisoned-source-iocs.csv). This creates intelligence records in Sentinel through Microsoft Defender; it does not block files. The screenshots show the form before saving, not an import result.
+
+### Step 1: Add the hashes in two groups
+
+1. In the approved workspace, go to **Threat intelligence → Intel explorer → Indicators → New**. Select **Indicator → Pattern builder → File**, and choose **SHA-256** for **Hash type**.
+2. Paste one complete, 64-character value per **Hash** field. In the screenshot, **New observable** is disabled after five rows. Use two records: `Poisoned Source: SHA-256 (1 of 2)` for the first five and `Poisoned Source: SHA-256 (2 of 2)` for the last four.
+3. Set **Indicator types** to **Malicious activity**. Select **Any of** for each group and verify the preview uses **OR**. The screenshot shows **All of** selected; change it before saving so any one listed hash can match.
+
+![New TI object with five SHA-256 file rows and the All of and Any of controls](../assets/defender/sha256-indicator-pattern.png)
+
+**Group 1 (five hashes):**
+
+```text
+a7d2493df00565c21587b0cad2a9fe7ca1e5590acf796da6e499be0ffde44cc3
+bee3e014e3df87ddce0250b0985b87f6868a427a7b650a74b7ffedb9d57f3088
+c170fda024183645c0aa681149304e50506509c3498bb6b9a5f5ced6aa73e5fa
+2ffb35e3f9e55286a930fb887e73764a913166648135fe0ca7551736d97d7bfa
+69b6cb327a4d5da99399718f6a66f84de69f89425b0a31f2dcee0682f811596f
+```
+
+**Group 2 (four hashes):**
+
+```text
+29d283ebd08d0cd3b2e6f4a67718d3d6e7a6be01d0613d716bce218dba57a928
+06c17b31d36838f3d29044784aa047d5c2d9174d3356c1211cf25f9df677445f
+183d62d682aea8018491c8559544e8d6a9ab0e1abd05ecbb6c97daa4f438d2b8
+387a7fb768db1350a9788d9704e7a72abe07152734e0ff026af72b417e36268c
+```
+
+If the intended analytics rule doesn't support a grouped pattern, or you need separate expiry dates, use one record per hash and validate matching in the approved workspace.
+
+### Step 2: Set the dates, review and verify
+
+- Use the approved **Valid from / Valid until** window. The screenshot shows a 30-day example; these are not the campaign dates. Keep the default **Source** if it reads **Microsoft Sentinel** and credit the original publisher in **Description**: `SHA-256 hashes from Sekoia’s Nov. 4, 2026 Poisoned Source report. Public threat intelligence for hunting. No local sightings verified.`
+- Keep **Confidence → Is null** checked unless you have a supported score. Leave **Revoked** unchecked. Leave **Severity level** and **Target reference** blank unless required and supported by evidence. Use **White** (the legacy label for **TLP:CLEAR**) only if the source and your policy permit public sharing and the record has no restricted details.
+- Select **Add** only in the approved workspace. Reopen both objects from **Indicators** and verify the five and four values, their **OR** patterns, and the validity window. **No conflict found** is a form check, not proof of a saved object or a local match.
+
+![SHA-256 indicator review showing dates, source, confidence, sharing label and the Add button](../assets/defender/sha256-indicator-review.png)
+
+To look for the hashes in retained endpoint logs without saving indicators, use [Poisoned Source query 10, Block 2](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql). A matching file record alone doesn't prove execution; records missing SHA-256 are outside the file search's coverage.
