@@ -43,9 +43,11 @@ ATT&CK reference: [T1189 Drive-by Compromise](https://attack.mitre.org/technique
 
 ## TheHive-style IR summary
 
-**Title:** APT29 public activity review — recent sighting and mobile hunt lead  
-**Disposition:** Public intelligence only. Internal validation pending. No confirmed local incident.  
-**Summary:** CYFIRMA’s December 2 profile reported its latest sighting on November 28 but provided no technical detail for a campaign-specific hunt. Sekoia’s November 4 report supplies a separate, testable mobile exposure hypothesis and a moderate-to-high confidence attribution assessment. The review did not use internal logs and did not establish local exposure, compromise, or data loss.  
-**Next action:** Assign mobile security to verify device and network coverage, then review authorized identity records for leads tied to an affected device. Record sources, scope, findings, and gaps in the approved case system before changing the disposition.
+**Title:** APT29 public-source findings: November 2026  
+**Record type:** Threat intelligence review, not an internal incident  
+**Disposition:** Public reporting reviewed. Internal validation not performed.
 
-The clinical-study mailbox example is fictional training material and is not evidence for this review.
+- **November 28 sighting:** [CYFIRMA’s December 2 profile](https://www.cyfirma.com/research/adversary-unmasked-apt29/) records an APT29 sighting on November 28 under its **Crop Up** label. The profile provides no technical details for that sighting, so it cannot support an indicator search specific to Crop Up.
+- **Separate mobile investigation:** [Sekoia’s November 4 report](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) describes a campaign it uncovered in mid-October involving compromised or lookalike websites targeting iOS and Android visitors. Sekoia assessed the APT29 link with **moderate-to-high confidence**. The reviewed sources do not establish that this campaign and Crop Up were connected.
+- **Local finding:** None assessed. This review did not use internal logs. It cannot establish whether an organization’s devices or accounts were exposed, whether unauthorized access occurred, or whether data was disclosed.
+- **Recommended next step (not performed):** Confirm the mobile, network, and identity logs available for the relevant period. If those records show a credible exposure lead, verify the device and account mapping and review related identity and workload records before escalating.
