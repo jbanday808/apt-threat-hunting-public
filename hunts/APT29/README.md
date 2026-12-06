@@ -8,6 +8,8 @@
 
 ## Run in this order
 
+Start from Windows with the [complete read-only setup guide](setup-guide.md) for cloning, checking data coverage, and running the hunt in Sentinel, Defender, Azure CLI, and Splunk.
+
 New to KQL? Open a file in the [queries folder](queries/) and scroll to the plain-English explanation at the bottom.
 
 1. **Set scope.** Record case ID, approved tenant(s), cohort, analyst, UTC window, owners and escalation criteria. Start with 14 days and widen only with retention and authorization.
