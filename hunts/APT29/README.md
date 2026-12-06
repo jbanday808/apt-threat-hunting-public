@@ -4,7 +4,7 @@
 
 ## Current public-source report
 
-[Read the December 2026 nonfictional APT29 hunt report](public-threat-hunt-2026-12-06.md). It separates the November 28 sighting from the detailed mobile campaign and explains how to validate local exposure. The original runbook below remains the CaptiveCrunch-informed cloud-identity hunt.
+[Read the December 2026 nonfictional APT29 hunt report](public-threat-hunt-2026-12-06.md). It separates the November 28 sighting from the detailed mobile campaign and explains how to validate local exposure. For the mobile campaign, use the [Poisoned Source IOC pack](iocs/poisoned-source.md), [query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql), and the report’s [mobile coverage plan](public-threat-hunt-2026-12-06.md#internal-hunt-to-run-with-authorized-telemetry). The original runbook below remains the CaptiveCrunch-informed cloud-identity hunt.
 
 ## Evidence and validation
 
@@ -20,7 +20,7 @@ New to KQL? Open a file in the [queries folder](queries/) and scroll to the plai
 
 1. **Set scope.** Record case ID, approved tenant(s), cohort, analyst, UTC window, owners and escalation criteria. Start with 14 days and widen only with retention and authorization.
 2. **Prove visibility.** Run [00: coverage](queries/00-coverage.kql) and compare native sample record IDs against the SIEM. A missing table or date is a coverage gap, not zero activity; inspect query warnings and verify connectors separately. Use [08: operation inventory](queries/08-audit-operation-inventory.kql) to confirm the tenant's action names. Track known outages and inspect ingest delay.
-3. **Find identity leads.** Run [01: device-code sign-ins](queries/01-device-code-signins.kql), compare the app/user/resource with your approved baseline, then run [02: registration correlation](queries/02-device-registration-correlation.kql). The example window is 2 hours; tune it. This correlation uses the initiating user object ID and excludes app/agent-initiated or atypical registration records; inspect those separately in native audit. A directory device object ID is not the same as deviceId or the Defender device ID.
+3. **Find identity leads.** Run [01: device-code sign-ins](queries/01-device-code-signins.kql), compare the app/user/resource with your approved baseline, then run [02: registration correlation](queries/02-device-registration-correlation.kql). The example window is 2 hours; tune it. This correlation uses the initiating user object ID and exact operation names for additions or registration. It does not count an unregister or ownership change as a registration. Validate the operation names and inspect app-initiated, atypical, and other device changes separately in native audit. A directory device object ID is not the same as deviceId or the Defender device ID.
 4. **Hunt apps independently.** Run [03: app changes](queries/03-application-changes.kql). Verify changed credentials, delegated grants or app roles with owners and change records. Read nested targets/modified properties, then look up the affected service-principal object ID before running [04: workload sign-ins](queries/04-workload-signins.kql). A successful sign-in is not proof of what the app did.
 5. **Check impact.** Use [06: user session pivot](queries/06-user-session-pivot.kql) and [05: mailbox audit](queries/05-mailbox-access.kql). Inspect native Purview records for application/session identifiers and Bind vs. Sync details; the mailbox query is deliberately a scoped inventory, not an attribution join. If the tenant, actor, resource and session cannot be verified, label the link unresolved. If evidence points to a host, use [07: Defender endpoint network pivot](queries/07-endpoint-network-mde.kql) and compare with EDR process history, DNS/proxy and firewall logs. Confirm OT relevance with owners before accessing OT evidence; use only approved passive records.
 6. **Respond and close.** Capture evidence IDs, confidence, contrary evidence, coverage and impact. Use the [response playbook](incident-response-and-mitigation.md) for escalation and authorized containment, then finish with the [sample report](example-incident-report.md) or [template](../../templates/incident-report.md). Verify recovery and distinguish “no evidence in the reviewed scope” from “inconclusive.”
@@ -31,7 +31,7 @@ New to KQL? Open a file in the [queries folder](queries/) and scroll to the plai
 
 ## Published indicators
 
-Use the [CaptiveCrunch IOC pack](iocs/README.md) and matching query as a companion to the behavioral hunt, not a substitute for it.
+Use the [CaptiveCrunch IOC pack and query 09](iocs/README.md) or the separate [Poisoned Source IOC pack and query 10](iocs/poisoned-source.md) as companions to the behavioral hunt, not substitutes. The [indicator walkthrough](iocs/defender-indicator-guide.md) separates searching retained logs, storing Sentinel intelligence, and setting endpoint policy.
 
 ## Practice and verify
 

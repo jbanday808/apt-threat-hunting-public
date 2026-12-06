@@ -8,7 +8,9 @@ Defensive, hypothesis-driven APT hunts with response playbooks and documented pu
 
 **APT29**, also called **Midnight Blizzard** or **Cozy Bear**, is a cyberespionage group linked to Russia’s Foreign Intelligence Service. It has targeted governments, diplomatic organizations, and technology providers. Public reporting describes impersonation, stolen sign-in credentials or tokens, and abuse of trusted cloud apps to reach email and other sensitive data. [MITRE ATT&CK](https://attack.mitre.org/groups/G0016/) · [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/)
 
-This repo shows how to look for related behavior in identity, mailbox, and endpoint logs. A match is a lead to investigate, not proof that APT29 was involved.
+This public portfolio shows how to turn threat intelligence into read-only hunts across identity, mailbox, and endpoint logs. An indicator match is a lead, not proof of compromise or attribution.
+
+**Start with the [December 6, 2026 public-source hunt report](hunts/APT29/public-threat-hunt-2026-12-06.md).** It separates three threads: a November 28 sighting reported by CYFIRMA, Sekoia’s **Poisoned Source** mobile campaign, and Microsoft’s **CaptiveCrunch** identity and endpoint campaign. The reported entry of 18 Poisoned Source indicators into Sentinel is documented separately from local hunt results.
 
 - [MITRE ATT&CK mapping](hunts/APT29/mitre-attack-mapping.md): techniques, telemetry, and evidence limits.
 - [Hunt validation and handoff checklist](hunts/APT29/hunt-validation-checklist.md): verify coverage and record a defensible outcome.
@@ -17,6 +19,6 @@ This repo shows how to look for related behavior in identity, mailbox, and endpo
 - [Start the hunt](hunts/APT29/README.md), with KQL, SPL, commands, and a synthetic test.
 - [Download the Word runbook](hunts/APT29/APT29_Threat_Hunting_Runbook.docx).
 - [Incident response and mitigation playbook](hunts/APT29/incident-response-and-mitigation.md).
-- [Nonfictional APT29 incident report](hunts/APT29/public-threat-hunt-2026-12-06.md) and [reusable report template](templates/incident-report.md).
+- [Leadership briefing example](hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx) (fictional) and [reusable incident report template](templates/incident-report.md).
 
 Use only on authorized telemetry. Do not commit credentials, customer logs, clinical data, or production incident artifacts. Match behavior to evidence before escalating; a technique match does not prove actor attribution.

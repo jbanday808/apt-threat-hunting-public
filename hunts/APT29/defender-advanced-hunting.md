@@ -8,7 +8,7 @@
 
 This walkthrough starts with the **CaptiveCrunch endpoint checks**. The question is: “Did a device we monitor connect to published campaign infrastructure or record a matching file?” A match is a lead to investigate, not proof of APT29 activity.
 
-The [December 2026 public-source report](public-threat-hunt-2026-12-06.md) also discusses a **separate mobile campaign** and a newer public sighting without technical details. Query 09 does not test either of those. If you are validating the mobile investigation, first confirm your mobile device, network and identity coverage. Use only indicators sourced for that campaign. A Windows endpoint search cannot clear unmonitored phones.
+The [December 2026 public-source report](public-threat-hunt-2026-12-06.md) also discusses a **separate mobile campaign** and a newer public sighting without technical details. Query 09 does not test either of those. If you are validating the mobile investigation, first confirm your mobile device, network and identity coverage. Run [query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql) against Defender telemetry you actually have, and use authorized mobile, DNS/proxy and identity records for gaps. A Windows endpoint search cannot clear unmonitored phones.
 
 Before opening the editor:
 
@@ -25,7 +25,7 @@ If you land on **Threat intelligence → Overview**, that page is for research. 
 2. Use **Investigation & response → Hunting → Advanced hunting**. If the menu is collapsed, expand it or search the navigation for **Advanced hunting**.
 3. Open a new **query** tab and select **Advanced mode** if prompted to choose between guided and advanced modes. Do not select Hunting graph for these tabular searches.
 4. Find the **Schema** pane or the editor’s table list. Check for `DeviceInfo`, `DeviceNetworkEvents`, and `DeviceFileEvents`. See [Microsoft’s mode guide](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-modes) and [access and limits](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview).
-5. Paste one query at a time. Select **Run query**. Keep the UI time range wide enough to include the time filter in the query. An older investigation needs explicit UTC dates in a working copy and retained data; a wider picker alone won’t change an `ago()` filter. This guide uses up to 30 days for the native Defender checks. Retention and available data may vary with licensing and ingestion.
+5. Paste one query at a time. Select **Run query**. Keep the UI time range wide enough to include the time filter in the query. An older investigation needs explicit UTC dates in a working copy and retained data; a wider picker alone won’t change an `ago()` filter. The repo queries default to 30 days. [Microsoft documents up to 90 days for supported data with an eligible ISOC license](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview); verify the oldest usable event for the specific source. A wider search window does not recover missing data.
 
 **Where to click (cropped portal screenshots):**
 
@@ -66,11 +66,11 @@ DeviceNetworkEvents
 
 To understand the separate locations for searching logs, adding endpoint indicators, or importing Sentinel intelligence, see [where to use the IOCs in Defender](iocs/defender-indicator-guide.md).
 
-Open [query 09](queries/09-captivecrunch-ioc-matches-mde.kql). The two sections both define a lookback variable, so run them in **separate tabs** or paste and run only one block at a time.
+Open [query 09 for CaptiveCrunch](queries/09-captivecrunch-ioc-matches-mde.kql) or [query 10 for Poisoned Source](queries/10-poisoned-source-mobile-ioc-matches-mde.kql). Both files have separate network and SHA-256 blocks, and each block defines its own lookback. Run them in **separate tabs** or paste one block at a time.
 
 1. **Network block:** Copy the first block, beginning at the network label and ending at its first `order by Timestamp desc`. Run it. The results show the device, time, reported action, destination, initiating program and whether a domain or IP matched. Check the action and surrounding events before saying the connection succeeded. A destination match alone does not establish data transfer or compromise. [Network event schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table)
-2. **File block:** Copy from `Block 2: SHA-256 file matches` through its `order by Timestamp desc`, stopping before the walkthrough comments. Run it independently. A match means the logged SHA-256 matched the published file fingerprint. Creation or another file event does not show that the file ran. SHA-256 is often missing in Defender file telemetry, so an empty results grid does not rule out matching files. You cannot compare a SHA-1 value directly to a SHA-256 indicator. [File event schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table)
-3. Review the [IOC pack](iocs/README.md) for sources and first-seen dates. Do not visit or probe the destinations. A shared or reassigned IP can create a benign match. Use timing, device identity, and the related program to assess whether the activity fits the case.
+2. **File block:** Copy from the `Block 2` header through its `order by Timestamp desc`, stopping before the walkthrough comments. Run it independently. A match means the logged SHA-256 matched the published file fingerprint. Creation or another file event does not show that the file ran. SHA-256 is often missing in Defender file telemetry, so an empty results grid does not rule out matching files. You cannot compare a SHA-1 value directly to a SHA-256 indicator. [File event schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table)
+3. Review the campaign-specific [CaptiveCrunch](iocs/README.md) or [Poisoned Source](iocs/poisoned-source.md) IOC pack for sources and date definitions. Do not visit or probe the destinations. A shared or reassigned IP can create a benign match. Use timing, device identity, and the related program to assess whether the activity fits the case.
 
 **If the search is slow or limited:** start with a narrower interval or an approved known device, then expand deliberately. If the portal warns that results are limited, record that before making a scope claim. A short window helps triage but does not establish coverage of a longer campaign.
 
@@ -103,7 +103,7 @@ See the [completed public-source report](public-threat-hunt-2026-12-06.md) for h
 
 ## Troubleshooting checklist
 
-- **Query won’t parse:** Confirm you're in Advanced mode; paste one complete query or one block of 09. Copy raw code, not Markdown fences or line numbers. In the repo’s KQL files, `//` comments are explanatory.
+- **Query won’t parse:** Confirm you're in Advanced mode; paste one complete query or one block of 09 or 10. Copy raw code, not Markdown fences or line numbers. In the repo’s KQL files, `//` comments are explanatory.
 - **Table not available:** Check the tenant, device group permissions, the data-producing service, and whether the table belongs to a connected Sentinel workspace. Do not switch tenants to make the query run unless authorized.
 - **No results:** Run the known-device test first, check UI and query filters, verify retention, and confirm the format of the device ID. Look at network and file coverage separately.
 - **A hit lacks context:** Review its native row and correlated telemetry before labeling it compromised, benign, or attributable to a specific actor.

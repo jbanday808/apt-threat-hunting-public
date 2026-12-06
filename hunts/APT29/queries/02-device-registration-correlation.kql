@@ -3,8 +3,8 @@ let Window = 2h;
 // Tune event names using your tenant's audit-operation inventory before relying on this filter.
 let Reg = AuditLogs
 | where TimeGenerated >= Start and Result =~ "success"
-| where OperationName in~ ("Register device","Add device","Add registered owner to device")
-    or OperationName contains "register device"
+// Use exact labels here; review ownership changes and deregistration separately.
+| where OperationName in~ ("Register device","Add device")
 | extend AadTenant=tolower(AADTenantId), Actor=tolower(tostring(InitiatedBy.user.id))
 | mv-expand Target=TargetResources
 | where tostring(Target.type) =~ "Device"
@@ -31,8 +31,8 @@ SigninLogs
 // Line 3: This is a reminder for the analyst: confirm the names your organization uses for these actions with query 08.
 // Line 4: Start a temporary list called Reg using the record of directory changes.
 // Line 5: Keep successful changes made in the review period.
-// Line 6: Look for the named actions, including a new device or a change to a device’s registered owner.
-// Line 7: Also accept operation names containing the words register device.
+// Line 6: This note separates device registration from ownership changes and removing a registration.
+// Line 7: Keep only the two exact operation labels, ignoring capitalization. Verify the labels with query 08.
 // Line 8: Take the organization ID and the initiating person’s ID. Standardize letter case so capitalization cannot prevent a match.
 // Line 9: Some records list more than one affected item. Give each affected item its own row.
 // Line 10: Keep only the items labeled as devices.

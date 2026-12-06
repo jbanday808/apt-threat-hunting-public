@@ -25,17 +25,31 @@ DeviceFileEvents
           FileName, FolderPath, SHA256, InitiatingProcessFileName
 | order by Timestamp desc
 // -----------------------------------------------------------------------------
-// Plain-English explanation
-// Lines 1–4: Run these as two independent searches. Read-only means they look
-// at previously collected records; they do not contact any destination.
-// Lines 5–8: Pick the last 30 days and open endpoint network records. Limit
-// those records to the selected period before checking the indicators.
-// Lines 9–15: Read the recorded host, match the listed domain or a subdomain,
-// or match one of the listed addresses exactly. Keep only matching events
-// and the details you need to review the device, destination, and process.
-// Line 16: Show newer network events first.
-// Lines 18–23: Open the file records and look for an exact listed SHA-256
-// fingerprint. Records without that fingerprint cannot match this search.
-// Lines 24–26: Show the device, event, file and process details, newest first.
-// Takeaway: A match is a lead; no matches do not clear devices outside the
-// logs you searched. Mobile coverage must be verified separately.
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Run each read-only block by itself in Defender Advanced Hunting.
+// Line 2: These indicators belong to Sekoia's mobile campaign only.
+// Line 3: A 30-day search on Dec. 6 won't reach the mid-October campaign period.
+// Line 4: Use an approved source with retained records and explicit UTC dates for older activity.
+// Line 5: Set the network lookback to 30 days.
+// Line 6: Set the list of three published IP addresses.
+// Line 7: Read recorded network activity from covered devices.
+// Line 8: Keep events in the lookback window.
+// Line 9: Convert the recorded website value to lowercase.
+// Line 10: Extract the hostname from the recorded text. Adding a scheme here only helps parse the string; nothing is contacted.
+// Line 11: Check for a published hostname or a subdomain of it. Require a dot or the start of the hostname as the left boundary.
+// Line 12: Separately check for an exact destination IP match.
+// Line 13: Keep the row if the hostname or the IP matches.
+// Line 14: Start the output with the event time, device, event reference and action.
+// Line 15: Add the remote destination, program and match information.
+// Line 16: Show the newest network records first.
+// Line 17: Blank line separating the searches.
+// Line 18: Start the separate search for file fingerprints already recorded in Defender.
+// Line 19: Set an independent 30-day file lookback.
+// Line 20: Load the nine published SHA-256 fingerprints.
+// Line 21: Read recorded file activity from covered devices.
+// Line 22: Keep events in the lookback window.
+// Line 23: Skip records without SHA-256 and keep exact matches regardless of letter case.
+// Line 24: Start the output with the time, device, event reference and action.
+// Line 25: Add the file name, location, fingerprint and associated program.
+// Line 26: Show the newest file records first.
+// Takeaway: A match is a lead, not proof of execution. No matches do not clear devices outside the reviewed coverage.
