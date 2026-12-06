@@ -1,6 +1,6 @@
 # APT Threat Hunting
 
-This public edition uses attributed public reporting and fictional practice data. It does not contain internal case records or claim a confirmed incident in a customer or employer environment.
+This project uses attributed public reporting on real APT29 activity. It does not contain internal case records or claim a confirmed incident in a customer or employer environment.
 
 **APT29 / Midnight Blizzard is a proactive threat hunt.** It starts with public threat intelligence rather than a local alert. This repo documents the public-source review, read-only searches for authorized use, and the incident response playbook. Internal validation is pending.
 
@@ -21,7 +21,7 @@ This public portfolio shows how to turn threat intelligence into read-only hunts
 - [Hunt validation and handoff checklist](hunts/APT29/hunt-validation-checklist.md): verify coverage and record a defensible outcome.
 - [Where to use or add the IOCs in Defender](hunts/APT29/iocs/defender-indicator-guide.md), with annotated steps and portal screenshots.
 - [Start in Microsoft Defender Advanced Hunting](hunts/APT29/defender-advanced-hunting.md) for the step-by-step endpoint walkthrough.
-- [Start the hunt](hunts/APT29/README.md), with KQL, SPL, commands, and a synthetic test.
+- [Start the hunt](hunts/APT29/README.md), with read-only KQL and SPL searches and instructions for running them.
 - [Download the Word runbook](hunts/APT29/APT29_Threat_Hunting_Runbook.docx).
 - [Incident response and mitigation playbook](hunts/APT29/incident-response-and-mitigation.md).
 - [Public-source leadership briefing (PowerPoint)](hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx) and [reusable incident report template](templates/incident-report.md) with a [completed public-source example](templates/incident-report.md#complete-example-apt29-informed-incident-report).
