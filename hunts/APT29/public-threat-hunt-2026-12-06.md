@@ -5,6 +5,8 @@
 **Disposition:** Public-source review complete. Internal validation not performed; local exposure, compromise, and impact unassessed.  
 **Trigger:** Recent APT29 reporting, not an internal alert or confirmed security incident.
 
+[Download the leadership briefing (PowerPoint)](APT29_Leadership_Threat_Hunt_Brief.pptx).
+
 ## Executive summary
 
 The most recent APT29 sighting I found in public reporting was dated **November 28, 2026**. [CYFIRMA published it on December 2](https://www.cyfirma.com/research/adversary-unmasked-apt29/) under its **Crop Up** label and did not publish additional technical detail for that sighting. This establishes the date and source of the reported activity. It does not provide enough detail to build a reliable Crop Up-specific detection or to identify an affected organization.

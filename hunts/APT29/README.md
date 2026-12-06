@@ -27,7 +27,7 @@ New to KQL? Open a file in the [queries folder](queries/) and scroll to the plai
 
 ## Leadership briefing
 
-[PowerPoint example with speaker notes](APT29_Leadership_Threat_Hunt_Brief.pptx): brief the fictional case, evidence limits, containment status and decision request.
+[Public-source leadership briefing (PowerPoint, with speaker notes)](APT29_Leadership_Threat_Hunt_Brief.pptx): what the reporting established, what remains unassessed locally, and the decision to authorize a scoped internal hunt.
 
 ## Published indicators
 

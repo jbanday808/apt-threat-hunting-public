@@ -20,6 +20,6 @@ This public portfolio shows how to turn threat intelligence into read-only hunts
 - [Start the hunt](hunts/APT29/README.md), with KQL, SPL, commands, and a synthetic test.
 - [Download the Word runbook](hunts/APT29/APT29_Threat_Hunting_Runbook.docx).
 - [Incident response and mitigation playbook](hunts/APT29/incident-response-and-mitigation.md).
-- [Leadership briefing example](hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx) (fictional) and [reusable incident report template](templates/incident-report.md).
+- [Public-source leadership briefing (PowerPoint)](hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx) and [reusable incident report template](templates/incident-report.md).
 
 Use only on authorized telemetry. Do not commit credentials, customer logs, clinical data, or production incident artifacts. Match behavior to evidence before escalating; a technique match does not prove actor attribution.
