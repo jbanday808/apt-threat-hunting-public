@@ -23,6 +23,10 @@ For a hunt that defenders can validate, this report uses the latest **detailed c
 | November 28 / December 2, 2026 | CYFIRMA recorded its most recent Crop Up sighting on November 28 and published the profile on December 2. | Record the sighting as intelligence only. No public indicators or case-level evidence for that sighting were available in the profile. |
 | December 6, 2026 | Compared the original reporting for dates, campaign names, attribution confidence and what could be verified in local logs. | No live tenant, endpoint or network logs were searched. No local matches, counts, affected users, or response actions are claimed. |
 
+## Published indicators for the mobile campaign
+
+Use the [Sekoia mobile-campaign IOC pack](iocs/poisoned-source.md) for this report’s mobile hypothesis. Its [defanged CSV](iocs/poisoned-source-iocs.csv) contains 18 indicators from the public tables. [Defender query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql) searches visible endpoint records only; verify mobile visibility and retention first. These are not indicators for Crop Up or CaptiveCrunch.
+
 ## Internal hunt to run with authorized telemetry
 
 **Hypothesis:** A managed phone or tablet encountered campaign-related web infrastructure and then produced independent signs of compromise or unusual account activity. Consider authorized BYOD data only if company policy and the investigation scope allow it.
