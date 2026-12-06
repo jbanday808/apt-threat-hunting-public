@@ -97,10 +97,20 @@ All times are UTC on 2026-12-03. Record IDs below are illustrative.
 
 ## Current TheHive-style IR summary (December 2026)
 
-**Disposition: Public intelligence only. Internal validation pending. No confirmed local incident.**
+**Title:** APT29 public-source hunt review: November 2026 reporting  
+**Review completed:** December 6, 2026 (UTC)  
+**Record type:** Threat-intelligence hunt review. No internal incident was opened for this review.  
+**Disposition:** Public-source review complete. Internal validation not performed. Local exposure, compromise, and impact remain unassessed.
 
-[CYFIRMA’s December 2 profile](https://www.cyfirma.com/research/adversary-unmasked-apt29/) reported an APT29 sighting dated **November 28, 2026**, without technical detail for a campaign-specific hunt. The separate [November 4 Sekoia investigation](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) gives defenders a concrete starting point: a reported campaign targeting mobile visitors to compromised or impersonated sites. Sekoia assessed the APT29 link with moderate-to-high confidence.
+| IR field | Completed entry |
+| --- | --- |
+| Trigger and scope | Reviewed public APT29 campaign reports and distinguished observation dates from publication dates. The review did not access internal log sources or devices. |
+| Most recent public sighting found | [CYFIRMA’s December 2 report](https://www.cyfirma.com/research/adversary-unmasked-apt29/) records a November 28 sighting under its Crop Up label. It does not publish enough technical detail for a Crop Up-specific detection. |
+| Separate campaign with usable hunt detail | [Sekoia’s November 4 investigation](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) describes compromised or lookalike websites that targeted iOS and Android visitors. Sekoia assesses the APT29 link with moderate-to-high confidence. The sources reviewed do not connect this operation to Crop Up. |
+| Local findings and severity | Not assessed. No local matches, affected systems, data disclosure, or organizational severity can be established from this review. |
+| Response actions taken | Public reporting reviewed and documented. No internal containment, eradication, recovery, or notifications performed as part of this review. |
+| Handoff and escalation | Proposed owner: Mobile/Endpoint Security. Verify available mobile and network records, then ask Identity to validate any credible device-linked lead. Escalate if independent evidence corroborates unauthorized activity. |
 
-**Local result:** No internal logs were searched for this report. Local exposure, compromise, and impact remain unassessed. The next step is to verify mobile and network coverage, then correlate any credible device lead with authorized identity and workload records.
+**Closure decision:** Close the public research task after recording the source findings and the proposed validation steps. Do not close an internal hunt or report “no matches” without searching approved telemetry and documenting its coverage.
 
-[Read the complete nonfictional public-source hunt report](../hunts/APT29/public-threat-hunt-2026-12-06.md).
+[Read the full completed public-source hunt report](../hunts/APT29/public-threat-hunt-2026-12-06.md).
