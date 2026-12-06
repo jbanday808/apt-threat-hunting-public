@@ -70,7 +70,7 @@ No containment, eradication, recovery, or incident notification was performed as
 
 **Title:** APT29 public-source hunt review: Poisoned Source mobile exposure lead  
 **Disposition:** Public review complete. Internal validation pending. No confirmed local incident.  
-**Summary:** Sekoia’s mobile campaign report supplies the hunt hypothesis. Microsoft’s CaptiveCrunch campaign and CYFIRMA’s Crop Up sighting are tracked separately. The maintainer reported entering all 18 Poisoned Source indicators in Sentinel. No internal logs were reviewed for this report.  
+**Maintainer’s summary:** On **December 6, 2026 (UTC)**, I completed a public-source review of APT29 activity and identified Sekoia’s Poisoned Source mobile campaign as a lead for an internal hunt. I added all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through Defender’s Intel explorer. I did not review internal logs for this report, so local exposure and impact remain unassessed.  
 **Next action:** Verify retained mobile and network coverage, then validate credible leads against authorized identity and endpoint records.
 
 **Closure decision:** Close the public research task only. Do not close an internal hunt or assert a negative finding without searching authorized records and documenting coverage.
