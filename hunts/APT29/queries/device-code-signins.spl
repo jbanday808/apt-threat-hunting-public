@@ -5,3 +5,17 @@ index=identity sourcetype=entra:signin earliest=-14d
 | where lower(protocol)="devicecode" AND tostring(result)="0"
 | eval lag_seconds=_indextime-_time
 | table _time _indextime lag_seconds aadTenantId id userId userPrincipalName appId resourceDisplayName ipAddress correlationId
+
+```
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Search the identity index for Entra sign-in records from the last 14 days, based on event time. The index and source type must match your Splunk setup.
+Line 2: Read the JSON in each record so Splunk can use its individual fields.
+Line 3: Find the authentication method. Use the first available value, whether it is at the top level or nested under properties, and call it protocol.
+Line 4: Find the sign-in result the same way, checking the three listed fields in order. Save the first available value as result.
+Line 5: Keep only device-code sign-ins that succeeded. Lowercase the method so capitalization does not matter, and compare the result as text so numeric 0 and text "0" can match.
+Line 6: Subtract the event time from the time Splunk indexed it. The difference is the indexing delay in seconds.
+Line 7: Show the two timestamps, the delay, and the details needed to trace the event: organization, sign-in record, user, application, service accessed, IP address, and correlation ID.
+
+Takeaway: A successful device-code sign-in is a lead to verify, not proof of compromise.
+```
