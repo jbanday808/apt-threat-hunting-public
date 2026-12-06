@@ -60,7 +60,7 @@ ATT&CK reference: [T1189 Drive-by Compromise](https://attack.mitre.org/technique
 **Record type:** Threat-intelligence hunt review. No internal incident was opened for this review.  
 **Disposition:** Public-source review complete. Internal validation not performed. Local exposure, compromise, and impact remain unassessed.
 
-**Cyber Threat Hunter’s summary:** On **December 6, 2026 (UTC)**, the Cyber Threat Hunter completed a public-source review of APT29 activity and identified Sekoia’s Poisoned Source mobile campaign as a lead for an internal hunt. The Cyber Threat Hunter added all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through Defender’s Intel explorer. The Cyber Threat Hunter did not review internal logs for this report, so local exposure and impact remain unassessed.
+**Summary:** On **December 6, 2026 (UTC)**, the **Cyber Threat Hunter** completed a public-source review of APT29 activity and identified Sekoia’s Poisoned Source mobile campaign as a lead for an internal hunt. The review documents the addition of all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through Defender’s Intel explorer. The review did not include internal logs, so local exposure and impact remain unassessed.
 
 | IR field | Completed entry |
 | --- | --- |
