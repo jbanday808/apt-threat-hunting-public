@@ -1,5 +1,7 @@
 # Read-only commands
 
+For prerequisites, copyable commands, and troubleshooting, see the [complete read-only setup guide](setup-guide.md).
+
 These examples run searches against logs you are authorized to read. Use your normal organization-approved sign-in, data handling and export process. Do not run commands to recreate the original compromise.
 
 ## Clone and review
