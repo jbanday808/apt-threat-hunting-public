@@ -63,8 +63,47 @@ If your current screen is **Threat intelligence → Overview**, select **Intel e
 *This cropped Defender screenshot shows **Threat intelligence → Intel explorer → Indicators** and the **New** and **Import** controls. The browser details, indicator counts, and records are omitted. The Import menu is closed; this is not evidence of a completed import.*
 
 - **Research an indicator:** In **Intel explorer**, use the search field inside Defender. A result from an intelligence source is not a match in your organization's telemetry. Use **Advanced hunting** for that check.
-- **Add one Sentinel intelligence object, if authorized:** Open **Intel explorer → Indicators → New**. This workflow depends on the connected Sentinel workspace and permissions. Microsoft documents the [current Intel explorer navigation and creation workflow](https://learn.microsoft.com/en-us/defender-xdr/threat-intelligence-explorer#create-a-stix-object).
+- **Add one Sentinel intelligence object, if authorized:** Open **Intel explorer → Indicators → New** and follow the [screenshot walkthrough below](#5-add-a-new-indicator-in-intel-explorer). This workflow depends on the connected Sentinel workspace and permissions. Microsoft documents the [current Intel explorer navigation and creation workflow](https://learn.microsoft.com/en-us/defender-xdr/threat-intelligence-explorer#create-a-stix-object).
 - **Bulk-import Sentinel intelligence, if authorized:** On the **Indicators** tab, open **Import**. If **Import using a file** is available, select it, confirm the authorized Sentinel workspace, and download the Sentinel file template. [Microsoft’s bulk-file instructions](https://learn.microsoft.com/en-us/azure/sentinel/indicators-bulk-file-import?tabs=defender-portal#select-an-import-template-for-your-threat-intelligence) also show a Sentinel menu path that may not appear in the newer Defender layout. If the Import control or file option is missing, check workspace onboarding, the Threat Intelligence solution, and permissions with the workspace owner; don't substitute **Watchlist** or the Defender Endpoint import page.
 - **Set endpoint indicator policy:** Use **Settings → Endpoints → Indicators**, not **Overview** or **Intel explorer**. See [Microsoft's Endpoint indicator management guide](https://learn.microsoft.com/en-us/defender-endpoint/indicator-manage).
 
 The **Threat Intelligence Briefing Agent** card is separate from these workflows. Its availability is not a test of Advanced Hunting permissions or of whether you can manage indicators. The public screenshots do not show anyone’s tenant settings, query results, or a successful import.
+
+## 5. Add a new indicator in Intel explorer
+
+This example uses the **three published IPv4 addresses** in the [Sekoia Poisoned Source IOC list](poisoned-source-iocs.csv). It creates a Sentinel threat intelligence record from the Microsoft Defender portal, not a Defender for Endpoint block or an alert rule. Check that you're in the approved Sentinel workspace and have permission to add indicators. The screenshots show the form before submission.
+
+### Step 1: Enter the values and choose how they match
+
+1. Open **Threat intelligence → Intel explorer → Indicators → New**.
+2. Set **Object type** to **Indicator** and use **Pattern builder**. Choose **IPv4 address** and enter one address using ordinary dots. Use **New observable** for each additional address. Use the appropriate observable type for a domain, URL, or file hash instead of reusing IPv4.
+3. For the grouped example, name it `Poisoned Source: IPv4 Indicators`. Choose **Malicious activity** for these published campaign indicators. Leave **Kill chains** blank unless your team has a supported mapping to record.
+4. **Select Any of** if any one address should be enough. Check that the generated preview shows **OR**. **All of** generates **AND** and requires all listed clauses to match; it does not mean “track each of these separately.” For independent expiry, tagging, or per-IP analytics, create one indicator per IP instead. Validate that your intended analytics rule supports the pattern before relying on grouped indicators for alerting.
+
+> **Before you save:** This screenshot shows **All of** selected. Change it to **Any of** for the grouped example above.
+
+![New TI object form with three IPv4 values and the All of and Any of controls](../assets/defender/new-indicator-pattern.png)
+
+### Step 2: Set the validity and credit the source
+
+| Field | What to enter |
+| --- | --- |
+| **Valid from / Valid until** | Use your approved monitoring window. The screenshot shows a 30-day example, not the campaign's dates or a recommended expiry for all indicators. Confirm the time zone and record the window in UTC for your case notes. |
+| **Source** | Keep the portal default if it records how the indicator was created. Credit the original publisher in **Description**. |
+| **Created / Modified** | Keep the portal defaults for a new record. These are object timestamps, not first-seen dates. |
+| **Created by reference** | Leave blank unless your team requires an approved identity reference. |
+| **Description** | `IPv4 addresses from Sekoia’s Nov. 4, 2026 Poisoned Source report. Public threat intelligence for hunting. No local sightings verified.` |
+| **Tags** | Optional: `poisoned-source`, `public-intel`, `ipv4`. |
+
+![New TI object form showing validity dates, source, description and tags](../assets/defender/new-indicator-validity.png)
+
+### Step 3: Review the sharing label and save
+
+1. Leave **Revoked** unchecked for a new active indicator. Keep **Confidence → Is null** unless you have a supported numeric score. Leave **Severity level** blank if allowed; a source-reported indicator is not an incident severity.
+2. Use **White** (the legacy label for **TLP:CLEAR**) only if the source permits public sharing, the record contains no restricted details, and your policy allows it. Keep **Target reference** blank unless you have a verified related intelligence object to link.
+3. Review the selected workspace, values, generated pattern, dates, and description. **No conflict found** is a form check, not confirmation that the indicator was saved or seen in your logs. Select **Add** only when approved.
+4. Return to **Indicators**, refresh after a few minutes if needed, and search for the name. Open the saved object and verify its source context, validity and pattern. For a read-only check against retained endpoint records, run [Poisoned Source query 10, Block 1](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql). An intelligence entry is not a local sighting, alert, or block.
+
+![New TI object review showing confidence, traffic light protocol, severity, an unselected target and the Add button](../assets/defender/new-indicator-review.png)
+
+References: [Microsoft: create a STIX object](https://learn.microsoft.com/en-us/defender-xdr/threat-intelligence-explorer#create-a-stix-object), [Microsoft: match indicators against logs](https://learn.microsoft.com/en-us/azure/sentinel/use-threat-indicators-in-analytics-rules), and [FIRST: Traffic Light Protocol](https://www.first.org/tlp/).
