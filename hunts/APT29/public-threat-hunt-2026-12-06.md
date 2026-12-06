@@ -47,7 +47,7 @@ ATT&CK reference: [T1189 Drive-by Compromise](https://attack.mitre.org/technique
 
 - **Exposure lead only:** Check whether access was blocked, verify patch status and device identity, and record evidentiary gaps. Revalidate any proposed block with the network owner because infrastructure may be shared or reassigned.
 - **Corroborated unauthorized device or account activity:** Escalate under the approved incident process, preserve records, and coordinate targeted device restrictions and session revocation with Endpoint and Identity. Confirm that the suspect access stopped and that legitimate users can recover securely. Do not declare data disclosure without evidence.
-- **Reduce recurrence:** Update supported mobile operating systems and browsers, verify device compliance coverage, and review sensitive app/session access policies. Re-test logging and detection with approved benign or synthetic records. Follow the [response playbook](incident-response-and-mitigation.md) for escalation, verification, and owner sign-off.
+- **Reduce recurrence:** Update supported mobile operating systems and browsers, verify device compliance coverage, and review sensitive app/session access policies. Re-test logging and detection with approved benign or synthetic records. Follow the [full incident response lifecycle](incident-response-and-mitigation.md#full-incident-response-lifecycle) for preparation through post-incident review. These are proposed response steps, not actions performed in this public-source review.
 
 ## TheHive-style IR summary
 
