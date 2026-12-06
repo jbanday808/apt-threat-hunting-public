@@ -1,4 +1,4 @@
-# Run the APT29 hunt
+# Run the APT29 proactive threat hunt
 
 **Hypothesis:** An unexpected device-code sign-in or application change is followed by unauthorized device registration or successful cloud access. A hit is a lead, not proof of compromise or attribution. Use only authorized telemetry; no changes to identities or endpoints are made by these searches.
 

@@ -1,7 +1,7 @@
-# APT29 public-source hunt report: recent activity and mobile exposure
+# APT29 proactive threat hunt: public-source report
 
 **Review date:** December 6, 2026 (UTC)  
-**Record type:** Public-source intelligence review and proposed internal hunt  
+**Record type:** Proactive threat hunt. Public-source intelligence review complete; internal validation pending.  
 **Disposition:** Public-source review complete. Internal validation not performed; local exposure, compromise, and impact unassessed.  
 **Trigger:** Recent APT29 reporting, not an internal alert or confirmed security incident.
 

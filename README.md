@@ -2,11 +2,11 @@
 
 This public edition uses attributed public reporting and fictional practice data. It does not contain internal case records or claim a confirmed incident in a customer or employer environment.
 
-Defensive, hypothesis-driven APT hunts with response playbooks and documented public-source findings. The first hunt is **APT29 / Midnight Blizzard**.
+**APT29 / Midnight Blizzard is a proactive threat hunt.** It starts with public threat intelligence rather than a local alert. This repo documents the public-source review, read-only searches for authorized use, and the incident response playbook. Internal validation is pending.
 
 ## Proactive Threat Hunting
 
-Proactive threat hunting means looking for signs of malicious activity before an alert fires. Start with a specific hypothesis, verify that authorized logs cover the activity you’re looking for, and run read-only searches. Cross-check any leads and document what the evidence supports, including gaps that limit your conclusion.
+Proactive threat hunting means looking for signs of malicious activity without waiting for an alert. Start with a specific hypothesis, verify that authorized logs cover the activity you’re looking for, and run read-only searches. Cross-check any leads and document what the evidence supports, including gaps that limit your conclusion.
 
 ## APT29 / Midnight Blizzard
 
