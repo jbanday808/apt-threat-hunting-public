@@ -63,7 +63,7 @@ If your current screen is **Threat intelligence → Overview**, select **Intel e
 *This cropped Defender screenshot shows **Threat intelligence → Intel explorer → Indicators** and the **New** and **Import** controls. The browser details, indicator counts, and records are omitted. The Import menu is closed; this is not evidence of a completed import.*
 
 - **Research an indicator:** In **Intel explorer**, use the search field inside Defender. A result from an intelligence source is not a match in your organization's telemetry. Use **Advanced hunting** for that check.
-- **Add one Sentinel intelligence object, if authorized:** Open **Intel explorer → Indicators → New** and follow the [screenshot walkthrough below](#5-add-a-new-indicator-in-intel-explorer). This workflow depends on the connected Sentinel workspace and permissions. Microsoft documents the [current Intel explorer navigation and creation workflow](https://learn.microsoft.com/en-us/defender-xdr/threat-intelligence-explorer#create-a-stix-object).
+- **Add one Sentinel intelligence object, if authorized:** Open **Intel explorer → Indicators → New** and follow the screenshot walkthrough for [IPv4 addresses](#5-add-a-new-indicator-in-intel-explorer) or [domain names](#6-add-domain-indicators-in-intel-explorer). This workflow depends on the connected Sentinel workspace and permissions. Microsoft documents the [current Intel explorer navigation and creation workflow](https://learn.microsoft.com/en-us/defender-xdr/threat-intelligence-explorer#create-a-stix-object).
 - **Bulk-import Sentinel intelligence, if authorized:** On the **Indicators** tab, open **Import**. If **Import using a file** is available, select it, confirm the authorized Sentinel workspace, and download the Sentinel file template. [Microsoft’s bulk-file instructions](https://learn.microsoft.com/en-us/azure/sentinel/indicators-bulk-file-import?tabs=defender-portal#select-an-import-template-for-your-threat-intelligence) also show a Sentinel menu path that may not appear in the newer Defender layout. If the Import control or file option is missing, check workspace onboarding, the Threat Intelligence solution, and permissions with the workspace owner; don't substitute **Watchlist** or the Defender Endpoint import page.
 - **Set endpoint indicator policy:** Use **Settings → Endpoints → Indicators**, not **Overview** or **Intel explorer**. See [Microsoft's Endpoint indicator management guide](https://learn.microsoft.com/en-us/defender-endpoint/indicator-manage).
 
@@ -107,3 +107,42 @@ This example uses the **three published IPv4 addresses** in the [Sekoia Poisoned
 ![New TI object review showing confidence, traffic light protocol, severity, an unselected target and the Add button](../assets/defender/new-indicator-review.png)
 
 References: [Microsoft: create a STIX object](https://learn.microsoft.com/en-us/defender-xdr/threat-intelligence-explorer#create-a-stix-object), [Microsoft: match indicators against logs](https://learn.microsoft.com/en-us/azure/sentinel/use-threat-indicators-in-analytics-rules), and [FIRST: Traffic Light Protocol](https://www.first.org/tlp/).
+
+## 6. Add domain indicators in Intel explorer
+
+Use this example for the six published domain indicators in the [Sekoia Poisoned Source IOC list](poisoned-source-iocs.csv). The screenshots show a draft, not a completed import or a match in local logs.
+
+### Step 1: Enter one hostname per row
+
+1. In the approved Defender workspace, go to **Threat intelligence → Intel explorer → Indicators → New**. Select **Indicator** and **Pattern builder**.
+2. Select **Domain name**. Add one hostname per row using **New observable → Domain name**. Preserve the full hostname, including any subdomain. Use ordinary dots, without `https://`, paths, or wildcards. Enter these values in Defender only; don't open them in a browser.
+3. For this group, use **Name:** `Poisoned Source: Domain Indicators` and **Indicator types:** **Malicious activity**. This labels the published intelligence, not an incident in your organization.
+
+The first screenshot shows **four of the six** hostnames and has **All of** selected. To cover the full published set, check all six values below, then select **Any of** and confirm the preview uses **OR** so any single hostname can match. If you need per-domain expiry or your analytics rule doesn't support a grouped pattern, create one indicator per hostname.
+
+```text
+theowo[.]club
+static.flux-telemetry[.]com
+america250[.]holiday
+adsprism-stat[.]com
+edge-ord.clouds-stacks[.]com
+ad.starx-net[.]com
+```
+
+![Defender Pattern builder with four domain rows and the All of and Any of controls](../assets/defender/domain-indicator-pattern.png)
+
+### Step 2: Record the source and validity window
+
+- **Valid from / Valid until:** Use the approved monitoring window. The screenshot's 30-day window is an example, not the campaign timeline.
+- **Source:** Keep **Microsoft Sentinel** if that's the portal default. Credit Sekoia in **Description**: `Domains from Sekoia’s Nov. 4, 2026 Poisoned Source report. Public threat intelligence for hunting. No local sightings verified.`
+- Leave **Created** and **Modified** at their defaults. Optional tags: `poisoned-source`, `public-intel`, `domain`.
+
+![Defender domain indicator form showing name, validity dates, source and description](../assets/defender/domain-indicator-validity.png)
+
+### Step 3: Review, save and verify
+
+Leave **Revoked** unchecked. Keep **Confidence → Is null** unless you have a supported numeric score. Leave **Severity level** and **Target reference** blank unless your workflow requires them and you have evidence to fill them. Use **White** (the legacy label for **TLP:CLEAR**) only when the source and your policy allow public sharing and the record contains no restricted details.
+
+Confirm the workspace, hostnames, **OR** pattern and dates. Select **Add** only in the authorized workspace, then reopen the entry from **Indicators** to verify it was saved. **No conflict found** is a form check, not proof of a saved indicator or a local sighting. Saving this record doesn't block the domains. To search retained endpoint telemetry without importing anything, use [Poisoned Source query 10, Block 1](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql).
+
+![Defender domain indicator review showing confidence, sharing label, severity, relationship fields and Add](../assets/defender/domain-indicator-review.png)
