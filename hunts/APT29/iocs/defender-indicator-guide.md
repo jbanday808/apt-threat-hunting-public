@@ -1,6 +1,6 @@
 # Where to use the APT29 indicators in Microsoft Defender
 
-The [CaptiveCrunch reference CSV](captivecrunch-iocs.csv) contains **17 published indicators: 7 domains, 8 IPv4 addresses, and 2 SHA-256 file hashes**. It is a defanged research list, not a Defender or Sentinel import template. This guide describes the portal paths; no tenant settings have been changed and no indicators have been uploaded.
+The [CaptiveCrunch reference CSV](captivecrunch-iocs.csv) contains **17 published indicators: 7 domains, 8 IPv4 addresses, and 2 SHA-256 file hashes**. It is a defanged research list, not a Defender or Sentinel import template. The screenshots are walkthrough examples, not evidence of a completed upload. The repository maintainer’s reported intake of the separate Poisoned Source indicators is recorded in the [public hunt report](../public-threat-hunt-2026-12-06.md#indicator-intake-status).
 
 For the **separate mobile hunt**, use the [Poisoned Source IOC pack](poisoned-source.md) and [query 10](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql): 6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes. The numbered steps and batch counts below describe **CaptiveCrunch**; keep the mobile campaign in its own search or approved import batch.
 

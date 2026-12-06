@@ -21,11 +21,15 @@ For a hunt that defenders can validate, this report uses the latest **detailed c
 | Mid-October 2026 | Sekoia identified a mobile-focused campaign involving compromised or impersonated websites and reported a third-party web analytics exposure. | Review mobile web and device security records, then check for identity activity connected to a specific device or user. |
 | November 4, 2026 | Sekoia published its detailed investigation and its attribution confidence. It reported targeting of iOS and Android browsers/devices and payloads aimed at collecting browser or device data, including cookies. | Patch status helps prioritize review. A page visit can indicate exposure; it does not establish exploit success, data theft, or reuse of a session. |
 | November 28 / December 2, 2026 | CYFIRMA recorded its most recent Crop Up sighting on November 28 and published the profile on December 2. | Record the sighting as intelligence only. No public indicators or case-level evidence for that sighting were available in the profile. |
-| December 6, 2026 | Compared the original reporting for dates, campaign names, attribution confidence and what could be verified in local logs. | No live tenant, endpoint or network logs were searched. No local matches, counts, affected users, or response actions are claimed. |
+| December 6, 2026 | Compared the original reporting for dates, campaign names, attribution confidence and what could be verified in local logs. | No endpoint, identity, or network telemetry was searched for this review. No local sightings, affected users, or containment actions were established. |
 
 ## Published indicators for the mobile campaign
 
 Use the [Sekoia mobile-campaign IOC pack](iocs/poisoned-source.md) for this report’s mobile hypothesis. Its [defanged CSV](iocs/poisoned-source-iocs.csv) contains 18 indicators from the public tables. [Defender query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql) searches visible endpoint records only; verify mobile visibility and retention first. These are not indicators for Crop Up or CaptiveCrunch.
+
+### Indicator intake status
+
+The repository maintainer reported adding all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through **Microsoft Defender → Threat intelligence → Intel explorer**. The published review did not independently verify the saved workspace records. This was an intelligence intake action. It does not establish a local sighting, prove compromise, or show that a detection rule or block was enabled. See the [Defender indicator walkthrough](iocs/defender-indicator-guide.md#4-find-the-right-place-from-threat-intelligence-overview) for how the indicators were entered.
 
 ## Internal hunt to run with authorized telemetry
 
@@ -58,7 +62,7 @@ ATT&CK reference: [T1189 Drive-by Compromise](https://attack.mitre.org/technique
 | Most recent public sighting found | [CYFIRMA’s December 2 report](https://www.cyfirma.com/research/adversary-unmasked-apt29/) records a November 28 sighting under its Crop Up label. It does not publish enough technical detail for a Crop Up-specific detection. |
 | Separate campaign with usable hunt detail | [Sekoia’s November 4 investigation](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) describes compromised or lookalike websites that targeted iOS and Android visitors. Sekoia assesses the APT29 link with moderate-to-high confidence. The sources reviewed do not connect this operation to Crop Up. |
 | Local findings and severity | Not assessed. No local matches, affected systems, data disclosure, or organizational severity can be established from this review. |
-| Response actions taken | Public reporting reviewed and documented. No internal containment, eradication, recovery, or notifications performed as part of this review. |
+| Response actions taken | Public reporting reviewed and documented. The repository maintainer reported adding all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through **Microsoft Defender → Threat intelligence → Intel explorer**. No containment, eradication, recovery, or notifications were performed as part of this review. |
 | Handoff and escalation | Proposed owner: Mobile/Endpoint Security. Verify available mobile and network records, then ask Identity to validate any credible device-linked lead. Escalate if independent evidence corroborates unauthorized activity. |
 
 **Closure decision:** Close the public research task after recording the source findings and the proposed validation steps. Do not close an internal hunt or report “no matches” without searching approved telemetry and documenting its coverage.
