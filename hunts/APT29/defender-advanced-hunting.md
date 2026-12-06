@@ -2,6 +2,8 @@
 
 **Start in the Microsoft Defender portal, not Azure Home.** If you already have an **Advanced hunting** browser tab open, switch to it. This guide is read-only: it does not create detections, change tenant settings, isolate devices, or contact listed infrastructure.
 
+![Browser tabs showing Azure Home and Microsoft Defender Advanced Hunting](assets/defender/azure-and-defender-tabs.png)
+
 ## 1. Choose the hunt and confirm access
 
 This walkthrough starts with the **CaptiveCrunch endpoint checks**. The question is: “Did a device we monitor connect to published campaign infrastructure or record a matching file?” A match is a lead to investigate, not proof of APT29 activity.
@@ -59,6 +61,8 @@ DeviceNetworkEvents
 **What to expect:** If the device had visible network activity, `Events` should be greater than zero and `Latest` should make sense for when the device was last used. Repeat separately with `DeviceFileEvents` in place of `DeviceNetworkEvents` to check file-record coverage. If a source comes back empty, record the gap. Check the exact DeviceId, device group, expected recent activity, sensor health, and time range before interpreting any later no-match. [Device inventory schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table)
 
 ## 4. Run the published indicator search
+
+To understand the separate locations for searching logs, adding endpoint indicators, or importing Sentinel intelligence, see [where to use the IOCs in Defender](iocs/defender-indicator-guide.md).
 
 Open [query 09](queries/09-captivecrunch-ioc-matches-mde.kql). The two sections both define a lookback variable, so run them in **separate tabs** or paste and run only one block at a time.
 

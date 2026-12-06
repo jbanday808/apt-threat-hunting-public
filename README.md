@@ -12,6 +12,7 @@ This repo shows how to look for related behavior in identity, mailbox, and endpo
 
 - [MITRE ATT&CK mapping](hunts/APT29/mitre-attack-mapping.md): techniques, telemetry, and evidence limits.
 - [Hunt validation and handoff checklist](hunts/APT29/hunt-validation-checklist.md): verify coverage and record a defensible outcome.
+- [Where to use or add the IOCs in Defender](hunts/APT29/iocs/defender-indicator-guide.md), with annotated steps and portal screenshots.
 - [Start in Microsoft Defender Advanced Hunting](hunts/APT29/defender-advanced-hunting.md) for the step-by-step endpoint walkthrough.
 - [Start the hunt](hunts/APT29/README.md), with KQL, SPL, commands, and a synthetic test.
 - [Download the Word runbook](hunts/APT29/APT29_Threat_Hunting_Runbook.docx).

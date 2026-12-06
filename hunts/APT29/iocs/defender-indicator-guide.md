@@ -1,0 +1,57 @@
+# Where to use the APT29 indicators in Microsoft Defender
+
+The [CaptiveCrunch reference CSV](captivecrunch-iocs.csv) contains **17 published indicators: 7 domains, 8 IPv4 addresses, and 2 SHA-256 file hashes**. It is a defanged research list, not a Defender or Sentinel import template. This guide describes the portal paths; no tenant settings have been changed and no indicators have been uploaded.
+
+## 1. Start in the right portal
+
+If you have both Azure Home and Advanced Hunting open, switch to the **Advanced hunting** tab in the [Microsoft Defender portal](https://security.microsoft.com).
+
+![Browser tabs showing Azure Home and Microsoft Defender Advanced Hunting](../assets/defender/azure-and-defender-tabs.png)
+
+| What you want to do | Where to go | Effect |
+| --- | --- | --- |
+| Look for the 17 indicators in past events | **Investigation & response → Hunting → Advanced hunting** | Read-only search against retained logs. No upload or policy change. |
+| Manage indicators for Defender for Endpoint | **Settings → Endpoints → Indicators**, under **Rules** | Creates or changes indicator policy for supported, in-scope devices. |
+| Keep an intelligence list for Microsoft Sentinel analytics | **Microsoft Sentinel → Threat management → Threat intelligence** | Stores indicators in the selected Sentinel workspace. This does not by itself block anything in Defender for Endpoint. |
+
+**Recommended first step:** Run the historical search. Then decide, with the security owner, which indicators are still appropriate for ongoing monitoring or a policy change. A public list is not a recommendation to block every entry.
+
+## 2. Hunt for all 17 in retained logs
+
+![Defender navigation showing Investigation & response, Hunting, and Advanced hunting](../assets/defender/advanced-hunting-navigation.png)
+
+1. Open **Advanced hunting → New query** in Advanced mode. Confirm tenant, authorized devices and search window. Start with the [known-device visibility check](../defender-advanced-hunting.md#3-prove-visibility-before-looking-for-indicators).
+2. Open [Defender query 09](../queries/09-captivecrunch-ioc-matches-mde.kql). Run **Block 1** for seven domains and eight IP addresses against network records. In a separate tab, run **Block 2** for two hashes against file records. The query includes the values already; there is nothing to import or visit.
+3. Use **Run query**. For this read-only route, do not use **Create detection rule** or **Create summary rule**. Set the time picker to cover the query window where data is retained, rather than leaving it at **Last 7 days**.
+
+![Advanced Hunting toolbar showing Run query and the time-range picker](../assets/defender/advanced-hunting-query-toolbar.png)
+
+4. Open **Results**, not **Query history**. A shared or reassigned destination can generate a benign match, and a file hash match does not establish execution. Check the event action, process, timestamp and device. If SHA-256 isn’t populated, say that the file search did not cover those records.
+
+![Advanced Hunting tabs showing Results, Query history, and Getting started](../assets/defender/advanced-hunting-results-tabs.png)
+
+## 3. Add or import approved indicators in Defender for Endpoint
+
+Use this path only when your change process authorizes a policy update. Check the tenant, administrative permissions, platform support, the intended device group and any required Defender features with the owner before making changes.
+
+1. Go to **Settings → Endpoints → Indicators** under **Rules**.
+2. Select the relevant tab. For individual entries choose **Add item**. For a batch choose **Import** and download the **sample CSV** offered by the portal.
+3. Convert a working copy of the research list to the live Defender template. Preserve the downloaded headers. Enter normal indicator values, not defanged text: replace `[.]` with a dot for domains and IPs; keep SHA-256 values as the original 64 hexadecimal characters. Do not paste them into your browser’s address bar.
+4. Prepare batches by indicator type:
+
+   | Indicator count | Defender tab | Type name in the documented CSV schema |
+   | ---: | --- | --- |
+   | 7 | URLs/Domains | `DomainName` |
+   | 8 | IP addresses | `IpAddress` |
+   | 2 | File hashes | `FileSha256` |
+
+5. Set an approved title, source/description, expiry, action and device scope for each item. For a monitoring-first rollout, use **Audit** and enable **Generate alert** where that combination is supported and approved. Review potential shared infrastructure and false positives before considering blocks. For file or network enforcement, confirm the feature, device and protection requirements in Microsoft’s platform guidance.
+6. Review the batch before submitting. Use **Import → Choose file → Import** for each approved file and check import errors or duplicates. Verify the displayed indicator value, action, expiry, alert setting, and device scope. Use approved benign testing and the owner’s rollback process; don’t connect to a listed destination or run a matching file to test coverage.
+
+References: [Defender Endpoint import and supported fields](https://learn.microsoft.com/en-us/defender-endpoint/indicator-manage), [IP and domain prerequisites](https://learn.microsoft.com/en-us/defender-endpoint/indicator-ip-domain), and [file indicator requirements](https://learn.microsoft.com/en-us/defender-endpoint/indicator-file).
+
+## 4. Optional: store the indicators in Microsoft Sentinel
+
+If Sentinel is connected and you have workspace write permission, open **Microsoft Sentinel → Threat management → Threat intelligence → Import → Import using a file**. Select the workspace and download the **Sentinel** CSV template (or use its supported STIX JSON format). This is a different schema from Defender Endpoint’s. Assign an intelligible source and validate the imported records in the intended workspace. Analytics or automation must be configured and validated separately; a stored indicator is not a block.
+
+Use [Microsoft’s Sentinel import walkthrough and screenshot](https://learn.microsoft.com/en-us/azure/sentinel/indicators-bulk-file-import?tabs=defender-portal#select-an-import-template-for-your-threat-intelligence) to identify the import controls. The screenshots in this repo show the hunting controls only, not a successful import or any tenant’s policy settings.

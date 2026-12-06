@@ -6,6 +6,8 @@ This folder covers **all 17 rows in the indicator table** of [Microsoft Threat I
 - [Defender XDR read-only KQL](../queries/09-captivecrunch-ioc-matches-mde.kql): network and file pivots. Literal values are unlinked inside the query for exact matching; do not browse or probe the infrastructure. The query uses values from the table only.
 - Additional URL observations outside the publisher’s formal table are in the article’s hunting guidance. Treat a path alone as weak context and corroborate it with the host and endpoint telemetry.
 
+**Where to put the IOCs:** Follow the [Defender and Sentinel indicator guide](defender-indicator-guide.md) for historical hunting, approved indicator import, and privacy-safe screenshots. The reference CSV above is not an import template.
+
 ## Triage a match
 
 1. Validate connector coverage and retention. Start with 30 days and backfill toward campaign first-seen dates if retained and authorized. Use Defender XDR Advanced Hunting; check its actual retention rather than assuming the query time window provides coverage.
