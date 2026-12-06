@@ -1,0 +1,41 @@
+// Read-only. Microsoft Defender XDR Advanced Hunting. Run the two blocks separately.
+// These are Sekoia's public mobile-campaign indicators, not CaptiveCrunch or Crop Up.
+// A 30-day window on 2026-12-06 does not reach the mid-October discovery period.
+// For historical validation, use approved retained logs and explicit UTC dates.
+let Lookback = 30d;
+let IocIPs = dynamic(["109.104.106.107","95.133.231.28","195.58.140.105"]);
+DeviceNetworkEvents
+| where Timestamp >= ago(Lookback)
+| extend UrlText = tolower(tostring(RemoteUrl))
+| extend Host = tostring(parse_url(iff(UrlText contains "://", UrlText, strcat("https://", UrlText))).Host)
+| extend MatchedDomain = extract(@"(?:^|\.)(theowo\.club|static\.flux-telemetry\.com|america250\.holiday|adsprism-stat\.com|edge-ord\.clouds-stacks\.com|ad\.starx-net\.com)\.?$", 1, Host)
+| extend IPHit = RemoteIP in (IocIPs)
+| where isnotempty(MatchedDomain) or IPHit
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType,
+          RemoteUrl, RemoteIP, InitiatingProcessFileName, MatchedDomain, IPHit
+| order by Timestamp desc
+
+// Block 2: search only recorded SHA-256 values.
+let Lookback = 30d;
+let IocHashes = dynamic(["a7d2493df00565c21587b0cad2a9fe7ca1e5590acf796da6e499be0ffde44cc3","bee3e014e3df87ddce0250b0985b87f6868a427a7b650a74b7ffedb9d57f3088","c170fda024183645c0aa681149304e50506509c3498bb6b9a5f5ced6aa73e5fa","2ffb35e3f9e55286a930fb887e73764a913166648135fe0ca7551736d97d7bfa","69b6cb327a4d5da99399718f6a66f84de69f89425b0a31f2dcee0682f811596f","29d283ebd08d0cd3b2e6f4a67718d3d6e7a6be01d0613d716bce218dba57a928","06c17b31d36838f3d29044784aa047d5c2d9174d3356c1211cf25f9df677445f","183d62d682aea8018491c8559544e8d6a9ab0e1abd05ecbb6c97daa4f438d2b8","387a7fb768db1350a9788d9704e7a72abe07152734e0ff026af72b417e36268c"]);
+DeviceFileEvents
+| where Timestamp >= ago(Lookback)
+| where isnotempty(SHA256) and tolower(SHA256) in (IocHashes)
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType,
+          FileName, FolderPath, SHA256, InitiatingProcessFileName
+| order by Timestamp desc
+// -----------------------------------------------------------------------------
+// Plain-English explanation
+// Lines 1–4: Run these as two independent searches. Read-only means they look
+// at previously collected records; they do not contact any destination.
+// Lines 5–8: Pick the last 30 days and open endpoint network records. Limit
+// those records to the selected period before checking the indicators.
+// Lines 9–15: Read the recorded host, match the listed domain or a subdomain,
+// or match one of the listed addresses exactly. Keep only matching events
+// and the details you need to review the device, destination, and process.
+// Line 16: Show newer network events first.
+// Lines 18–23: Open the file records and look for an exact listed SHA-256
+// fingerprint. Records without that fingerprint cannot match this search.
+// Lines 24–26: Show the device, event, file and process details, newest first.
+// Takeaway: A match is a lead; no matches do not clear devices outside the
+// logs you searched. Mobile coverage must be verified separately.
