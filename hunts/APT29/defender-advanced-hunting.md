@@ -23,6 +23,14 @@ Before opening the editor:
 4. Find the **Schema** pane or the editor’s table list. Check for `DeviceInfo`, `DeviceNetworkEvents`, and `DeviceFileEvents`. See [Microsoft’s mode guide](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-modes) and [access and limits](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview).
 5. Paste one query at a time. Select **Run query**. Keep the UI time range wide enough to include the time filter in the query. An older investigation needs explicit UTC dates in a working copy and retained data; a wider picker alone won’t change an `ago()` filter. This guide uses up to 30 days for the native Defender checks. Retention and available data may vary with licensing and ingestion.
 
+**Where to click (cropped portal screenshots):**
+
+![Defender navigation: Investigation & response, Hunting, Advanced hunting](assets/defender/advanced-hunting-navigation.png)
+
+![Advanced Hunting toolbar showing Run query, row limit and the time range picker](assets/defender/advanced-hunting-query-toolbar.png)
+
+The screenshot shows **Last 7 days**. Adjust the time range for the query you are running. For a read-only hunt, use **Run query**, not **Create detection rule** or **Create summary rule**.
+
 **Checkpoint:** If Advanced Hunting is missing, or the tables cannot be found, confirm the signed-in account, tenant, permissions and service onboarding with an owner. Don’t change roles or connectors as part of this hunt.
 
 ## 3. Prove visibility before looking for indicators
@@ -59,6 +67,12 @@ Open [query 09](queries/09-captivecrunch-ioc-matches-mde.kql). The two sections 
 3. Review the [IOC pack](iocs/README.md) for sources and first-seen dates. Do not visit or probe the destinations. A shared or reassigned IP can create a benign match. Use timing, device identity, and the related program to assess whether the activity fits the case.
 
 **If the search is slow or limited:** start with a narrower interval or an approved known device, then expand deliberately. If the portal warns that results are limited, record that before making a scope claim. A short window helps triage but does not establish coverage of a longer campaign.
+
+After running a query, select **Results** to review the returned rows. **Query history** shows prior runs; it is not the result grid.
+
+![Advanced Hunting tabs: Results, Query history, and Getting started](assets/defender/advanced-hunting-results-tabs.png)
+
+These crops show navigation and controls only. They contain no account details, workspace names, query history entries, or result rows, and do not demonstrate a hunt outcome.
 
 ## 5. Investigate a single hit
 
