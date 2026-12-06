@@ -178,6 +178,10 @@ c170fda024183645c0aa681149304e50506509c3498bb6b9a5f5ced6aa73e5fa
 387a7fb768db1350a9788d9704e7a72abe07152734e0ff026af72b417e36268c
 ```
 
+**Group 2 screenshot:** The draft below shows five rows because the first row (starting with `69b6cb32`) repeats the last hash in Group 1. Remove that row using its trash icon, leaving the four hashes listed above. Then change **All of** to **Any of** and confirm the preview uses **OR** before saving.
+
+![Group 2 draft showing the duplicated first SHA-256 row and All of selected before correction](../assets/defender/sha256-indicator-group2-pattern.png)
+
 If the intended analytics rule doesn't support a grouped pattern, or you need separate expiry dates, use one record per hash and validate matching in the approved workspace.
 
 ### Step 2: Set the dates, review and verify
@@ -187,5 +191,9 @@ If the intended analytics rule doesn't support a grouped pattern, or you need se
 - Select **Add** only in the approved workspace. Reopen both objects from **Indicators** and verify the five and four values, their **OR** patterns, and the validity window. **No conflict found** is a form check, not proof of a saved object or a local match.
 
 ![SHA-256 indicator review showing dates, source, confidence, sharing label and the Add button](../assets/defender/sha256-indicator-review.png)
+
+![Group 2 draft review showing validity dates, public-source description, sharing label and Add](../assets/defender/sha256-indicator-group2-review.png)
+
+*Group 2 review before submission. Reopen the saved record to verify it contains four unique hashes and the correct matching logic.*
 
 To look for the hashes in retained endpoint logs without saving indicators, use [Poisoned Source query 10, Block 2](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql). A matching file record alone doesn't prove execution; records missing SHA-256 are outside the file search's coverage.
