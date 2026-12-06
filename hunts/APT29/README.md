@@ -1,0 +1,32 @@
+# Run the APT29 hunt
+
+**Hypothesis:** An unexpected device-code sign-in or application change is followed by unauthorized device registration or successful cloud access. A hit is a lead, not proof of compromise or attribution. Use only authorized telemetry; no changes to identities or endpoints are made by these searches.
+
+## Current public-source report
+
+[Read the December 2026 nonfictional APT29 hunt report](public-threat-hunt-2026-12-06.md). It separates the November 28 sighting from the detailed mobile campaign and explains how to validate local exposure. The original runbook below remains the CaptiveCrunch-informed cloud-identity hunt.
+
+## Run in this order
+
+New to KQL? Open a file in the [queries folder](queries/) and scroll to the plain-English explanation at the bottom.
+
+1. **Set scope.** Record case ID, approved tenant(s), cohort, analyst, UTC window, owners and escalation criteria. Start with 14 days and widen only with retention and authorization.
+2. **Prove visibility.** Run [00: coverage](queries/00-coverage.kql) and compare native sample record IDs against the SIEM. A missing table or date is a coverage gap, not zero activity; inspect query warnings and verify connectors separately. Use [08: operation inventory](queries/08-audit-operation-inventory.kql) to confirm the tenant's action names. Track known outages and inspect ingest delay.
+3. **Find identity leads.** Run [01: device-code sign-ins](queries/01-device-code-signins.kql), compare the app/user/resource with your approved baseline, then run [02: registration correlation](queries/02-device-registration-correlation.kql). The example window is 2 hours; tune it. This correlation uses the initiating user object ID and excludes app/agent-initiated or atypical registration records; inspect those separately in native audit. A directory device object ID is not the same as deviceId or the Defender device ID.
+4. **Hunt apps independently.** Run [03: app changes](queries/03-application-changes.kql). Verify changed credentials, delegated grants or app roles with owners and change records. Read nested targets/modified properties, then look up the affected service-principal object ID before running [04: workload sign-ins](queries/04-workload-signins.kql). A successful sign-in is not proof of what the app did.
+5. **Check impact.** Use [06: user session pivot](queries/06-user-session-pivot.kql) and [05: mailbox audit](queries/05-mailbox-access.kql). Inspect native Purview records for application/session identifiers and Bind vs. Sync details; the mailbox query is deliberately a scoped inventory, not an attribution join. If the tenant, actor, resource and session cannot be verified, label the link unresolved. If evidence points to a host, use [07: Defender endpoint network pivot](queries/07-endpoint-network-mde.kql) and compare with EDR process history, DNS/proxy and firewall logs. Confirm OT relevance with owners before accessing OT evidence; use only approved passive records.
+6. **Respond and close.** Capture evidence IDs, confidence, contrary evidence, coverage and impact. Use the [response playbook](incident-response-and-mitigation.md) for escalation and authorized containment, then finish with the [sample report](example-incident-report.md) or [template](../../templates/incident-report.md). Verify recovery and distinguish “no evidence in the reviewed scope” from “inconclusive.”
+
+## Leadership briefing
+
+[PowerPoint example with speaker notes](APT29_Leadership_Threat_Hunt_Brief.pptx): brief the fictional case, evidence limits, containment status and decision request.
+
+## Published indicators
+
+Use the [CaptiveCrunch IOC pack](iocs/README.md) and matching query as a companion to the behavioral hunt, not a substitute for it.
+
+## Practice and verify
+
+[Run commands](commands.md) or paste a single query directly into the proper console. The [synthetic correlation test](lab/correlation-smoke-test.kql) has no tenant dependencies; compare with [expected results](lab/expected-results.csv). It must find S-021 → A-087 and discard the other tenant, the late registration, and the registration before sign-in. In a real workspace also check that legitimate onboarding has a documented explanation, that missing tables are explicitly reported, and that later ingestion does not create an apparent timeline gap. This fixture checks correlation logic only, not connectors, event names, or incident conclusions.
+
+Sources: [APT29 ATT&CK](https://attack.mitre.org/groups/G0016/), [SigninLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs), [AuditLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs), [AADServicePrincipalSignInLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalsigninlogs), [OfficeActivity](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/officeactivity), [DeviceNetworkEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table).

@@ -1,0 +1,21 @@
+let Start = ago(14d);
+let ExpectedTenant = "<office-tenant-guid>";
+let Mailbox = "<mailbox-upn>";
+OfficeActivity
+| where TimeGenerated >= Start and OfficeTenantId =~ ExpectedTenant
+| where OfficeWorkload =~ "Exchange" and Operation =~ "MailItemsAccessed"
+| where MailboxOwnerUPN =~ Mailbox
+| project TimeGenerated, OfficeTenantId, OfficeId, MailboxOwnerUPN, UserId, ClientIP, Operation
+| order by TimeGenerated asc
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Look back 14 days.
+// Line 2: Replace the placeholder with the Microsoft 365 organization ID used by the mailbox audit records.
+// Line 3: Replace the placeholder with the mailbox owner’s sign-in address as recorded by the system.
+// Line 4: Open the Microsoft 365 activity records.
+// Line 5: Keep events in the review period and from that organization.
+// Line 6: Focus on Exchange records that report access to mailbox items.
+// Line 7: Keep records for the selected mailbox, independent of who accessed it.
+// Line 8: Show time, organization, audit record ID, mailbox owner, actor, client network address, and action.
+// Line 9: Show the earliest access records first.
+// Takeaway: An access record is not proof that someone read the message or sent data outside. The original audit records can distinguish individual message access from folder synchronization and may provide more context.

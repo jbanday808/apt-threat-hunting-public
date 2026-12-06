@@ -1,0 +1,29 @@
+let Start = ago(14d);
+let ExpectedTenant = "<entra-tenant-guid>";
+let ActorObjectID = "<user-object-guid>";
+union isfuzzy=true withsource=LogTable
+    (SigninLogs | where TimeGenerated >= Start),
+    (AADNonInteractiveUserSignInLogs | where TimeGenerated >= Start)
+| where AADTenantId =~ ExpectedTenant and UserId =~ ActorObjectID
+| extend Session=tostring(column_ifexists("SessionId","")),
+         Request=tostring(column_ifexists("OriginalRequestId",""))
+| project TimeGenerated, LogTable, Tenant=AADTenantId, UserId, UserPrincipalName,
+          SignInId=Id, AppId, ResourceDisplayName, IPAddress, ResultType,
+          Session, Request, CorrelationId
+| order by TimeGenerated asc
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Look back 14 days.
+// Line 2: Replace the placeholder with the organization’s Entra directory ID.
+// Line 3: Replace the placeholder with the specific person’s directory record ID.
+// Line 4: Combine the available sign-in sources and label each row with its origin. Review any warning that a source was unavailable.
+// Line 5: Collect direct sign-ins within the period.
+// Line 6: Collect background sign-ins within the same period.
+// Line 7: Keep records for the selected organization and person only.
+// Line 8: Show the session identifier when the log contains that column.
+// Line 9: Show the original request identifier when available; it can help trace related activity.
+// Line 10: Show time, source log, organization, user ID, and sign-in name.
+// Line 11: Add sign-in record ID, app, service, network address, and reported outcome. Check the source when interpreting outcome codes.
+// Line 12: Include the session, request, and correlation identifiers for follow-up.
+// Line 13: Show the earliest records first.
+// Takeaway: Use this to build a timeline, not to assume two records share a session. Check IDs and original logs. Background sign-ins don’t always mean someone was actively using the account at that moment.

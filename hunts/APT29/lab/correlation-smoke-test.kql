@@ -1,0 +1,29 @@
+let S = datatable(Tenant:string, UserId:string, SignInId:string, STime:datetime) [
+  "lab-a", "u1", "S-021", datetime(2026-01-01 09:12:00),
+  "lab-a", "u2", "S-022", datetime(2026-01-01 09:13:00)
+];
+let R = datatable(Tenant:string, UserId:string, AuditId:string, RTime:datetime) [
+  "lab-a", "u1", "A-087", datetime(2026-01-01 09:19:00),
+  "lab-b", "u2", "A-WRONG-TENANT", datetime(2026-01-01 09:20:00),
+  "lab-a", "u2", "A-OUTSIDE-WINDOW", datetime(2026-01-01 12:00:00),
+  "lab-a", "u1", "A-BEFORE", datetime(2026-01-01 09:11:00)
+];
+S | join kind=inner R on Tenant, UserId
+| where RTime between (STime .. (STime + 2h))
+| project Tenant, UserId, SignInId, AuditId
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Make a small, fictional sign-in list called S. Each row contains the organization, person, sign-in record number, and time.
+// Line 2: Add the first sign-in: person u1 in lab-a at 09:12 UTC, record S-021.
+// Line 3: Add a second sign-in: person u2 in lab-a at 09:13 UTC, record S-022.
+// Line 4: Finish the sign-in list.
+// Line 5: Make a second fictional list called R for device registration records. It stores the organization, person, audit record number, and time.
+// Line 6: Add A-087: u1 in lab-a registered a device at 09:19 UTC, seven minutes after signing in. This is the one result we expect to keep.
+// Line 7: Add a registration at 09:20 UTC for u2 in lab-b. The person label matches, but the organization is different, so it must be dropped.
+// Line 8: Add a registration at 12:00 UTC for u2 in lab-a. The person and organization match, but it is two hours and 47 minutes after sign-in, so it must be dropped.
+// Line 9: Add a registration at 09:11 UTC for u1 in lab-a. This happened one minute before sign-in, so it must be dropped.
+// Line 10: Finish the registration list.
+// Line 11: Pair records only when both the organization and person match. At this point the matching pairs can still have the wrong timing.
+// Line 12: Keep pairs where registration happened at the sign-in time or up to two hours afterward. Both endpoints of the window count.
+// Line 13: Show only the four columns needed to check the result: organization, person, sign-in record number, and registration audit record number. The times were used in the check but are not displayed.
+// Takeaway: The practice data should return only S-021 paired with A-087. This tests the matching rule on fictional records, not a real incident.

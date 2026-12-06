@@ -1,0 +1,23 @@
+let Start = ago(14d);
+let ExpectedTenant = "<entra-tenant-guid>";
+let PrincipalObjectID = "<service-principal-object-guid>"; // Enterprise application object ID, not client AppId.
+AADServicePrincipalSignInLogs
+| where TimeGenerated >= Start and AADTenantId =~ ExpectedTenant
+| where ServicePrincipalId =~ PrincipalObjectID
+| project TimeGenerated, AadTenant=AADTenantId, SignInId=Id, ResultType, AppId,
+          ServicePrincipalId, ServicePrincipalName, ResourceDisplayName, IPAddress,
+          ServicePrincipalCredentialKeyId, CorrelationId
+| order by TimeGenerated asc
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Look back 14 days.
+// Line 2: Ask the analyst to replace the placeholder with the organization’s Entra directory ID.
+// Line 3: Replace the second placeholder with the ID for that app’s identity inside the organization. The general application ID is a different value.
+// Line 4: Open sign-in records for applications using their own identities.
+// Line 5: Keep records within the time window and from the specified organization.
+// Line 6: Keep rows for the specified app identity only.
+// Line 7: Show event time, organization, original record ID, outcome, and general app ID.
+// Line 8: Add the app identity, readable name, destination service, and source network address.
+// Line 9: Show the credential key identifier if recorded, not the credential itself, and a reference for related events.
+// Line 10: Show the earliest activity first to build a timeline.
+// Takeaway: This query includes failures as well as successes. A successful app sign-in does not prove that the app read or transferred files.

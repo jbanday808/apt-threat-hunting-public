@@ -1,0 +1,17 @@
+AuditLogs
+| where TimeGenerated >= ago(14d)
+| where Category in~ ("Device","DeviceRegistrationService","ApplicationManagement","RoleManagement")
+    or OperationName contains "device"
+| summarize Events=count(), Latest=max(TimeGenerated)
+    by Category, OperationName, Result
+| order by Category asc, Events desc
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Open the directory’s record of changes.
+// Line 2: Look back 14 days.
+// Line 3: Keep actions filed under device, registration, application, or role management.
+// Line 4: Also include actions whose name contains device, even if they are filed under another category.
+// Line 5: Count the records and find the latest event time for each group.
+// Line 6: Group by category, exact recorded action name, and outcome.
+// Line 7: List categories in name order and show the most frequent actions first within each category.
+// Takeaway: Run this before depending on the registration and app filters. Two organizations may record a similar change under different labels, and missing sources can leave a label absent.

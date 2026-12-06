@@ -1,0 +1,7 @@
+index=identity sourcetype=entra:signin earliest=-14d
+| spath
+| eval protocol=coalesce(authenticationProtocol,'properties.authenticationProtocol'),
+       result=coalesce(resultType,'properties.resultType','properties.status.errorCode')
+| where lower(protocol)="devicecode" AND tostring(result)="0"
+| eval lag_seconds=_indextime-_time
+| table _time _indextime lag_seconds aadTenantId id userId userPrincipalName appId resourceDisplayName ipAddress correlationId

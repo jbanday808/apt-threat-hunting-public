@@ -1,0 +1,55 @@
+// Read-only. Run the two query blocks separately in Microsoft Defender XDR Advanced Hunting.
+// The strings are for log comparison only; do not browse or probe the destinations.
+// Block 1: network matches. Base-domain extraction is limited to the published .com domains.
+let Lookback = 30d;
+let IocDomains = dynamic(["cdn-gstat.com","sslcdnhost.com","network-privacy.com","ms365-device.com","ms365-live.com","m365-owa.com","owa-ms365.com"]);
+let IocIPs = dynamic(["154.29.75.245","149.3.170.186","31.57.243.154","38.146.28.75","38.146.28.132","104.194.159.150","107.189.26.194","213.145.86.112"]);
+DeviceNetworkEvents
+| where Timestamp >= ago(Lookback)
+| extend RawUrl = tolower(tostring(RemoteUrl))
+| extend Host = tostring(parse_url(iff(RawUrl contains "://", RawUrl, strcat("https://", RawUrl))).Host)
+| extend BaseDomain = extract(@"(?:^|\.)([^.]+\.com)\.?$", 1, Host)
+| extend DomainHit = BaseDomain in (IocDomains), IPHit = RemoteIP in (IocIPs)
+| where DomainHit or IPHit
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType, RemoteUrl,
+          RemoteIP, LocalIP, InitiatingProcessFileName, DomainHit, IPHit
+| order by Timestamp desc
+
+// Block 2: SHA-256 file matches. Empty SHA256 limits coverage.
+let Lookback = 30d;
+let IocHashes = dynamic(["918fa52ae45ed60ba7cc8bdc99c3cbe9ab92e0375ec31fc05d0d4513be11c593","be99857449d2856dd5a84e21c8a3d5e0e01456adb44062ddec5a6b4970d8d42c"]);
+DeviceFileEvents
+| where Timestamp >= ago(Lookback)
+| where isnotempty(SHA256) and tolower(SHA256) in (IocHashes)
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType,
+          FileName, FolderPath, SHA256, InitiatingProcessFileName
+| order by Timestamp desc
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: This comment says the two searches are read-only and should be run separately in Defender XDR Advanced Hunting.
+// Line 2: This comment says to compare against recorded data only, without visiting or probing the listed addresses.
+// Line 3: This comment says the first search looks at network activity and limits domain handling to the published .com set.
+// Line 4: Set the time window to the last 30 days.
+// Line 5: Load the published list of seven website domains for comparison.
+// Line 6: Load the published list of eight network addresses for comparison.
+// Line 7: Open network activity records from monitored devices.
+// Line 8: Keep network events in the 30-day window.
+// Line 9: Convert the recorded website text to lowercase so capitalization does not affect later comparisons.
+// Line 10: Extract the website host from the recorded address. If the text lacks a web prefix, add one for parsing only; nothing is contacted.
+// Line 11: Reduce a matching-format host to its main .com name, so a subdomain can be compared with the published list.
+// Line 12: Check whether the domain matches the list and separately whether the remote IP address matches.
+// Line 13: Keep a row if either kind of match is present.
+// Line 14: Show time, device details, event reference, action, and recorded website.
+// Line 15: Add remote and local addresses, the associated program, and the two match flags.
+// Line 16: Show the newest network records first.
+// Line 17: Blank line: visually separates the two searches.
+// Line 18: This comment introduces the file search and warns that records without the needed fingerprint reduce coverage.
+// Line 19: Set a separate 30-day time window for the file search.
+// Line 20: Load the published list of two SHA-256 fingerprints. A fingerprint is a long value used to identify an exact set of file contents.
+// Line 21: Open Defender’s file activity records.
+// Line 22: Keep file activity within the 30-day window.
+// Line 23: Ignore records without that fingerprint and keep exact listed matches, regardless of letter case.
+// Line 24: Show the time, device, event reference, and reported action.
+// Line 25: Add the file name and location, its fingerprint, and the associated program when available.
+// Line 26: Show the newest file records first.
+// Takeaway: An indicator is a clue. A network match can be shared or outdated; a file match alone does not prove that the file ran. This 30-day search cannot cover dates that the tool no longer retains.

@@ -1,0 +1,27 @@
+let Start = ago(14d);
+AuditLogs
+| where TimeGenerated >= Start and Result =~ "success"
+| where Category =~ "ApplicationManagement"
+| where OperationName has_any ("consent","credential","credentials","grant","permission","owner")
+    or OperationName contains "app role assignment"
+| extend ActorUserId=tostring(InitiatedBy.user.id),
+         ActorAppId=tostring(InitiatedBy.app.appId),
+         ActorServicePrincipalId=tostring(InitiatedBy.app.servicePrincipalId)
+| project TimeGenerated, AadTenant=AADTenantId, AuditId=Id, OperationName,
+          ActorUserId, ActorAppId, ActorServicePrincipalId, TargetResources, CorrelationId
+| order by TimeGenerated desc
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Look back 14 days.
+// Line 2: Open the directory’s record of changes.
+// Line 3: Keep successful changes in the period.
+// Line 4: Focus on changes classed as application management.
+// Line 5: Keep action names containing the listed terms for approvals, credentials, permissions, and owners.
+// Line 6: Also include actions that assign a role to an application.
+// Line 7: Save the identifier of the person who made the change, if recorded.
+// Line 8: Save the application’s identifier if the actor was an app.
+// Line 9: Save the app actor’s organization-specific identity ID when recorded.
+// Line 10: Show time, organization, source record ID, and the action taken.
+// Line 11: Include who acted, what was changed, and an ID for finding related records.
+// Line 12: Show the latest changes first.
+// Takeaway: A grant or credential change tells you what an app may be able to do, not what it actually did. Check the approved change or ask the owner, then use query 04 for recorded sign-in activity.

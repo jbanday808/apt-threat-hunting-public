@@ -1,0 +1,27 @@
+let Start = ago(14d);
+union isfuzzy=true withsource=LogTable
+    (SigninLogs | where TimeGenerated >= Start | project TimeGenerated, Ingested=ingestion_time()),
+    (AADNonInteractiveUserSignInLogs | where TimeGenerated >= Start | project TimeGenerated, Ingested=ingestion_time()),
+    (AuditLogs | where TimeGenerated >= Start | project TimeGenerated, Ingested=ingestion_time()),
+    (AADServicePrincipalSignInLogs | where TimeGenerated >= Start | project TimeGenerated, Ingested=ingestion_time()),
+    (OfficeActivity | where TimeGenerated >= Start | project TimeGenerated, Ingested=ingestion_time())
+| extend DelayMinutes = datetime_diff("minute", Ingested, TimeGenerated)
+| summarize Events=count(), MeasuredDelay=countif(isnotnull(DelayMinutes)),
+            P95DelayMinutes=percentile(DelayMinutes,95)
+    by LogTable, Day=bin(TimeGenerated,1d)
+| order by Day asc, LogTable asc
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Start the review 14 days before the query runs.
+// Line 2: Combine the available sources and label where each row came from. A missing source can produce a warning instead of stopping the search; check warnings separately.
+// Line 3: Read direct user sign-ins. Keep records in the time window and show both event time and arrival time.
+// Line 4: Do the same for background user sign-ins, such as when an app renews access.
+// Line 5: Do the same for directory audit records, which record changes to identities, devices, and apps.
+// Line 6: Do the same for sign-ins by applications acting under their own identities.
+// Line 7: Do the same for Microsoft 365 activity records.
+// Line 8: Subtract event time from arrival time, in minutes. If arrival time is missing, the delay cannot be measured.
+// Line 9: Count all records, then count only the records for which a delay could be measured.
+// Line 10: Estimate the 95th-percentile delay. Roughly 95% of measured records arrived within this many minutes.
+// Line 11: Calculate these figures separately for each source and each day.
+// Line 12: Show the oldest day first and sort the sources by name within it.
+// Takeaway: A missing source or day is a visibility gap, not proof that nothing happened. Compare a known event from each original system to what arrived in the search tool.

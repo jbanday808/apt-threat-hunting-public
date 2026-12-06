@@ -1,0 +1,55 @@
+let Start = ago(14d);
+let Window = 2h;
+// Tune event names using your tenant's audit-operation inventory before relying on this filter.
+let Reg = AuditLogs
+| where TimeGenerated >= Start and Result =~ "success"
+| where OperationName in~ ("Register device","Add device","Add registered owner to device")
+    or OperationName contains "register device"
+| extend AadTenant=tolower(AADTenantId), Actor=tolower(tostring(InitiatedBy.user.id))
+| mv-expand Target=TargetResources
+| where tostring(Target.type) =~ "Device"
+| extend DeviceObjectId=tostring(Target.id)
+| where isnotempty(AadTenant) and isnotempty(Actor) and isnotempty(DeviceObjectId)
+| project AadTenant, Actor, RegTime=TimeGenerated, AuditId=Id,
+          OperationName, DeviceObjectId, DeviceName=tostring(Target.displayName);
+SigninLogs
+| where TimeGenerated >= Start and AuthenticationProtocol =~ "deviceCode"
+| where tostring(ResultType) == "0"
+| extend AadTenant=tolower(AADTenantId), Actor=tolower(UserId)
+| where isnotempty(AadTenant) and isnotempty(Actor)
+| project AadTenant, Actor, UserPrincipalName, SignInTime=TimeGenerated,
+          SignInId=Id, AppId, IPAddress
+| join kind=inner Reg on AadTenant, Actor
+| where RegTime between (SignInTime .. (SignInTime + Window))
+| project SignInTime, RegTime, AadTenant, Actor, UserPrincipalName,
+          SignInId, AuditId, DeviceObjectId, DeviceName, OperationName, AppId, IPAddress
+| order by SignInTime desc
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Look back 14 days.
+// Line 2: Set a two-hour window after each sign-in.
+// Line 3: This is a reminder for the analyst: confirm the names your organization uses for these actions with query 08.
+// Line 4: Start a temporary list called Reg using the record of directory changes.
+// Line 5: Keep successful changes made in the review period.
+// Line 6: Look for the named actions, including a new device or a change to a device’s registered owner.
+// Line 7: Also accept operation names containing the words register device.
+// Line 8: Take the organization ID and the initiating person’s ID. Standardize letter case so capitalization cannot prevent a match.
+// Line 9: Some records list more than one affected item. Give each affected item its own row.
+// Line 10: Keep only the items labeled as devices.
+// Line 11: Copy the identifier of the device’s directory entry. It is not necessarily the identifier used by endpoint security.
+// Line 12: Skip incomplete rows that lack an organization, initiating person, or device identifier.
+// Line 13: Keep the organization, person, registration time, and original audit record ID.
+// Line 14: Also keep the action and the device reference. This finishes the temporary registration list.
+// Line 15: Now open the direct sign-in records.
+// Line 16: Keep sign-ins in the review period that used a device code.
+// Line 17: Keep successful sign-ins only.
+// Line 18: Standardize the sign-in organization and person IDs so they can be compared with the registration list.
+// Line 19: Skip sign-ins without both identifiers.
+// Line 20: Keep the identifiers, person’s sign-in name, and time of sign-in.
+// Line 21: Also retain the record number, application ID, and network address for follow-up.
+// Line 22: Pair sign-ins and device changes only when they share both the organization ID and person ID.
+// Line 23: Keep pairs where the device change happens at or after sign-in and within two hours.
+// Line 24: Show both times and the organization and person identifiers.
+// Line 25: Show the two original record IDs and device and application details so an analyst can verify the match.
+// Line 26: Show the newest candidate sign-ins first.
+// Takeaway: This finds candidates for review. A timing match does not prove the sign-in caused the registration. Compare with approved enrollment records; this query does not cover changes initiated only by apps.

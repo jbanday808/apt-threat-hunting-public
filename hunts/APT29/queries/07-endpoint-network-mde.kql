@@ -1,0 +1,19 @@
+let Start = ago(14d);
+let TargetMdeDeviceId = "<defender-for-endpoint-device-id>";
+DeviceNetworkEvents
+| where Timestamp >= Start and DeviceId == TargetMdeDeviceId
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType, LocalIP,
+          RemoteIP, RemotePort, RemoteUrl, InitiatingProcessFileName,
+          InitiatingProcessSHA1, InitiatingProcessAccountUpn
+| order by Timestamp asc
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Look back 14 days.
+// Line 2: Replace the placeholder with the specific device ID used by Microsoft Defender for Endpoint.
+// Line 3: Open Defender’s network activity records.
+// Line 4: Keep only recent records for that device.
+// Line 5: Show when it happened, the device identifiers, event reference, action, and local network address.
+// Line 6: Add the remote address, service port, website name if available, and the program Defender linked to the event.
+// Line 7: Add a fingerprint of that program file and the account associated with the program, when recorded.
+// Line 8: Show the earliest activity first.
+// Takeaway: This shows what the endpoint security tool logged. It does not tell you what was transmitted, and a device without coverage may have no records.

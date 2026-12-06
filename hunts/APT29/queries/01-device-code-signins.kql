@@ -1,0 +1,25 @@
+let Start = ago(14d);
+SigninLogs
+| where TimeGenerated >= Start and AuthenticationProtocol =~ "deviceCode"
+| where tostring(ResultType) == "0"
+| extend DeviceId=tostring(DeviceDetail.deviceId),
+         Managed=tostring(DeviceDetail.isManaged),
+         Session=tostring(column_ifexists("SessionId",""))
+| project TimeGenerated, AadTenant=AADTenantId, UserId, UserPrincipalName,
+          SignInId=Id, AppId, AppDisplayName, ResourceDisplayName, IPAddress,
+          DeviceId, Managed, Session, CorrelationId, ConditionalAccessStatus
+| order by TimeGenerated desc
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Look back 14 days.
+// Line 2: Start with the direct sign-in records.
+// Line 3: Keep sign-ins in that period that used a device code, a method that lets someone approve sign-in on a second device.
+// Line 4: Keep successful sign-ins only. In this log, the result code 0 means success.
+// Line 5: Copy the device identifier into an easy-to-read column when the source supplied it.
+// Line 6: Show whether the device was marked as managed by the organization. A blank value means unknown.
+// Line 7: Show the session ID when available. Leave it blank when the source does not have that column.
+// Line 8: Show the event time and the organization and person associated with the sign-in.
+// Line 9: Add the record ID, application, service being accessed, and source network address.
+// Line 10: Add device and session details, an ID used to trace related records, and the access policy outcome.
+// Line 11: Show the newest sign-ins first.
+// Takeaway: A device-code sign-in can be legitimate. Compare it with the person’s routine work, approved software, and help desk records before escalating.
