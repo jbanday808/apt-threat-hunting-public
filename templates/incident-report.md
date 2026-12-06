@@ -24,7 +24,7 @@ Owner | due date | work | acceptance test | status. Include open questions and n
 
 ## Complete example: APT29-informed incident report
 
-> **Nonfictional public-source review, completed December 6, 2026 (UTC).** This example uses an incident-report format to document real threat intelligence. It does not document a confirmed local incident.
+> **Public-source review, completed December 6, 2026 (UTC).** This example uses an incident-report format to document real threat intelligence. It does not document a confirmed local incident.
 
 | Report field | Completed entry |
 | --- | --- |

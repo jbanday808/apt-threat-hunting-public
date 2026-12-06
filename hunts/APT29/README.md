@@ -4,7 +4,7 @@
 
 ## Current public-source report
 
-[Read the December 2026 nonfictional APT29 hunt report](public-threat-hunt-2026-12-06.md). It separates the November 28 sighting from the detailed mobile campaign and explains how to validate local exposure. For the mobile campaign, use the [Poisoned Source IOC pack](iocs/poisoned-source.md), [query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql), and the report’s [mobile coverage plan](public-threat-hunt-2026-12-06.md#internal-hunt-to-run-with-authorized-telemetry). The original runbook below remains the CaptiveCrunch-informed cloud-identity hunt.
+[Read the December 2026 APT29 public-source hunt report](public-threat-hunt-2026-12-06.md). It separates the November 28 sighting from the detailed mobile campaign and explains how to validate local exposure. For the mobile campaign, use the [Poisoned Source IOC pack](iocs/poisoned-source.md), [query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql), and the report’s [mobile coverage plan](public-threat-hunt-2026-12-06.md#internal-hunt-to-run-with-authorized-telemetry). The original runbook below remains the CaptiveCrunch-informed cloud-identity hunt.
 
 ## Evidence and validation
 
