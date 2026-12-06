@@ -71,6 +71,8 @@ The seven phases below are the playbook’s operational sequence, not the phase 
 2. Give each corrective action an owner, due date, and measurable acceptance test. Examples: review app grants and rotation, close mobile telemetry gaps, monitor ingestion delay, or evaluate device-code restrictions in report-only mode with tested emergency access and scoped exceptions.
 3. Update the playbook and detections, verify changes with approved benign or synthetic records, and track actions to closure. Keep original evidence in the restricted case, not GitHub.
 
+For work that continues across shifts, use the [shift-turnover checklist and handoff template](hunt-validation-checklist.md#4-conducting-a-good-turnover) to record the last verified checkpoint, the next owner, and what should trigger escalation.
+
 ## Microsoft-based mitigation
 
 These are recommended controls, not changes made during this public-source hunt. Microsoft’s [CaptiveCrunch guidance](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/#how-to-protect-against-captivecrunch-activity) informs the travel and identity controls. Its [2024 Midnight Blizzard guidance](https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/#defense-and-protection-guidance) informs the separate app and mailbox controls. The mobile controls apply Microsoft Intune guidance to the **Sekoia Poisoned Source** hypothesis; they are not a Microsoft attribution or evidence of local compromise.

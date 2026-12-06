@@ -10,6 +10,8 @@
 
 Use the [MITRE ATT&CK mapping](mitre-attack-mapping.md) to choose evidence and distinguish hunt leads from observed techniques. Use the [validation and handoff checklist](hunt-validation-checklist.md) to record the checks, coverage gaps, and outcome.
 
+Hand unfinished work to the next analyst using the [shift-turnover checklist and handoff template](hunt-validation-checklist.md#4-conducting-a-good-turnover).
+
 ## Run in this order
 
 For the endpoint-first route, follow the [Microsoft Defender Advanced Hunting walkthrough](defender-advanced-hunting.md).

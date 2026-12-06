@@ -31,3 +31,43 @@ Use this worksheet before interpreting results or reporting ATT&CK coverage. It 
 | Inconclusive | Missing or inconsistent evidence, which claim it prevents, responsible owner and next checkpoint |
 
 **Shift handoff:** Report what happened, when it was last verified, who/what is in scope, what remains uncertain, and the approved next action. Keep raw exports and hashes in the approved evidence store. Follow the [incident response playbook](incident-response-and-mitigation.md) for case handling or use the [report template](../../templates/incident-report.md) for the written record.
+
+## 4. Conducting a good turnover
+
+A good turnover lets the next threat hunt analyst resume from the last verified checkpoint, understand what the evidence supports, and know when to escalate. Use the approved case system as the source of truth. For active or high-priority leads, brief the incoming analyst directly and record who accepted the handoff.
+
+### Outgoing analyst checklist
+
+1. **Lead with status and risk.** Give the hunt reference, current disposition, business risk, affected scope if known, and the last verified time in UTC. Distinguish public intelligence, an unverified lead, corroborated unauthorized activity, no matches within verified coverage, and an inconclusive result.
+2. **Show what actually ran.** Record the data sources and device groups searched, exact UTC window, query file and Git commit, parameters, and the last completed step. Note missing sources, limited retention, excluded assets, and late-arriving events. Mark planned checks separately from completed checks.
+3. **Point to the evidence.** Link to saved queries, relevant native event IDs, and the timeline in the approved case system. State the key finding, its confidence, and any benign explanation ruled in or out. Keep raw logs, credentials, identifiers, and production exports out of this public repo.
+4. **State what still needs a decision.** Record actions already taken, who approved them, what was verified, and any open approvals. Distinguish indicator intake from a hunt match, an alert, or a block. For ongoing harm, follow the incident escalation process immediately rather than waiting for shift change.
+5. **Give the next analyst a starting point.** List the next check first. Assign each open item an owner, an agreed UTC checkpoint, and a clear completion test. State what evidence should trigger escalation and who receives it.
+6. **Confirm acceptance.** Have the incoming analyst verify access to the case and evidence, repeat back the first action and escalation trigger, and record acceptance with a UTC timestamp. If there is no receiver or access is blocked, notify the duty lead and record who retains ownership.
+
+### Copy-ready turnover note
+
+Copy this into the approved case system and fill in the brackets. Leave open items marked as pending.
+
+```text
+Hunt reference / disposition:
+Outgoing analyst / incoming analyst / handoff time (UTC):
+Last verified checkpoint (UTC) / operational risk:
+Authorized scope, exact UTC window, and coverage gaps:
+Queries run (file, commit, parameters) / results and evidence links:
+What the evidence supports / what remains unverified:
+Actions taken / approvals and verification still pending:
+First next action / assigned owner / due UTC / completion test:
+Escalate to / trigger:
+Incoming analyst acceptance / time (UTC):
+```
+
+### APT29 example: public-source review to internal validation
+
+> **Status:** The December 6, 2026 public-source review is complete. Internal validation is pending. The maintainer reported adding all 18 Poisoned Source indicators to Sentinel threat intelligence. No internal logs were reviewed for the report, so local exposure and impact remain unassessed.
+>
+> **First action:** Mobile/Endpoint Security and Network Security should verify whether retained logs cover the mid-October campaign window and which devices were visible. Record the exact UTC window and gaps before running the [read-only Defender search](queries/10-poisoned-source-mobile-ioc-matches-mde.kql). If the records do not cover the relevant dates, record the coverage gap rather than reporting “no matches.”
+>
+> **Escalation:** If a credible indicator match appears, confirm the device and time in native records, then ask Identity or Endpoint Security to corroborate the activity. Escalate corroborated unauthorized activity to the incident lead. Assign the receiving analyst and a UTC checkpoint in the case system.
+
+See the [public-source hunt report](public-threat-hunt-2026-12-06.md#thehive-style-ir-summary) and the [incident report template](../../templates/incident-report.md) for the written record.

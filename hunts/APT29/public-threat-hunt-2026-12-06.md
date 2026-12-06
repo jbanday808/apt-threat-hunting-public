@@ -71,6 +71,8 @@ ATT&CK reference: [T1189 Drive-by Compromise](https://attack.mitre.org/technique
 | Response actions taken | Public reporting reviewed and documented. The repository maintainer reported adding all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through **Microsoft Defender → Threat intelligence → Intel explorer**. No containment, eradication, recovery, or notifications were performed as part of this review. |
 | Handoff and escalation | Proposed owner: Mobile/Endpoint Security. Verify available mobile and network records, then ask Identity to validate any credible device-linked lead. Escalate if independent evidence corroborates unauthorized activity. |
 
+**Shift turnover:** Use the [shift-turnover checklist and handoff template](hunt-validation-checklist.md#4-conducting-a-good-turnover) to pass the authorized scope, coverage gaps, and next validation step to the incoming analyst.
+
 **Closure decision:** Close the public research task after recording the source findings and the proposed validation steps. Do not close an internal hunt or report “no matches” without searching approved telemetry and documenting its coverage.
 
 ## References
