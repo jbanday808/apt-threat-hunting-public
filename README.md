@@ -4,6 +4,10 @@ This public edition uses attributed public reporting and fictional practice data
 
 Defensive, hypothesis-driven APT hunts with response playbooks and documented public-source findings. The first hunt is **APT29 / Midnight Blizzard**.
 
+## Proactive Threat Hunting
+
+Proactive threat hunting means looking for signs of malicious activity before an alert fires. Start with a specific hypothesis, verify that authorized logs cover the activity you’re looking for, and run read-only searches. Cross-check any leads and document what the evidence supports, including gaps that limit your conclusion.
+
 ## APT29 / Midnight Blizzard
 
 **APT29**, also called **Midnight Blizzard** or **Cozy Bear**, is a cyberespionage group linked to Russia’s Foreign Intelligence Service. It has targeted governments, diplomatic organizations, and technology providers. Public reporting describes impersonation, stolen sign-in credentials or tokens, and abuse of trusted cloud apps to reach email and other sensitive data. [MITRE ATT&CK](https://attack.mitre.org/groups/G0016/) · [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/)
