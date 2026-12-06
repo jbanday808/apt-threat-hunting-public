@@ -10,6 +10,7 @@ Defensive, hypothesis-driven APT hunts with response playbooks and documented pu
 
 This repo shows how to look for related behavior in identity, mailbox, and endpoint logs. A match is a lead to investigate, not proof that APT29 was involved.
 
+- [Start in Microsoft Defender Advanced Hunting](hunts/APT29/defender-advanced-hunting.md) for the step-by-step endpoint walkthrough.
 - [Start the hunt](hunts/APT29/README.md), with KQL, SPL, commands, and a synthetic test.
 - [Download the Word runbook](hunts/APT29/APT29_Threat_Hunting_Runbook.docx).
 - [Incident response and mitigation playbook](hunts/APT29/incident-response-and-mitigation.md).
