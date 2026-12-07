@@ -2,7 +2,9 @@
 
 This project uses attributed public reporting on real APT29 activity. It does not contain internal case records or claim a confirmed incident in a customer or employer environment.
 
-**APT29 / Midnight Blizzard is a proactive threat hunt.** It starts with public threat intelligence rather than a local alert. This repo documents the public-source review, read-only searches for authorized use, and the incident response playbook. Internal validation is pending.
+**APT29 / Midnight Blizzard is a proactive threat hunt.** It starts with public threat intelligence rather than a local alert. This repo documents the public-source review, read-only searches for authorized use, and the incident response playbook.
+
+**Hunt status:** Public-source review complete. Internal log validation pending. Local exposure and impact have not been assessed.
 
 ## Proactive Threat Hunting
 
