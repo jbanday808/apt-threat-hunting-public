@@ -17,6 +17,7 @@ This public portfolio shows how to turn threat intelligence into read-only hunts
 **Start with the [December 6, 2026 public-source hunt report](hunts/APT29/public-threat-hunt-2026-12-06.md).** It separates three threads: a November 28 sighting reported by CYFIRMA, Sekoia’s **Poisoned Source** mobile campaign, and Microsoft’s **CaptiveCrunch** identity and endpoint campaign. The reported entry of 18 Poisoned Source indicators into Sentinel is documented separately from local hunt results.
 
 - [APT29 references](hunts/APT29/references.md): campaign reports, IOC tables, technical documentation, and response guidance.
+- [APT29 telemetry and log sources](hunts/APT29/telemetry-and-log-sources.md): what to search for each campaign, how to verify coverage, and what each source can prove.
 - [MITRE ATT&CK mapping](hunts/APT29/mitre-attack-mapping.md): techniques, telemetry, and evidence limits.
 - [Hunt validation and handoff checklist](hunts/APT29/hunt-validation-checklist.md): verify coverage and record a defensible outcome.
 - [Where to use or add the IOCs in Defender](hunts/APT29/iocs/defender-indicator-guide.md), with annotated steps and portal screenshots.
