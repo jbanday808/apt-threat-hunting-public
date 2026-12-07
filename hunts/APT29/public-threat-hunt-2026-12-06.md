@@ -35,6 +35,8 @@ The repository maintainer reported adding all **18 published Poisoned Source ind
 
 ## Internal hunt to run with authorized telemetry
 
+Use the [campaign-specific telemetry and log-source guide](telemetry-and-log-sources.md) to select and verify sources before searching. It distinguishes mobile DNS and web visibility from identity and endpoint corroboration.
+
 **Hypothesis:** A managed phone or tablet encountered campaign-related web infrastructure and then produced independent signs of compromise or unusual account activity. Consider authorized BYOD data only if company policy and the investigation scope allow it.
 
 1. **Set scope and verify coverage.** Start with the mid-October period in Sekoia’s report and expand backward only to relevant source-documented dates and within retention. Record the exact UTC window and device cohorts. Compare a known test record from each available mobile security, device management, proxy/DNS, or cloud identity source against its collected copy. Note off-network and unmonitored devices.
