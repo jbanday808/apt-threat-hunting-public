@@ -1,0 +1,1 @@
+{"ts":1767268804.035,"fuid":"FStatus01","uid":"CHttpB01","id.orig_h":"192.0.2.20","id.orig_p":51002,"id.resp_h":"203.0.113.80","id.resp_p":80,"source":"HTTP","analyzers":["SHA256"],"mime_type":"text/html","is_orig":false,"seen_bytes":39,"total_bytes":39,"missing_bytes":0,"sha256":"3a03aadd00f31e430097ef49c0bcba94737ce505f804ff722235136ba2d38a45"}

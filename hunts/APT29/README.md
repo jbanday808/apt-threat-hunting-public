@@ -10,6 +10,8 @@
 
 Start with the [telemetry and log-source guide](telemetry-and-log-sources.md) for the campaign-specific search order, source coverage checks, and evidence limits.
 
+For the network portion, use the [Zeek logs and offline walkthrough](zeek/) to follow a DNS answer into connection, TLS, HTTP, certificate, and file records.
+
 Use the [MITRE ATT&CK mapping](mitre-attack-mapping.md) to choose evidence and distinguish hunt leads from observed techniques. Use the [validation and handoff checklist](hunt-validation-checklist.md) to record the checks, coverage gaps, and outcome.
 
 Hand unfinished work to the next analyst using the [shift-turnover checklist and handoff template](hunt-validation-checklist.md#4-conducting-a-good-turnover).

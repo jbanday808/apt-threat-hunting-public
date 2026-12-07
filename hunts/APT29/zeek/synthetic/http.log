@@ -1,0 +1,1 @@
+{"ts":1767268804.015,"uid":"CHttpB01","id.orig_h":"192.0.2.20","id.orig_p":51002,"id.resp_h":"203.0.113.80","id.resp_p":80,"trans_depth":1,"method":"GET","host":"not-portal.travel.example","uri":"/status.html","version":"1.1","request_body_len":0,"response_body_len":39,"status_code":200,"status_msg":"OK","resp_fuids":["FStatus01"],"resp_mime_types":["text/html"]}

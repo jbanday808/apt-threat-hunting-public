@@ -1,0 +1,5 @@
+{"ts":1767268800.0,"uid":"CDnsA01","id.orig_h":"192.0.2.10","id.orig_p":53001,"id.resp_h":"192.0.2.53","id.resp_p":53,"proto":"udp","service":"dns","duration":0.025,"orig_bytes":39,"resp_bytes":55,"conn_state":"SF","missed_bytes":0}
+{"ts":1767268801.0,"uid":"CDnsB01","id.orig_h":"192.0.2.20","id.orig_p":53002,"id.resp_h":"192.0.2.53","id.resp_p":53,"proto":"udp","service":"dns","duration":0.020,"orig_bytes":39,"resp_bytes":55,"conn_state":"SF","missed_bytes":0}
+{"ts":1767268802.0,"uid":"CTlsA01","id.orig_h":"192.0.2.10","id.orig_p":51001,"id.resp_h":"203.0.113.80","id.resp_p":443,"proto":"tcp","service":"ssl","duration":0.850,"orig_bytes":680,"resp_bytes":2890,"conn_state":"SF","missed_bytes":0}
+{"ts":1767268803.0,"uid":"CDnsB02","id.orig_h":"192.0.2.20","id.orig_p":53003,"id.resp_h":"192.0.2.53","id.resp_p":53,"proto":"udp","service":"dns","duration":0.019,"orig_bytes":43,"resp_bytes":59,"conn_state":"SF","missed_bytes":0}
+{"ts":1767268804.0,"uid":"CHttpB01","id.orig_h":"192.0.2.20","id.orig_p":51002,"id.resp_h":"203.0.113.80","id.resp_p":80,"proto":"tcp","service":"http","duration":0.180,"orig_bytes":98,"resp_bytes":151,"conn_state":"SF","missed_bytes":0}

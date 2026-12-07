@@ -1,0 +1,1 @@
+{"ts":1767268802.040,"fingerprint":"c3a781a7ce7ebdd949411aaf9e7a1831da69d0021b659f3d95e9ab57c60aa698","certificate.version":3,"certificate.serial":"01","certificate.subject":"CN=portal.travel.example","certificate.issuer":"CN=Training CA","san.dns":["portal.travel.example"],"host_cert":true,"client_cert":false}

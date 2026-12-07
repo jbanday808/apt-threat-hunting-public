@@ -9,6 +9,8 @@ This is a read-only collection plan for authorized environments. It identifies l
 3. **Search the highest-value logs first.** Use the campaign order below. Search exact domains and intentional subdomains, not arbitrary substrings; distinguish DNS results, blocked traffic, allowed traffic, and corroborated successful requests. Compare IP matches to timestamps, ownership, and destination context because addresses can be shared or reassigned.
 4. **Preserve and correlate.** Use device/account IDs, timestamps, and native event/session IDs where available. Resolve NAT, DHCP, VPN, or shared resolver mappings before associating an IP with a device. Match a second independent source before asserting a stronger conclusion; timing alone is not a verified link.
 
+For a worked network example, use the [six synthetic Zeek logs and read-only pivots](zeek/). Two clients contact the same IP; the TLS and HTTP records show why only one connection matches the name under review.
+
 ## Poisoned Source: mobile exposure first
 
 | Priority | Logs to use | What to check and what it can establish |
