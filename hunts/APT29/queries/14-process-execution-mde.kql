@@ -1,0 +1,13 @@
+// Defender XDR: use the mapped MDE device ID and observed file hash, never a TLS fingerprint.
+let Start = datetime(2026-01-01 12:00:00Z);
+let End = Start + 2h;
+let MdeDevice = "<defender-device-id>";
+let FileHash = "<observed-file-sha256>";
+DeviceProcessEvents
+| where Timestamp >= Start and Timestamp < End and DeviceId == MdeDevice
+| where ActionType == "ProcessCreated" and isnotempty(SHA256) and SHA256 =~ FileHash
+| project Timestamp, DeviceId, DeviceName, ReportId, FileName, FolderPath, SHA256,
+          ProcessId, AccountObjectId, InitiatingProcessFileName, InitiatingProcessId
+| order by Timestamp asc
+// The hash is for the created process image, not its parent. A script read by an interpreter
+// need not appear as a process image. Missing hashes or device coverage make a negative inconclusive.

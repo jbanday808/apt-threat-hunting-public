@@ -1,0 +1,15 @@
+// Sentinel / Log Analytics: TimeGenerated is Zeek event time, not collection time.
+let Start = datetime(2026-01-01 12:00:00Z);
+let End = datetime(2026-01-01 12:00:05Z);
+let ScopeSensor = "TRAINING_SENSOR";
+Zeek_CL
+| where TimeGenerated >= Start and TimeGenerated < End and Sensor == ScopeSensor
+| extend RawTime=unixtime_seconds_todatetime(todouble(Event.ts)), Arrival=ingestion_time()
+| extend TimeErrorMs=abs(datetime_diff("millisecond", TimeGenerated, RawTime)),
+         DelaySec=datetime_diff("second", Arrival, TimeGenerated)
+| summarize Events=count(), ParsedTime=countif(isnotnull(RawTime)), First=min(TimeGenerated),
+            Last=max(TimeGenerated), WithUid=countif(isnotempty(tostring(Event.uid))),
+            WithSHA256=countif(isnotempty(tostring(Event.sha256))), MaxTimeErrorMs=max(TimeErrorMs),
+            MeasuredLag=countif(isnotnull(DelaySec)), P95LagSec=percentile(DelaySec,95)
+            by Sensor, LogType, Day=bin(TimeGenerated,1d)
+| order by Day asc, LogType asc

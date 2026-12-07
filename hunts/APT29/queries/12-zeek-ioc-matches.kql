@@ -1,0 +1,27 @@
+// Sentinel / Log Analytics. Run the entire file; watchlist and table contracts are in the playbook.
+let Start = datetime(2026-01-01 12:00:00Z);
+let End = datetime(2026-01-01 12:00:05Z);
+let ScopeSensor = "TRAINING_SENSOR";
+let Campaign = "training";
+let Intel = _GetWatchlist('apt29_hunt_iocs')
+| where tostring(campaign) == Campaign
+| project IocType=tostring(type), Indicator=tostring(indicator), IntelContext=tostring(context);
+let Events = Zeek_CL
+| where TimeGenerated >= Start and TimeGenerated < End and Sensor == ScopeSensor
+| project TimeGenerated, Sensor, LogType, Event;
+union
+    (Events | where LogType in ("dns","conn","ssl","http","files")
+     | extend Field=case(LogType=="dns","dns.query", LogType=="conn","conn.responder",
+                         LogType=="ssl","ssl.sni", LogType=="http","http.host","files.sha256"),
+              RawValue=case(LogType=="dns",tostring(Event.query), LogType=="conn",tostring(Event["id.resp_h"]),
+                            LogType=="ssl",tostring(Event.server_name), LogType=="http",tostring(Event.host),tostring(Event.sha256))),
+    (Events | where LogType=="dns" | mv-expand RawValue=Event.answers to typeof(string) | extend Field="dns.answer")
+| where isnotempty(RawValue)
+| extend IocType=case(Field=="files.sha256","sha256", Field=="conn.responder"
+                      or (Field=="dns.answer" and RawValue matches regex @"^[0-9]+([.][0-9]+){3}$"),"ipv4","domain")
+| extend HostValue=iff(Field=="http.host",replace_regex(RawValue,@":[0-9]+$",""),RawValue)
+| extend Indicator=tolower(iff(IocType=="domain",trim_end(@"[.]$",HostValue),RawValue))
+| lookup kind=inner (Intel) on IocType, Indicator
+| project TimeGenerated, Sensor, LogType, Uid=tostring(Event.uid), Fuid=tostring(Event.fuid),
+          Src=tostring(Event["id.orig_h"]), Dst=tostring(Event["id.resp_h"]), Campaign, Field, IocType, Indicator, IntelContext
+| order by TimeGenerated asc, Field asc

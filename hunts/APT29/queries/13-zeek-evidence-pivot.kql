@@ -1,0 +1,15 @@
+// First select one connection UID. Then use a response file ID or certificate fingerprint from its Event.
+let Start = datetime(2026-01-01 12:00:00Z);
+let End = datetime(2026-01-01 12:00:05Z);
+let ScopeSensor = "TRAINING_SENSOR";
+let WantedUid = "CTlsA01";
+let WantedFuid = "";
+let WantedFingerprint = "";
+Zeek_CL
+| where TimeGenerated >= Start and TimeGenerated < End and Sensor == ScopeSensor
+| extend Uid=tostring(Event.uid), Fuid=tostring(Event.fuid), Fingerprint=tostring(Event.fingerprint)
+| where (isnotempty(WantedUid) and Uid == WantedUid)
+     or (isnotempty(WantedFuid) and Fuid == WantedFuid)
+     or (isnotempty(WantedFingerprint) and Fingerprint =~ WantedFingerprint)
+| project TimeGenerated, Sensor, LogType, Uid, Fuid, Fingerprint, Event
+| order by TimeGenerated asc

@@ -1,0 +1,15 @@
+// No tenant data required. The fixture isolates the tenant/user and forward-time correlation in query 02.
+let Signins = datatable(Tenant:string, Actor:string, SignInId:string, SignInTime:datetime)
+["lab-a", "u1", "S-021", datetime(2026-01-01 09:12:00Z)];
+let Registrations = datatable(Tenant:string, Actor:string, AuditId:string, RegTime:datetime)
+[
+ "lab-a", "u1", "A-087", datetime(2026-01-01 09:19:00Z),
+ "lab-b", "u1", "other-tenant", datetime(2026-01-01 09:19:00Z),
+ "lab-a", "u2", "other-actor", datetime(2026-01-01 09:19:00Z),
+ "lab-a", "u1", "too-early", datetime(2026-01-01 09:11:59Z),
+ "lab-a", "u1", "too-late", datetime(2026-01-01 11:12:01Z)
+];
+Signins
+| join kind=inner Registrations on Tenant, Actor
+| where RegTime between (SignInTime .. (SignInTime + 2h))
+| project Tenant, Actor, SignInId, AuditId

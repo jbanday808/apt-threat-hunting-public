@@ -2,6 +2,8 @@
 
 **Hypothesis:** An unexpected device-code sign-in or application change is followed by unauthorized device registration or successful cloud access. A hit is a lead, not proof of compromise or attribution. Use only authorized telemetry; no changes to identities or endpoints are made by these searches.
 
+**For the complete workflow**, start with [OSINT intake through IR, incident reporting and the leadership brief](proactive-hunt-playbook.md). Use the [Zeek commands](zeek/commands.md) and [platform-by-platform query desk](queries/README.md) as you work. The [training report](training-hunt-report.md) and [PowerPoint readout](APT29_Training_Hunt_Readout.pptx) use the same synthetic evidence.
+
 ## Current public-source report
 
 [Read the December 2026 APT29 public-source hunt report](public-threat-hunt-2026-12-06.md). It separates the November 28 sighting from the detailed mobile campaign and explains how to validate local exposure. For the mobile campaign, use the [Poisoned Source IOC pack](iocs/poisoned-source.md), [query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql), and the report’s [mobile coverage plan](public-threat-hunt-2026-12-06.md#internal-hunt-to-run-with-authorized-telemetry). The original runbook below remains the CaptiveCrunch-informed cloud-identity hunt.

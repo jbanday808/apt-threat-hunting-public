@@ -6,6 +6,8 @@ The [defanged reference CSV](poisoned-source-iocs.csv) contains **18 unique publ
 
 ## Search retained records first
 
+For patch triage and malware identification, see the [eight campaign CVEs and AndroSnitch metadata exercise](poisoned-source-cves.md). CVEs describe vulnerabilities, not indicators that a device was compromised.
+
 1. Confirm mobile device, web proxy/DNS, and identity coverage for the approved scope before searching. Standard endpoint telemetry does not prove visibility into phones. Compare against a known record and document the oldest available date per source.
 2. If Defender has relevant records, open [query 10](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql) in Advanced Hunting. Run the network and file blocks separately. It compares existing records to the published indicators without contacting the destinations. Query 10 is a starting point and was not run in a live tenant.
 3. For the mid-October campaign review, use approved logs retained for that period. A 30-day window on December 6 starts around November 6 and does not reach the discovery window described by Sekoia. Use an explicit UTC period and a source with verified retention if available; report a gap if it is not.

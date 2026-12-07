@@ -16,6 +16,8 @@ Proactive threat hunting means looking for signs of malicious activity without w
 
 This public portfolio shows how to turn threat intelligence into read-only hunts across identity, mailbox, and endpoint logs. An indicator match is a lead, not proof of compromise or attribution.
 
+**Conduct the hunt:** Follow the [step-by-step guide from OSINT to the leadership decision](hunts/APT29/proactive-hunt-playbook.md). It includes [Zeek commands](hunts/APT29/zeek/commands.md), the [SPL and KQL query desk](hunts/APT29/queries/), [Poisoned Source malware and CVEs](hunts/APT29/iocs/poisoned-source-cves.md), and a [worked training report](hunts/APT29/training-hunt-report.md) with an [editable PowerPoint readout](hunts/APT29/APT29_Training_Hunt_Readout.pptx).
+
 **Start with the [December 6, 2026 public-source hunt report](hunts/APT29/public-threat-hunt-2026-12-06.md).** It separates three threads: a November 28 sighting reported by CYFIRMA, Sekoia’s **Poisoned Source** mobile campaign, and Microsoft’s **CaptiveCrunch** identity and endpoint campaign. The reported entry of 18 Poisoned Source indicators into Sentinel is documented separately from local hunt results.
 
 - [APT29 references](hunts/APT29/references.md): campaign reports, IOC tables, technical documentation, and response guidance.

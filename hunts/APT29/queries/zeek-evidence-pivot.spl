@@ -1,0 +1,6 @@
+index=YOUR_ZEEK_INDEX host=TRAINING_SENSOR sourcetype IN ("zeek:dns","zeek:conn","zeek:ssl","zeek:http","zeek:files","zeek:x509")
+| eval wanted_uid="CTlsA01", wanted_fuid="", wanted_fp=""
+| eval uid=json_extract_exact(_raw,"uid"), fuid=json_extract_exact(_raw,"fuid"), fingerprint=json_extract_exact(_raw,"fingerprint")
+| where (len(wanted_uid)>0 AND uid=wanted_uid) OR (len(wanted_fuid)>0 AND fuid=wanted_fuid) OR (len(wanted_fp)>0 AND fingerprint=wanted_fp)
+| table _time host sourcetype uid fuid fingerprint _raw
+| sort 0 _time

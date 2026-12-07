@@ -1,0 +1,4 @@
+indicator_defanged,type,context,source_url
+portal.travel[.]example,domain,Fictional hostname for exact-match practice,
+203.0.113[.]80,ipv4,Documentation address shared by two fictional sites,
+3a03aadd00f31e430097ef49c0bcba94737ce505f804ff722235136ba2d38a45,sha256,Hash of the benign 39-byte status page,

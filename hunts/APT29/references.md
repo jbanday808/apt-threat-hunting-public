@@ -9,6 +9,7 @@ This index consolidates the sources cited in the [public-source report](public-t
 - [CYFIRMA: Adversary Unmasked — APT29](https://www.cyfirma.com/research/adversary-unmasked-apt29/) — December 2, 2026 profile with the November 28 Crop Up sighting. The cited profile does not supply campaign-specific technical details for that sighting.
 - [Sekoia: Poisoned Source](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) — November 4, 2026 public report for the mobile exposure hypothesis and campaign attribution assessment.
 - [Sekoia: published Poisoned Source IOC tables](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits#iocs) — Source of the 18 indicators in the mobile pack.
+- [Defensive CVE inventory and malware metadata notes](iocs/poisoned-source-cves.md) — maps the eight distinct vulnerabilities in Sekoia's delivered variants to the CVE records; distinguishes unused kit options.
 - [Microsoft Threat Intelligence: CaptiveCrunch](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/) — July 31, 2026 report and October 5 update, for the separate Storm-2945 campaign.
 - [Microsoft: CaptiveCrunch indicators of compromise](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/#indicators-of-compromise) — Source of the 17 indicators in the CaptiveCrunch pack.
 - [Microsoft: Midnight Blizzard responder guidance (2024)](https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/) — Historical cloud identity and OAuth response context, not evidence from the current mobile campaign.
@@ -45,6 +46,7 @@ This index consolidates the sources cited in the [public-source report](public-t
 - [Microsoft Defender schema: DeviceNetworkEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicenetworkevents-table)
 - [Microsoft Defender schema: DeviceInfo](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table)
 - [Microsoft Defender schema: DeviceFileEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicefileevents-table)
+- [Microsoft Defender schema: DeviceProcessEvents](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceprocessevents-table) and [DeviceTvmSoftwareVulnerabilities](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table) — process execution versus current software posture.
 - [Microsoft: Advanced Hunting with Sentinel data](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-microsoft-defender)
 - [Microsoft Defender portal](https://security.microsoft.com) — Sign-in entry point, not an intelligence source.
 

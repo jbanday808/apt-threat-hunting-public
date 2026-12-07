@@ -2,6 +2,8 @@
 
 Use these steps to search authorized logs from Windows, Sentinel, Azure CLI, Defender, and Splunk. Follow your organization’s sign-in, evidence handling, and export processes. These commands do not reproduce the reported activity or change the monitored environment.
 
+For network evidence use the [Zeek commands](zeek/commands.md) and [Zeek SPL/KQL query desk](queries/README.md); for the complete investigation and reporting sequence use the [proactive hunt playbook](proactive-hunt-playbook.md).
+
 ## 1. Set up the files on Windows
 
 You need **Git** and read access to the approved Log Analytics workspace and its tables. Defender and Splunk each require their own read access. You don’t need to create a workspace, change access roles, or enable logging to follow this read-only procedure. If a required source is missing, record the gap and ask its owner.

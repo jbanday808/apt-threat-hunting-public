@@ -2,6 +2,8 @@
 
 **Start with `dns.log` to find who looked up a name. Use `conn.log` and `ssl.log` to see whether the same client connected and which name it requested during TLS.** The [sample logs](synthetic/) are hand-authored Zeek 8 JSON Lines examples with selected fields, documentation IP addresses, and reserved `.example` names. They are not packet captures, campaign IOCs, or findings from an internal hunt.
 
+For the full sequence use the [Zeek command sheet](commands.md): inventory, UTC coverage, all typed IOC matches, packet-file replay and native TSV. The [Splunk and Sentinel equivalents](../queries/README.md) use the same three-value training lookup and expected results.
+
 | Log | What to look for | What it does not prove |
 | --- | --- | --- |
 | [`dns.log`](synthetic/dns.log) | `query`, `rcode_name`, and `answers` for the client (`id.orig_h`) at `ts`. `id.resp_h` is the DNS server, not the web destination. | A lookup or answer is not a visit. A shared resolver may hide the client. |
