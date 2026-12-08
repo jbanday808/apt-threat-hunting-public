@@ -1,50 +1,109 @@
 # Zeek logs for the APT29 hunt
 
-**Start with `dns.log` to find who looked up a name. Use `conn.log` and `ssl.log` to see whether the same client connected and which name it requested during TLS.** The [sample logs](synthetic/) are hand-authored Zeek 8 JSON Lines examples with selected fields, documentation IP addresses, and reserved `.example` names. They are not packet captures, campaign IOCs, or findings from an internal hunt.
+**Follow the evidence in this order:** DNS lookup → connection → hostname → certificate or file, if recorded. A DNS reply is not a visit, and a network observation is not proof of compromise.
 
-For the full sequence use the [Zeek command sheet](commands.md): verify coverage, compare one indicator pack, then follow the connection, file, or certificate ID. Optional sections cover native TSV and reading an already authorized capture. The [Splunk and Sentinel equivalents](../queries/README.md) use the same three-value training lookup and expected results.
+- **Authorized Poisoned Source hunt:** Start with the [proactive Zeek workflow](../zeek-lab-report.md) to verify mobile coverage and run the appropriate queries. The public-source review is complete; internal log validation is pending.
+- **Practice offline:** Follow the steps below. These [synthetic Zeek logs](synthetic/) use reserved names and documentation IP addresses. No live capture, tenant, or connection to a destination is required.
 
-| Log | What to look for | What it does not prove |
+## Which file answers which question?
+
+| File | Question and fields | Important limit |
 | --- | --- | --- |
-| [`dns.log`](synthetic/dns.log) | `query`, `rcode_name`, and `answers` for the client (`id.orig_h`) at `ts`. `id.resp_h` is the DNS server, not the web destination. | A lookup or answer is not a visit. A shared resolver may hide the client. |
-| [`conn.log`](synthetic/conn.log) | Connections from that client to an answer IP or published IP: time, ports, `uid`, `conn_state`, and bytes in each direction. | A connection to a shared IP does not identify a site. `SF` is not an HTTP success or firewall verdict. |
-| [`ssl.log`](synthetic/ssl.log) | On the connection `uid`, compare `server_name` (SNI) and `established`. | A handshake does not reveal the URL, page content, or sign-in. Encrypted Client Hello can hide the intended name. |
-| [`http.log`](synthetic/http.log) | When HTTP is visible, check `host`, `method`, `uri`, `status_code`, and `resp_fuids` for the response files. | Ordinary encrypted HTTPS does not expose these fields to a passive sensor. A `200` is not execution. |
-| [`files.log`](synthetic/files.log) | Match an HTTP `resp_fuids` entry to `fuid`. Compare `sha256` to a **file** IOC only when hashing was enabled and the file was fully observed. | No hash is a coverage gap, not a clean file. A matching hash does not prove execution on the device. |
-| [`x509.log`](synthetic/x509.log) | Match a visible TLS `cert_chain_fps` entry to `fingerprint` for the certificate subject, issuer, and names. | This is a certificate fingerprint, not a payload hash. Certificates can be shared, and passive TLS 1.3 monitoring may not see them. |
+| [`dns.log`](synthetic/dns.log) | What name did the client ask for, and what did the resolver return? Read `query`, `answers` and `id.orig_h`. | `id.resp_h` here is the DNS resolver, not the web destination. |
+| [`conn.log`](synthetic/conn.log) | Did the same client connect to an answer IP? Read addresses, ports, `ts`, `uid` and `conn_state`. | A shared IP does not identify a site. Connection state is not an HTTP status or firewall policy verdict. |
+| [`ssl.log`](synthetic/ssl.log) | What hostname did the TLS client name, if visible? Match the web UID; check `server_name` and `established`. | An established TLS session does not reveal the page or show that a user signed in. Encrypted Client Hello can hide the intended name. |
+| [`http.log`](synthetic/http.log) | What HTTP host and path were requested, and what was the reply? Read `host`, `uri`, `status_code` and `resp_fuids`. | A passive sensor normally cannot read these fields inside encrypted HTTPS. A `200` does not show file execution. |
+| [`x509.log`](synthetic/x509.log) | Which certificate record matches the fingerprint from `ssl.log`? | A certificate fingerprint is not a file hash. Certificates can be shared or unavailable to a passive sensor. |
+| [`files.log`](synthetic/files.log) | Which file record matches an HTTP response file ID? Read `fuid`, `sha256`, `seen_bytes` and `missing_bytes`. | A missing hash is a coverage limit; a matching hash does not establish execution. |
 
 ## Try it offline
 
-From the repository root in Bash with `jq`, inspect the five seconds starting **2026-01-01 12:00:00 UTC**. The first search matches an exact DNS name; a substring search would also pick up `not-portal.travel.example`.
+### 1. Open the sample logs and check the time window
+
+Use **Bash** and **jq**. On Windows, use an approved Bash environment such as WSL. If you need to clone the repo, follow the [Windows setup](../setup-guide.md#1-set-up-the-files-on-windows), then open Bash in the repository root, the folder containing `hunts`. Run each block below in the **same shell**.
 
 ```bash
-cd hunts/APT29/zeek/synthetic
-jq -r --arg host 'portal.travel.example' '
-  select((.query // "" | ascii_downcase | rtrimstr(".")) == $host)
-  | [.["id.orig_h"], .uid, .rcode_name, (.answers // [] | join(","))] | @tsv' dns.log
+jq --version
+LOGS="$PWD/hunts/APT29/zeek/synthetic"
+START=1767268800
+END=1767268805
 
-jq -r --arg ip '203.0.113.80' '
-  select(.["id.resp_h"] == $ip)
-  | [.["id.orig_h"], .uid, .["id.resp_p"], .service, .conn_state] | @tsv' conn.log
+in_window() {
+  jq -c --argjson start "$START" --argjson end "$END" \
+    'select(.ts >= $start and .ts < $end)' "$@"
+}
 ```
 
-**Expected:** Both `192.0.2.10` and `192.0.2.20` resolved the name to `203.0.113.80` and connected to that IP. DNS and web traffic have **different UIDs**: use client, answer IP, sensor, and time to find candidate connections. Then use each *web connection's* UID to check the hostname:
+The helper only reads the fixture logs. It keeps events from **January 1, 2026, 12:00:00 inclusive to 12:00:05 exclusive UTC**. Check the count before searching:
 
 ```bash
-jq -r 'select(.uid == "CTlsA01") | [.server_name, .established, .cert_chain_fps[0]] | @tsv' ssl.log
-leaf=$(jq -r 'select(.uid == "CTlsA01") | .cert_chain_fps[0]' ssl.log)
-jq -r --arg fp "$leaf" 'select(.fingerprint == $fp) | .["certificate.issuer"]' x509.log
-
-jq -r 'select(.uid == "CHttpB01") | [.host, .uri, .status_code, .resp_fuids[0]] | @tsv' http.log
-jq 'select(.fuid == "FStatus01") | {mime_type, seen_bytes, sha256}' files.log
+for log in dns conn ssl http files x509; do
+  printf '%s ' "$log"
+  in_window "$LOGS/$log.log" | wc -l
+done
 ```
 
-Only `.10` has an established TLS handshake naming `portal.travel.example`; its certificate fingerprint points to the `Training CA` issuer in `x509.log`. For `.20`, the only observed web request names a **different host** at the same IP. It returned a 39-byte status page (`FStatus01`). Counting both clients as visits to the original name would overstate the evidence.
+**Expected:** DNS 3, connection 5, TLS 1, HTTP 1, files 1, certificates 1 (**12 events**). If the count is wrong, check for path, parse or time-window errors before proceeding.
+
+### 2. Find the exact DNS question
+
+```bash
+in_window "$LOGS/dns.log" |
+  jq -c 'select((.query // "" | ascii_downcase | rtrimstr(".")) == "portal.travel.example")
+         | {ts, client:."id.orig_h", uid, query, answers}'
+```
+
+**Expected:** `192.0.2.10` and `192.0.2.20` both asked for `portal.travel.example`. The resolver returned `203.0.113.80`. The exact match excludes `not-portal.travel.example`. This is evidence of a lookup, not a visit.
+
+### 3. Find the web connections to that IP
+
+```bash
+in_window "$LOGS/conn.log" |
+  jq -c 'select(."id.resp_h" == "203.0.113.80")
+         | {ts, client:."id.orig_h", uid, port:."id.resp_p", service, conn_state}'
+```
+
+**Expected:** `CTlsA01` for client `.10` and `CHttpB01` for client `.20`. Match by **client, answer IP, sensor and time** first. Then take the **web connection’s UID** to the next step. The DNS exchange UID is different.
+
+### 4. Verify which hostname each connection used
+
+```bash
+in_window "$LOGS/ssl.log" |
+  jq -c 'select(.uid == "CTlsA01") | {uid, server_name, established}'
+in_window "$LOGS/http.log" |
+  jq -c 'select(.uid == "CHttpB01") | {uid, host, uri, status_code, resp_fuids}'
+```
+
+**Expected:** `.10` completed a TLS handshake naming `portal.travel.example`. `.20` requested `not-portal.travel.example` over HTTP and received status `200`. Both connected to the same IP, but only one connection shows the exact training hostname.
+
+### 5. Follow the certificate and file IDs
+
+```bash
+FP=$(in_window "$LOGS/ssl.log" |
+  jq -er 'select(.uid == "CTlsA01") | .cert_chain_fps[0]')
+in_window "$LOGS/x509.log" |
+  jq -c --arg fp "$FP" 'select(.fingerprint == $fp)
+                       | {fingerprint, issuer:."certificate.issuer"}'
+
+FUID=$(in_window "$LOGS/http.log" |
+  jq -er 'select(.uid == "CHttpB01") | .resp_fuids[0]')
+in_window "$LOGS/files.log" |
+  jq -c --arg f "$FUID" 'select(.fuid == $f) | {fuid, sha256, seen_bytes, missing_bytes}'
+```
+
+**Expected:** The certificate issuer is `Training CA`. The HTTP response file is `FStatus01`: **39 bytes observed**, **0 missing**. Keep the certificate fingerprint and the file SHA-256 separate. Nothing here shows that the file executed.
+
+### 6. Write the narrow finding
+
+> Two clients looked up the training hostname and contacted its shared IP. Only `CTlsA01` showed that hostname. `CHttpB01` requested a different name. The lab has no endpoint or identity evidence of execution or compromise.
+
+Use the [synthetic lab report](../synthetic-zeek-lab-report.md) to reproduce all **9 matching fields** or review the full timeline. For SIEM practice, use the [Splunk and Sentinel equivalents](../queries/README.md). A field match count is not a visit or device count.
 
 ## Apply the pivot to authorized logs
 
-For [Poisoned Source](../iocs/poisoned-source.md), start with mobile DNS and web exposure. Verify the sensor saw the device's route during the campaign window; off-network traffic or encrypted DNS can leave gaps. For [CaptiveCrunch](../iocs/README.md), use Zeek to corroborate a network or file lead, then check Defender process history and Entra sign-in records. Zeek cannot establish device-code authentication or mailbox access. The Crop Up sighting has no published indicator set in the [hunt report](../public-threat-hunt-2026-12-06.md).
+1. **Pick one route.** For [Poisoned Source](../zeek-lab-report.md), verify mobile DNS and web visibility first. For [CaptiveCrunch](../iocs/README.md), use Zeek to corroborate a network lead, then check authorized Defender and Entra evidence. Zeek alone cannot establish device-code authentication or mailbox access. The cited Crop Up sighting does not provide a campaign-specific indicator set.
+2. **Check coverage and mapping.** Verify the sensor and UTC window with a known original event. Confirm DHCP, NAT or VPN mappings at the event time. Off-network mobile and encrypted traffic may not be visible. Use `capture_loss.log` where available, and remember `notice.log` only reflects the policies enabled.
+3. **Use the right file format.** The examples above read JSON Lines. For native tab-separated Zeek files, see the [zeek-cut examples](commands.md#5-optional-inspect-native-zeek-tsv-not-json). For reading an already authorized capture, use the [offline PCAP steps](commands.md#6-optional-produce-logs-from-an-already-authorized-pcap). Do not start a live capture or visit, resolve, or probe indicator destinations.
+4. **Document the result.** Save the sensor, UTC dates, original UIDs/file IDs, observed fields and missing coverage in the approved case system. Do not upload raw logs to GitHub. If required traffic was not visible, say **inconclusive** for that route, not “no matches.”
 
-Use one campaign's defanged list at a time. Set `--arg host` or `--arg ip` to an approved value, replacing `[.]` with `.` **only for offline comparison**. Never visit, resolve, or probe a destination. The commands above read JSON; for Zeek's default tab-separated logs, select the same fields with `zeek-cut`.
-
-Verify the UTC window with a known-good event and check DHCP, NAT, or VPN mappings before naming a device. Where available, `capture_loss.log` helps identify sensor gaps; `notice.log` reflects enabled alert policies, not all matching traffic. Keep real logs in the approved evidence store. See the [coverage checklist](../telemetry-and-log-sources.md#start-here) and [Zeek log reference](https://docs.zeek.org/en/current/reference/zeekscript/log-files.html).
+[Zeek log reference](https://docs.zeek.org/en/current/reference/zeekscript/log-files.html) · [Telemetry and coverage checklist](../telemetry-and-log-sources.md#start-here) · [Proactive hunt playbook](../proactive-hunt-playbook.md)
