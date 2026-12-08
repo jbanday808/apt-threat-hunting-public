@@ -1,8 +1,7 @@
 index=YOUR_ZEEK_INDEX host=TRAINING_SENSOR sourcetype IN ("zeek:dns","zeek:conn","zeek:ssl","zeek:http","zeek:files","zeek:x509")
 | eval wanted_field="uid", wanted_value="CTlsA01"
-| where in(wanted_field,"uid","fuid","fingerprint") AND len(wanted_value)>0
 | eval matched_value=json_extract_exact(_raw,wanted_field)
-| where matched_value=wanted_value
+| where in(wanted_field,"uid","fuid","fingerprint") AND len(wanted_value)>0 AND matched_value=wanted_value
 | table _time host sourcetype wanted_field matched_value _raw
 | sort 0 _time
 
@@ -10,13 +9,13 @@ index=YOUR_ZEEK_INDEX host=TRAINING_SENSOR sourcetype IN ("zeek:dns","zeek:conn"
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
 
-Line 1: Search six Zeek log types from the selected sensor and approved event-time window.
-Line 2: Pick the field and exact value to follow. The example looks for connection ID CTlsA01.
-Line 3: Accept only a connection ID (uid), file ID (fuid), or certificate fingerprint, and require a nonblank value.
-Line 4: Read the selected field directly from each original Zeek JSON record.
-Line 5: Keep only records whose field value exactly matches the one entered.
-Line 6: Show event time, sensor, log type, field and value, and the raw record so the next evidence ID can be checked.
-Line 7: Show the oldest related events first. The 0 tells Splunk not to cap the sorted output.
+Line 1: Search six Zeek log types from the selected sensor and time window.
+Line 2: Choose one field and its exact value. The example uses a connection ID.
+Line 3: Read the selected field from the source JSON.
+Line 4: Require an allowed field, a nonempty value, and an exact match.
+Line 5: Display the matching identifier and original Zeek record.
+Line 6: Show the related records in time order.
 
-Takeaway: Follow one exact identifier at a time. A certificate fingerprint is not a file hash, and related Zeek events do not by themselves prove compromise.
+Interview: I follow one connection, file, or certificate ID into the original Zeek records and build the timeline from there.
+Takeaway: A link between records is not proof that malware ran.
 ```

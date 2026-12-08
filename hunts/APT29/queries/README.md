@@ -35,6 +35,17 @@ The numbered KQL and `.spl` files have plain-English notes below the search. The
 
 **Interpretation:** A DNS match can be a lookup without a connection. A hash match alone doesn't show execution. Check search-job warnings (especially for `mvexpand`), verify a known event, and record gaps before reporting no matches.
 
+### Explain the four SPL searches in an interview
+
+| Search | What I would say | What I would verify next |
+| --- | --- | --- |
+| [Zeek coverage](zeek-coverage.spl) | I check which logs and dates are actually searchable before looking for indicators. | Trace a known event from Zeek to Splunk and compare event time with index time. |
+| [Zeek indicator matches](zeek-ioc-matches.spl) | I compare one campaign at a time and keep types separate, so a domain is not compared with an IP or file hash. | Count records separately from field matches and inspect the source event. |
+| [Zeek evidence pivot](zeek-evidence-pivot.spl) | I follow one exact connection, file, or certificate ID and use the originals to build the timeline. | Explain what the records prove, and what they cannot prove. A TLS handshake does not establish file execution. |
+| [Entra device-code sign-ins](device-code-signins.spl) | I filter for successful device-code sign-ins, then check who initiated the sign-in and what the session accessed. | Use native Entra and workload records to verify the session; a successful sign-in is not compromise. |
+
+**Spoken summary:** “I start by proving coverage. Then I search for leads and check each one against the original evidence. If I can’t see the right logs or dates, I report a visibility gap, not a clean result.” The bundled Zeek data is a practice example, not an internal hunt finding.
+
 ## 2. Sentinel / Log Analytics: Zeek JSON
 
 **Practice without importing logs:** From the repo root, run `python3 hunts/APT29/lab/zeek_kql.py 12` and paste the printed KQL into a compatible editor. Change `12` to `11` for coverage or `13` for the connection pivot. This uses inline synthetic data: no connector, tenant logs, or watchlist. It cannot measure real ingestion delay.

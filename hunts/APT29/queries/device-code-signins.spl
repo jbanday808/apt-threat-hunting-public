@@ -3,20 +3,27 @@ index=identity sourcetype=entra:signin earliest=-14d
 | eval protocol=coalesce(authenticationProtocol,'properties.authenticationProtocol'),
        result=coalesce('properties.status.errorCode','status.errorCode',resultType,'properties.resultType')
 | where lower(protocol)="devicecode" AND tostring(result)="0"
-| eval lag_seconds=_indextime-_time, aadTenantId=coalesce(aadTenantId,tenantId), id=coalesce('properties.id',id), userId=coalesce('properties.userId',userId), userPrincipalName=coalesce('properties.userPrincipalName',userPrincipalName), appId=coalesce('properties.appId',appId), resourceDisplayName=coalesce('properties.resourceDisplayName',resourceDisplayName), ipAddress=coalesce('properties.ipAddress',ipAddress), correlationId=coalesce('properties.correlationId',correlationId)
-| table _time _indextime lag_seconds aadTenantId id userId userPrincipalName appId resourceDisplayName ipAddress correlationId
+| eval lag_seconds=_indextime-_time, aadTenantId=coalesce(aadTenantId,tenantId),
+    id=coalesce('properties.id',id), userId=coalesce('properties.userId',userId),
+    userPrincipalName=coalesce('properties.userPrincipalName',userPrincipalName), appId=coalesce('properties.appId',appId),
+    ipAddress=coalesce('properties.ipAddress',ipAddress), correlationId=coalesce('properties.correlationId',correlationId)
+| table _time _indextime lag_seconds aadTenantId id userId userPrincipalName appId ipAddress correlationId _raw
 
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
 
-Line 1: Search the configured index for Entra sign-in records with the matching sourcetype. Look back 14 days by event time.
-Line 2: Read the event JSON to expose its fields.
-Line 3: Use the first available authentication method, whether it is at the top level or under properties.
-Line 4: Check the nested and top-level status error codes first; use the result-type fields only if neither error code is available.
-Line 5: Keep successful device-code sign-ins. Compare the method without regard to capitalization, and accept the result only when its text is 0.
-Line 6: Calculate the seconds between the event and indexing. Also collect IDs and other details from their nested or flat fields. Verify that the tenant field identifies the Entra directory before correlating records.
-Line 7: Show both timestamps, the delay, and the tenant, sign-in, user, application, resource, IP address, and correlation identifiers.
+Line 1: Search Entra sign-ins from the last 14 days in the configured Splunk index.
+Line 2: Extract fields from the original JSON.
+Line 3: Use the first available top-level or nested authentication method.
+Line 4: Prefer a native error code to a general result field.
+Line 5: Keep successful device-code sign-ins only: the result must be 0.
+Line 6: Measure indexing delay in seconds and select the directory tenant field.
+Line 7: Keep the sign-in and user IDs, whether nested or flat.
+Line 8: Keep the user sign-in address and app ID.
+Line 9: Keep the source IP and correlation ID.
+Line 10: Show the timeline fields, identifiers, and raw record. Use the raw event to check the resource details.
 
-Takeaway: A successful device-code sign-in is a lead to verify, not proof of compromise.
+Interview: I filter for successful device-code sign-ins, then check whether the user started the sign-in and what the session accessed.
+Takeaway: A successful sign-in does not prove the account was compromised.
 ```

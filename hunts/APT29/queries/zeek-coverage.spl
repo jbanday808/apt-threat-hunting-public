@@ -5,20 +5,19 @@ index=YOUR_ZEEK_INDEX host=TRAINING_SENSOR sourcetype IN ("zeek:dns","zeek:conn"
 | stats count AS events count(ts) AS parsed_ts count(uid) AS with_uid count(sha256) AS with_sha256
         min(ts) AS first_epoch max(ts) AS last_epoch max(skew) AS max_time_error_s
         perc95(lag) AS p95_lag_s BY _time host sourcetype
-| sort 0 _time host sourcetype
 
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
 
-Line 1: Search the selected Zeek index and sensor for DNS, connection, TLS, HTTP, file, and certificate logs. Set the event-time window in Splunk.
-Line 2: Read Zeek's original timestamp as a number and extract its connection ID from the raw JSON.
-Line 3: Read the file's SHA-256 hash if present. Calculate indexing delay and the absolute difference between Splunk's event time and Zeek's original event time, both in seconds.
-Line 4: Group Splunk event times into one-day buckets for the summary.
-Line 5: Count the records and how many contain a readable Zeek timestamp, connection ID, or SHA-256 hash.
-Line 6: Show the earliest and latest native Zeek timestamps, plus the largest difference between Zeek and Splunk event times.
-Line 7: Estimate the 95th-percentile indexing delay for each day, sensor, and log type. About 95% of measured records arrived within that delay.
-Line 8: Sort by day, then sensor and log type. The 0 tells Splunk not to cap the sorted output.
+Line 1: Search six Zeek log types from the selected sensor and time window.
+Line 2: Read the native event timestamp and connection ID.
+Line 3: Read the file hash. Calculate indexing delay and timestamp difference in seconds.
+Line 4: Group by day using Splunk event time.
+Line 5: Count events and records with usable timestamps, connection IDs, and hashes.
+Line 6: Show the earliest and latest Zeek times and the largest timestamp difference.
+Line 7: Show the 95th-percentile indexing delay per day, host, and log type.
 
-Takeaway: Use this before matching indicators. Missing log types, event time errors, or poor hash coverage limit what you can conclude from zero matches.
+Interview: I check which Zeek feeds and dates are visible before I hunt. I keep capture time and indexing delay separate.
+Takeaway: A missing feed is a coverage gap, not a clean result.
 ```
