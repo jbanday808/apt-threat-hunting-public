@@ -8,7 +8,7 @@ The [December 6, 2026 report](public-threat-hunt-2026-12-06.md) uses published r
 
 | Route | First question | Start with |
 | --- | --- | --- |
-| **Poisoned Source** | Did a monitored mobile device contact a reported destination? | [Mobile coverage plan](public-threat-hunt-2026-12-06.md#internal-hunt-to-run-with-authorized-telemetry) → retained DNS, proxy or mobile-protection records → [Defender check 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql) where covered |
+| **Poisoned Source** | Did a monitored mobile device contact a reported destination? | [Mobile coverage plan](public-threat-hunt-2026-12-06.md#internal-hunt-to-run-with-authorized-telemetry) · [Proactive Zeek workflow](zeek-lab-report.md) → retained DNS, proxy or mobile-protection records → [Defender check 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql) where covered |
 | **CaptiveCrunch** | Did an unexpected sign-in or app change lead to unauthorized access? | [Identity and endpoint query desk](queries/README.md#3-identity-endpoint-and-impact-queries) → native identity, endpoint and workload records |
 | **Crop Up** | What did the cited sighting establish? | [Public report](public-threat-hunt-2026-12-06.md#evidence-and-timeline) for context only. No campaign-specific query or indicator set is available from that sighting. |
 
@@ -36,7 +36,7 @@ Use the [CaptiveCrunch pack and query 09](iocs/README.md) or the separate [Poiso
 
 ## Practice and verify
 
-- **Network:** [Offline Zeek walkthrough](zeek/) · [Worked lab report](zeek-lab-report.md) · [Training PowerPoint](APT29_Training_Hunt_Readout.pptx). These use synthetic records only.
+- **Network:** [Offline Zeek walkthrough](zeek/) · [Worked lab report](synthetic-zeek-lab-report.md) · [Training PowerPoint](APT29_Training_Hunt_Readout.pptx). These use synthetic records only.
 - **Identity:** [Inline KQL control](lab/) tests sign-in and registration matching. It does not verify tenant coverage or establish a local incident.
 
 [Consolidated references](references.md) · [Word runbook](APT29_Threat_Hunting_Runbook.docx)

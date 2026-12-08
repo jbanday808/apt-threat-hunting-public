@@ -1,31 +1,67 @@
-# Worked hunt report: two DNS clients, one matching TLS name
+# Proactive Threat Hunt: Poisoned Source with Zeek
 
-**Hunt ID:** TRAIN-ZEEK-01 | **Type:** synthetic exercise, not an incident | **Exercise result:** One client’s recorded TLS server name matched the training hostname. No real exposure or impact was assessed. **Decision requested:** approve a scoped coverage check, not blocking or device isolation. [Leadership readout (.pptx)](APT29_Training_Hunt_Readout.pptx)
+**Hunt status:** Public-source review complete. Internal log validation pending. Local exposure and impact have not been assessed.
 
-## Question, scope and method
+This is the **network investigation workflow** for the real Poisoned Source hunt, based on [Sekoia’s public reporting](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits). Use it to determine what authorized network records can show about mobile exposure. It does not document local hits or a confirmed incident. The [offline Zeek lab](synthetic-zeek-lab-report.md) is separate.
 
-Did both fictional clients contact the **named** host, or did an IP-only match group unrelated services together? Examined the six bundled [Zeek JSON logs](zeek/synthetic/) from `TRAINING_SENSOR`, January 1, 2026 **12:00:00 inclusive to 12:00:05 exclusive UTC**, using the separate three-value training lookup. There are 12 source records. [Reproduction commands](zeek/commands.md) and [equivalent SPL/KQL](queries/README.md) identify 9 matching **fields**, not 9 visits. The two real campaign inventories are not evidence in this exercise. There is no identity, endpoint, MDM or production data.
+## 1. Open the hunt and select the campaign
 
-## Timeline (UTC, synthetic)
+**Question:** Did a monitored phone or tablet contact published Poisoned Source infrastructure during the reported period, and is there independent evidence of unauthorized activity?
 
-| Event time | Native reference | Observation and limit |
-| --- | --- | --- |
-| 12:00:00 and 12:00:01 | `dns:CDnsA01`, `dns:CDnsB01` | `.10` and `.20` queried `portal.travel.example`; both got `203.0.113.80`. An answer alone does not establish a visit. |
-| 12:00:02.015 | `conn/ssl:CTlsA01` | `.10` completed a TLS handshake naming the training host. The leaf fingerprint resolves to a `Training CA` certificate in `x509`. No decrypted URI or page is present. |
-| 12:00:03 | `dns:CDnsB02` | `.20` also resolved `not-portal.travel.example` to the same IP. It matches the address, not the exact domain. |
-| 12:00:04.015 | `conn/http:CHttpB01` | `.20` requested `/status.html` from the **other** name and received HTTP 200. This observed request does not corroborate a visit to `portal.travel.example`. |
-| 12:00:04.035 | `files:FStatus01` | The response FUID links to the benign 39-byte status page. The exercise hash matches the file, **not** a certificate. No execution evidence exists. |
+1. Open a hunt record. Name the hunt lead, Mobile/Endpoint and Network source owners, Identity contact, and the next UTC update.
+2. Record the approved devices, apps, sensors, tenant and exact UTC dates. Start with the reported mid-October 2026 activity and intersect it with verified retention. Do not assume a recent lookback covers those dates.
+3. Use the [Poisoned Source indicator pack](iocs/poisoned-source.md): **6 domains, 3 IPv4 addresses and 9 file SHA-256 hashes**. Keep it separate from CaptiveCrunch. Crop Up is public context only. Record the Git revision; do not visit, resolve, or probe listed destinations.
 
-**Finding:** Two clients resolved the training name, two contacted the shared IP, **one** had matching TLS SNI. Confidence is high in that narrow observation because the native connection identifiers and protocol fields agree; the logs are from one sensor, not independent evidence of device compromise. There is no basis to count compromised devices, identify a person, name an attacker, or claim stolen data.
+**Output:** Approved scope, one versioned campaign pack, and the decision the hunt should support.
 
-## IR decision, mitigation and handoff
+## 2. Prove that the sensor could see the traffic
 
-No incident was declared or severity assigned. No accounts were restricted and no devices were isolated. There is no recovery claim. The following are **proposals** for a future authorized hunt, not actions performed:
+1. Check the DNS and web paths used by the device **at the time**: corporate resolver, secure web gateway, mobile threat defense, or managed/per-app VPN. A phone on cellular may bypass the corporate resolver and Zeek sensor. A per-app VPN only covers traffic routed through it.
+2. Identify the Zeek sensor and log rotation for that route. Check whether `dns.log`, `conn.log` and `ssl.log` or `http.log` exist for the dates. File and certificate logs are useful only where visible and collected.
+3. Trace one known event for the approved app or device from the original record to the search platform. Verify time parsing and ingestion delay separately. NAT, VPN egress, shared resolvers and encrypted traffic can limit what the sensor can identify.
+4. Record which devices, apps and dates were covered. If the route was not observed, say **inconclusive for that route**. Continue only where coverage was established.
 
-| Proposed owner and checkpoint | Action | Acceptance evidence |
-| --- | --- | --- |
-| Network + Mobile, at scope approval | Verify retention and mobile routes, including cellular/per-app VPN; document gaps. | Known-good native event reproduced in each covered path, with UTC window and exclusions. |
-| SOC + Identity, next shift after coverage is verified | Investigate any actual matched device using independent MTD/EDR/Entra data; review the competing hostname. | Stable device mapping plus native event IDs or a documented reason linkage is unresolved. |
-| Incident lead, immediately on corroborated unauthorized activity | Decide severity and targeted response under the [IR playbook](incident-response-and-mitigation.md). | Decision, authorizer, verification and next UTC update in the restricted case. |
+**Output:** Sensor, source, covered route/device group, UTC dates, known-event reference, and gaps with named owners.
 
-**Close the exercise only.** An internal hunt would require authorization, original logs, dated patch posture, and a named decision owner. See the [separate fictional confirmed identity case](example-incident-report.md) for an example of a report with actual response actions in its scenario.
+## 3. Search retained logs
+
+| Where you have approved data | Run in this order |
+| --- | --- |
+| **Splunk** with Zeek JSON | [Coverage](queries/zeek-coverage.spl) → [IOC matches](queries/zeek-ioc-matches.spl) → [evidence pivot](queries/zeek-evidence-pivot.spl). Set the approved index, sensor, UTC range and `campaign="poisoned-source"`. Check the lookup and search warnings. |
+| **Sentinel** with mapped Zeek data | [11: coverage](queries/11-zeek-coverage.kql) → [12: IOC matches](queries/12-zeek-ioc-matches.kql) → [13: evidence pivot](queries/13-zeek-evidence-pivot.kql). Set `Start`, `End`, `ScopeSensor` and, for 12, `Campaign`. Verify the dedicated watchlist; threat intelligence intake does not fill it. |
+| **Authorized Zeek exports**, offline | Follow the [Zeek command sheet](zeek/commands.md). Replace the training folder, sensor, and dates with the approved case values. Set `CAMPAIGN=poisoned-source`. Keep exports and results out of GitHub. |
+
+See the [Query Desk](queries/README.md) for setup and parameters. Domain, address and file-hash matches are separate. A row is a matching **field**, not necessarily a unique event or affected device.
+
+**Output per lead:** Original record ID, UTC time, sensor/tenant, observed value, indicator type, client attribution if known, and collection limits.
+
+## 4. Follow the connection and check the original events
+
+1. **DNS → connection:** Read the queried name, answer, client and UTC time from `dns.log`. In `conn.log`, check whether the same mapped client connected to a returned address in a justified time window. The DNS UID identifies the resolver exchange; use the separate web connection’s UID to follow web evidence. Confirm DHCP/NAT/VPN mapping at event time.
+2. **Connection → hostname:** Look for the same web UID in `ssl.log` or `http.log`. Record TLS server name or HTTP host where visible, and note the action and connection/request outcome. A shared IP is not proof of the named service. An established TLS handshake does not identify a decrypted URL or prove exploitation.
+3. **Certificate or file, if visible:** Follow a certificate fingerprint to `x509.log`; follow an HTTP response file ID to `files.log`. Do not compare the certificate fingerprint with a file SHA-256. A matching file hash does not prove execution, and missing hashes are a visibility limit.
+4. **Challenge the result:** Consider DNS prefetch, a blocked request, benign traffic on shared infrastructure, or the wrong device. Compare with an independent source where possible. A Zeek event and its Splunk copy are the same evidence.
+
+**Output:** A short UTC timeline that separates lookup, connection, hostname, file observations and unresolved questions.
+
+## 5. Corroborate with mobile, endpoint or identity evidence
+
+1. Compare the device’s dated OS, browser and manufacturer patch level with [vendor fixes](iocs/poisoned-source-cves.md). A vulnerable build plus a hostname match still does not establish exploitation.
+2. For a credible mapped lead, check approved mobile-protection, endpoint, sign-in and workload records. Verify the device/session relationship and exactly what was accessed. A new IP or missing fresh MFA prompt alone does not prove session theft.
+3. If the authorized Defender data supports it, run the network and file blocks of [query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql) separately. Do not infer handset coverage from results for a Windows endpoint. Use [mobile telemetry guidance](telemetry-and-log-sources.md#poisoned-source-mobile-exposure-first) for unmonitored paths.
+
+**Output:** Corroborating record references, the strongest benign explanation, the patch evidence date, and unresolved evidence.
+
+## 6. Record the decision and hand off
+
+| What you know | What to write |
+| --- | --- |
+| No internal search has been performed | **Not assessed**. This is the current report status. |
+| Required route, dates or data are missing | **Inconclusive for that scope**. Assign a source owner and a check time. |
+| No hits after coverage is established | **No matches in the records reviewed**. State dates, sources and exclusions. |
+| A match needs validation | **Exposure lead**, not a confirmed incident. Preserve the source event and assign the next check. |
+| Independent evidence supports unauthorized activity | Escalate through the [incident response playbook](incident-response-and-mitigation.md); do not wait for actor attribution. |
+
+**Handoff:** Record the UTC window, coverage gaps, source IDs, what the evidence supports, who owns the next action, and when to escalate. Use the [turnover checklist](hunt-validation-checklist.md#4-conducting-a-good-turnover). Keep internal evidence in the approved case system, not GitHub.
+
+[Full public-source report](public-threat-hunt-2026-12-06.md) · [Proactive hunt playbook](proactive-hunt-playbook.md) · [Public-source leadership brief](APT29_Leadership_Threat_Hunt_Brief.pptx)

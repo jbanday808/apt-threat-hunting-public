@@ -2,7 +2,7 @@
 
 **Hunt status:** Public-source review complete. Internal log validation pending. Local exposure and impact have not been assessed.
 
-This walkthrough uses [Sekoia’s published Poisoned Source investigation](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) and the [December 6, 2026 public-source hunt report](public-threat-hunt-2026-12-06.md). The filename is retained so existing links still work. The [synthetic Zeek exercise](zeek-lab-report.md) is separate and is not evidence for this hunt.
+This walkthrough uses [Sekoia’s published Poisoned Source investigation](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) and the [December 6, 2026 public-source hunt report](public-threat-hunt-2026-12-06.md). The filename is retained so existing links still work. The [synthetic Zeek exercise](synthetic-zeek-lab-report.md) is separate and is not evidence for this hunt.
 
 ## What the public review established
 
@@ -15,6 +15,8 @@ This walkthrough uses [Sekoia’s published Poisoned Source investigation](https
 **Decision requested:** Assign Mobile/Endpoint Security and Network Security to verify what they can see during the reported period. Ask Identity to support validation of credible device-linked leads. Keep Microsoft’s CaptiveCrunch and CYFIRMA’s Crop Up sighting separate.
 
 ## Run the internal hunt when authorized
+
+For network evidence, use the [step-by-step proactive Zeek workflow](zeek-lab-report.md).
 
 ### 1. Record the question and scope
 
