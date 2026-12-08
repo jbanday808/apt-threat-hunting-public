@@ -2,7 +2,7 @@
 
 **Start with coverage → search for matches → verify the original records.** Use authorized data only. These searches are read-only; they do not visit or block an indicator.
 
-The numbered KQL files contain plain-English notes at the bottom. Use the [campaign selector](../README.md#current-public-source-report) if you are unsure which set to run.
+The numbered KQL and `.spl` files have plain-English notes below the search. The SPL notes use Splunk’s [triple-backtick comment syntax](https://help.splunk.com/en/splunk-enterprise/search/search-manual/9.3/using-the-search-app/add-comments-to-searches), not KQL’s `//` syntax. Use the [campaign selector](../README.md#current-public-source-report) if you are unsure which set to run.
 
 | If your data is in… | Start here |
 | --- | --- |

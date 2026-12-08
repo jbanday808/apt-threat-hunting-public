@@ -5,3 +5,18 @@ index=YOUR_ZEEK_INDEX host=TRAINING_SENSOR sourcetype IN ("zeek:dns","zeek:conn"
 | where matched_value=wanted_value
 | table _time host sourcetype wanted_field matched_value _raw
 | sort 0 _time
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Search six Zeek log types from the selected sensor and approved event-time window.
+Line 2: Pick the field and exact value to follow. The example looks for connection ID CTlsA01.
+Line 3: Accept only a connection ID (uid), file ID (fuid), or certificate fingerprint, and require a nonblank value.
+Line 4: Read the selected field directly from each original Zeek JSON record.
+Line 5: Keep only records whose field value exactly matches the one entered.
+Line 6: Show event time, sensor, log type, field and value, and the raw record so the next evidence ID can be checked.
+Line 7: Show the oldest related events first. The 0 tells Splunk not to cap the sorted output.
+
+Takeaway: Follow one exact identifier at a time. A certificate fingerprint is not a file hash, and related Zeek events do not by themselves prove compromise.
+```

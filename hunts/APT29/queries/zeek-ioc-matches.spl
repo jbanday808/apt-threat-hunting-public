@@ -19,3 +19,32 @@ index=YOUR_ZEEK_INDEX host=TRAINING_SENSOR sourcetype IN ("zeek:dns","zeek:conn"
 | eval uid=json_extract_exact(_raw,"uid"), fuid=json_extract_exact(_raw,"fuid"),
     src=json_extract_exact(_raw,"id.orig_h"), dst=json_extract_exact(_raw,"id.resp_h")
 | table _time host stream uid fuid src dst campaign evidence_field ioc_type indicator intel_context
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Read the selected sensor's DNS, connection, TLS, HTTP, and file logs within the Splunk event-time window. Certificate records are not searched for file hashes.
+Line 2: Choose the training indicator pack. Strip the zeek: prefix from the sourcetype to get the short log type.
+Line 3: Read the DNS answer array as a list of individual values.
+Line 4: Label the queried DNS name. If the name is missing, leave the value empty.
+Line 5: Choose the indicator candidates according to which Zeek log produced the event.
+Line 6: For DNS, check the queried name and each reply value separately. If there are no answers, check just the queried name.
+Line 7: For a connection, check the responder's address from the literal id.resp_h key.
+Line 8: For TLS, check the server name recorded by Zeek, when available.
+Line 9: For HTTP, check the recorded host and strip a trailing numeric port, such as :80.
+Line 10: For a file event, check the recorded SHA-256 hash.
+Line 11: Put each candidate on its own result row so it can be compared separately.
+Line 12: Split the field label from the nonempty value. For example, dns.query=example.test becomes the label dns.query and the value example.test.
+Line 13: Label a candidate taken from the file SHA-256 field as sha256.
+Line 14: Label connection responder values and DNS answers shaped like four dot-separated numbers as ipv4. The pattern does not validate IP ranges and the lookup does not cover IPv6.
+Line 15: Treat remaining candidates as domain values for the lookup.
+Line 16: Use lowercase for comparison and remove a trailing dot from domain values. The search uses exact names; a child domain is not automatically a match.
+Line 17: Check the Splunk CSV lookup for the same campaign, type, and indicator value. Copy the lookup's context when found.
+Line 18: Keep rows where the lookup returned context. Check the intended campaign and lookup contents before treating an empty result as meaningful.
+Line 19: Read the Zeek connection and file IDs for the matched record, when available.
+Line 20: Read the source and destination addresses from the original event's literal JSON keys.
+Line 21: Show the event time and sensor, the relevant IDs and addresses, the selected campaign, the field and value that matched, and the lookup context.
+
+Takeaway: A result is one matching field, not necessarily a unique event, website visit, or incident. Verify it in the source record and check Splunk warnings for truncated multivalue results.
+```
