@@ -82,5 +82,3 @@ In Bash or WSL, run `jq --version` and `python3 hunts/APT29/lab/test_zeek_hunt.p
 | The terminal cannot find the Python file | Check that you are in the repository root and use the matching PowerShell or Bash path. |
 | The Python test cannot find `jq` | Check `jq --version` in the same shell. Use your approved installation or the Bash/WSL setup in the [Zeek command guide](../zeek/commands.md). |
 | You do not have a KQL editor | Follow the [offline Zeek lab](../synthetic-zeek-lab-report.md) for practice without a tenant or KQL editor. You can still read the identity fixture and expected row side by side. |
-
-**What to say in an interview:** “I first test that the search matches the cases it should and rejects the lookalikes. Then I check a known event in the real logs before trusting a zero.”
