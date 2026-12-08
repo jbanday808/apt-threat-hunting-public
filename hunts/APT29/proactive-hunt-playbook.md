@@ -10,13 +10,41 @@ Start with published threat intelligence, not a local alert. Pick one campaign, 
 | **CaptiveCrunch: identity and endpoint activity** | Check Entra sign-ins and directory audit first. Use workload or endpoint records to validate a concrete lead. |
 | **Crop Up: intelligence context only** | Record the reported sighting. The cited source does not provide a campaign-specific indicator set or detection. |
 
-**Want to practice first?** Go to [Offline practice](#offline-practice) under Step 5. No tenant, paid service, or live packet capture is required.
+## Quick start
+
+**First time?** Run the [copy-and-paste offline walkthrough](#offline-practice). It uses the bundled Zeek logs, so there is no tenant setup, paid service, live capture, or contact with indicator destinations.
+
+**Authorized hunt?** Start at Step 1. Use the [Query Desk](queries/README.md) to select the platform and check its prerequisites.
+
+| Step | What you should have before moving on |
+| --- | --- |
+| [1. Open the hunt](#1-open-a-hunt-record-and-agree-on-the-decision) | An approved scope, lead, and decision to make |
+| [2. Check the indicators](#2-gather-and-preserve-the-osint-inventory) | One versioned campaign pack and its expected count |
+| [3. State the hypothesis](#3-write-a-hypothesis-you-can-disprove) | A testable prediction, benign alternative, and escalation threshold |
+| [4. Verify coverage](#4-set-the-utc-window-and-prove-visibility) | A known event, the dates/devices covered, and documented gaps |
+| [5. Run the searches](#5-conduct-the-searches) | Original records and a second source for any claim that needs corroboration |
+| [6. Decide what the evidence supports](#6-write-the-timeline-and-choose-a-disposition) | A UTC timeline and a scoped disposition |
+| [7. Respond if warranted](#7-write-the-incident-response-record-and-mitigations) | An authorized response or a hunt-only closeout |
+| [8. Write the report](#8-write-the-incident-or-hunt-report) | Evidence, impact, owners, and the next verification step |
+| [9. Brief leadership](#9-write-and-deliver-the-powerpoint-leadership-brief) | One decision request, one decision owner, and one next update |
 
 ## 1. Open a hunt record and agree on the decision
 
 1. Create a **hunt** record in the approved case system. Write down what prompted it, who owns it, who authorized it, and who receives an escalation. Do not assign an incident severity just because the hunt is open.
 2. Record the approved tenant/workspace, sensor or network paths, device/account groups, allowed log sources, access exclusions and UTC window. Keep personal devices or content out unless explicitly authorized. Assign a source owner and an evidence-preservation deadline when logs may age out.
 3. Write the decision the hunt should support. Example: “Can we validate mobile exposure, or do we need the mobile and network owners to close a visibility gap?” Set the next UTC update and the trigger for contacting the incident lead.
+
+**Copy into your restricted case record:**
+
+```text
+Hunt ID / lead / approver:
+Campaign and question:
+Authorized tenant, sensors, device or account groups:
+UTC event window and allowed log sources:
+Exclusions and retention deadline:
+Escalation contact and trigger:
+Decision needed / next UTC update:
+```
 
 **Checkpoint:** You have a hunt ID, an approved scope, a named owner, and one decision to make. If there is evidence of ongoing harm, follow the approved incident process rather than waiting to finish this checklist.
 
@@ -81,10 +109,58 @@ Write: **“If [activity] happened in [approved group and dates], [source A] sho
 
 ### Offline practice
 
-1. Open the [Zeek command sheet](zeek/commands.md) and run its first four steps in order, from the repo root in Bash with Python and `jq`. Keep `CAMPAIGN=training`, `TRAINING_SENSOR` and the supplied five-second date window. No network capture or IOC destination is needed.
-2. **Coverage:** Confirm **12 source records across six log types**. **Matches:** Confirm **9 matching fields**, not nine visits or incidents.
-3. **Pivot:** Follow `CTlsA01` to its connection and TLS records, then use the certificate fingerprint for `x509`. Follow `CHttpB01` to the different HTTP hostname and `FStatus01`. Compare your conclusion with the [worked training report](training-hunt-report.md).
-4. To practice without ingesting data, use the [inline Zeek KQL helper](queries/README.md#2-sentinel--log-analytics-zeek-json). To practice identity separately, run the [inline Entra correlation control](lab/); expect just **S-021 → A-087**. Do not join the two fixtures.
+Use **Bash, Python 3.9+ and jq 1.6+**. Bash on WSL is fine if approved. If you have not cloned the repo, follow the [setup guide](setup-guide.md#1-set-up-the-files-on-windows), then open Bash in the repository root. Run the blocks below in order in the same shell. They use only the bundled synthetic data and write to a temporary folder.
+
+**1. Select the training logs and lookup.**
+
+```bash
+H="$PWD/hunts/APT29"
+LOGS="$H/zeek/synthetic"
+WORK=$(mktemp -d)
+START=1767268800
+END=1767268805
+python3 "$H/iocs/prepare.py" training --format json > "$WORK/iocs.json"
+jq -r '.[].type' "$WORK/iocs.json" | sort | uniq -c
+```
+
+Expect one domain, one IPv4 address, and one file SHA-256. The window is **January 1, 2026, 12:00:00 inclusive to 12:00:05 exclusive UTC**. These are not campaign indicators.
+
+**2. Verify coverage before matching.**
+
+```bash
+for log in dns conn ssl http files x509; do
+  printf '%s ' "$log"
+  jq -rs --argjson start "$START" --argjson end "$END" \
+    'map(select(.ts >= $start and .ts < $end)) | length' "$LOGS/$log.log"
+done
+```
+
+Expected: DNS **3**, connection **5**, TLS **1**, HTTP **1**, file **1**, certificate **1** (**12** records). Stop and check your folder and dates if the counts differ.
+
+**3. Count matching fields.**
+
+```bash
+jq -c --slurpfile intel "$WORK/iocs.json" --arg sensor TRAINING_SENSOR \
+  --argjson start "$START" --argjson end "$END" -f "$H/zeek/hunt.jq" \
+  "$LOGS"/{dns,conn,ssl,http,files}.log > "$WORK/matches.jsonl"
+jq -rs 'group_by(.field)[] | [.[0].field,length] | @tsv' "$WORK/matches.jsonl"
+```
+
+Expected: `conn.responder` **2**, `dns.answer` **3**, `dns.query` **2**, `files.sha256` **1**, and `ssl.sni` **1**. That is **9 field matches**, not nine visits or incidents.
+
+**4. Verify the original evidence.**
+
+```bash
+jq -c 'select(.uid == "CTlsA01")' "$LOGS"/{conn,ssl}.log
+FP=$(jq -er 'select(.uid == "CTlsA01") | .cert_chain_fps[0]' "$LOGS/ssl.log")
+jq -c --arg fp "$FP" 'select(.fingerprint == $fp)' "$LOGS/x509.log"
+jq -c 'select(.uid == "CHttpB01") | {host,resp_fuids}' "$LOGS/http.log"
+jq -c 'select(.fuid == "FStatus01") | {fuid,sha256,seen_bytes,missing_bytes}' "$LOGS/files.log"
+```
+
+The first connection has the matching TLS hostname. The HTTP request went to a **different name on the same IP** and returned the benign file `FStatus01`. The certificate fingerprint and file SHA-256 identify different artifacts. None of this establishes execution, compromise, or local campaign exposure.
+
+**5. Record the training outcome.** Write: “Two clients queried the training name. One connection showed the matching TLS hostname. The other HTTP request used a different hostname at the shared IP. No independent endpoint or identity evidence was part of the exercise.” Compare with the [worked report](training-hunt-report.md). For additional formats, see the [Zeek command sheet](zeek/commands.md) or [inline KQL helper](queries/README.md#2-sentinel--log-analytics-zeek-json). The [inline Entra correlation control](lab/) is a separate exercise; expect only **S-021 → A-087** and do not join the fixtures.
 
 **Checkpoint:** Save the query revision, parameters, UTC window, original IDs, matched field, warnings, counts and verified scope in the approved case system. Count **fields**, **unique events** and **distinct assets** separately.
 
@@ -137,5 +213,7 @@ Use the [public-source deck](APT29_Leadership_Threat_Hunt_Brief.pptx) for an aut
 | 3. Evidence | Two or three timeline facts, the strongest benign alternative and what remains unknown. |
 | 4. Impact and response | Verified impact and actions taken, separated from proposed controls and service tradeoffs. |
 | 5. Next update | Decision owner, due time, evidence needed, and trigger for immediate escalation. |
+
+**Briefing example for the public review:** “The public reporting gives us a mobile hunt lead. No internal logs were searched, so local exposure is not assessed. My request is to assign a mobile/network owner to confirm what we can see before we search.”
 
 **Final check:** Match all dates, counts, status and conclusions to the report. Remove restricted identifiers and raw logs from the slides and speaker notes. Record the decision, owner and next UTC update in the case.
