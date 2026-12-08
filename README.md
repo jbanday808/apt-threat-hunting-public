@@ -8,7 +8,7 @@ A proactive, public-source hunt for APT29 / Midnight Blizzard. The project start
 
 | What you want to do | Where to go |
 | --- | --- |
-| Read the findings and next decision | [December 6, 2026 public-source report](hunts/APT29/public-threat-hunt-2026-12-06.md) · [Leadership briefing (PowerPoint)](hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx) |
+| Read the findings and next decision | [December 6, 2026 public-source report](hunts/APT29/public-threat-hunt-2026-12-06.md) · [Poisoned Source hunt walkthrough](hunts/APT29/training-hunt-report.md) · [Leadership briefing (PowerPoint)](hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx) |
 | Plan a search | [Choose a campaign and follow the hunt workflow](hunts/APT29/README.md) · [Logs and evidence limits](hunts/APT29/telemetry-and-log-sources.md) |
 | Run a query | [KQL and SPL query desk](hunts/APT29/queries/) · [Setup and commands](hunts/APT29/setup-guide.md) · [Defender walkthrough](hunts/APT29/defender-advanced-hunting.md) |
 | Check the indicators and evidence | [Campaign indicator packs](hunts/APT29/iocs/) · [Defender and Sentinel indicator guide](hunts/APT29/iocs/defender-indicator-guide.md) · [MITRE ATT&CK mapping](hunts/APT29/mitre-attack-mapping.md) |
@@ -28,7 +28,7 @@ APT29, also called Midnight Blizzard or Cozy Bear, is a cyberespionage group lin
 
 ## Optional practice
 
-The [offline Zeek lab](hunts/APT29/zeek/), [worked lab report](hunts/APT29/training-hunt-report.md), and [training PowerPoint](hunts/APT29/APT29_Training_Hunt_Readout.pptx) use synthetic data. The [identity correlation control](hunts/APT29/lab/) is a separate exercise. None is evidence for the public-source report.
+The [offline Zeek lab](hunts/APT29/zeek/), [worked lab report](hunts/APT29/zeek-lab-report.md), and [training PowerPoint](hunts/APT29/APT29_Training_Hunt_Readout.pptx) use synthetic data. The [identity correlation control](hunts/APT29/lab/) is a separate exercise. None is evidence for the public-source report.
 
 [Download the Word runbook](hunts/APT29/APT29_Threat_Hunting_Runbook.docx). Keep credentials, private logs, and production evidence in your approved case system, not GitHub.
 

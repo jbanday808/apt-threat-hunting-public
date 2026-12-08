@@ -160,7 +160,7 @@ jq -c 'select(.fuid == "FStatus01") | {fuid,sha256,seen_bytes,missing_bytes}' "$
 
 The first connection has the matching TLS hostname. The HTTP request went to a **different name on the same IP** and returned the benign file `FStatus01`. The certificate fingerprint and file SHA-256 identify different artifacts. None of this establishes execution, compromise, or local campaign exposure.
 
-**5. Record the training outcome.** Write: “Two clients queried the training name. One connection showed the matching TLS hostname. The other HTTP request used a different hostname at the shared IP. No independent endpoint or identity evidence was part of the exercise.” Compare with the [worked report](training-hunt-report.md). For additional formats, see the [Zeek command sheet](zeek/commands.md) or [inline KQL helper](queries/README.md#2-sentinel--log-analytics-zeek-json). The [inline Entra correlation control](lab/) is a separate exercise; expect only **S-021 → A-087** and do not join the fixtures.
+**5. Record the training outcome.** Write: “Two clients queried the training name. One connection showed the matching TLS hostname. The other HTTP request used a different hostname at the shared IP. No independent endpoint or identity evidence was part of the exercise.” Compare with the [worked report](zeek-lab-report.md). For additional formats, see the [Zeek command sheet](zeek/commands.md) or [inline KQL helper](queries/README.md#2-sentinel--log-analytics-zeek-json). The [inline Entra correlation control](lab/) is a separate exercise; expect only **S-021 → A-087** and do not join the fixtures.
 
 **Checkpoint:** Save the query revision, parameters, UTC window, original IDs, matched field, warnings, counts and verified scope in the approved case system. Count **fields**, **unique events** and **distinct assets** separately.
 
@@ -179,7 +179,7 @@ The first connection has the matching TLS hostname. The HTTP request went to a *
    | Business evidence explains the activity | **Explained** | Record the owner’s evidence and why it resolves the lead. |
    | Unauthorized activity is corroborated | **Escalate to incident response** | Notify the incident lead under the approved playbook; do not wait for attribution. |
 
-**Checkpoint:** Another analyst can trace each conclusion back to the original records and identify the coverage limits. See the [training example](training-hunt-report.md) or the [separate synthetic incident example](example-incident-report.md) for how the dispositions differ.
+**Checkpoint:** Another analyst can trace each conclusion back to the original records and identify the coverage limits. See the [training example](zeek-lab-report.md) or the [separate synthetic incident example](example-incident-report.md) for how the dispositions differ.
 
 ## 7. Write the incident-response record and mitigations
 

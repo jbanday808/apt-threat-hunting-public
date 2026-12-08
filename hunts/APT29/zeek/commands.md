@@ -59,7 +59,7 @@ FUID=$(jq -er 'select(.uid == "CHttpB01") | .resp_fuids[0]' "$LOGS/http.log")
 jq -c --arg f "$FUID" 'select(.fuid == $f) | {fuid,sha256,seen_bytes,total_bytes,missing_bytes}' "$LOGS/files.log"
 ```
 
-For a real lead substitute the UID from step 3 and the correct sensor and rotation; select the relevant HTTP transaction or TLS record if there are several. DNS UIDs belong to connections to the **resolver**. Find candidate web connections using the client, answer IP and bounded time; verify SNI/HTTP host and confirm DHCP/VPN/NAT mappings. Look at HTTP status and `conn_state` independently. Here `.10` names the training host in TLS, `.20` requests a different name at the shared IP, and `FStatus01` is a benign 39-byte response. See the [worked report](../training-hunt-report.md).
+For a real lead substitute the UID from step 3 and the correct sensor and rotation; select the relevant HTTP transaction or TLS record if there are several. DNS UIDs belong to connections to the **resolver**. Find candidate web connections using the client, answer IP and bounded time; verify SNI/HTTP host and confirm DHCP/VPN/NAT mappings. Look at HTTP status and `conn_state` independently. Here `.10` names the training host in TLS, `.20` requests a different name at the shared IP, and `FStatus01` is a benign 39-byte response. See the [worked report](../zeek-lab-report.md).
 
 ## 5. Optional: inspect native Zeek TSV, not JSON
 

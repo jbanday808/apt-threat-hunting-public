@@ -36,7 +36,7 @@ Use the [CaptiveCrunch pack and query 09](iocs/README.md) or the separate [Poiso
 
 ## Practice and verify
 
-- **Network:** [Offline Zeek walkthrough](zeek/) · [Worked lab report](training-hunt-report.md) · [Training PowerPoint](APT29_Training_Hunt_Readout.pptx). These use synthetic records only.
+- **Network:** [Offline Zeek walkthrough](zeek/) · [Worked lab report](zeek-lab-report.md) · [Training PowerPoint](APT29_Training_Hunt_Readout.pptx). These use synthetic records only.
 - **Identity:** [Inline KQL control](lab/) tests sign-in and registration matching. It does not verify tenant coverage or establish a local incident.
 
 [Consolidated references](references.md) · [Word runbook](APT29_Threat_Hunting_Runbook.docx)
