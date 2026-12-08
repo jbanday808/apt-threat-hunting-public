@@ -1,5 +1,8 @@
 index=YOUR_ZEEK_INDEX host=TRAINING_SENSOR sourcetype IN ("zeek:dns","zeek:conn","zeek:ssl","zeek:http","zeek:files","zeek:x509")
-| eval event_ts=tonumber(json_extract_exact(_raw,"ts")), uid=json_extract_exact(_raw,"uid"), sha256=json_extract_exact(_raw,"sha256"), lag_s=_indextime-_time, clock_delta_s=abs(_time-event_ts)
+| eval ts=tonumber(json_extract_exact(_raw,"ts")), uid=json_extract_exact(_raw,"uid"),
+       sha256=json_extract_exact(_raw,"sha256"), lag=_indextime-_time, skew=abs(_time-ts)
 | bin _time span=1d
-| stats count AS events count(event_ts) AS parsed_ts count(uid) AS with_uid count(sha256) AS with_sha256 min(event_ts) AS first_epoch max(event_ts) AS last_epoch max(clock_delta_s) AS max_time_error_s perc95(lag_s) AS p95_lag_s by host sourcetype _time
+| stats count AS events count(ts) AS parsed_ts count(uid) AS with_uid count(sha256) AS with_sha256
+        min(ts) AS first_epoch max(ts) AS last_epoch max(skew) AS max_time_error_s
+        perc95(lag) AS p95_lag_s BY _time host sourcetype
 | sort 0 _time host sourcetype

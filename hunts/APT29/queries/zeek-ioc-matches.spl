@@ -1,12 +1,21 @@
 index=YOUR_ZEEK_INDEX host=TRAINING_SENSOR sourcetype IN ("zeek:dns","zeek:conn","zeek:ssl","zeek:http","zeek:files")
-| eval campaign="training", stream=replace(sourcetype,"^zeek:",""), uid=json_extract_exact(_raw,"uid"), fuid=json_extract_exact(_raw,"fuid"), src=json_extract_exact(_raw,"id.orig_h"), dst=json_extract_exact(_raw,"id.resp_h"), answers=json_array_to_mv(json_extract_exact(_raw,"answers"))
-| eval dns_query="dns.query=".coalesce(json_extract_exact(_raw,"query"),"")
-| eval candidate=case(stream="dns" AND isnull(mvindex(answers,0)),dns_query,stream="dns",mvappend(dns_query,mvmap(answers,"dns.answer=".answers)),stream="conn","conn.responder=".dst,stream="ssl","ssl.sni=".json_extract_exact(_raw,"server_name"),stream="http","http.host=".json_extract_exact(_raw,"host"),stream="files","files.sha256=".json_extract_exact(_raw,"sha256"))
+| eval campaign="training", stream=replace(sourcetype,"^zeek:",""),
+    answers=json_array_to_mv(json_extract_exact(_raw,"answers")),
+    q="dns.query=".coalesce(json_extract_exact(_raw,"query"),"")
+| eval candidate=case(
+    stream="dns", if(isnull(mvindex(answers,0)),q,mvappend(q,mvmap(answers,"dns.answer=".answers))),
+    stream="conn","conn.responder=".json_extract_exact(_raw,"id.resp_h"),
+    stream="ssl","ssl.sni=".json_extract_exact(_raw,"server_name"),
+    stream="http","http.host=".replace(json_extract_exact(_raw,"host"),":[0-9]+$",""),
+    stream="files","files.sha256=".json_extract_exact(_raw,"sha256"))
 | mvexpand candidate
-| rex field=candidate "^(?<evidence_field>[^=]+)=(?<raw_value>.+)$"
-| eval ioc_type=case(evidence_field="files.sha256","sha256",evidence_field="conn.responder" OR (evidence_field="dns.answer" AND match(raw_value,"^[0-9]+([.][0-9]+){3}$")),"ipv4",true(),"domain")
-| eval indicator=lower(if(ioc_type="domain",replace(if(evidence_field="http.host",replace(raw_value,":[0-9]+$",""),raw_value),"[.]$",""),raw_value))
+| rex field=candidate "^(?<evidence_field>[^=]+)=(?<ioc_value>.+)$"
+| eval ioc_type=case(evidence_field="files.sha256","sha256",
+    evidence_field="conn.responder" OR (evidence_field="dns.answer" AND match(ioc_value,"^[0-9]+([.][0-9]+){3}$")),"ipv4",
+    true(),"domain")
+| eval indicator=lower(if(ioc_type="domain",replace(ioc_value,"[.]$",""),ioc_value))
 | lookup apt29_hunt_iocs.csv campaign type AS ioc_type indicator OUTPUT context AS intel_context
 | where isnotnull(intel_context)
+| eval uid=json_extract_exact(_raw,"uid"), fuid=json_extract_exact(_raw,"fuid"),
+    src=json_extract_exact(_raw,"id.orig_h"), dst=json_extract_exact(_raw,"id.resp_h")
 | table _time host stream uid fuid src dst campaign evidence_field ioc_type indicator intel_context
-| sort 0 _time evidence_field

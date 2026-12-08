@@ -1,40 +1,59 @@
-# Query desk: where to run each search
+# APT29 query desk
 
-Run one search at a time, in an approved scope. Save its filename, Git revision, parameter values, UTC window, original record IDs, and any warnings in the case. **Sentinel KQL and Defender Advanced Hunting KQL are different data environments.** The new Zeek queries do not assume that installing either product creates a Zeek table.
+**Start with coverage → search for matches → verify the original records.** Use authorized data only. These searches are read-only; they do not visit or block an indicator.
+
+| If your data is in… | Start here |
+| --- | --- |
+| **Splunk** with Zeek JSON | [Three Zeek SPL searches](#1-splunk-zeek-json) |
+| **Sentinel / Log Analytics** with Zeek data, or no lab data yet | [Zeek KQL and inline practice](#2-sentinel--log-analytics-zeek-json) |
+| **Entra, Microsoft 365, or Defender XDR** | [Identity, endpoint, and impact queries](#3-identity-endpoint-and-impact-queries) |
 
 ## 1. Splunk: Zeek JSON
 
-1. In Search & Reporting select the authorized index and sensor. The three SPL files assume one native JSON object per `_raw`, one sensor per Splunk `host`, and sourcetypes `zeek:dns`, `zeek:conn`, `zeek:ssl`, `zeek:http`, `zeek:files`, `zeek:x509`. Map your actual labels before searching. Splunk metadata `host` is **not** HTTP `host`; the queries extract the latter and literal dotted keys from `_raw`. Requires SPL1 [JSON evaluation functions](https://help.splunk.com/en/splunk-enterprise/spl-search-reference/9.1/evaluation-functions/json-functions).
-2. To practice, use an approved **test** index only. The six [fixture files](../zeek/synthetic/) are JSON Lines; map `ts` (fractional Unix seconds) to `_time`, assign `TRAINING_SENSOR` and the matching sourcetype to each file. If you cannot ingest in a lab, use the [offline exercise](../zeek/commands.md) instead. Production searches need existing, authorized sensor data, not these fixture records.
-3. Generate the CSV using [Zeek commands step 1](../zeek/commands.md). Have the Splunk lookup owner make that file readable to the hunting app as `apt29_hunt_iocs.csv`. This is a lookup, **not** an alert or a block. Check the lookup separately before interpreting an empty search:
+### Set up once
+
+1. Open **Search & Reporting**. In each SPL file, replace `YOUR_ZEEK_INDEX` with your approved index and `TRAINING_SENSOR` with the Splunk `host` for your sensor. The searches expect one Zeek JSON event per `_raw` and one sensor per `host`. Map your sourcetypes to `zeek:dns`, `zeek:conn`, `zeek:ssl`, `zeek:http`, `zeek:files`, and `zeek:x509` or edit the searches to match your labels. The Zeek HTTP host is read from the JSON; it is not the Splunk `host`. These searches use [SPL1 JSON functions](https://help.splunk.com/en/splunk-enterprise/spl-search-reference/9.1/evaluation-functions/json-functions).
+2. Set a bounded event-time range. For the [synthetic fixtures](../zeek/synthetic/), use a **test index**, map fractional Unix `ts` to `_time`, and assign `TRAINING_SENSOR` and the matching sourcetype at ingest. Add `earliest=1767268800 latest=1767268805` to the first line of each search for the five-second fixture window. If you cannot ingest test data, use the [offline Zeek exercise](../zeek/commands.md) or [inline KQL](#2-sentinel--log-analytics-zeek-json).
+3. For the match search only, [generate the lookup CSV](../zeek/commands.md) for **one** campaign. Have the lookup owner make it readable in the Splunk app as `apt29_hunt_iocs.csv`. In the query, set `campaign` to that pack (`training` for the fixture). Check that the lookup loaded before interpreting a zero:
 
    ```spl
    | inputlookup apt29_hunt_iocs.csv
    | stats count by campaign type
    ```
 
-4. Replace `YOUR_ZEEK_INDEX` and `TRAINING_SENSOR` in every SPL file. Set a bounded time picker. For the fixture, append `earliest=1767268800 latest=1767268805` to the **base search line**, not after a pipe. For a live hunt use the approved event-time window and change `campaign="training"` to the loaded pack name. Do not mix packs to increase hit counts.
-5. Run [coverage](zeek-coverage.spl), [typed IOC matches](zeek-ioc-matches.spl), then [evidence pivot](zeek-evidence-pivot.spl). In the pivot, set one of `wanted_uid`, `wanted_fuid`, or `wanted_fp` and clear the others. Open `_raw` to get the next identifier. Check search-job warnings (including truncated `mvexpand` results). Verify at least one original event before treating a zero as meaningful.
+### Run the three searches
+
+| Step | Query | What to do with the result |
+| --- | --- | --- |
+| **1. Check coverage** | [`zeek-coverage.spl`](zeek-coverage.spl) | Confirm the expected sensor, log types, and event window. Compare parsed Zeek timestamps with Splunk event time. Review indexing delay separately. |
+| **2. Match indicators** | [`zeek-ioc-matches.spl`](zeek-ioc-matches.spl) | Compare DNS questions and answers, destination IPv4 addresses, TLS server names, HTTP hosts, and SHA-256 values with the selected pack. Domains match exact normalized names, not their subdomains. IPv6 is not covered by this lookup. |
+| **3. Verify a lead** | [`zeek-evidence-pivot.spl`](zeek-evidence-pivot.spl) | Set one pair: `wanted_field="uid"` for a connection, `"fuid"` for a file, or `"fingerprint"` for a certificate. Put the exact identifier in `wanted_value`. Read the original event in `_raw` before drawing a conclusion. |
+
+**Pivot example:** Leave the default `uid` and `CTlsA01` to retrieve its connection and TLS records. Open the TLS event, copy `cert_chain_fps[0]`, then rerun with `wanted_field="fingerprint"` and that value. For an HTTP file, use `CHttpB01`, then copy its `resp_fuids` entry and rerun with `wanted_field="fuid"`.
+
+**Interpretation:** A DNS match can be a lookup without a connection. A hash match alone doesn't show execution. Check search-job warnings (especially for `mvexpand`), verify a known event, and record gaps before reporting no matches.
 
 ## 2. Sentinel / Log Analytics: Zeek JSON
 
-**No-ingestion practice:** From the repo root, run `python3 hunts/APT29/lab/zeek_kql.py 12` and paste the printed query into a KQL editor. Use `11` for coverage or `13` for the UID pivot. These standalone queries use inline data, no watchlist, connector, tenant logs, or network calls. Inline records have no real ingestion-delay measurement.
+**Practice without importing logs:** From the repo root, run `python3 hunts/APT29/lab/zeek_kql.py 12` and paste the printed KQL into a compatible editor. Change `12` to `11` for coverage or `13` for the connection pivot. This uses inline synthetic data: no connector, tenant logs, or watchlist. It cannot measure real ingestion delay.
 
-**Authorized workspace path:**
+**Use an authorized workspace:**
 
-1. In **Logs**, inspect the actual table (`Zeek_CL | getschema` if that is its name) and fetch a known record in the approved time range. The example contract is `TimeGenerated:datetime` = **Zeek event time**, `Sensor:string` = stable sensor label, `LogType:string` = `dns|conn|ssl|http|files|x509`, `Event:dynamic` = native JSON object. If a connector uses separate tables, suffixed columns, a raw string or a wrapper, project these four fields in each query's source first (e.g., `Event=parse_json(RawMessage)` for a native JSON string). Do not use ingestion time as a substitute for event time; fix the mapping and align the portal time picker.
-2. In an approved workspace have the watchlist owner import the generated CSV as alias `apt29_hunt_iocs`, with `indicator` as SearchKey. This is a separate provisioning action, not part of the read-only searches. The expected columns are `campaign,type,indicator,context,source_url`. A STIX/TI import is **not** this watchlist. Verify it returns the correct counts:
+1. In **Logs**, verify the table schema (`Zeek_CL | getschema` for the example table) and open a known event. These files expect `TimeGenerated` (Zeek event time), `Sensor` (sensor name), `LogType` (`dns|conn|ssl|http|files|x509`), and `Event` (the original JSON object). Map your actual fields first. For raw JSON text, parse it into `Event`; do not silently substitute ingestion time for event time. For historical backfill, [check whether Azure replaced `TimeGenerated` with receipt time](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-ingestion-time#check-ingestion-time). If it did, first find known rows in the stored time window, then filter using the native event timestamp.
+2. For query 12, have the workspace owner import the CSV as the **Sentinel watchlist** `apt29_hunt_iocs`, with `indicator` as its SearchKey. Expected columns: `campaign,type,indicator,context,source_url`. Defender indicators and STIX/TI imports do not populate this watchlist. Verify it with:
 
    ```kusto
    _GetWatchlist('apt29_hunt_iocs')
    | summarize Rows=count() by tostring(campaign), IocType=tostring(type)
    ```
 
-3. Set `Start` (inclusive), `End` (exclusive) and `ScopeSensor` in **each** file; also set `Campaign` in 12. Execute [11: coverage](11-zeek-coverage.kql), [12: typed IOC matches](12-zeek-ioc-matches.kql), and [13: evidence pivot](13-zeek-evidence-pivot.kql). Retain `Event`/native IDs for supporting records. For TLS select the connection UID, copy `cert_chain_fps[0]`, clear `WantedUid` and set `WantedFingerprint`; use `resp_fuids` and `WantedFuid` for an HTTP file. Expand the window for a deduplicated certificate only within scope.
+3. Set `Start` (inclusive), `End` (exclusive), and `ScopeSensor` in each query; also set `Campaign` in 12. Align the portal time picker, then run [11: coverage](11-zeek-coverage.kql) → [12: matches](12-zeek-ioc-matches.kql) → [13: evidence pivot](13-zeek-evidence-pivot.kql). In query 13, set only one of `WantedUid`, `WantedFuid`, or `WantedFingerprint`; clear the other two. Keep the original `Event` and source IDs to support your finding. If a certificate was logged earlier, expand the window only within the approved scope.
 
-**Checkpoint across engines:** Training coverage is **12 records** across six streams; the IOC search returns **9 field matches**, not 9 events or incidents. By field: `dns.query` 2, `dns.answer` 3, `conn.responder` 2, `ssl.sni` 1, `files.sha256` 1, `http.host` 0. `CTlsA01` returns exactly `conn` and `ssl`; its leaf fingerprint returns `x509`. `CHttpB01` leads to `FStatus01`. A real campaign pack against the training events yields zero matches. If outputs disagree, stop and check raw field mapping, clock, list selection, extraction and truncation.
+**Training checkpoint (SPL or KQL):** Expect **12 records across six log types** and **9 field matches**, not nine events or incidents. Breakdown: DNS questions 2, DNS answers 3, connection destinations 2, TLS server names 1, file SHA-256 1, HTTP hosts 0. The `CTlsA01` pivot returns the connection and TLS records; its leaf certificate fingerprint returns an `x509` record. A real campaign pack should not match the synthetic data.
 
-## 3. Identity, endpoint and impact queries
+## 3. Identity, endpoint, and impact queries
+
+Sentinel KQL and Defender Advanced Hunting KQL use different tables. Installing either product does not give it Zeek or third-party log coverage automatically.
 
 | Question and order | Sentinel / Log Analytics | Microsoft Defender XDR | Splunk with the corresponding data |
 | --- | --- | --- | --- |
@@ -45,4 +64,6 @@ Run one search at a time, in an approved scope. Save its filename, Git revision,
 | Did a mapped endpoint contact a destination, receive a file or run it? | Use Defender queries here only if the matching XDR tables are connected. | [07: device network](07-endpoint-network-mde.kql), **one** of [09: CaptiveCrunch](09-captivecrunch-ioc-matches-mde.kql) / [10: Poisoned Source](10-poisoned-source-mobile-ioc-matches-mde.kql), [14: process image](14-process-execution-mde.kql) | Use scoped Zeek pivots for network facts; endpoint execution requires EDR, not web logs. |
 | Is a reported mobile CVE in the mapped device's current inventory? | For historical evidence, use timestamped MDM/MTD exports from the exposure window. | [15: Poisoned Source vulnerability inventory](15-poisoned-source-cve-inventory-mde.kql), where supported | Use inventory records from the device owner; an unreported CVE is not proof of a patch. |
 
-For 00-10, the original 14/30-day defaults are examples, not campaign coverage. Replace rolling filters with the approved explicit bounds in **every branch**, and constrain tenant/cohort in the source workspace or query. Run the network and file blocks of 09/10 **separately**. The pre-existing Defender domain searches intentionally include children of published domains; Zeek lookup searches default to **exact hosts**. Inspect the observed FQDN rather than comparing raw totals across products.
+For queries 00–10, the example 14- or 30-day ranges are not campaign coverage. Set approved UTC bounds in every branch and limit the tenant/device cohort. Run each network and file block of 09 or 10 separately, using only the intended campaign. Defender’s domain searches can include subdomains; the Zeek searches use exact names. Compare the observed hostname, not result totals across tools.
+
+**Before closing:** Record the filename and Git revision, parameters, UTC window, log coverage, original record IDs, warnings, and what the evidence does or does not show.
