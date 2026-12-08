@@ -1,77 +1,83 @@
 # Splunk cloud pivots after a network or identity lead
 
-**Search order:** Verify the feed → check the sign-in → look for a later registration by the same user in the same tenant. Search app changes and workload sign-ins separately, then check mailbox records only for a credible lead.
-
-Run each fenced SPL block independently in **Search & Reporting**. Select the authorized tenant/index and exact event-time range in the time picker; replace the example index, sourcetypes and `REPLACE_...` values. These examples assume native Entra or Microsoft 365 JSON in `_raw` (one event, not an export wrapper). Use `spath` on a known event first. Confirm which field is the **directory tenant ID**, not a workspace, subscription or collector ID. Restrict base searches further if your index is shared. These are read-only lookups, not an instruction to ingest production exports.
+**Run one block at a time in Search & Reporting.** Replace the example index, sourcetypes and `REPLACE_...` values. Use the approved UTC window and scope shared indexes to the authorized tenant before searching. Validate field mappings against one native JSON event; these examples expect one Entra or Microsoft 365 event per `_raw`, not a batch wrapper. Use the [SPL1 JSON functions](https://help.splunk.com/en/splunk-enterprise/spl-search-reference/9.1/evaluation-functions/json-functions) for array fields.
 
 ## 1. Establish coverage and identify a successful device-code sign-in
 
 ```spl
 index=YOUR_IDENTITY_INDEX sourcetype IN ("entra:signin","entra:noninteractive","entra:audit","entra:workload")
-| eval lag_s=_indextime-_time
-| stats count min(_time) AS first_epoch max(_time) AS last_epoch perc95(lag_s) AS p95_lag_s by sourcetype
+| stats count min(_time) AS first_epoch max(_time) AS last_epoch perc95(eval(_indextime-_time)) AS p95_lag_s BY sourcetype
 ```
 
-Confirm known successes **and failures** from native logs. For the Exchange source, run the same coverage search in `YOUR_OFFICE_INDEX` with its actual sourcetype. Run the [device-code sign-in search](device-code-signins.spl). Copy the native sign-in ID, verified tenant, user **object** ID, app and UTC time. A legitimate CLI or approved device enrollment can also use this flow.
+Check counts, the event-time range and indexing delay. Verify a known success and failure against the native logs. For Exchange, substitute the Office index and sourcetype. Then run [device-code sign-ins](device-code-signins.spl) and copy the UTC time, native sign-in ID, Entra tenant ID and user **object** ID for your lead. A successful device-code sign-in can be legitimate.
 
 ## 2. Check for a subsequent device registration
 
-Anchor the time picker at the successful sign-in through the next two hours. Splunk's `latest` is exclusive; include the upper boundary if matching Sentinel's inclusive two-hour test, then check the exact event timestamps. Keep only the selected tenant and initiating user. Do not confuse a directory device object with an MDE device ID.
+Set the time picker from the sign-in through two hours later. Splunk excludes the end bound. To include the exact two-hour mark, extend the picker far enough to include it and then check the native timestamps; keep only registrations at or after sign-in and within two hours.
 
 ```spl
 index=YOUR_IDENTITY_INDEX sourcetype=entra:audit
 | spath
-| eval tenant=lower(coalesce(aadTenantId,tenantId)), actor=lower(coalesce('initiatedBy.user.id','properties.initiatedBy.user.id')), op=lower(coalesce(activityDisplayName,'properties.activityDisplayName',operationName)), outcome=lower(coalesce(result,'properties.result'))
-| where tenant=lower("REPLACE_TENANT") AND actor=lower("REPLACE_USER_OBJECT") AND outcome="success" AND (op="register device" OR op="add device")
-| spath path=targetResources{} output=flat_targets
-| spath path=properties.targetResources{} output=nested_targets
-| eval target=coalesce(flat_targets,nested_targets)
+| eval tenant=coalesce(aadTenantId,tenantId), actor=coalesce('initiatedBy.user.id','properties.initiatedBy.user.id'),
+       op=coalesce(activityDisplayName,'properties.activityDisplayName',operationName)
+| where lower(tenant)=lower("REPLACE_TENANT") AND lower(actor)=lower("REPLACE_USER_OBJECT")
+    AND lower(coalesce(result,'properties.result'))="success" AND in(lower(op),"register device","add device")
+| eval target=coalesce(json_array_to_mv(json_extract(_raw,"targetResources")),
+                       json_array_to_mv(json_extract(_raw,"properties.targetResources")))
 | mvexpand target
-| spath input=target path=type output=target_type
-| spath input=target path=id output=device_object
-| where lower(target_type)="device" AND isnotnull(device_object)
-| eval audit_id=coalesce('properties.id',id)
-| table _time tenant actor op device_object audit_id
+| eval device=json_extract(target,"id"), audit_id=coalesce('properties.id',id)
+| where lower(json_extract(target,"type"))="device" AND isnotnull(device)
+| table _time tenant actor op device audit_id
 ```
 
-Check `audit_id` and the enrollment/change ticket in native audit. Record both native IDs and the time delta. A timing pair is a lead, not causal proof. Missing target arrays, alternative event names or app-initiated registrations need separate review.
+Verify the audit ID, directory device object and enrollment ticket. Close timing is a lead, not proof of cause. Check the tenant’s operation names separately; this search does not cover app-initiated registrations or alternate action names.
 
 ## 3. Review app changes and workload sign-ins
 
+**App changes:** Look for successful credential, permission, consent, role, or owner changes.
+
 ```spl
 index=YOUR_IDENTITY_INDEX sourcetype=entra:audit
 | spath
-| eval tenant=lower(coalesce(aadTenantId,tenantId)), category_name=lower(coalesce('properties.category',category)), outcome=lower(coalesce('properties.result',result)), op=coalesce('properties.activityDisplayName',activityDisplayName,operationName)
-| where tenant=lower("REPLACE_TENANT") AND category_name="applicationmanagement" AND outcome="success" AND match(lower(op),"consent|credential|grant|permission|owner|app role assignment")
-| eval audit_id=coalesce('properties.id',id)
-| table _time tenant audit_id op _raw
+| eval tenant=coalesce(aadTenantId,tenantId), op=coalesce('properties.activityDisplayName',activityDisplayName,operationName)
+| where lower(tenant)=lower("REPLACE_TENANT") AND lower(coalesce('properties.result',result))="success"
+    AND lower(coalesce('properties.category',category))="applicationmanagement"
+    AND match(lower(op),"consent|credential|grant|permission|owner|app role assignment")
+| table _time tenant op _raw
 ```
 
-Inspect `initiatedBy`, each `targetResources` entry and modified properties, and obtain the **affected service-principal object ID**, not the actor's app/client ID. Look for an approved rotation or grant. Then run:
+**Workload sign-ins:** From the original audit record, confirm the change with its owner and copy the **affected service-principal object ID**, not the actor’s or application’s client ID. Check that principal separately.
 
 ```spl
 index=YOUR_IDENTITY_INDEX sourcetype=entra:workload
 | spath
-| eval tenant=lower(coalesce(aadTenantId,tenantId)), principal=lower(coalesce('properties.servicePrincipalId',servicePrincipalId)), signin_id=coalesce('properties.id',id), result_code=coalesce('properties.status.errorCode',resultType), resource=coalesce('properties.resourceDisplayName',resourceDisplayName)
-| where tenant=lower("REPLACE_TENANT") AND principal=lower("REPLACE_PRINCIPAL_OBJECT")
-| table _time tenant principal signin_id result_code resource _raw
+| eval tenant=coalesce(aadTenantId,tenantId), principal=coalesce('properties.servicePrincipalId',servicePrincipalId)
+| where lower(tenant)=lower("REPLACE_TENANT") AND lower(principal)=lower("REPLACE_PRINCIPAL_OBJECT")
+| table _time tenant principal _raw
 ```
 
+Read the native audit/sign-in IDs, result code and resource in the original events. A workload sign-in alone does not establish resource access.
+
 ## 4. Check user sessions and mailbox impact
+
+**User sessions:** Find interactive and non-interactive records for the same tenant and user object ID.
 
 ```spl
 index=YOUR_IDENTITY_INDEX sourcetype IN ("entra:signin","entra:noninteractive")
 | spath
-| eval tenant=lower(coalesce(aadTenantId,tenantId)), actor=lower(coalesce('properties.userId',userId)), signin_id=coalesce('properties.id',id), session=coalesce('properties.sessionId',sessionId), correlation=coalesce('properties.correlationId',correlationId)
-| where tenant=lower("REPLACE_TENANT") AND actor=lower("REPLACE_USER_OBJECT")
-| table _time sourcetype tenant actor signin_id session correlation _raw
+| eval tenant=coalesce(aadTenantId,tenantId), actor=coalesce('properties.userId',userId)
+| where lower(tenant)=lower("REPLACE_TENANT") AND lower(actor)=lower("REPLACE_USER_OBJECT")
+| table _time sourcetype tenant actor _raw
 ```
+
+**Mailbox activity:** Search for the mailbox owner in the Office tenant. The acting user or app can be different from the owner.
 
 ```spl
 index=YOUR_OFFICE_INDEX sourcetype=o365:management:activity
 | spath
-| where lower(OrganizationId)=lower("REPLACE_OFFICE_TENANT") AND lower(Workload)="exchange" AND lower(Operation)="mailitemsaccessed" AND lower(MailboxOwnerUPN)=lower("REPLACE_MAILBOX_UPN")
-| table _time OrganizationId Id MailboxOwnerUPN UserId ClientIPAddress Operation _raw
+| search Workload=Exchange Operation=MailItemsAccessed
+| where lower(OrganizationId)=lower("REPLACE_OFFICE_TENANT") AND lower(MailboxOwnerUPN)=lower("REPLACE_MAILBOX_UPN")
+| table _time Id MailboxOwnerUPN UserId ClientIPAddress _raw
 ```
 
-Separate the mailbox owner from the acting user/app. Confirm Bind vs. Sync and app/session context in native Purview. Shared egress IP and timing alone cannot link a visit to a mailbox access. Document missing session IDs or auditing as gaps; do not report data disclosure from a sign-in or synchronization.
+Confirm native session and correlation IDs and Bind versus Sync in Purview. A shared IP or close timestamp does not link a session to mailbox activity. Missing records limit your conclusion; sign-in or synchronization does not prove disclosure. Keep original IDs and raw events in the approved case system, not GitHub.
