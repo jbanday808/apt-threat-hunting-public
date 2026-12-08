@@ -1,24 +1,85 @@
 # Incident report: [title]
 
-Copy the blank template into your approved case system. Use a hunt record, not an incident severity, if no local incident has been established. [Jump to the completed APT29 public-source example](#complete-example-apt29-informed-incident-report).
+Copy the [blank template](#blank-template) into your approved case system. Use it to write either a hunt report or an incident report. A public-source lead or unverified match is **not** a confirmed incident; leave incident severity **not assigned** unless the incident lead assigns it.
 
-Case ID / severity / status / technical lead / incident commander / report timestamp (UTC) / next update.
+[Jump to the completed APT29 public-source example](#complete-example-apt29-informed-incident-report) · [TheHive-style summary](#current-thehive-style-ir-summary-december-2026)
+
+## How to fill out the report
+
+| Step | What to enter | Check before moving on |
+| --- | --- | --- |
+| **1. Set the record type and status** | Case ID, hunt or incident, owner, report time (UTC), current disposition, next update. For an incident, include the incident lead and assigned severity. | Do not create an incident ID, severity, or containment status for a public-source review. |
+| **2. Write a short executive summary** | State the trigger, the strongest verified fact, what remains unknown, and one decision you need. | Can a reader tell a published claim from a finding in your own records? |
+| **3. Build the UTC timeline** | Record one observation per row. Include the event time, source, native record ID and what the evidence does or does not prove. | Separate event time from ingestion time. A log and its SIEM copy are not independent sources. |
+| **4. State scope and impact** | List the UTC window, devices/accounts/services searched, sources or query versions, and coverage gaps. Say what was verified about access, execution, service impact or disclosure. | Keep unassessed and inconclusive results separate from verified negatives. An indicator match does not prove compromise or attribution. |
+| **5. Document decisions and actions** | Record who approved each action, what actually changed, when, and how you verified it. Note service impact and the rollback trigger. | Mark each action as proposed, approved, performed, or verified. Service restored does not automatically mean safe to remove restrictions. |
+| **6. Assign follow-up and close only what is complete** | Give each open item an owner, UTC deadline, acceptance check and escalation trigger. State what the next analyst should do first and what sign-off is required. | Do not close an internal hunt because the public review is complete. For an incident, verify recovery with the service owner and follow approved closure procedures. |
+
+### Choose the disposition
+
+| If the evidence shows… | Write… |
+| --- | --- |
+| No approved local records were searched | **Not assessed** |
+| Local records were searched, but essential dates, devices or sources were missing | **Inconclusive** for the missing scope |
+| The relevant coverage was verified and no records matched | **No matches in the records reviewed** |
+| A match needs more evidence | **Lead requiring validation** |
+| Evidence corroborates unauthorized activity | **Escalated to incident response**; record who owns the incident and next update |
+
+Keep raw logs, screenshots with sensitive details, and evidence exports in the approved evidence store. Reference native IDs and custody records in the case, not in a public copy. Follow the [incident response playbook](../hunts/APT29/incident-response-and-mitigation.md) and the [5 Ws and turnover checklist](../hunts/APT29/hunt-validation-checklist.md#the-5-ws-of-threat-hunt-turnover).
+
+## Blank template
+
+Copy from **Record details** through **Corrective actions and handoff**. Replace bracketed fields. Use **unknown**, **not assessed**, or **not applicable** rather than leaving a material gap ambiguous.
+
+### Record details
+
+| Field | Entry |
+| --- | --- |
+| Title / case ID | [Short title / authorized case ID] |
+| Record type / disposition | [Public-source review, internal hunt, or incident] / [Current disposition] |
+| Report time / next update | [UTC timestamp] / [UTC timestamp and owner] |
+| Technical lead / incident lead | [Role or approved contact] / [If assigned] |
+| Severity | [Assigned level and rationale, or not assigned] |
 
 ## Executive summary
-What happened? What operations or data are at risk? What is contained? What decision is needed?
+
+- **Trigger:** [What prompted the review.]
+- **Verified:** [What the best evidence supports.]
+- **Unknown:** [What the evidence does not establish.]
+- **Decision requested:** [One approval, escalation, or next step.]
 
 ## Evidence and timeline
-UTC time | observation | source and record ID | confidence | limitation. Separate facts, inference, missing evidence, and alternative explanations. Keep restricted evidence and chain of custody in the approved case system.
+
+| Event time (UTC) | Source / native record ID | What was observed | Limit or alternative explanation |
+| --- | --- | --- | --- |
+| [Time or date as documented] | [Source and restricted reference] | [Direct observation] | [Missing context, confidence, or competing explanation] |
 
 ## Scope and impact
-Affected tenants, people, systems, services and data categories. State date range, sources reviewed, coverage limits, known impact, disposition and attribution confidence separately.
+
+| Item | Entry |
+| --- | --- |
+| Approved scope | [UTC window, tenants/sensors, device/account groups, services] |
+| Sources and method | [Native logs, query filenames/revisions, indicator pack, coverage checks] |
+| Coverage gaps | [Missing dates, sources, devices, fields, or retention] |
+| Confirmed impact | [Verified affected assets, access, execution, disclosure or disruption, or not assessed] |
+| Attribution | [Evidence and confidence, if assessed; keep vendor attribution separate] |
 
 ## Response and recovery
-Record decisions, approvals, actions taken, rollback, and verification results. Identify remaining risk, rollback conditions and business owner sign-off.
+
+| UTC time | Decision or action | Owner / approver | Status and verification | Rollback or next check |
+| --- | --- | --- | --- | --- |
+| [Time] | [Action and reason] | [Responsible parties] | [Proposed, approved, performed, or verified; reference] | [Trigger or follow-up] |
+
+If no changes were made, state that explicitly. For incident recovery, record which normal service tasks passed, what monitoring is in place, and who approved staged restoration or closure.
 
 ## Corrective actions and handoff
-Owner | due date | work | acceptance test | status. Include open questions and next shift’s actions, legal/privacy review where applicable, and closure criteria.
 
+| Owner | Due (UTC) | Next action | Done when / escalate if |
+| --- | --- | --- | --- |
+| [Named owner] | [Date and time] | [One verifiable task] | [Acceptance evidence / escalation trigger] |
+
+- **Next analyst:** [Who hands off to whom, what to check first, when and where to report, and why it matters.]
+- **Closure decision:** [What can close, what stays open, who approves, and any residual risk.]
 
 ---
 
@@ -70,7 +131,7 @@ No containment, eradication, recovery, or incident notification was performed as
 
 **Title:** APT29 public-source hunt review: Poisoned Source mobile exposure lead
 
-**Disposition:** Public review complete. Internal validation pending. No confirmed local incident.
+**Disposition:** Public-source review complete. Internal log validation pending. Local exposure and impact have not been assessed.
 
 **Summary:** On **December 6, 2026 (UTC)**, the **Cyber Threat Hunter** completed a public-source review of APT29 activity and identified Sekoia’s Poisoned Source mobile campaign as a lead for an internal hunt. The Cyber Threat Hunter reported adding all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through Defender’s Intel explorer. The review did not include internal logs, so local exposure and impact remain unassessed.
 
