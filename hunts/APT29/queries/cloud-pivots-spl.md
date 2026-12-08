@@ -1,5 +1,7 @@
 # Splunk cloud pivots after a network or identity lead
 
+**Search order:** Verify the feed → check the sign-in → look for a later registration by the same user in the same tenant. Search app changes and workload sign-ins separately, then check mailbox records only for a credible lead.
+
 Run each fenced SPL block independently in **Search & Reporting**. Select the authorized tenant/index and exact event-time range in the time picker; replace the example index, sourcetypes and `REPLACE_...` values. These examples assume native Entra or Microsoft 365 JSON in `_raw` (one event, not an export wrapper). Use `spath` on a known event first. Confirm which field is the **directory tenant ID**, not a workspace, subscription or collector ID. Restrict base searches further if your index is shared. These are read-only lookups, not an instruction to ingest production exports.
 
 ## 1. Establish coverage and identify a successful device-code sign-in

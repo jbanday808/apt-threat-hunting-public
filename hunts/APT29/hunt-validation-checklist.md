@@ -1,6 +1,6 @@
 # Hunt validation and handoff checklist
 
-Use this worksheet before interpreting results or reporting ATT&CK coverage. It applies to the [Sentinel and Splunk workflow](setup-guide.md) and the [Defender workflow](defender-advanced-hunting.md). **Copy into the approved case system. Never commit filled-in production records to this public repo.**
+Use this worksheet before interpreting results or reporting ATT&CK coverage. It applies to the [Sentinel and Splunk workflow](setup-guide.md) and the [Defender workflow](defender-advanced-hunting.md). **Copy into the approved case system. Never commit filled-in production records to this public repo.** Start with [scope](#1-define-the-question-and-scope), then [validate the evidence](#2-validate-before-interpreting-a-result), and finish with the [5 Ws and handoff note](#4-conducting-a-good-turnover).
 
 ## 1. Define the question and scope
 

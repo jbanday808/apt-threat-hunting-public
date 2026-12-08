@@ -2,6 +2,8 @@
 
 **Start with coverage → search for matches → verify the original records.** Use authorized data only. These searches are read-only; they do not visit or block an indicator.
 
+The numbered KQL files contain plain-English notes at the bottom. Use the [campaign selector](../README.md#current-public-source-report) if you are unsure which set to run.
+
 | If your data is in… | Start here |
 | --- | --- |
 | **Splunk** with Zeek JSON | [Three Zeek SPL searches](#1-splunk-zeek-json) |

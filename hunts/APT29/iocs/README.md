@@ -12,6 +12,8 @@ This folder covers **all 17 rows in the indicator table** of [Microsoft Threat I
 
 Use the [Sekoia mobile-campaign pack](poisoned-source.md) for the November 4 investigation. Its [18 indicators](poisoned-source-iocs.csv) and [Defender query 10](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql) are separate from the CaptiveCrunch set above. See the [reported Sentinel intake status](../public-threat-hunt-2026-12-06.md#indicator-intake-status). Indicator intake is not a log match or a block. No campaign-specific indicators are published for the November 28 Crop Up sighting in the reviewed CYFIRMA profile.
 
+**Practice only:** The [training lookup](../zeek/synthetic/training-iocs.csv) is a third, synthetic list. Do not import it into production or combine it with either campaign.
+
 ## Triage a match
 
 1. Validate connector coverage and retention. Start with 30 days and backfill toward campaign first-seen dates if retained and authorized. Use Defender XDR Advanced Hunting; check its actual retention rather than assuming the query time window provides coverage.

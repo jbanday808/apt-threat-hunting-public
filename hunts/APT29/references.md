@@ -1,6 +1,6 @@
 # APT29 threat hunt references
 
-This index consolidates the sources cited in the [public-source report](public-threat-hunt-2026-12-06.md), [hunt runbook](README.md), [ATT&CK mapping](mitre-attack-mapping.md), [Defender indicator walkthrough](iocs/defender-indicator-guide.md), and [response playbook](incident-response-and-mitigation.md). It also includes technical references used by the downloadable Word runbook.
+Use campaign reports for attribution and observed dates. Use platform documentation for query fields, portal steps, and response prerequisites. This index consolidates the sources cited in the [public-source report](public-threat-hunt-2026-12-06.md), [hunt runbook](README.md), [ATT&CK mapping](mitre-attack-mapping.md), [Defender indicator walkthrough](iocs/defender-indicator-guide.md), and [response playbook](incident-response-and-mitigation.md). It also includes technical references used by the downloadable Word runbook.
 
 **Scope:** The CYFIRMA/Crop Up sighting, Sekoia/Poisoned Source, and Microsoft/CaptiveCrunch are separate reporting threads. Publisher reports support campaign context; platform documentation supports the hunt procedures. Neither establishes a local sighting or incident. Use indicator values for log matching only; do not visit or probe listed infrastructure.
 

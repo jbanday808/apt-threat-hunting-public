@@ -1,6 +1,6 @@
 # Poisoned Source: malware and CVEs to investigate
 
-**For a MalwareBazaar exercise, study the metadata of an Android browser-data stealer.** Sekoia calls the final Android payload **AndroSnitch** and reports collection of Chrome data and saved Wi-Fi credentials. On iOS, the report describes cookie theft and a broader spyware payload; **DarkSword is the iOS exploit kit, not the name of the Android stealer**. The fingerprinting JavaScript in the diagram is a separate artifact: seeing a loader does not establish that the final payload ran.
+**Use this page for patch triage or public hash metadata. No sample download is needed.** Sekoia calls the final Android payload **AndroSnitch** and reports collection of Chrome data and saved Wi-Fi credentials. On iOS, the report describes cookie theft and a broader spyware payload; **DarkSword is the iOS exploit kit, not the name of the Android stealer**. The fingerprinting JavaScript in the diagram is a separate artifact: seeing a loader does not establish that the final payload ran.
 
 ## What to record from MalwareBazaar
 

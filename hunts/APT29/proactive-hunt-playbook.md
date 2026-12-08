@@ -1,6 +1,6 @@
 # Conduct a proactive APT29 threat hunt: OSINT to leadership decision
 
-Use this playbook when **public reporting**, not an internal alert, prompts a search. It has two routes: mobile web exposure (Poisoned Source) and cloud identity/endpoint activity (CaptiveCrunch-informed). Pick one. Neither the [public-source review](public-threat-hunt-2026-12-06.md) nor the [worked network exercise](training-hunt-report.md) establishes an internal incident.
+Use this playbook when **public reporting**, not an internal alert, prompts a search. Pick one route: **mobile web exposure** (Poisoned Source) or **cloud identity and endpoint activity** (CaptiveCrunch-informed). Use the [campaign table](README.md#current-public-source-report) if you are unsure where to start. Neither the [public-source review](public-threat-hunt-2026-12-06.md) nor the [worked network exercise](training-hunt-report.md) establishes an internal incident.
 
 **First time through?** Use `training` in steps 4-6. You need only the repository, Bash, Python 3.9+ and `jq` for the network exercise. For an internal hunt, work in a restricted case system with read access; keep exports, private indicators and identifiers out of GitHub.
 

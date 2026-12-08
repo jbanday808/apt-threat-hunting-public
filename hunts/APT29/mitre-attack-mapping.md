@@ -1,6 +1,6 @@
 # APT29 MITRE ATT&CK mapping
 
-Use this matrix to select telemetry, interpret a hit, and document the evidence required before marking an ATT&CK technique as observed. **This is defensive coverage, not a list of confirmed local behaviors.** None of the mappings below were validated against a live environment for this repository.
+Use this matrix to select telemetry, interpret a hit, and document the evidence required before marking an ATT&CK technique as observed. **This is defensive coverage, not a list of confirmed local behaviors.** None of the mappings below were validated against a live environment for this repository. Read each row left to right: choose the source, run the check, and compare the result with the evidence threshold in the last column.
 
 ## Campaign boundaries
 

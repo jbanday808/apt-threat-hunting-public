@@ -1,8 +1,11 @@
 # APT29 proactive threat hunt: public-source report
 
-**Review date:** December 6, 2026 (UTC)  
-**Record type:** Proactive threat hunt. Public-source intelligence review complete; internal validation pending.  
-**Disposition:** Public-source review complete. Internal validation not performed; local exposure, compromise, and impact unassessed.  
+**Review date:** December 6, 2026 (UTC)
+
+**Record type:** Proactive threat hunt, public-source review.
+
+**Disposition:** Public-source review complete. Internal log validation pending. Local exposure and impact have not been assessed.
+
 **Trigger:** Recent APT29 reporting, not an internal alert or confirmed security incident.
 
 [Download the leadership briefing (PowerPoint)](APT29_Leadership_Threat_Hunt_Brief.pptx).
@@ -57,12 +60,15 @@ ATT&CK reference: [T1189 Drive-by Compromise](https://attack.mitre.org/technique
 
 ## TheHive-style IR summary
 
-**Title:** APT29 public-source hunt review: November 2026 reporting  
-**Review completed:** December 6, 2026 (UTC)  
-**Record type:** Threat-intelligence hunt review. No internal incident was opened for this review.  
+**Title:** APT29 public-source hunt review: November 2026 reporting
+
+**Review completed:** December 6, 2026 (UTC)
+
+**Record type:** Threat-intelligence hunt review. No internal incident was opened for this review.
+
 **Disposition:** Public-source review complete. Internal validation not performed. Local exposure, compromise, and impact remain unassessed.
 
-**Summary:** On **December 6, 2026 (UTC)**, the **Cyber Threat Hunter** completed a public-source review of APT29 activity and identified Sekoia’s Poisoned Source mobile campaign as a lead for an internal hunt. The review documents the addition of all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through Defender’s Intel explorer. The review did not include internal logs, so local exposure and impact remain unassessed.
+**Summary:** On **December 6, 2026 (UTC)**, the **Cyber Threat Hunter** completed a public-source review of APT29 activity and identified Sekoia’s Poisoned Source mobile campaign as a lead for an internal hunt. The Cyber Threat Hunter reported adding all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through Defender’s Intel explorer. The review did not include internal logs, so local exposure and impact remain unassessed.
 
 | IR field | Completed entry |
 | --- | --- |

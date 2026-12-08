@@ -14,4 +14,4 @@ For patch triage and malware identification, see the [eight campaign CVEs and An
 4. A DNS match is not proof of an allowed visit. A visit is not proof of successful exploitation. A file hash match is not proof the file ran, and SHA-256 may be absent from endpoint records. Do not treat an empty result as clearing unmonitored mobile devices.
 5. Check any credible hit in the original logs, identify the device and user using approved records, and follow the [mobile validation and response plan](../public-threat-hunt-2026-12-06.md#internal-hunt-to-run-with-authorized-telemetry). For policy-managed indicators, see the [Defender import guide](defender-indicator-guide.md). The defanged CSV is not an upload template.
 
-No indicators were imported and no Defender settings were changed.
+These read-only queries neither import indicators nor change Defender settings. The maintainer’s separately reported Sentinel intake is recorded in the [public-source report](../public-threat-hunt-2026-12-06.md#indicator-intake-status); it is not evidence of a local match or block.

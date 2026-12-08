@@ -4,6 +4,8 @@ This is a read-only collection plan for authorized environments. It identifies l
 
 ## Start here
 
+**Search order:** For Poisoned Source, start with covered mobile DNS or web records. For CaptiveCrunch, start with Entra sign-ins and audit records, then verify any lead in endpoint or workload logs.
+
 1. **Scope the search.** Write down the approved tenant/workspace, device and user cohort, campaign, IOC-list version, and UTC start and end. Include the relevant campaign dates if records still exist; a recent lookback is not a substitute for historical coverage.
 2. **Prove the data is there.** For each source, record owner, sensor or connector, covered devices and paths, earliest/latest available event, gaps, required fields, and collection/ingestion delay. Confirm an existing known-good event from the same cohort in both native logs and the SIEM where possible. For Defender, establish that the device is reporting to the intended tenant and that the required event tables actually contain its data; inventory alone is not proof. For Sentinel start with [coverage query 00](queries/00-coverage.kql). In Splunk, check the actual index/sourcetype and compare event time (`_time`) with index time (`_indextime`).
 3. **Search the highest-value logs first.** Use the campaign order below. Search exact domains and intentional subdomains, not arbitrary substrings; distinguish DNS results, blocked traffic, allowed traffic, and corroborated successful requests. Compare IP matches to timestamps, ownership, and destination context because addresses can be shared or reassigned.

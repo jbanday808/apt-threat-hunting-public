@@ -1,6 +1,6 @@
 # Worked hunt report: two DNS clients, one matching TLS name
 
-**Hunt ID:** TRAIN-ZEEK-01 | **Type:** synthetic exercise, not an incident | **Disposition:** one training hostname corroborated at TLS; real exposure and impact not assessed. **Decision requested:** approve a scoped coverage check, not blocking or device isolation. [Leadership readout (.pptx)](APT29_Training_Hunt_Readout.pptx)
+**Hunt ID:** TRAIN-ZEEK-01 | **Type:** synthetic exercise, not an incident | **Exercise result:** One client’s recorded TLS server name matched the training hostname. No real exposure or impact was assessed. **Decision requested:** approve a scoped coverage check, not blocking or device isolation. [Leadership readout (.pptx)](APT29_Training_Hunt_Readout.pptx)
 
 ## Question, scope and method
 

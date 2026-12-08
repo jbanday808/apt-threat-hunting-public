@@ -1,5 +1,7 @@
 # Work an APT29 lead with Zeek, offline
 
+**Quick route:** Use the training data below, confirm the five-second window contains 12 records, then follow one matching connection or file ID. The result belongs to the lab, not the public-source hunt.
+
 Use Bash, Python 3.9+, and `jq` 1.6+. Start at the repository root and keep the same shell for steps 1-4. Zeek itself is only needed for a retained capture or Zeek TSV files. Do not start a live capture or contact an indicator.
 
 ## 1. Select the input and a single IOC pack

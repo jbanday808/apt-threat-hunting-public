@@ -1,38 +1,36 @@
 # APT Threat Hunting
 
-This project uses attributed public reporting on real APT29 activity. It does not contain internal case records or claim a confirmed incident in a customer or employer environment.
-
-**APT29 / Midnight Blizzard is a proactive threat hunt.** It starts with public threat intelligence rather than a local alert. This repo documents the public-source review, read-only searches for authorized use, and the incident response playbook.
+A proactive, public-source hunt for APT29 / Midnight Blizzard. The project starts with published threat intelligence, not a local alert. It includes read-only queries and a playbook for checking authorized logs.
 
 **Hunt status:** Public-source review complete. Internal log validation pending. Local exposure and impact have not been assessed.
 
+## Start here
+
+| What you want to do | Where to go |
+| --- | --- |
+| Read the findings and next decision | [December 6, 2026 public-source report](hunts/APT29/public-threat-hunt-2026-12-06.md) · [Leadership briefing (PowerPoint)](hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx) |
+| Plan a search | [Choose a campaign and follow the hunt workflow](hunts/APT29/README.md) · [Logs and evidence limits](hunts/APT29/telemetry-and-log-sources.md) |
+| Run a query | [KQL and SPL query desk](hunts/APT29/queries/) · [Setup and commands](hunts/APT29/setup-guide.md) · [Defender walkthrough](hunts/APT29/defender-advanced-hunting.md) |
+| Check the indicators and evidence | [Campaign indicator packs](hunts/APT29/iocs/) · [Defender and Sentinel indicator guide](hunts/APT29/iocs/defender-indicator-guide.md) · [MITRE ATT&CK mapping](hunts/APT29/mitre-attack-mapping.md) |
+| Report or hand off a finding | [Incident response and mitigation](hunts/APT29/incident-response-and-mitigation.md) · [Validation and turnover checklist](hunts/APT29/hunt-validation-checklist.md) · [Report template](templates/incident-report.md) |
+
 ## Proactive Threat Hunting
 
-Proactive threat hunting means looking for signs of malicious activity without waiting for an alert. Start with a specific hypothesis, verify that authorized logs cover the activity you’re looking for, and run read-only searches. Cross-check any leads and document what the evidence supports, including gaps that limit your conclusion.
+Start with a question you can test. Verify that the logs cover the devices and dates you care about. Search authorized records, cross-check any leads, and document what the evidence does and does not show. An indicator match is not proof of compromise or attribution.
 
 ## APT29 / Midnight Blizzard
 
-**APT29**, also called **Midnight Blizzard** or **Cozy Bear**, is a cyberespionage group linked to Russia’s Foreign Intelligence Service. It has targeted governments, diplomatic organizations, and technology providers. Public reporting describes impersonation, stolen sign-in credentials or tokens, and abuse of trusted cloud apps to reach email and other sensitive data. [MITRE ATT&CK](https://attack.mitre.org/groups/G0016/) · [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/)
+APT29, also called Midnight Blizzard or Cozy Bear, is a cyberespionage group linked to Russia’s Foreign Intelligence Service. Public reporting describes targeting of government, diplomatic and technology organizations. [MITRE ATT&CK group profile](https://attack.mitre.org/groups/G0016/) · [Project references](hunts/APT29/references.md)
 
-This public portfolio shows how to turn threat intelligence into read-only hunts across identity, mailbox, and endpoint logs. An indicator match is a lead, not proof of compromise or attribution.
+- **Poisoned Source:** Start with mobile DNS or web records and confirm off-network visibility. The reported intake of 18 published indicators is not a local match or a block.
+- **CaptiveCrunch:** Check identity and endpoint records using its separate indicator pack.
+- **Crop Up:** Public reporting provides context, but no campaign-specific indicators or detection details in the cited sighting.
 
-**Conduct the hunt:** Follow the [step-by-step guide from OSINT to the leadership decision](hunts/APT29/proactive-hunt-playbook.md). It includes [Zeek commands](hunts/APT29/zeek/commands.md), the [SPL and KQL query desk](hunts/APT29/queries/), [Poisoned Source malware and CVEs](hunts/APT29/iocs/poisoned-source-cves.md), and a [worked training report](hunts/APT29/training-hunt-report.md) with an [editable PowerPoint readout](hunts/APT29/APT29_Training_Hunt_Readout.pptx).
+## Optional practice
 
-**Start with the [December 6, 2026 public-source hunt report](hunts/APT29/public-threat-hunt-2026-12-06.md).** It separates three threads: a November 28 sighting reported by CYFIRMA, Sekoia’s **Poisoned Source** mobile campaign, and Microsoft’s **CaptiveCrunch** identity and endpoint campaign. The reported entry of 18 Poisoned Source indicators into Sentinel is documented separately from local hunt results.
+The [offline Zeek lab](hunts/APT29/zeek/), [worked lab report](hunts/APT29/training-hunt-report.md), and [training PowerPoint](hunts/APT29/APT29_Training_Hunt_Readout.pptx) use synthetic data. The [identity correlation control](hunts/APT29/lab/) is a separate exercise. None is evidence for the public-source report.
 
-- [APT29 references](hunts/APT29/references.md): campaign reports, IOC tables, technical documentation, and response guidance.
-- [APT29 telemetry and log sources](hunts/APT29/telemetry-and-log-sources.md): what to search for each campaign, how to verify coverage, and what each source can prove.
-- [Zeek logs for the APT29 hunt](hunts/APT29/zeek/): practice distinguishing a DNS lookup from a TLS connection or HTTP request using synthetic logs.
-- [MITRE ATT&CK mapping](hunts/APT29/mitre-attack-mapping.md): techniques, telemetry, and evidence limits.
-- [Hunt validation and handoff checklist](hunts/APT29/hunt-validation-checklist.md): verify coverage and record a defensible outcome.
-- [Where to use or add the IOCs in Defender](hunts/APT29/iocs/defender-indicator-guide.md), with annotated steps and portal screenshots.
-- [Start in Microsoft Defender Advanced Hunting](hunts/APT29/defender-advanced-hunting.md) for the step-by-step endpoint walkthrough.
-- [Start the hunt](hunts/APT29/README.md), with read-only KQL and SPL searches and instructions for running them.
-- [Download the Word runbook](hunts/APT29/APT29_Threat_Hunting_Runbook.docx).
-- [Incident response and mitigation playbook](hunts/APT29/incident-response-and-mitigation.md).
-- [Public-source leadership briefing (PowerPoint)](hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx) and [reusable incident report template](templates/incident-report.md) with a [completed public-source example](templates/incident-report.md#complete-example-apt29-informed-incident-report).
-
-Use only on authorized telemetry. Do not commit credentials, customer logs, clinical data, or production incident artifacts. Match behavior to evidence before escalating; a technique match does not prove actor attribution.
+[Download the Word runbook](hunts/APT29/APT29_Threat_Hunting_Runbook.docx). Keep credentials, private logs, and production evidence in your approved case system, not GitHub.
 
 # Author
 

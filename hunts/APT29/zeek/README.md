@@ -2,7 +2,7 @@
 
 **Start with `dns.log` to find who looked up a name. Use `conn.log` and `ssl.log` to see whether the same client connected and which name it requested during TLS.** The [sample logs](synthetic/) are hand-authored Zeek 8 JSON Lines examples with selected fields, documentation IP addresses, and reserved `.example` names. They are not packet captures, campaign IOCs, or findings from an internal hunt.
 
-For the full sequence use the [Zeek command sheet](commands.md): inventory, UTC coverage, all typed IOC matches, packet-file replay and native TSV. The [Splunk and Sentinel equivalents](../queries/README.md) use the same three-value training lookup and expected results.
+For the full sequence use the [Zeek command sheet](commands.md): verify coverage, compare one indicator pack, then follow the connection, file, or certificate ID. Optional sections cover native TSV and reading an already authorized capture. The [Splunk and Sentinel equivalents](../queries/README.md) use the same three-value training lookup and expected results.
 
 | Log | What to look for | What it does not prove |
 | --- | --- | --- |

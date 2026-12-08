@@ -4,6 +4,8 @@
 **Case:** EX-APT29-01 | **Severity:** High (illustrative) | **Status:** Contained; impact review open  
 **Technical lead:** Cyber Defense | **Next update:** 14:00 UTC on Day 1
 
+For the actual APT29 public-source review and its separate disposition, use the [December 6 report](public-threat-hunt-2026-12-06.md). The events and response actions below belong only to this example.
+
 ## Executive summary
 
 A researcher’s account was used to access a shared study mailbox without authorization. Investigators linked the access to an unexpected device-code session and found an unauthorized registration on the same account. Responders blocked the identity, revoked sessions and disabled the suspicious device. No unauthorized access was seen in covered records after containment through the 12:00 UTC checkpoint. External disclosure is not established. APT29 tradecraft informed the hunt, but actor attribution is unconfirmed.

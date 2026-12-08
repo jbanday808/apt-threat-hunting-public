@@ -1,6 +1,6 @@
 # APT29-informed incident response and mitigation
 
-Use this playbook for suspected unauthorized Entra, Microsoft 365, or related endpoint access. Follow approved authority, evidence handling, safety, and change-control procedures. Do not wait for attribution to escalate or contain corroborated unauthorized activity.
+Use this playbook for suspected unauthorized Entra, Microsoft 365, or related endpoint access. Follow approved authority, evidence handling, safety, and change-control procedures. Do not wait for attribution to escalate or contain corroborated unauthorized activity. If you have only a public indicator or one unverified match, use the [hunt validation checklist](hunt-validation-checklist.md) before declaring an incident.
 
 ## Full incident response lifecycle
 

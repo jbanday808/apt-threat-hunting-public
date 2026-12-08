@@ -2,7 +2,7 @@
 
 The [CaptiveCrunch reference CSV](captivecrunch-iocs.csv) contains **17 published indicators: 7 domains, 8 IPv4 addresses, and 2 SHA-256 file hashes**. It is a defanged research list, not a Defender or Sentinel import template. The screenshots are walkthrough examples, not evidence of a completed upload. The repository maintainer’s reported intake of the separate Poisoned Source indicators is recorded in the [public hunt report](../public-threat-hunt-2026-12-06.md#indicator-intake-status).
 
-For the **separate mobile hunt**, use the [Poisoned Source IOC pack](poisoned-source.md) and [query 10](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql): 6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes. The numbered steps and batch counts below describe **CaptiveCrunch**; keep the mobile campaign in its own search or approved import batch.
+For the **separate mobile hunt**, use the [Poisoned Source IOC pack](poisoned-source.md) and [query 10](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql): 6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes. Keep the two campaigns in separate searches and approved batches. [Sections 2–3](#2-hunt-for-all-17-in-retained-logs) use **CaptiveCrunch** for historical searching and the optional Endpoint policy example. [Sections 5–7](#5-add-a-new-indicator-in-intel-explorer) use **Poisoned Source** to demonstrate Sentinel intelligence entry through Intel explorer.
 
 ## 1. Start in the right portal
 
@@ -13,6 +13,7 @@ If you have both Azure Home and Advanced Hunting open, switch to the **Advanced 
 | What you want to do | Where to go | Effect |
 | --- | --- | --- |
 | Look for the 17 indicators in past events | **Investigation & response → Hunting → Advanced hunting** | Read-only search against retained logs. No upload or policy change. |
+| Compare Zeek events with a Sentinel lookup | [Sentinel watchlist for query 12](../queries/README.md#2-sentinel--log-analytics-zeek-json) | Separate CSV lookup for matching. An Intel explorer or STIX import does not populate it. |
 | Manage indicators for Defender for Endpoint | **Settings → Endpoints → Indicators**, under **Rules** | Creates or changes indicator policy for supported, in-scope devices. |
 | Look up a campaign or manage Sentinel intelligence | **Threat intelligence → Intel explorer** | Searches intelligence and can manage Sentinel indicators when enabled and authorized. It does not by itself block anything in Defender for Endpoint. |
 

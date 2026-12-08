@@ -1,6 +1,6 @@
 # Complete read-only APT29 hunt setup
 
-From a fresh Windows checkout to evidence review in Sentinel, Azure CLI, Defender, and Splunk. These steps search authorized logs; they do not change the environment or recreate the reported activity.
+**Choose your route:** [Windows setup](#1-set-up-the-files-on-windows) → [Sentinel Logs](#2-run-the-hunt-in-sentinel--azure-monitor-logs) or [Azure CLI](#3-repeat-the-sentinel-searches-from-azure-cli-bash). Use [Defender Advanced Hunting](defender-advanced-hunting.md) for endpoint records or the [Splunk cross-check](#4-run-the-splunk-cross-check-and-record-what-you-found) for Entra records. For Zeek, use the [query desk](queries/README.md). All searches are read-only.
 
 ## 1. Set up the files on Windows
 

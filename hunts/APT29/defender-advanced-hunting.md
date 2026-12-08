@@ -1,6 +1,6 @@
 # Start the APT29 hunt in Microsoft Defender Advanced Hunting
 
-**Start in the Microsoft Defender portal, not Azure Home.** If you already have an **Advanced hunting** browser tab open, switch to it. This guide is read-only: it does not create detections, change tenant settings, isolate devices, or contact listed infrastructure.
+**Start in Microsoft Defender, not Azure Home.** Pick the campaign, [confirm a known device is reporting](#3-prove-visibility-before-looking-for-indicators), then [run the matching query](#4-run-the-published-indicator-search). This guide does not create detections, change settings, isolate devices, or contact listed destinations.
 
 ![Browser tabs showing Azure Home and Microsoft Defender Advanced Hunting](assets/defender/azure-and-defender-tabs.png)
 
