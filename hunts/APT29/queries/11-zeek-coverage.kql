@@ -13,3 +13,22 @@ Zeek_CL
             MeasuredLag=countif(isnotnull(DelaySec)), P95LagSec=percentile(DelaySec,95)
             by Sensor, LogType, Day=bin(TimeGenerated,1d)
 | order by Day asc, LogType asc
+
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: This comment identifies where to run the query and says TimeGenerated must represent when Zeek saw the event, not when it reached the workspace.
+// Line 2: Set the start to January 1, 2026, at 12:00:00 UTC. An event at exactly this time is included.
+// Line 3: Set the end to 12:00:05 UTC. An event at exactly this time is excluded.
+// Line 4: Limit the search to TRAINING_SENSOR. The sensor is the system collecting the network records.
+// Line 5: Read from Zeek_CL, the example table for Zeek logs in Sentinel or Log Analytics.
+// Line 6: Keep events from the selected sensor in the five-second training window.
+// Line 7: Convert Zeek’s original Unix timestamp into a date and time. Separately, get the approximate time the workspace ingested the record, when available.
+// Line 8: Measure how far the workspace’s event timestamp differs from the original Zeek timestamp, in milliseconds. Using the absolute value shows the size of the difference, regardless of direction.
+// Line 9: Calculate the delay in seconds from the event time to ingestion. This is separate from the timestamp difference on line 8.
+// Line 10: Count all events and the ones whose original timestamp could be read. Show the earliest event time in each group.
+// Line 11: Show the latest event time and count records with a Zeek connection ID (uid).
+// Line 12: Count records with a SHA-256 file fingerprint and show the largest timestamp difference found.
+// Line 13: Count records with a usable delay measurement and show the 95th-percentile delay. Roughly 95% of the measured records arrived within that delay.
+// Line 14: Produce one summary per sensor, log type, and UTC day.
+// Line 15: Sort by day, earliest first, then alphabetically by log type.
+// Takeaway: Check log coverage and timestamp quality before hunting. An empty result means no rows were returned for that sensor and window, not that the network was clean. Inline training data cannot measure real ingestion delay.

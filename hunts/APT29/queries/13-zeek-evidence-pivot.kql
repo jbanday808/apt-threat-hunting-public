@@ -13,3 +13,22 @@ Zeek_CL
      or (isnotempty(WantedFingerprint) and Fingerprint =~ WantedFingerprint)
 | project TimeGenerated, Sensor, LogType, Uid, Fuid, Fingerprint, Event
 | order by TimeGenerated asc
+
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: This comment describes the investigation order: start with a connection ID, then copy a response file ID or certificate fingerprint from the original Zeek event if you need to follow it.
+// Line 2: Set the first included event time to January 1, 2026, at 12:00:00 UTC.
+// Line 3: Set the first excluded event time to 12:00:05 UTC.
+// Line 4: Keep the search on TRAINING_SENSOR.
+// Line 5: Use CTlsA01 as the example Zeek connection ID. A connection ID can link records about the same connection across log types.
+// Line 6: Leave the file ID blank so it does not filter this run.
+// Line 7: Leave the certificate fingerprint blank so it does not filter this run.
+// Line 8: Read from the example Zeek log table in Sentinel or Log Analytics.
+// Line 9: Limit the search to the named sensor and the approved event-time window.
+// Line 10: Read the connection ID (uid), file ID (fuid), and certificate fingerprint from each event as text.
+// Line 11: Keep a row if a connection ID was entered and the row’s connection ID matches it.
+// Line 12: Also keep a row if a file ID was entered and the row’s file ID matches it.
+// Line 13: Also keep a row if a certificate fingerprint was entered and matches, regardless of letter case. The filters use OR, so entering multiple values can return separate sets of records.
+// Line 14: Show the time, sensor, log type, IDs, and fingerprint. Keep Event so you can inspect the original details.
+// Line 15: Put the records in time order, earliest first.
+// Takeaway: Use one identifier per run to keep the evidence trail clear. A connection, linked file record, or certificate record helps explain what was observed; none by itself proves exploitation or file execution.

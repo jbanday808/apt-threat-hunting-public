@@ -11,3 +11,20 @@ DeviceProcessEvents
 | order by Timestamp asc
 // The hash is for the created process image, not its parent. A script read by an interpreter
 // need not appear as a process image. Missing hashes or device coverage make a negative inconclusive.
+
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: This comment says to run the query in Defender XDR Advanced Hunting. Use the Defender device ID and the observed file’s SHA-256 fingerprint, not the fingerprint of a website certificate.
+// Line 2: Set the search start in UTC. The date in this file is an example.
+// Line 3: Set the end two hours after the start.
+// Line 4: Replace the placeholder with the Defender device ID you verified belongs to the endpoint you’re investigating.
+// Line 5: Replace the placeholder with the observed file’s SHA-256 fingerprint.
+// Line 6: Open Defender’s endpoint process activity records.
+// Line 7: Keep events for the specified device from the start time up to, but not including, the end.
+// Line 8: Keep only recorded process starts whose SHA-256 is present and matches the file fingerprint, regardless of letter case.
+// Line 9: Show the timestamp, device ID and name, event reference, and the new process image’s filename, path, and fingerprint.
+// Line 10: Add the new process ID, account object ID if recorded, and the name and ID of the initiating process.
+// Line 11: Sort matching process starts from earliest to latest.
+// Line 12: This comment clarifies that the matching fingerprint belongs to the file used to start the new process, not to the process that launched it.
+// Line 13: This comment warns that a script may run inside an interpreter without appearing as a process image. Missing fingerprints or missing device coverage can also hide activity.
+// Takeaway: A match shows that Defender recorded a process start for that exact file on that device. It does not prove what the process did afterward or who was behind it. No rows are inconclusive if the endpoint or hash was not covered.

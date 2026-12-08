@@ -25,3 +25,34 @@ union
 | project TimeGenerated, Sensor, LogType, Uid=tostring(Event.uid), Fuid=tostring(Event.fuid),
           Src=tostring(Event["id.orig_h"]), Dst=tostring(Event["id.resp_h"]), Campaign, Field, IocType, Indicator, IntelContext
 | order by TimeGenerated asc, Field asc
+
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: This comment says to run the whole file in Sentinel or Log Analytics. It expects the Zeek table and the Sentinel watchlist described in the playbook.
+// Line 2: Set the first included event time to January 1, 2026, at 12:00:00 UTC.
+// Line 3: Set the first excluded event time to 12:00:05 UTC.
+// Line 4: Limit the search to TRAINING_SENSOR.
+// Line 5: Choose only the training indicator set. This does not load a real campaign’s indicators.
+// Line 6: Read the comparison list from the Sentinel watchlist named apt29_hunt_iocs.
+// Line 7: Keep only entries labeled with the selected campaign.
+// Line 8: Keep the indicator type, the value to compare, and its explanatory context. Treat all three as text.
+// Line 9: Start a reusable set of Zeek events from the example workspace table.
+// Line 10: Keep only the selected sensor and the approved event-time window.
+// Line 11: Retain the event time, sensor, log type, and original Zeek data for the rest of the query.
+// Line 12: Stack the results of two branches so they can be checked together.
+// Line 13: Start the first branch using DNS, connection, TLS, HTTP, and file records.
+// Line 14: Label a DNS question dns.query and a connection’s destination address conn.responder.
+// Line 15: Label the other fields as TLS server name (ssl.sni), HTTP host, or file SHA-256 fingerprint.
+// Line 16: Pull the hostname requested by the DNS client or the destination address from the connection record.
+// Line 17: For the remaining log types, pull the TLS server name, HTTP host, or file fingerprint. Together, lines 16–17 choose one value per event in this branch.
+// Line 18: In the second branch, split a DNS reply’s answer list into one row per answer and label each dns.answer.
+// Line 19: Drop candidates that contain no value.
+// Line 20: Tag file fingerprints as sha256 and begin identifying IPv4 candidates.
+// Line 21: Treat connection destinations and DNS answers that look like four dot-separated numbers as ipv4; use domain for other values. The pattern checks shape, not valid IP ranges, and the query does not properly classify IPv6.
+// Line 22: For HTTP hosts only, remove a numeric port at the end, such as :443.
+// Line 23: Lowercase the comparison value. For domains, also remove a final dot. This does not turn a subdomain into its base domain.
+// Line 24: Keep only rows where both the indicator type and the normalized event value match a watchlist entry exactly. The watchlist values must already use the expected format.
+// Line 25: Show the event time, sensor, log type, Zeek connection ID, and file ID where recorded.
+// Line 26: Add the source and destination addresses, campaign, field that matched, indicator type and value, and watchlist context.
+// Line 27: Show the oldest matches first. For rows with the same time, sort by field name.
+// Takeaway: A match is a lead. One Zeek event can produce multiple field matches, and a DNS answer does not prove that a device visited the site or connected to the IP. Check event IDs before counting distinct events.
