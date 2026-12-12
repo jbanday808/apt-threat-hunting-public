@@ -5,6 +5,7 @@
 ## 1. Pick a route
 
 - **No lab or accounts:** Use the [offline Zeek exercise](zeek/) for network evidence or the [offline SOC walkthrough](../../labs/soc-escalation/README.md) for identity and mailbox evidence. Write the case locally if Jira is unavailable.
+- **New to SPL:** Start with the [step-by-step Splunk walkthrough](beginner-spl-walkthrough.md). Its first exercise runs without imported logs.
 - **Splunk lab:** First confirm Splunk Web and a known event in [the lab setup guide](beginner-splunk-lab.md). Then run section 3 below.
 - **Authorized logs:** Follow the [campaign workflow](README.md#run-in-this-order) and [telemetry guide](reference/telemetry-and-log-sources.md). Record the owner, approved scope, devices, UTC dates, and retention before searching. No production access is required for the practice path.
 

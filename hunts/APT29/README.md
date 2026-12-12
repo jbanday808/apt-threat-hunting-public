@@ -8,6 +8,7 @@
 | --- | --- |
 | Review the findings | [Public-source report](public-threat-hunt-2026-12-06.md) · [Leadership briefing](deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx) |
 | Run a read-only hunt | [Full playbook](proactive-hunt-playbook.md) · [SPL and KQL query desk](queries/README.md) |
+| Learn SPL from scratch | [Step-by-step Splunk threat hunt](beginner-spl-walkthrough.md) |
 | Practice or set up a lab | [Setup guide](setup-guide.md) · [Offline Zeek lab](zeek/) · [Jira practice](beginner-hunt-and-jira.md) |
 | Fix Splunk forwarding | [Troubleshooting runbook](troubleshooting-runbook.md) |
 | Browse supporting materials | [Reference library](reference/README.md) · [Word and PowerPoint files](deliverables/) |

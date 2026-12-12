@@ -8,9 +8,11 @@
 | Zeek JSON in Sentinel, or no tenant logs yet | [Sentinel: workspace setup or inline practice](#2-sentinel--log-analytics-zeek-json) |
 | Entra, Microsoft 365 or Defender XDR records | [Identity, endpoint and impact checks](#3-identity-endpoint-and-impact-queries) |
 
+**New to SPL?** Start with the [step-by-step Splunk walkthrough](../beginner-spl-walkthrough.md) before using the campaign searches below.
+
 ## Before you run anything
 
-1. **Pick one route.** Choose [Poisoned Source or CaptiveCrunch](../README.md#current-public-source-report). Do not combine the indicator packs. Crop Up is context only. Synthetic records belong to the lab, not to the internal hunt.
+1. **Pick one route.** Choose [Poisoned Source or CaptiveCrunch](../README.md#run-in-this-order). Do not combine the indicator packs. Crop Up is context only. Synthetic records belong to the lab, not to the internal hunt.
 2. **Set scope.** Record the authorized tenant/workspace, sensor or device group, source/index, and exact UTC start and end. In a shared index or workspace, verify authorization and apply the required scope to every branch before a summary or correlation. A default 14- or 30-day filter is not evidence that campaign dates are covered.
 3. **Open a known event.** Compare it with the original source. Check event time, the recorded identifiers, and the fields the query needs. If you cannot establish coverage, document the gap before interpreting an empty search.
 4. **Read the notes.** Each numbered KQL and SPL file has a line-by-line explanation at the bottom. KQL uses `//`; SPL uses [triple-backtick comments](https://help.splunk.com/en/splunk-enterprise/search/search-manual/9.3/using-the-search-app/add-comments-to-searches). Treat commented notes as guidance, not query output.

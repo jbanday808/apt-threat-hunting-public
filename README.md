@@ -10,6 +10,7 @@ A public-source APT29 / Midnight Blizzard hunt, with read-only SPL and KQL and a
 | --- | --- |
 | See the conclusions and the next decision | [Public threat-hunt report](hunts/APT29/public-threat-hunt-2026-12-06.md) |
 | Run a hunt on logs I’m authorized to search | [APT29 hunt workflow](hunts/APT29/README.md) |
+| Learn SPL from scratch | [Step-by-step Splunk threat hunt](hunts/APT29/beginner-spl-walkthrough.md) |
 | Practice without production access | [Synthetic SOC investigation and handoff](labs/soc-escalation/README.md) |
 | Set up a lab or fix Splunk | [Beginner setup](hunts/APT29/setup-guide.md) · [Troubleshooting](hunts/APT29/troubleshooting-runbook.md) |
 
