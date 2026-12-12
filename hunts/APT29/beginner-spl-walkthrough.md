@@ -7,6 +7,7 @@
 | No Splunk login | Follow the [offline practice walkthrough](../../labs/soc-escalation/README.md). To build your own lab, use the [Splunk setup guide](beginner-splunk-lab.md). |
 | Splunk access, but no logs or forwarder | Run [Step 1](#1-practice-without-setting-up-log-forwarding). It makes practice rows on the spot. |
 | A personal Splunk lab with Windows or Linux logs | Run Steps 2–5. If a feed is missing, use the [forwarding runbook](troubleshooting-runbook.md). |
+| One test phone and a personal Splunk lab | [Step 7: capture and import a phone DNS query](#7-optional-practice-capture-one-phone-dns-query-and-import-it). |
 | Approved mobile or Zeek logs | Finish Step 6 before using the [campaign query desk](queries/README.md#1-splunk-zeek-json). |
 
 ## Before you start
@@ -195,7 +196,68 @@ For the historical coverage check in this lab, the research window was **October
 4. **If coverage is verified:** Use the [Splunk Zeek coverage, match, and original-record searches](queries/README.md#1-splunk-zeek-json) or the equivalent approved source workflow. Use only one campaign pack and search stored records without contacting any indicator. Compare a match with an independent record before escalating or reporting impact.
 5. Write a handoff: **question | device group | source | UTC dates | test evidence | finding or gap | owner | next action**. Use the [Jira or plain-text case template](beginner-hunt-and-jira.md#5-copy-this-into-your-first-jira-case). Keep raw logs and private identifiers out of GitHub.
 
-**What the lab established:** Windows and Sysmon reached Splunk. One known Windows DNS event matched by record ID. Linux syslog was present. The mobile source and campaign-window visibility were not verified, so the lab did not assess local Poisoned Source exposure.
+**What the lab established:** Windows and Sysmon reached Splunk. One known Windows DNS event matched by record ID. Linux syslog was present. The lab did not verify a continuous mobile source or campaign-window visibility. [Step 7](#7-optional-practice-capture-one-phone-dns-query-and-import-it) verifies a separate manual handset import, not local Poisoned Source exposure.
+
+## 7. Optional practice: capture one phone DNS query and import it
+
+**Goal:** Show that you can capture one known DNS event on your own phone, import a small copy into Splunk, and check exact-name matching. This is a controlled practice exercise, separate from the real campaign.
+
+### 7A. Capture one harmless lookup
+
+1. Use a phone you own or are authorized to test. Open PCAPdroid on Android and tap **Start**. It uses a local VPN for capture. Don't use it if it would replace a required work or always-on VPN. Leave TLS decryption and capture export off. [PCAPdroid quick start](https://emanuele-f.github.io/PCAPdroid/quick_start.html).
+2. Open one harmless, approved page, note the time, and stop the capture. In **Connections**, open the corresponding row. Record only the app, first-seen time and time zone, query name, and protocol. A TLS hostname is different from a DNS query. Use a row that explicitly says **DNS** for this exercise; if there isn't one, don't treat a TLS row as DNS.
+3. Give the phone a lab label, such as **galaxy-lab**. Leave out IP addresses, hardware identifiers and unrelated browsing. PCAPdroid's local VPN addresses are not the phone's Wi-Fi address.
+
+**What happened in this lab:** A direct Splunk search of existing feeds found no verified phone DNS event. A short on-device capture then recorded one Samsung Internet DNS/UDP query for **example.com** at **11:21:09.099 a.m. Hawaiʻi time (21:21:09.099 UTC)** on December 12, 2026. The phone's local capture and Splunk's existing inputs were two different sources.
+
+### 7B. Import and verify one record in Splunk
+
+1. In Notepad or another plain-text editor, paste the header and one row. Use your own observed time and query. The example below is the sanitized lab record. In Notepad, choose **Save As → All files** and save as **galaxy_dns_test.csv**, not **galaxy_dns_test.csv.txt**.
+
+~~~csv
+event_time_utc,device_label,app,protocol,query,evidence_source
+2026-12-12T21:21:09.099Z,galaxy-lab,Samsung Internet,DNS_UDP,example.com,pcapdroid_manual
+~~~
+
+2. In your private Splunk lab, open **Settings → Add Data → Upload** and select the CSV. Choose source type **csv**. On **Input Settings**, enter **galaxy-lab** as the constant host and choose an **Events** lab index named **mobile_lab** (create it if needed). Click **Review** and verify the file, host, source type, and index before **Submit**. [Splunk upload instructions](https://help.splunk.com/en/splunk-enterprise/get-data-in/get-started-with-getting-data-in/10.0/how-to-get-data-into-your-splunk-deployment/upload-data).
+3. Open **Search & Reporting**, choose **All time**, and run this once. If you used a different lab index or filename, replace it in the first line.
+
+~~~spl
+index=mobile_lab source="galaxy_dns_test.csv" evidence_source="pcapdroid_manual"
+| table _time event_time_utc host device_label app protocol query evidence_source
+~~~
+
+**Pass:** Exactly one row. Match the displayed event time, device label and queried name to the phone record. Splunk may display the time in your account's time zone. If no rows appear, run only the index and source filters first and look under **Events**. Check whether the file went into another index, or whether Splunk parsed the header as fields. If the same row appears twice, check for duplicate uploads before importing again. [Screenshot 23: verified manual import](assets/defender/23_galaxy-dns-manual-import.png).
+
+### 7C. Test an exact hostname match
+
+In the same search app, keep **All time** and run this comparison. It reads the one imported event and adds two fictional rows to the search results; it does not index the fictional rows or contact any domains.
+
+~~~spl
+index=mobile_lab source="galaxy_dns_test.csv" evidence_source="pcapdroid_manual"
+| eval test_case="Galaxy import", row_order=1
+| append [
+    | makeresults count=2
+    | streamstats count AS n
+    | eval test_case=if(n=1,"Fictional exact match","Fictional lookalike"),
+           query=if(n=1,"REVIEW.EXAMPLE.","not-review.example"),
+           row_order=n+1
+  ]
+| eval normalized_query=lower(rtrim(trim(query),"."))
+| eval result=if(normalized_query="review.example","MATCH","NO MATCH")
+| sort 0 row_order
+| table test_case query normalized_query result
+~~~
+
+| Row | Expected result | Why |
+| --- | --- | --- |
+| Galaxy import: **example.com** | **NO MATCH** | The known phone query is unrelated to the fictional hostname. |
+| Fictional exact match: **REVIEW.EXAMPLE.** | **MATCH** | Lowercasing and removing the trailing dot gives **review.example**. |
+| Fictional lookalike: **not-review.example** | **NO MATCH** | A similar-looking name is not the same hostname. |
+
+**Pass:** Three rows, exactly one match. If only the two fictional rows appear, finish the import check in Step 7B. The lab reproduced all three expected results. [Screenshot 24: exact-match test](assets/defender/24_galaxy-dns-exact-match-test.png).
+
+**Record the decision:** Controlled handset capture, manual Splunk import, and exact-hostname practice test passed. Continuous collection and historical Poisoned Source exposure **were not assessed**. Do not substitute this practice index for retained mobile DNS or web logs from the campaign window.
 
 ## More SPL already in the repo
 
