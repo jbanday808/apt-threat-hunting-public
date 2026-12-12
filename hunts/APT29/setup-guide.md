@@ -1,4 +1,12 @@
-# Complete read-only APT29 hunt setup
+# APT29 setup guide for beginners
+
+## Start with the path that matches your setup
+
+1. **No lab yet?** Start with the [beginner hunt and Jira walkthrough](beginner-hunt-and-jira.md). The offline practice path needs no cloud account or production logs.
+2. **Setting up Splunk?** Follow the [beginner Splunk lab setup](beginner-splunk-lab.md) for VMware, a trusted HTTPS login, Windows event forwarding, and a first-event check.
+3. **Already have approved cloud or SIEM access?** Use the original read-only setup below. Validate which devices, sources, and dates you can see before searching. Keep public research, synthetic practice, and real hunt results separate.
+
+## Read-only cloud and SIEM setup
 
 **Choose your route:** [Windows setup](#1-set-up-the-files-on-windows) → [Sentinel Logs](#2-run-the-hunt-in-sentinel--azure-monitor-logs) or [Azure CLI](#3-repeat-the-sentinel-searches-from-azure-cli-bash). Use [Defender Advanced Hunting](defender-advanced-hunting.md) for endpoint records or the [Splunk cross-check](#4-run-the-splunk-cross-check-and-record-what-you-found) for Entra records. For Zeek, use the [query desk](queries/README.md). All searches are read-only.
 
