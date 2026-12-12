@@ -2,6 +2,8 @@
 
 This is an optional **personal, defensive lab**, not a prerequisite for reading the public APT29 report. Use only your own machines or an explicitly approved lab. Do not run malware, visit indicators, expose Splunk to the internet, or use employer logs. The [offline SOC exercise](../../labs/soc-escalation/README.md) works without VMware, Splunk, certificates, or Jira.
 
+**Already troubleshooting?** Start with the [Splunk lab troubleshooting runbook](troubleshooting-runbook.md) for stale addresses, certificate and proxy errors, receiver TLS, and empty searches.
+
 ## 1. Know which console you are using
 
 | Console | What you do there |
