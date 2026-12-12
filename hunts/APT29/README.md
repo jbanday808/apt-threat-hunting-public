@@ -4,6 +4,8 @@
 
 **December 12 lab checkpoint:** Windows DNS delivery and one [controlled handset DNS capture and manual Splunk import](beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it) were verified. The three-row hostname test passed. Continuous handset collection and campaign-window coverage were not verified. See the [case handoff](../../templates/incident-report.md#december-12-follow-up-handset-dns-lab-validation).
 
+**Separate CaptiveCrunch identity track:** Entra sign-ins were visible at the source, but the initial workspace checks found none. Diagnostic export was configured and P2 activated; the next step is to match a benign post-setup sign-in in Sentinel. [Use the beginner walkthrough](beginner-sentinel-identity-lab.md).
+
 ## Start here
 
 | Goal | Open |
