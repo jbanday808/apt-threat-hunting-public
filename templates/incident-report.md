@@ -2,7 +2,7 @@
 
 Copy the [blank template](#blank-template) into your approved case system. Use it to write either a hunt report or an incident report. A public-source lead or unverified match is **not** a confirmed incident; leave incident severity **not assigned** unless the incident lead assigns it.
 
-[Jump to the completed APT29 public-source example](#complete-example-apt29-informed-incident-report) · [TheHive-style summary](#current-thehive-style-ir-summary-december-2026)
+[Jump to the completed APT29 public-source example](#complete-example-apt29-informed-incident-report) · [December 12 handset lab follow-up](#december-12-follow-up-handset-dns-lab-validation) · [TheHive-style summary](#current-thehive-style-ir-summary-december-2026)
 
 ## How to fill out the report
 
@@ -127,6 +127,33 @@ No containment, eradication, recovery, or incident notification was performed as
 | SOC and Identity | Search approved records where coverage exists. Cross-check credible device-linked leads against authorized sign-in or endpoint records. | Document supporting evidence, alternate explanations, and unresolved leads in the approved case system. |
 | Incident response lead | Escalate corroborated unauthorized activity and assign local severity only after review. | Record the decision and rationale. Keep raw evidence out of GitHub. |
 
+## December 12 follow-up: handset DNS lab validation
+
+**Record type:** Controlled practice and coverage check. **Disposition:** Lab verification passed; local Poisoned Source exposure and impact remain **not assessed**. **Severity:** Not assigned.
+
+### Executive summary
+
+The lab captured one benign DNS lookup on a test handset, manually imported that record into Splunk, and verified that the exact-hostname search distinguished a match from a lookalike. The original phone record and the Splunk copy show the same event; they are not independent evidence. No campaign indicator search or incident response action was performed in this exercise.
+
+### Evidence and timeline
+
+All times are UTC on December 12, 2026. The first row uses the phone's reported first-seen time. The other rows describe later checks, not additional phone events.
+
+| Event or validation time (UTC) | Evidence | Verified result | What it does not prove |
+| --- | --- | --- | --- |
+| 21:21:09.099 | Controlled PCAPdroid capture | Samsung Internet made a DNS/UDP query for the documentation hostname **example.com**. | A DNS lookup does not establish that the page loaded or that any campaign destination was contacted. |
+| After the capture | [Splunk manual import verification](../hunts/APT29/assets/defender/23_galaxy-dns-manual-import.png) | One CSV record was searchable in the lab index. The query name and event time matched the captured record. | This was a manual file upload, not continuous collection. The event time is not the upload time. |
+| After the import | [Three-row exact-match test](../hunts/APT29/assets/defender/24_galaxy-dns-exact-match-test.png) | Only the fictional exact hostname matched after lowercasing and removing its trailing dot. The fictional lookalike and benign handset query did not match. | This validates the search logic on practice cases. No real campaign indicators or exposed devices were assessed. |
+
+### Scope and handoff
+
+- **Verified scope:** One test handset, one benign query, one manual Splunk import, and two fictional comparison rows. Before the manual upload, a search of the existing Splunk feeds did not yield a record that could be tied to the phone.
+- **Coverage gap:** No retained, device-attributable mobile DNS or web feed was verified for **October 10 through November 4, 2026 UTC**. The December test cannot fill that historical gap, and it does not verify the phone's ordinary browsing path, cellular traffic, or other devices.
+- **Next analyst:** With the approved network or mobile logging owner, confirm which devices, apps, and network paths were covered, which campaign dates were retained, and whether a known event can be tied to a device. Search only the verified scope. Without that evidence, leave the real hunt **not assessed**; do not report “no matches.”
+- **Closure decision:** Close the practice checks only. Keep the real hunt pending coverage verification. No incident, containment, or impact determination resulted from this test.
+
+[Reproduce the Galaxy DNS lab in Splunk](../hunts/APT29/beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it)
+
 ## Current TheHive-style IR summary (December 2026)
 
 **Title:** APT29 public-source hunt review: Poisoned Source mobile exposure lead
@@ -134,6 +161,8 @@ No containment, eradication, recovery, or incident notification was performed as
 **Disposition:** Public-source review complete. Internal log validation pending. Local exposure and impact have not been assessed.
 
 **Summary:** On **December 6, 2026 (UTC)**, the **Cyber Threat Hunter** completed a public-source review of APT29 activity and identified Sekoia’s Poisoned Source mobile campaign as a lead for an internal hunt. The Cyber Threat Hunter reported adding all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through Defender’s Intel explorer. The review did not include internal logs, so local exposure and impact remain unassessed.
+
+**Lab update:** The [December 12 practice checks](#december-12-follow-up-handset-dns-lab-validation) verified one manual handset import and the exact-match search logic. They did not change the disposition of the real hunt.
 
 **Next action:** Verify retained mobile and network coverage, then validate credible leads against authorized identity and endpoint records.
 
