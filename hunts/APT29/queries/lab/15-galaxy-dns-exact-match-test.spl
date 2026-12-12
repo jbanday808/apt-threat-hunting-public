@@ -1,0 +1,37 @@
+index=mobile_lab source="galaxy_dns_test.csv" evidence_source="pcapdroid_manual"
+| eval test_case="Galaxy import", row_order=1
+| append [
+    | makeresults count=2
+    | streamstats count AS n
+    | eval test_case=if(n=1,"Fictional exact match","Fictional lookalike"),
+           query=if(n=1,"REVIEW.EXAMPLE.","not-review.example"),
+           row_order=n+1
+  ]
+| eval normalized_query=lower(rtrim(trim(query),"."))
+| eval result=if(normalized_query="review.example","MATCH","NO MATCH")
+| sort 0 row_order
+| table test_case query normalized_query result
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Read only the controlled phone event imported from the specified CSV in the lab index.
+Line 2: Give the imported event a clear label and put it first.
+Line 3: Add temporary comparison rows to the search results.
+Line 4: Generate two fictional rows without storing them.
+Line 5: Number the fictional rows so each can receive a different input.
+Line 6: Label one exact example and one lookalike.
+Line 7: Assign their example DNS names, including mixed case and a trailing dot on the exact example.
+Line 8: Place the two fictional rows after the imported row.
+Line 9: End the temporary comparison search.
+Line 10: Trim spaces and any trailing dot and lowercase the names before comparing.
+Line 11: Mark a result as MATCH only when the whole name equals the fictional indicator.
+Line 12: Put the observed record first, then show both controls in order.
+Line 13: Show the original name, normalized name and outcome for each test case.
+
+Before you run: Finish the manual import first, choose All time (not real-time), and keep the training names fictional.
+Expected result: Exactly three rows: the fictional exact name matches; the Galaxy event and lookalike do not.
+Interview: I verified the positive, negative and lookalike cases before trusting the comparison.
+Takeaway: Passing the practice test does not assess real Poisoned Source exposure.
+```

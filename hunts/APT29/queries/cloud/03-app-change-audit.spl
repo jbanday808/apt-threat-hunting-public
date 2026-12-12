@@ -1,0 +1,25 @@
+index=YOUR_IDENTITY_INDEX sourcetype=entra:audit
+| spath
+| eval tenant=coalesce(aadTenantId,tenantId), op=coalesce('properties.activityDisplayName',activityDisplayName,operationName)
+| where lower(tenant)=lower("REPLACE_TENANT") AND lower(coalesce('properties.result',result))="success"
+    AND lower(coalesce('properties.category',category))="applicationmanagement"
+    AND match(lower(op),"consent|credential|grant|permission|owner|app role assignment")
+| table _time tenant op _raw
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Read directory audit events from the approved identity index.
+Line 2: Extract fields from the JSON.
+Line 3: Read the tenant and recorded operation label whichever layout is present.
+Line 4: Keep successful actions for the intended tenant.
+Line 5: Limit the results to application management activity.
+Line 6: Keep operation names involving credentials, consent, permissions, ownership or app role assignments.
+Line 7: Show original records so the actor and affected application can be checked.
+
+Before you run: Set the approved index, tenant and time window. Confirm operation and category labels with an original audit record.
+Expected result: Candidate changes. Verify the affected service-principal object and the approval with the record owner.
+Interview: I use native audit details to distinguish an authorized change from an unexplained one.
+Takeaway: An app change alone does not prove unauthorized use.
+```

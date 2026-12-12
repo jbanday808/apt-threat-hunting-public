@@ -1,0 +1,17 @@
+(index=windows OR index=sysmon) earliest=1 latest=now _index_earliest=-15m _index_latest=now
+| stats count AS events latest(_indextime) AS last_received BY host index source
+| convert ctime(last_received)
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Allow older event times, but keep only records Splunk indexed in the last 15 minutes.
+Line 2: Count those records and keep the latest time Splunk stored one for each device, index and source.
+Line 3: Convert the storage time to a readable timestamp.
+
+Before you run: Use your own lab indexes. Use a five-minute index window right after an approved forwarder restart if that suits the test.
+Expected result: Rows here but not in the recent event-time query may be older events arriving late.
+Interview: I separate when something happened from when the SIEM received it.
+Takeaway: Late arrivals do not prove a fresh event is reaching Splunk now.
+```

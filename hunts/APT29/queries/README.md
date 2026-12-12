@@ -10,12 +10,67 @@
 
 **New to SPL?** Start with the [step-by-step Splunk walkthrough](../beginner-spl-walkthrough.md). The [handset exact-match exercise](../beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it) uses one controlled import and two fictional rows. Use it to learn the logic, not to assess campaign exposure.
 
+## Download the annotated SPL files
+
+Each file starts with the search. Copy the lines **above** the separator into **Search & Reporting** in **SPL** mode. The explanation below is a [Splunk search comment](https://help.splunk.com/en/splunk-enterprise/search/search-manual/10.6/use-the-search-app/add-comments-to-searches), numbered to match the query lines. It includes what to change, what to expect, an interview explanation, and what the evidence cannot prove. Numbering restarts in every file.
+
+### Splunk lab and practice searches
+
+Use these for the [beginner walkthrough](../beginner-spl-walkthrough.md). Start with Log Inventory before interpreting an empty search. **01 and 18** generate fictional records; **14 and 15** use the manually imported Galaxy practice event. Other files are lab coverage and troubleshooting checks. The **10- and 15-minute delivery checks** use the same logic; the file notes show which time filter to change.
+
+| What you want to check | SPL file |
+| --- | --- |
+| Make a three-row practice test | [01-practice-without-logs.spl](lab/01-practice-without-logs.spl) |
+| Inventory seven days of lab logs | [02-seven-day-source-inventory.spl](lab/02-seven-day-source-inventory.spl) |
+| Tell Splunk system logs from hunt data | [03-include-splunk-internal-inventory.spl](lab/03-include-splunk-internal-inventory.spl) |
+| Find likely Zeek, DNS, proxy or web feeds | [04-find-likely-network-sources.spl](lab/04-find-likely-network-sources.spl) |
+| Identify which input supplied Linux syslog | [05-linux-syslog-source-check.spl](lab/05-linux-syslog-source-check.spl) |
+| Check recent Windows and Sysmon delivery | [06-windows-and-sysmon-ingestion.spl](lab/06-windows-and-sysmon-ingestion.spl) |
+| Check for a fresh Sysmon process event | [07-sysmon-process-event-check.spl](lab/07-sysmon-process-event-check.spl) |
+| Check what Splunk received recently | [08-forwarder-late-arrivals.spl](lab/08-forwarder-late-arrivals.spl) |
+| Check whether a forwarder reached the receiver | [09-receiver-forwarder-metrics.spl](lab/09-receiver-forwarder-metrics.spl) |
+| Check whether Windows DNS queries are visible | [10-count-windows-dns-events.spl](lab/10-count-windows-dns-events.spl) |
+| Match the Windows DNS test by record ID | [11-match-native-sysmon-dns-record.spl](lab/11-match-native-sysmon-dns-record.spl) |
+| Count commonly requested Windows DNS names | [12-windows-dns-baseline.spl](lab/12-windows-dns-baseline.spl) |
+| Check retained logs for the campaign dates | [13-historical-campaign-coverage.spl](lab/13-historical-campaign-coverage.spl) |
+| Verify the imported Galaxy DNS test | [14-galaxy-dns-manual-import.spl](lab/14-galaxy-dns-manual-import.spl) |
+| Test an exact hostname match and a lookalike | [15-galaxy-dns-exact-match-test.spl](lab/15-galaxy-dns-exact-match-test.spl) |
+| Look for the handset test in current Splunk feeds | [16-handset-test-source-triage.spl](lab/16-handset-test-source-triage.spl) |
+| Open the raw Windows DNS event | [17-open-raw-sysmon-dns-record.spl](lab/17-open-raw-sysmon-dns-record.spl) |
+| Practice triage and a written handoff | [18-synthetic-dns-triage-and-handoff.spl](lab/18-synthetic-dns-triage-and-handoff.spl) |
+
+### Zeek and approved identity searches
+
+The Zeek examples default to the fictional training pack where applicable. Run a campaign query only after verifying the approved source and window. The Entra device-code example is separate from the mobile campaign.
+
+| What you want to check | SPL file |
+| --- | --- |
+| Verify which Zeek streams and dates are visible | [zeek-coverage.spl](zeek-coverage.spl) |
+| Check the Splunk indicator lookup before using it | [zeek-lookup-inventory.spl](zeek-lookup-inventory.spl) |
+| Match the chosen pack against stored Zeek events | [zeek-ioc-matches.spl](zeek-ioc-matches.spl) |
+| Read one connection, file, or certificate in the original logs | [zeek-evidence-pivot.spl](zeek-evidence-pivot.spl) |
+| Filter successful device-code sign-ins in authorized Entra logs | [device-code-signins.spl](device-code-signins.spl) |
+
+### Cloud follow-up searches
+
+Follow the [cloud pivots guide](cloud-pivots-spl.md) for scope and order. These are read-only templates for approved identity or mailbox feeds. This repository does not claim that the cloud queries were run against production.
+
+| What you want to check | SPL file |
+| --- | --- |
+| Inventory identity feeds and compare event times | [01-identity-feed-coverage.spl](cloud/01-identity-feed-coverage.spl) |
+| Check for device registration after sign-in | [02-device-registration-follow-up.spl](cloud/02-device-registration-follow-up.spl) |
+| Review application and permission changes | [03-app-change-audit.spl](cloud/03-app-change-audit.spl) |
+| Check sign-ins by the affected workload principal | [04-workload-sign-ins.spl](cloud/04-workload-sign-ins.spl) |
+| Follow one user across both sign-in sources | [05-user-session-pivot.spl](cloud/05-user-session-pivot.spl) |
+| Check whether mailbox access was recorded | [06-mailbox-access-pivot.spl](cloud/06-mailbox-access-pivot.spl) |
+| Preview ten events to map the Entra source | [07-entra-source-preview.spl](cloud/07-entra-source-preview.spl) |
+
 ## Before you run anything
 
 1. **Pick one route.** Choose [Poisoned Source or CaptiveCrunch](../README.md#run-in-this-order). Do not combine the indicator packs. Crop Up is context only. Synthetic records belong to the lab, not to the internal hunt.
 2. **Set scope.** Record the authorized tenant/workspace, sensor or device group, source/index, and exact UTC start and end. In a shared index or workspace, verify authorization and apply the required scope to every branch before a summary or correlation. A default 14- or 30-day filter is not evidence that campaign dates are covered.
 3. **Open a known event.** Compare it with the original source. Check event time, the recorded identifiers, and the fields the query needs. If you cannot establish coverage, document the gap before interpreting an empty search.
-4. **Read the notes.** Each numbered KQL and SPL file has a line-by-line explanation at the bottom. KQL uses `//`; SPL uses [triple-backtick comments](https://help.splunk.com/en/splunk-enterprise/search/search-manual/9.3/using-the-search-app/add-comments-to-searches). Treat commented notes as guidance, not query output.
+4. **Read the notes.** The standalone files have plain-English notes beneath the executable lines. KQL uses `//`; SPL uses triple-backtick comments. Treat comments as guidance, not query output.
 
 ## 1. Splunk: Zeek JSON
 

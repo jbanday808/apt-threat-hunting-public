@@ -10,6 +10,8 @@
 | One test phone and a personal Splunk lab | [Step 7: capture and import a phone DNS query](#7-optional-practice-capture-one-phone-dns-query-and-import-it). |
 | Approved mobile or Zeek logs | Finish Step 6 before using the [campaign query desk](queries/README.md#1-splunk-zeek-json). |
 
+[Download the annotated SPL files](queries/README.md#splunk-lab-and-practice-searches) if you prefer one search per file with a line-by-line explanation.
+
 ## Before you start
 
 1. Open **Splunk Web → Search & Reporting → Search**. Use **SPL**, not SPL2. Copy only what’s inside a code box. Paste **one** search at a time and click the green magnifying glass. Use **Statistics** for tables and **Events** to inspect an individual record.

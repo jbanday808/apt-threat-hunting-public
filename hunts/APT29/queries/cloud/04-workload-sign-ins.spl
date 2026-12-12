@@ -1,0 +1,21 @@
+index=YOUR_IDENTITY_INDEX sourcetype=entra:workload
+| spath
+| eval tenant=coalesce(aadTenantId,tenantId), principal=coalesce('properties.servicePrincipalId',servicePrincipalId)
+| where lower(tenant)=lower("REPLACE_TENANT") AND lower(principal)=lower("REPLACE_PRINCIPAL_OBJECT")
+| table _time tenant principal _raw
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Read workload sign-in records from the approved index.
+Line 2: Extract fields from the JSON.
+Line 3: Read the tenant and the workload’s service-principal object ID.
+Line 4: Keep the exact tenant and affected principal from the audit lead.
+Line 5: Show the original records for sign-in results and resource details.
+
+Before you run: Use the affected service-principal object ID, not the client ID or the actor’s ID. Use the approved time range.
+Expected result: Matching workload sign-in records to review. Check the result and resource in the original source.
+Interview: I check the affected principal separately from the user that made the change.
+Takeaway: A sign-in alone does not establish resource access.
+```

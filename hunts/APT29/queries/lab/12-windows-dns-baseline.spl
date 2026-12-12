@@ -1,0 +1,23 @@
+index=sysmon host="LAB-WINDOWS" EventCode=22 earliest=-24h latest=now
+| rex field=_raw "QueryName[^>]*>(?<dns_name>[^<]+)"
+| eval dns_name=lower(dns_name)
+| where isnotnull(dns_name)
+| stats count AS queries BY dns_name
+| sort -queries
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Read DNS events from the selected Windows device over the last 24 hours.
+Line 2: Pull the DNS question out of the lab’s XML format.
+Line 3: Convert names to lowercase so capitalization does not create separate groups.
+Line 4: Remove rows where the name was not extracted.
+Line 5: Count requests for each name.
+Line 6: Sort the names by most requests first.
+
+Before you run: Replace LAB-WINDOWS. Check extraction against a native test; after verifying it, exclude example.com and collect ordinary lab sessions to build a baseline.
+Expected result: Rows with names and counts. One test row is enough to check extraction, not normal traffic.
+Interview: I check extraction first, then build a baseline from ordinary traffic.
+Takeaway: A DNS count is not a count of page visits or incidents.
+```

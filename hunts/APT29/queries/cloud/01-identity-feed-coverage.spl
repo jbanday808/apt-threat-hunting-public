@@ -1,0 +1,15 @@
+index=YOUR_IDENTITY_INDEX sourcetype IN ("entra:signin","entra:noninteractive","entra:audit","entra:workload")
+| stats count min(_time) AS first_epoch max(_time) AS last_epoch perc95(eval(_indextime-_time)) AS p95_lag_s BY sourcetype
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Read sign-in, non-interactive, directory audit, and workload records from the approved identity index.
+Line 2: For each format, count rows and show earliest/latest event times and 95th-percentile arrival delay.
+
+Before you run: Use the approved tenant scope and UTC window. Confirm the actual source types in your Splunk instance.
+Expected result: Rows for the streams available to you. Confirm native records before depending on any feed.
+Interview: I check the identity feeds and delay before correlating cloud activity.
+Takeaway: A count is not proof the relevant tenant, user or time window was covered.
+```

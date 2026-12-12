@@ -1,0 +1,35 @@
+index=YOUR_IDENTITY_INDEX sourcetype=entra:audit
+| spath
+| eval tenant=coalesce(aadTenantId,tenantId), actor=coalesce('initiatedBy.user.id','properties.initiatedBy.user.id'),
+       op=coalesce(activityDisplayName,'properties.activityDisplayName',operationName)
+| where lower(tenant)=lower("REPLACE_TENANT") AND lower(actor)=lower("REPLACE_USER_OBJECT")
+    AND lower(coalesce(result,'properties.result'))="success" AND in(lower(op),"register device","add device")
+| eval target=coalesce(json_array_to_mv(json_extract(_raw,"targetResources")),
+                       json_array_to_mv(json_extract(_raw,"properties.targetResources")))
+| mvexpand target
+| eval device=json_extract(target,"id"), audit_id=coalesce('properties.id',id)
+| where lower(json_extract(target,"type"))="device" AND isnotnull(device)
+| table _time tenant actor op device audit_id
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Read directory audit records from the authorized index.
+Line 2: Pull searchable fields out of the original JSON.
+Line 3: Find the tenant and the user object that initiated the operation.
+Line 4: Choose the first available operation name.
+Line 5: Keep the named tenant and user rather than unrelated activity.
+Line 6: Require a successful operation with one of the expected registration names.
+Line 7: Read the affected resource list when it is stored at the top level.
+Line 8: Use the nested list when the top-level list is missing.
+Line 9: Give each affected resource its own row.
+Line 10: Read the device object ID and the original audit event ID.
+Line 11: Keep entries actually labeled as devices with a device ID.
+Line 12: Show the time, actor, tenant, operation, device and audit ID.
+
+Before you run: Replace the tenant, user-object and index placeholders. Use the picker from the sign-in through two hours later, then confirm exact native times and operation names.
+Expected result: Candidate device changes with audit IDs for native verification. This does not cover app-initiated registrations or alternate operation labels.
+Interview: I check the same tenant and user, then verify the native device registration and its approval.
+Takeaway: Close timing is a lead, not proof one event caused the other.
+```

@@ -1,0 +1,19 @@
+index=_internal source=*metrics.log group=tcpin_connections sourceIp=192.0.2.20 earliest=-30m latest=now
+| where fwdType="uf"
+| stats count AS reports latest(_time) AS last_report BY sourceIp fwdType
+| convert ctime(last_report)
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Find receiver metrics reporting inbound connections from the example forwarder IP.
+Line 2: Keep only rows marked as a Universal Forwarder.
+Line 3: Count reports and find the most recent one for the address and forwarder type.
+Line 4: Make the most recent time readable.
+
+Before you run: Requires approved access to _internal on your lab receiver. Replace the documentation address with your own test forwarder address.
+Expected result: Connection metric rows may appear if that receiver exposes these fields. A missing field or no row is not proof of no connection.
+Interview: I use receiver activity as one checkpoint, then verify actual logs arrived.
+Takeaway: A reported connection is not proof of event delivery or TLS.
+```

@@ -2,7 +2,11 @@
 
 **Run one block at a time in Search & Reporting.** Replace the example index, sourcetypes and `REPLACE_...` values. Use the approved UTC window and scope shared indexes to the authorized tenant before searching. Validate field mappings against one native JSON event; these examples expect one Entra or Microsoft 365 event per `_raw`, not a batch wrapper. Use the [SPL1 JSON functions](https://help.splunk.com/en/splunk-enterprise/spl-search-reference/9.1/evaluation-functions/json-functions) for array fields.
 
+Each example below has a separate runnable file with a plain-English explanation for every line. [See the complete SPL library](README.md#download-the-annotated-spl-files).
+
 ## 1. Establish coverage and identify a successful device-code sign-in
+
+[Open the annotated SPL file](cloud/01-identity-feed-coverage.spl).
 
 ```spl
 index=YOUR_IDENTITY_INDEX sourcetype IN ("entra:signin","entra:noninteractive","entra:audit","entra:workload")
@@ -14,6 +18,8 @@ Check counts, the event-time range and indexing delay. Verify a known success an
 ## 2. Check for a subsequent device registration
 
 Set the time picker from the sign-in through two hours later. Splunk excludes the end bound. To include the exact two-hour mark, extend the picker far enough to include it and then check the native timestamps; keep only registrations at or after sign-in and within two hours.
+
+[Open the annotated SPL file](cloud/02-device-registration-follow-up.spl).
 
 ```spl
 index=YOUR_IDENTITY_INDEX sourcetype=entra:audit
@@ -36,6 +42,8 @@ Verify the audit ID, directory device object and enrollment ticket. Close timing
 
 **App changes:** Look for successful credential, permission, consent, role, or owner changes.
 
+[Open the annotated SPL file](cloud/03-app-change-audit.spl).
+
 ```spl
 index=YOUR_IDENTITY_INDEX sourcetype=entra:audit
 | spath
@@ -47,6 +55,8 @@ index=YOUR_IDENTITY_INDEX sourcetype=entra:audit
 ```
 
 **Workload sign-ins:** From the original audit record, confirm the change with its owner and copy the **affected service-principal object ID**, not the actor’s or application’s client ID. Check that principal separately.
+
+[Open the annotated SPL file](cloud/04-workload-sign-ins.spl).
 
 ```spl
 index=YOUR_IDENTITY_INDEX sourcetype=entra:workload
@@ -62,6 +72,8 @@ Read the native audit/sign-in IDs, result code and resource in the original even
 
 **User sessions:** Find interactive and non-interactive records for the same tenant and user object ID.
 
+[Open the annotated SPL file](cloud/05-user-session-pivot.spl).
+
 ```spl
 index=YOUR_IDENTITY_INDEX sourcetype IN ("entra:signin","entra:noninteractive")
 | spath
@@ -71,6 +83,8 @@ index=YOUR_IDENTITY_INDEX sourcetype IN ("entra:signin","entra:noninteractive")
 ```
 
 **Mailbox activity:** Search for the mailbox owner in the Office tenant. The acting user or app can be different from the owner.
+
+[Open the annotated SPL file](cloud/06-mailbox-access-pivot.spl).
 
 ```spl
 index=YOUR_OFFICE_INDEX sourcetype=o365:management:activity

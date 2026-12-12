@@ -1,0 +1,17 @@
+(index=windows OR index=sysmon) earliest=-10m latest=now
+| stats count AS events latest(_time) AS latest_event BY index host source
+| convert ctime(latest_event)
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Search the Windows and Sysmon indexes for events recorded in the last ten minutes.
+Line 2: Count events and find the newest event for each device, index and source.
+Line 3: Turn the newest event time into a readable date and time.
+
+Before you run: Use your own Windows and Sysmon index names. Change -10m to -15m for the earlier troubleshooting variant.
+Expected result: Recent rows appear for channels that are delivering events. If a feed is missing, verify it in Windows first.
+Interview: I confirm the events arrived instead of relying on a green service status.
+Takeaway: One working channel does not prove the others work.
+```

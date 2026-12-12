@@ -1,0 +1,21 @@
+index=YOUR_OFFICE_INDEX sourcetype=o365:management:activity
+| spath
+| search Workload=Exchange Operation=MailItemsAccessed
+| where lower(OrganizationId)=lower("REPLACE_OFFICE_TENANT") AND lower(MailboxOwnerUPN)=lower("REPLACE_MAILBOX_UPN")
+| table _time Id MailboxOwnerUPN UserId ClientIPAddress _raw
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Read the approved Office audit feed.
+Line 2: Extract the JSON fields.
+Line 3: Select Exchange mailbox-access events.
+Line 4: Keep the intended Office tenant and mailbox owner.
+Line 5: Show native event ID, mailbox owner, acting identity and original details.
+
+Before you run: Use the approved Office tenant, mailbox owner, search window, and audited workload. Confirm what the account and role can see.
+Expected result: Matching mailbox events if that workload and audit type were logged. Verify the actor, native session and Bind versus Sync in Purview.
+Interview: I confirm the native mailbox action and actor before reporting impact.
+Takeaway: A mailbox audit event does not by itself prove data disclosure.
+```

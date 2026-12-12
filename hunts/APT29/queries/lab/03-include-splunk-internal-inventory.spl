@@ -1,0 +1,15 @@
+| tstats count AS events WHERE (index=* OR index=_internal) earliest=-7d latest=now BY index sourcetype
+| sort -events
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Count accessible lab events plus Splunk’s own system events from the last seven days.
+Line 2: Put the busiest index and source-type groups first.
+
+Before you run: Use only on a personal lab or approved search head. Scope the event indexes; _internal access may be restricted.
+Expected result: Separate ordinary data rows from _internal rows. An _internal-only result does not show hunt telemetry.
+Interview: I use system events to check Splunk separately from the log feeds I need.
+Takeaway: A working search interface is not evidence a particular device is monitored.
+```

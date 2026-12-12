@@ -16,6 +16,8 @@ Line 4: Require an allowed field, a nonempty value, and an exact match.
 Line 5: Display the matching identifier and original Zeek record.
 Line 6: Show the related records in time order.
 
+Before you run: Set the approved index, sensor and UTC window. Replace the example ID only after taking uid, fuid, or fingerprint from an authorized source record.
+Expected result: The training connection CTlsA01 returns its connection and TLS records. A file ID or certificate fingerprint is a different identifier and must come from its own source.
 Interview: I follow one connection, file, or certificate ID into the original Zeek records and build the timeline from there.
 Takeaway: A link between records is not proof that malware ran.
 ```

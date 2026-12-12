@@ -1,0 +1,15 @@
+| tstats count WHERE index=* earliest=-7d latest=now BY index sourcetype
+| sort -count
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Count stored events for the last seven days, grouped by index and log format.
+Line 2: Put the groups with the most rows at the top.
+
+Before you run: Use your personal lab or replace index=* with the approved index scope.
+Expected result: One row per index and sourcetype. Look for the expected feeds, not a specific count.
+Interview: I inventory the available logs before choosing a hunt search.
+Takeaway: An index count does not identify which devices or days are covered.
+```

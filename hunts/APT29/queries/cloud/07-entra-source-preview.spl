@@ -1,0 +1,15 @@
+index=YOUR_INDEX sourcetype=YOUR_ENTRA_SOURCETYPE
+| head 10
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Select the approved Entra index and source type.
+Line 2: Show up to ten events so you can check their format and fields.
+
+Before you run: Replace both placeholders and use the authorized tenant and time range.
+Expected result: Up to ten rows. Compare one native event to how it appears in Splunk.
+Interview: I verify how the feed names its fields before using a detection query.
+Takeaway: A preview is a sample, not a coverage or hunt conclusion.
+```

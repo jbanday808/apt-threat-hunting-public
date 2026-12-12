@@ -1,0 +1,15 @@
+index=sysmon host="LAB-WINDOWS" earliest=-10m latest=now
+| table _time host source EventCode
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Look at recent Sysmon events for the exact lab device.
+Line 2: Display the event time, device name, source and event code.
+
+Before you run: Replace LAB-WINDOWS, then open and close Notepad on your lab machine.
+Expected result: Look for fresh rows. Sysmon process starts and exits have IDs 1 and 5 if the lab is configured to collect them.
+Interview: I generate a known event and check the indexed copy.
+Takeaway: If EventCode is blank, inspect EventID in the original event before deciding the record is missing.
+```

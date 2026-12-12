@@ -1,0 +1,17 @@
+index=sysmon host="LAB-WINDOWS" EventCode=22 earliest=-24h latest=now
+| stats count AS dns_events latest(_time) AS last_seen BY host
+| convert ctime(last_seen)
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Read the last day of DNS query events (Sysmon EventCode 22) for the test device.
+Line 2: Count the records per host and find the most recent event time.
+Line 3: Format the time so it is easy to compare with the native log.
+
+Before you run: Replace LAB-WINDOWS and check that your Sysmon feed exposes EventCode.
+Expected result: One row for a host with DNS events. If none, capture a harmless test and check the Windows log directly.
+Interview: I verify Windows DNS collection before interpreting an empty search.
+Takeaway: A Windows DNS event says nothing about handset coverage or whether a page loaded.
+```

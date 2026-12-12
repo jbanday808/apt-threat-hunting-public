@@ -1,0 +1,13 @@
+index=sysmon host="LAB-WINDOWS" EventCode=22 earliest=-10m "example.com"
+
+```
+-----------------------------------------------------------------------------
+Plain-English explanation (line numbers refer to the query above)
+
+Line 1: Read Sysmon DNS events for the lab computer containing the known test name in the past ten minutes.
+
+Before you run: Replace LAB-WINDOWS. Use the Events tab and expand the row. If appropriate, filter to the exact Sysmon channel source confirmed for your lab.
+Expected result: The Windows DNS event should show its original EventRecordID and hostname. In the lab the record matched the native Windows copy.
+Interview: I look at the original event before trusting a field extraction.
+Takeaway: This is the raw-event view for the same test, not an independent second source.
+```
