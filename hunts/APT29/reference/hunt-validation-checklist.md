@@ -18,7 +18,7 @@ Use this worksheet before interpreting results or reporting ATT&CK coverage. It 
 2. **Check coverage.** Use [query 00](../queries/00-coverage.kql) or the equivalent native source check. Confirm a known record passed from each required source to the query platform. Record available dates, late arrivals, excluded devices, sensor gaps, missing fields, table permissions and retention. A missing group or day in an aggregation is not a zero.
 3. **Check a legitimate lookalike.** For example, verify that an approved enrollment, routine app credential rotation, or shared network address is explained by an owner or change record. Do not assume the query filters benign activity out for you.
 4. **Check a positive control using approved synthetic or sanitized records.** Use the expected tenant, identity and time relationship; verify the query preserved the original event IDs. Do not reproduce the attack to test this guide.
-5. **Record validation honestly.** Distinguish source documentation checked, synthetic logic reviewed, a KQL fixture executed, and live validation. Only mark the step that actually happened. This repository makes no claim that production searches ran.
+5. **Record validation honestly.** Distinguish documentation review, a synthetic test, a controlled event imported by hand, and a live-source check. The [handset lab](../beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it) verified one event and an exact-match test. It did not verify continuous collection or campaign-window visibility. This repository makes no claim that production searches ran.
 
 ## 3. Triage, record and hand off
 

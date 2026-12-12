@@ -2,7 +2,7 @@
 
 Start with published threat intelligence, not a local alert. Pick one campaign, verify that the right logs exist, and search only authorized records. An indicator of compromise (IOC) gives you something to check; a match does not establish compromise or attribution.
 
-**Current status:** The [public-source review](public-threat-hunt-2026-12-06.md) is complete. Internal log validation is pending. Local exposure and impact have not been assessed. The exercise below uses synthetic records, not local evidence.
+**Current status:** The [public-source review](public-threat-hunt-2026-12-06.md) is complete. Internal log validation is pending. Local exposure and impact have not been assessed. The offline exercise below uses synthetic records. A separate [handset lab](beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it) verified a controlled DNS capture, manual import, and exact-match comparison, but not historical coverage or local exposure.
 
 | Choose this route | Start here |
 | --- | --- |

@@ -72,6 +72,22 @@ Closure evidence: Pending.
 
 **One-sentence stakeholder update:** “A device looked up a flagged name. We haven’t confirmed a connection or impact. The next check is to verify whether web logs cover that device.”
 
+### Optional: hand off the verified Galaxy practice test
+
+Use this for the [controlled handset lab](beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it), not for the fictional alert above or a real incident.
+
+~~~text
+Summary: [LAB] Verify a handset DNS record and an exact-hostname search
+Practice status: Passed. One controlled phone event matched its manual Splunk copy.
+Search result: Three practice rows. Only the fictional exact hostname matched.
+Real hunt status: Local Poisoned Source exposure not assessed.
+Gap: Retained mobile DNS or web records covering October 10 to November 4, 2026 UTC were not verified.
+Next action: The authorized source owner confirms dates, device visibility, and a known-good event.
+Closure: Close this practice ticket only. Keep campaign validation separate.
+~~~
+
+See the [worked handoff](../../templates/incident-report.md#december-12-follow-up-handset-dns-lab-validation) for evidence and limits.
+
 ## 6. Re-test and publish only sanitized results
 
 1. Re-run the three cases against your revised decision checklist. Only the verified normal case should close. The coverage gap stays open. The corroborated case reaches the analyst. Record actual outcomes and any mismatch.

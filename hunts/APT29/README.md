@@ -1,6 +1,8 @@
 # APT29 proactive threat hunt
 
-**Status:** Public-source review complete. Internal log validation is pending. Local exposure and impact have not been assessed.
+**Hunt status:** Public-source review complete. Local exposure and impact have not been assessed.
+
+**December 12 lab checkpoint:** Windows DNS delivery and one [controlled handset DNS capture and manual Splunk import](beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it) were verified. The three-row hostname test passed. Continuous handset collection and campaign-window coverage were not verified. See the [case handoff](../../templates/incident-report.md#december-12-follow-up-handset-dns-lab-validation).
 
 ## Start here
 
@@ -16,6 +18,6 @@
 ## Run in this order
 
 1. **Scope one campaign.** For [Poisoned Source](iocs/poisoned-source.md), start with mobile DNS or web coverage. For [CaptiveCrunch](iocs/README.md), start with identity and directory audit records. Crop Up remains public context only.
-2. **Prove coverage.** Record authorized assets, sources, UTC dates and gaps. Match a known benign event in the original source and SIEM. Windows and Sysmon alone do not cover mobile browsing.
+2. **Prove coverage.** Record authorized assets, sources, UTC dates and gaps. Match a known benign event in the original source and SIEM. A Windows record or a manually imported phone record cannot establish historical mobile coverage.
 3. **Search and corroborate.** Search approved logs and validate leads against original records and an independent source. Do not contact published indicators. A match is a lead, not proof of compromise or attribution.
 4. **Report and hand off.** Say “no matches in records reviewed” only after verifying coverage. Otherwise record “not assessed” or “inconclusive,” with an owner and next check. Keep real evidence out of GitHub.

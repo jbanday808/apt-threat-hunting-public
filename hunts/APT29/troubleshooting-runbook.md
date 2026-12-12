@@ -180,11 +180,11 @@ Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -MaxEvents 1 |
 
 **Upgrade status:** The Windows installer reported the in-place upgrade completed. Verify the executable reports the intended build and that the expected settings survived before claiming results. The newer build is a troubleshooting test, not a documented fix for this particular plaintext symptom. [Forwarder downloads](https://www.splunk.com/en_us/download/previous-releases-universal-forwarder.html) · [Supported forwarder and indexer combinations](https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers).
 
-**Next checkpoint:** Recheck the first payload and look for a TLS handshake record instead of readable Splunk framing. Then run the ingestion checks below and match a fresh native event to its indexed copy. If the new build still sends plaintext, document the version and effective settings, and stop changing certificates or repeatedly restarting.
+**If troubleshooting this again:** Recheck the first payload for a TLS handshake instead of readable Splunk framing. Then run the ingestion checks below and match a fresh native event to its indexed copy. If the new build still sends plaintext, document the version and effective settings rather than changing more certificates or repeatedly restarting.
 
 ## 5. Receiver works but Windows/Sysmon searches return zero
 
-1. In **Settings → Indexes**, clear filters and confirm the destination indexes exist and are **Active**. If the Windows inputs are configured for 'windows' and it is missing, create it as an **Events** index. Select the lab app if available. Use your approved disk paths or the defaults, a size appropriate to your lab (for example 5 GB), default bucket sizing, and no TSIDX reduction for this practice. An empty Frozen path means Splunk does not archive aged-out buckets automatically. Leave existing indexes alone.
+1. In **Settings → Indexes**, clear filters and confirm the destination indexes exist and are **Active**. If a destination is missing, create the required **Events** index using the name configured on the forwarder. In this lab, Windows logs were searchable while the Sysmon destination was missing; recreating the Sysmon index allowed fresh events to be checked. Creating an index does not recover deleted history. Select the lab app if available. Use your approved disk paths or the defaults, a size appropriate to your lab (for example 5 GB), default bucket sizing, and no TSIDX reduction for this practice. An empty Frozen path means Splunk does not archive aged-out buckets automatically. Leave existing indexes alone.
 2. On the forwarder, 'splunk btool inputs list --debug' should show 'disabled = 0' for Application, Security, System, and Sysmon Operational, with the intended index for each. Check native Windows Event Viewer for a real benign event. If the service runs but no native event exists in a channel, repair collection at the source rather than repeatedly restarting the forwarder.
 3. After the forwarder and receiver are working, run this read-only check in **Search & Reporting**:
 
@@ -202,9 +202,13 @@ Match one harmless native event to its indexed copy using host, timestamp, and r
 | --- | --- |
 | Browser access recovered | The intended Windows host opens the original HTTPS Splunk login page with a valid chain and hostname. |
 | Forwarder TCP path recovered | The Windows guest reaches the actual receiver IP and port using the configured hostname. |
-| Secure event delivery recovered | The forwarder and receiver complete TLS, and a known native event appears in the intended index. |
+| Windows event delivery recovered | A known native event appears in the intended index with the same host, timestamp, and record ID. |
+| Forwarder TLS verified | Evidence from the actual forwarder-to-receiver session shows TLS. A separate TLS probe and an indexed event do not by themselves verify that session. |
+| One handset import verified | A controlled phone event matches the manually uploaded CSV row. This is not a forwarding test. |
 | Campaign visibility established | The specific devices, records and UTC time window needed for the hunt are covered. Windows/Sysmon alone does not establish mobile DNS or web coverage. |
 
-The browser and TCP checkpoints passed. Native Sysmon events and a separate TLS probe were verified. The installer reported a successful in-place upgrade; post-upgrade secure event delivery and campaign coverage are still pending. Do not report 'no matches' or local APT29 exposure from an empty search. Document the gap in the [Jira practice walkthrough](beginner-hunt-and-jira.md), or continue the [offline exercise](zeek/) while collecting evidence.
+**December 12 verification:** After the forwarder upgrade, Windows and Sysmon events were searchable. One harmless Windows DNS lookup matched the native Sysmon Event ID 22 by host, time, and record ID. See the [Windows and Sysmon verification](beginner-spl-walkthrough.md#4-match-one-known-windows-dns-lookup-from-end-to-end). This verifies delivery for that test. A separate TLS probe was recorded, but this runbook does not claim an independent packet-level verification of the restored forwarder session.
+
+The later [handset test](beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it) used an on-device capture and a manual CSV upload. It did not verify a mobile forwarder, a continuous feed, or historical campaign coverage. Document any missing source in the [Jira practice walkthrough](beginner-hunt-and-jira.md).
 
 [Back to setup](setup-guide.md) · [Beginner Splunk lab](beginner-splunk-lab.md)

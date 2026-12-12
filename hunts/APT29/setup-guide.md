@@ -3,7 +3,7 @@
 ## Start with the path that matches your setup
 
 1. **No lab yet?** Start with the [beginner hunt and Jira walkthrough](beginner-hunt-and-jira.md). The offline practice path needs no cloud account or production logs.
-2. **Setting up Splunk?** Follow the [beginner Splunk lab setup](beginner-splunk-lab.md) for VMware, a trusted HTTPS login, Windows event forwarding, and a first-event check.
+2. **Setting up Splunk?** Follow the [beginner Splunk lab setup](beginner-splunk-lab.md). Once Search & Reporting opens, use the [SPL walkthrough](beginner-spl-walkthrough.md) to verify the first event. The [one-phone practice import](beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it) is optional and does not require changing the router or setting up a live feed.
 3. **Already have approved cloud or SIEM access?** Use the original read-only setup below. Validate which devices, sources, and dates you can see before searching. Keep public research, synthetic practice, and real hunt results separate.
 
 ## Read-only cloud and SIEM setup

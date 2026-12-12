@@ -8,7 +8,7 @@
 | Zeek JSON in Sentinel, or no tenant logs yet | [Sentinel: workspace setup or inline practice](#2-sentinel--log-analytics-zeek-json) |
 | Entra, Microsoft 365 or Defender XDR records | [Identity, endpoint and impact checks](#3-identity-endpoint-and-impact-queries) |
 
-**New to SPL?** Start with the [step-by-step Splunk walkthrough](../beginner-spl-walkthrough.md) before using the campaign searches below.
+**New to SPL?** Start with the [step-by-step Splunk walkthrough](../beginner-spl-walkthrough.md). The [handset exact-match exercise](../beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it) uses one controlled import and two fictional rows. Use it to learn the logic, not to assess campaign exposure.
 
 ## Before you run anything
 

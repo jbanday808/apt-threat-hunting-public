@@ -2,7 +2,9 @@
 
 A public-source APT29 / Midnight Blizzard hunt, with read-only SPL and KQL and a synthetic SOC exercise.
 
-**Status:** Public-source review complete. Internal log validation is pending. Local exposure and impact have not been assessed.
+**Hunt status:** Public-source review complete. Local exposure and impact have not been assessed; campaign-window log coverage is still unverified.
+
+**Lab milestone (December 12, 2026):** Verified Windows DNS delivery to Splunk and [one controlled handset DNS capture, manual import, and exact-match test](hunts/APT29/beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it). [Read the analyst handoff](templates/incident-report.md#december-12-follow-up-handset-dns-lab-validation).
 
 ## Start here
 
@@ -14,7 +16,7 @@ A public-source APT29 / Midnight Blizzard hunt, with read-only SPL and KQL and a
 | Practice without production access | [Synthetic SOC investigation and handoff](labs/soc-escalation/README.md) |
 | Set up a lab or fix Splunk | [Beginner setup](hunts/APT29/setup-guide.md) · [Troubleshooting](hunts/APT29/troubleshooting-runbook.md) |
 
-**First time?** Start with the synthetic SOC investigation. Review an automated verdict, build a timeline, record an escalation, and hand off the next check. The [Jira walkthrough](hunts/APT29/beginner-hunt-and-jira.md) includes a case template; Jira is optional.
+**First time?** Use the step-by-step Splunk guide if you have Splunk, or start with the offline synthetic SOC investigation if you don’t. Both explain what to record and how to hand off the next check. The [Jira walkthrough](hunts/APT29/beginner-hunt-and-jira.md) includes a case template; Jira is optional.
 
 ## Reference
 
