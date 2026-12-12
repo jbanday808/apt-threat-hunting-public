@@ -1,0 +1,21 @@
+let StartUtc = datetime(2026-12-12T22:00:00Z);
+let EndUtc = datetime(2026-12-12T22:30:00Z);
+let TestCorrelationId = "REPLACE_WITH_LAB_CORRELATION_ID";
+SigninLogs
+| where CreatedDateTime between (StartUtc .. EndUtc)
+| where CorrelationId =~ TestCorrelationId
+| project CreatedDateTime, AppDisplayName, ResultType, CorrelationId
+
+// -----------------------------------------------------------------------------
+// Plain-English explanation (line numbers refer to the query above)
+// Line 1: Set the start of the test window in UTC.
+// Line 2: Set the end of that same window.
+// Line 3: Use the private ID from the original sign-in.
+// Line 4: Read the interactive sign-in table.
+// Line 5: Filter by when the sign-in started.
+// Line 6: Match the correlation ID.
+// Line 7: Return the fields needed to compare to Entra.
+// Before you run: Replace the sample timestamps and ID. Include the test date through the recheck in the time picker.
+// Expected result: Compare the returned details to the source; one sign-in can have multiple related rows.
+// Interview: I match a known sign-in in Entra and Sentinel before trusting the feed.
+// Takeaway: One test verifies one path, not historical coverage.

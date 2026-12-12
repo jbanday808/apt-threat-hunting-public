@@ -4,12 +4,10 @@
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Count stored events for the last seven days, grouped by index and log format.
-Line 2: Put the groups with the most rows at the top.
-
-Before you run: Use your personal lab or replace index=* with the approved index scope.
-Expected result: One row per index and sourcetype. Look for the expected feeds, not a specific count.
-Interview: I inventory the available logs before choosing a hunt search.
-Takeaway: An index count does not identify which devices or days are covered.
+Line 1: Count seven days of events by index and sourcetype.
+Line 2: Show the largest feeds first.
+Before you run: Use approved indexes in place of index=* outside your own lab.
+Expected result: One row per visible index and sourcetype.
+Interview: I inventory available logs before picking a hunt query.
+Takeaway: Counts do not tell me which devices or dates are covered.
 ```

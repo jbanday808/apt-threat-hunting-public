@@ -15,23 +15,21 @@ index=mobile_lab source="galaxy_dns_test.csv" evidence_source="pcapdroid_manual"
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Read only the controlled phone event imported from the specified CSV in the lab index.
-Line 2: Give the imported event a clear label and put it first.
-Line 3: Add temporary comparison rows to the search results.
-Line 4: Generate two fictional rows without storing them.
-Line 5: Number the fictional rows so each can receive a different input.
-Line 6: Label one exact example and one lookalike.
-Line 7: Assign their example DNS names, including mixed case and a trailing dot on the exact example.
-Line 8: Place the two fictional rows after the imported row.
-Line 9: End the temporary comparison search.
-Line 10: Trim spaces and any trailing dot and lowercase the names before comparing.
-Line 11: Mark a result as MATCH only when the whole name equals the fictional indicator.
-Line 12: Put the observed record first, then show both controls in order.
-Line 13: Show the original name, normalized name and outcome for each test case.
-
-Before you run: Finish the manual import first, choose All time (not real-time), and keep the training names fictional.
-Expected result: Exactly three rows: the fictional exact name matches; the Galaxy event and lookalike do not.
-Interview: I verified the positive, negative and lookalike cases before trusting the comparison.
-Takeaway: Passing the practice test does not assess real Poisoned Source exposure.
+Line 1: Read the imported handset event.
+Line 2: Label the original row and place it first.
+Line 3: Append two fictional controls.
+Line 4: Generate two rows.
+Line 5: Number the controls.
+Line 6: Label each control.
+Line 7: Set the exact name and the lookalike.
+Line 8: Place controls after the original row.
+Line 9: Close the control search.
+Line 10: Trim whitespace and trailing dots and lowercase the names.
+Line 11: Require an exact normalized match.
+Line 12: Order the three cases.
+Line 13: Show the result next to the original name.
+Before you run: Complete the import first and select All time, not real-time.
+Expected result: One MATCH: REVIEW.EXAMPLE. The handset event and lookalike do not match.
+Interview: I test an exact hit, a lookalike, and a normal event before trusting the comparison.
+Takeaway: This test does not assess real campaign exposure.
 ```

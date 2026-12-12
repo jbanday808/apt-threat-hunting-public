@@ -1,25 +1,21 @@
 | makeresults
 | eval records=split("expected|14:00|dns|MOBILE-LAB-01|Lookup for update-check.example;expected|14:02|scan_record|MOBILE-LAB-01|Approved job matches device name destination and time;gap|14:00|alert|MOBILE-LAB-02|High severity: possible compromise;gap|14:04|dns|MOBILE-LAB-02|Lookup for update-check.example;gap|14:08|coverage|MOBILE-LAB-02|No proxy or endpoint evidence;escalate|14:00|dns|MOBILE-LAB-03|Lookup for review.example;escalate|14:01|proxy|MOBILE-LAB-03|Allowed request for review.example with device ID;escalate|14:02|endpoint|MOBILE-LAB-03|Policy-tagged unexpected process on same device",";")
 | mvexpand records
-| eval f=split(records,"|")
-| eval case_id=mvindex(f,0), event_utc=mvindex(f,1), log_source=mvindex(f,2), device=mvindex(f,3), evidence=mvindex(f,4)
+| eval f=split(records,"|"), case_id=mvindex(f,0), event_utc=mvindex(f,1), log_source=mvindex(f,2), device=mvindex(f,3), evidence=mvindex(f,4)
 | sort 0 case_id event_utc
 | table case_id event_utc log_source device evidence
 
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Start one temporary search result. Nothing is ingested.
-Line 2: Build eight fictional records covering expected activity, missing evidence and escalation.
-Line 3: Give each fictional record its own result row.
-Line 4: Split one row into case, time, source, device and evidence.
-Line 5: Name the five pieces so you can read the evidence as columns.
-Line 6: Sort each case into time order.
-Line 7: Display the case timeline for review or a handoff note.
-
-Before you run: No import or Jira account is required. Use the companion Jira walkthrough to make and compare decisions.
-Expected result: Eight rows across three fictional cases: close verified expected activity, keep the missing-evidence case open, and escalate the corroborated case for review.
-Interview: I make the escalation decision based on corroborating records, not on an alert label.
-Takeaway: Fictional records support practice decisions only.
+Line 1: Start with one empty practice event.
+Line 2: Define eight fictional records across three cases.
+Line 3: Expand the records into separate rows.
+Line 4: Split each row into a case, time, source, device, and evidence.
+Line 5: Put each case in time order.
+Line 6: Show the handoff evidence.
+Before you run: No import or Jira account needed.
+Expected result: Eight rows: verified expected activity, a coverage gap, and evidence for escalation.
+Interview: I close expected activity, keep gaps open, and escalate corroborated leads.
+Takeaway: None of these records describe a real incident.
 ```

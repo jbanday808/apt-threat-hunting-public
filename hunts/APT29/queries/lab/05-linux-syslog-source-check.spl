@@ -4,12 +4,10 @@
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Count seven days of Linux syslog separately for each recorded source.
-Line 2: List sources from highest to lowest count.
-
-Before you run: Change linux and syslog if your lab uses other index and sourcetype names.
-Expected result: A row per input or file; one label alone does not show the contents.
-Interview: I open up a generic syslog label to see the underlying inputs.
-Takeaway: A Linux system log does not establish handset DNS or web coverage.
+Line 1: Count Linux syslog events by the input that supplied them.
+Line 2: Put the most active inputs first.
+Before you run: Change the index and sourcetype if your lab uses different names.
+Expected result: One row per input or file.
+Interview: I check what is behind a generic syslog label.
+Takeaway: Linux syslog does not establish mobile DNS or web coverage.
 ```

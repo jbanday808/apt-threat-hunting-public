@@ -1,5 +1,4 @@
-index=* earliest=-24h latest=now
-(sourcetype="*zeek*" OR source="*zeek*" OR sourcetype="*dns*" OR sourcetype="*proxy*" OR sourcetype="*web*")
+index=* earliest=-24h latest=now (sourcetype="*zeek*" OR source="*zeek*" OR sourcetype="*dns*" OR sourcetype="*proxy*" OR sourcetype="*web*")
 | stats count AS events min(_time) AS first_seen max(_time) AS last_seen BY index sourcetype
 | convert ctime(first_seen) ctime(last_seen)
 | sort -events
@@ -7,15 +6,12 @@ index=* earliest=-24h latest=now
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Look at accessible events from the last 24 hours.
-Line 2: Keep source names or formats that look like Zeek, DNS, proxy or web logs.
-Line 3: Count events and find the first and last event time for each index and format.
-Line 4: Display the timestamps in a readable form.
-Line 5: Show the most active groups first.
-
-Before you run: Replace index=* with approved indexes outside a single-purpose personal lab.
-Expected result: A table of likely feeds, or no name matches. Check the unfiltered inventory if it comes back empty.
-Interview: I start with likely logs, then confirm the original feed if its name is unclear.
-Takeaway: Name filters can miss a differently named feed; this is not an indicator search.
+Line 1: Find feeds whose source or sourcetype name looks network-related.
+Line 2: Count events and show their first and last times per feed.
+Line 3: Make the timestamps readable.
+Line 4: Show the largest feeds first.
+Before you run: Use approved indexes. Compare against 02 if names do not match.
+Expected result: Candidate feeds to inspect, or no matching names.
+Interview: I use names to find likely feeds, then inspect a sample event.
+Takeaway: An empty name search can miss an oddly named feed.
 ```

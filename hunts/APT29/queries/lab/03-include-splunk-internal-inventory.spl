@@ -4,12 +4,10 @@
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Count accessible lab events plus Splunk’s own system events from the last seven days.
-Line 2: Put the busiest index and source-type groups first.
-
-Before you run: Use only on a personal lab or approved search head. Scope the event indexes; _internal access may be restricted.
-Expected result: Separate ordinary data rows from _internal rows. An _internal-only result does not show hunt telemetry.
-Interview: I use system events to check Splunk separately from the log feeds I need.
-Takeaway: A working search interface is not evidence a particular device is monitored.
+Line 1: Count seven days of telemetry and Splunk system logs separately.
+Line 2: Put the largest counts first.
+Before you run: You need permission to read _internal. Scope index=* to approved indexes.
+Expected result: Look for event feeds in addition to _internal.
+Interview: I separate Splunk health logs from the data I need for a hunt.
+Takeaway: A healthy Splunk instance does not prove device coverage.
 ```

@@ -6,14 +6,12 @@ index=sysmon host="LAB-WINDOWS" EventCode=22 earliest=-15m latest=now "example.c
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Find the known example.com query for the lab host and test time window.
-Line 2: Pull the original Windows record number out of the event XML.
-Line 3: Format the time when Splunk indexed the event.
-Line 4: Display event time, arrival time, host, code and native record number together.
-
-Before you run: Replace LAB-WINDOWS and generate the native Windows test in walkthrough Step 4B. Keep only approved lab events.
-Expected result: The original device, event code, record ID and time should agree with the Windows event.
-Interview: I match the SIEM copy to the original by record ID and time.
-Takeaway: Two copies of the same event are not independent evidence.
+Line 1: Find recent Windows DNS records mentioning the test hostname.
+Line 2: Extract the native record ID from the XML.
+Line 3: Show the indexed receipt time in a readable format.
+Line 4: Show the fields needed to compare with the original.
+Before you run: Replace LAB-WINDOWS. Generate the Windows test in walkthrough Step 4B.
+Expected result: Match the host, record ID, and event time in Windows.
+Interview: I match the indexed event to the original by record ID and time.
+Takeaway: Two copies of one event are not independent evidence.
 ```

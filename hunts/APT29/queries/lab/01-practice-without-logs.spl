@@ -1,23 +1,19 @@
 | makeresults count=3
 | streamstats count AS row
-| eval device=if(row=3,"PRACTICE-02","PRACTICE-01")
-| eval dns_name=if(row=2,"review.example","ordinary.example")
+| eval device=if(row=3,"PRACTICE-02","PRACTICE-01"), dns_name=if(row=2,"review.example","ordinary.example")
 | eval decision=if(dns_name="review.example","review","control")
 | table row device dns_name decision
 
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Make three temporary events in the search window. Nothing is stored in an index.
-Line 2: Number the rows so you can tell the examples apart.
-Line 3: Give the third row a different fictional device.
-Line 4: Give only the second row the name to review.
-Line 5: Mark the exact training name as review and all other rows as controls.
-Line 6: Show just the row number, device, name and decision.
-
-Before you run: No data, lookup, or forwarder is required. Open Search & Reporting in SPL mode.
-Expected result: Three rows. Only row 2 says review.
-Interview: I start with a tiny example that gives me a known right answer.
-Takeaway: A passing test here is practice, not coverage.
+Line 1: Create three practice rows.
+Line 2: Number the rows.
+Line 3: Assign test devices and put the review hostname on row 2.
+Line 4: Label the exact hostname as review; label the others as controls.
+Line 5: Show the four fields.
+Before you run: No indexed data needed.
+Expected result: Three rows; only row 2 says review.
+Interview: I test the logic with a known answer before searching real logs.
+Takeaway: This tests logic, not log coverage.
 ```

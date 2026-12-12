@@ -4,12 +4,10 @@ index=mobile_lab source="galaxy_dns_test.csv" evidence_source="pcapdroid_manual"
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Find the one CSV record labeled as the manual phone capture in the lab index.
-Line 2: Show event time, the uploaded UTC value, device label, application, protocol, query and evidence source.
-
-Before you run: Import the sanitized CSV in walkthrough Step 7B first, choose All time, and update the index or filename if yours differ.
-Expected result: Exactly one row that matches the original phone record. If none, remove the evidence_source filter briefly to check field extraction.
-Interview: I verified the original phone query against its manually imported copy.
-Takeaway: A manual import is not a mobile logging feed or historical coverage.
+Line 1: Find the manual phone import by file and evidence label.
+Line 2: Show the fields needed to compare to the capture.
+Before you run: Import the sanitized CSV and choose All time. Adapt the index and filename if needed.
+Expected result: One row matching the original test timestamp and hostname.
+Interview: I checked that the manually imported row matched the original phone capture.
+Takeaway: A manual import is not continuous collection.
 ```

@@ -16,6 +16,8 @@ Each file starts with the search. Copy the lines **above** the separator into **
 
 ### Splunk lab and practice searches
 
+[Open the lab interview reference](lab/README.md) for all 18 lab SPL searches and three Sentinel KQL coverage checks.
+
 Use these for the [beginner walkthrough](../beginner-spl-walkthrough.md). Start with Log Inventory before interpreting an empty search. **01 and 18** generate fictional records; **14 and 15** use the manually imported Galaxy practice event. Other files are lab coverage and troubleshooting checks. The **10- and 15-minute delivery checks** use the same logic; the file notes show which time filter to change.
 
 | What you want to check | SPL file |

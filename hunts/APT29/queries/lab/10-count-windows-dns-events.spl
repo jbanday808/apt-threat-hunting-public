@@ -5,13 +5,11 @@ index=sysmon host="LAB-WINDOWS" EventCode=22 earliest=-24h latest=now
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Read the last day of DNS query events (Sysmon EventCode 22) for the test device.
-Line 2: Count the records per host and find the most recent event time.
-Line 3: Format the time so it is easy to compare with the native log.
-
-Before you run: Replace LAB-WINDOWS and check that your Sysmon feed exposes EventCode.
-Expected result: One row for a host with DNS events. If none, capture a harmless test and check the Windows log directly.
-Interview: I verify Windows DNS collection before interpreting an empty search.
-Takeaway: A Windows DNS event says nothing about handset coverage or whether a page loaded.
+Line 1: Read Sysmon DNS events, event code 22, for one Windows host.
+Line 2: Count the events and show the most recent one.
+Line 3: Make the timestamp readable.
+Before you run: Replace LAB-WINDOWS and confirm Sysmon captures and extracts event code 22.
+Expected result: A row if the host produced visible DNS events.
+Interview: I check Windows DNS collection before interpreting an empty hunt.
+Takeaway: A DNS lookup does not prove a visit or show handset coverage.
 ```

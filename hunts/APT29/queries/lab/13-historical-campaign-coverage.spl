@@ -1,19 +1,15 @@
 | tstats count AS events min(_time) AS first_event_epoch max(_time) AS last_event_epoch
-  WHERE index=* earliest=1791590400 latest=1793836800
-  BY index sourcetype
+  WHERE index=* earliest=1791590400 latest=1793836800 BY index sourcetype
 | sort -events
 
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Count stored events and capture the earliest and latest event times in each group.
-Line 2: Use the exact UTC window from October 10 through November 4, 2026.
-Line 3: Show a separate row for each index and log format.
-Line 4: Put the highest event counts first.
-
-Before you run: Replace index=* with the approved scope. For another hunt, change both UTC boundaries. The end is November 5 at midnight UTC, exclusive.
-Expected result: Rows show available data, not continuous coverage. Empty or unrelated rows mean the scope is unverified.
-Interview: I prove retention and device coverage for the campaign window before comparing indicators.
-Takeaway: This checks whether the data exists; it does not search for any indicator.
+Line 1: Count events and get the earliest and latest timestamps.
+Line 2: Group approved data by index and sourcetype for the fixed UTC range.
+Line 3: Show the largest feeds first.
+Before you run: Use approved indexes. The window is Oct 10 through Nov 4, 2026 UTC; Nov 5 midnight is excluded.
+Expected result: Available records by feed, not proof of continuous coverage.
+Interview: I check retention and device coverage before comparing indicators.
+Takeaway: This is a coverage check, not an indicator search.
 ```

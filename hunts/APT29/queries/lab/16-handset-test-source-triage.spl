@@ -4,12 +4,10 @@ index=* earliest=-10m latest=now "example.com"
 ```
 -----------------------------------------------------------------------------
 Plain-English explanation (line numbers refer to the query above)
-
-Line 1: Look for the harmless test name in recent events from the approved lab.
-Line 2: Count rows by index, log format and input name so you can tell which feed matched.
-
-Before you run: Run just after a test in a personal lab, or replace index=* with approved indexes. Use the recorded test time if running later.
-Expected result: The direct lab search returned zero for the phone’s test window. If you get a row, open it and verify the device and time; a Windows row is not handset evidence.
-Interview: I check which feed saw the test and tie the event to a device.
-Takeaway: A zero here is not a campaign result; it can mean the phone feed is missing.
+Line 1: Find recent mentions of the test name across approved indexes.
+Line 2: Count mentions by source to see which feeds saw them.
+Before you run: Run just after the test or substitute its recorded time window. Scope index=* outside your personal lab.
+Expected result: Inspect any matching record for device and time; no rows may mean no handset feed.
+Interview: I check which feed saw the test and tie it to the device.
+Takeaway: A hostname match alone does not identify the phone.
 ```
