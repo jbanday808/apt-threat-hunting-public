@@ -2,7 +2,7 @@
 
 **Start in Microsoft Defender, not Azure Home.** Pick the campaign, [confirm a known device is reporting](#3-prove-visibility-before-looking-for-indicators), then [run the matching query](#4-run-the-published-indicator-search). This guide does not create detections, change settings, isolate devices, or contact listed destinations.
 
-![Browser tabs showing Azure Home and Microsoft Defender Advanced Hunting](../assets/defender/azure-and-defender-tabs.png)
+![Browser tabs showing Azure Home and Microsoft Defender Advanced Hunting](../assets/defender/01_azure-and-defender-tabs.png)
 
 ## 1. Choose the hunt and confirm access
 
@@ -29,9 +29,9 @@ If you land on **Threat intelligence → Overview**, that page is for research. 
 
 **Where to click (cropped portal screenshots):**
 
-![Defender navigation: Investigation & response, Hunting, Advanced hunting](../assets/defender/advanced-hunting-navigation.png)
+![Defender navigation: Investigation & response, Hunting, Advanced hunting](../assets/defender/02_advanced-hunting-navigation.png)
 
-![Advanced Hunting toolbar showing Run query, row limit and the time range picker](../assets/defender/advanced-hunting-query-toolbar.png)
+![Advanced Hunting toolbar showing Run query, row limit and the time range picker](../assets/defender/03_advanced-hunting-query-toolbar.png)
 
 The screenshot shows **Last 7 days**. Adjust the time range for the query you are running. For a read-only hunt, use **Run query**, not **Create detection rule** or **Create summary rule**.
 
@@ -76,7 +76,7 @@ Open [query 09 for CaptiveCrunch](../queries/09-captivecrunch-ioc-matches-mde.kq
 
 After running a query, select **Results** to review the returned rows. **Query history** shows prior runs; it is not the result grid.
 
-![Advanced Hunting tabs: Results, Query history, and Getting started](../assets/defender/advanced-hunting-results-tabs.png)
+![Advanced Hunting tabs: Results, Query history, and Getting started](../assets/defender/04_advanced-hunting-results-tabs.png)
 
 These crops show navigation and controls only. They contain no account details, workspace names, query history entries, or result rows, and do not demonstrate a hunt outcome.
 

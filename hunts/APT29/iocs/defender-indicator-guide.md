@@ -8,7 +8,7 @@ For the **separate mobile hunt**, use the [Poisoned Source IOC pack](poisoned-so
 
 If you have both Azure Home and Advanced Hunting open, switch to the **Advanced hunting** tab in the [Microsoft Defender portal](https://security.microsoft.com).
 
-![Browser tabs showing Azure Home and Microsoft Defender Advanced Hunting](../assets/defender/azure-and-defender-tabs.png)
+![Browser tabs showing Azure Home and Microsoft Defender Advanced Hunting](../assets/defender/01_azure-and-defender-tabs.png)
 
 | What you want to do | Where to go | Effect |
 | --- | --- | --- |
@@ -21,17 +21,17 @@ If you have both Azure Home and Advanced Hunting open, switch to the **Advanced 
 
 ## 2. Hunt for all 17 in retained logs
 
-![Defender navigation showing Investigation & response, Hunting, and Advanced hunting](../assets/defender/advanced-hunting-navigation.png)
+![Defender navigation showing Investigation & response, Hunting, and Advanced hunting](../assets/defender/02_advanced-hunting-navigation.png)
 
 1. Open **Advanced hunting → New query** in Advanced mode. Confirm tenant, authorized devices and search window. Start with the [known-device visibility check](../reference/defender-advanced-hunting.md#3-prove-visibility-before-looking-for-indicators).
 2. Open [Defender query 09](../queries/09-captivecrunch-ioc-matches-mde.kql). Run **Block 1** for seven domains and eight IP addresses against network records. In a separate tab, run **Block 2** for two hashes against file records. The query includes the values already; there is nothing to import or visit.
 3. Use **Run query**. For this read-only route, do not use **Create detection rule** or **Create summary rule**. Set the time picker to cover the query window where data is retained, rather than leaving it at **Last 7 days**.
 
-![Advanced Hunting toolbar showing Run query and the time-range picker](../assets/defender/advanced-hunting-query-toolbar.png)
+![Advanced Hunting toolbar showing Run query and the time-range picker](../assets/defender/03_advanced-hunting-query-toolbar.png)
 
 4. Open **Results**, not **Query history**. A shared or reassigned destination can generate a benign match, and a file hash match does not establish execution. Check the event action, process, timestamp and device. If SHA-256 isn’t populated, say that the file search did not cover those records.
 
-![Advanced Hunting tabs showing Results, Query history, and Getting started](../assets/defender/advanced-hunting-results-tabs.png)
+![Advanced Hunting tabs showing Results, Query history, and Getting started](../assets/defender/04_advanced-hunting-results-tabs.png)
 
 ## 3. Add or import approved indicators in Defender for Endpoint
 
@@ -57,9 +57,9 @@ References: [Defender Endpoint import and supported fields](https://learn.micros
 
 If your current screen is **Threat intelligence → Overview**, select **Intel explorer** in the same menu to look up a campaign, domain, or hash. The new Defender navigation groups those two pages together. The crop below shows the menu only, not an active IOC import.
 
-![Current Microsoft Defender menu showing Threat intelligence with Overview and Intel explorer](../assets/defender/threat-intelligence-navigation.png)
+![Current Microsoft Defender menu showing Threat intelligence with Overview and Intel explorer](../assets/defender/05_threat-intelligence-navigation.png)
 
-![Microsoft Defender Intel explorer with Indicators selected and the New and Import controls visible](../assets/defender/intel-explorer-indicators.png)
+![Microsoft Defender Intel explorer with Indicators selected and the New and Import controls visible](../assets/defender/06_intel-explorer-indicators.png)
 
 *This cropped Defender screenshot shows **Threat intelligence → Intel explorer → Indicators** and the **New** and **Import** controls. The browser details, indicator counts, and records are omitted. The Import menu is closed; this is not evidence of a completed import.*
 
@@ -83,7 +83,7 @@ This example uses the **three published IPv4 addresses** in the [Sekoia Poisoned
 
 > **Before you save:** This screenshot shows **All of** selected. Change it to **Any of** for the grouped example above.
 
-![New TI object form with three IPv4 values and the All of and Any of controls](../assets/defender/new-indicator-pattern.png)
+![New TI object form with three IPv4 values and the All of and Any of controls](../assets/defender/07_new-indicator-pattern.png)
 
 ### Step 2: Set the validity and credit the source
 
@@ -96,7 +96,7 @@ This example uses the **three published IPv4 addresses** in the [Sekoia Poisoned
 | **Description** | `IPv4 addresses from Sekoia’s Nov. 4, 2026 Poisoned Source report. Public threat intelligence for hunting. No local sightings verified.` |
 | **Tags** | Optional: `poisoned-source`, `public-intel`, `ipv4`. |
 
-![New TI object form showing validity dates, source, description and tags](../assets/defender/new-indicator-validity.png)
+![New TI object form showing validity dates, source, description and tags](../assets/defender/08_new-indicator-validity.png)
 
 ### Step 3: Review the sharing label and save
 
@@ -105,7 +105,7 @@ This example uses the **three published IPv4 addresses** in the [Sekoia Poisoned
 3. Review the selected workspace, values, generated pattern, dates, and description. **No conflict found** is a form check, not confirmation that the indicator was saved or seen in your logs. Select **Add** only when approved.
 4. Return to **Indicators**, refresh after a few minutes if needed, and search for the name. Open the saved object and verify its source context, validity and pattern. For a read-only check against retained endpoint records, run [Poisoned Source query 10, Block 1](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql). An intelligence entry is not a local sighting, alert, or block.
 
-![New TI object review showing confidence, traffic light protocol, severity, an unselected target and the Add button](../assets/defender/new-indicator-review.png)
+![New TI object review showing confidence, traffic light protocol, severity, an unselected target and the Add button](../assets/defender/09_new-indicator-review.png)
 
 References: [Microsoft: create a STIX object](https://learn.microsoft.com/en-us/defender-xdr/threat-intelligence-explorer#create-a-stix-object), [Microsoft: match indicators against logs](https://learn.microsoft.com/en-us/azure/sentinel/use-threat-indicators-in-analytics-rules), and [FIRST: Traffic Light Protocol](https://www.first.org/tlp/).
 
@@ -130,7 +130,7 @@ edge-ord.clouds-stacks[.]com
 ad.starx-net[.]com
 ```
 
-![Defender Pattern builder with four domain rows and the All of and Any of controls](../assets/defender/domain-indicator-pattern.png)
+![Defender Pattern builder with four domain rows and the All of and Any of controls](../assets/defender/10_domain-indicator-pattern.png)
 
 ### Step 2: Record the source and validity window
 
@@ -138,7 +138,7 @@ ad.starx-net[.]com
 - **Source:** Keep **Microsoft Sentinel** if that's the portal default. Credit Sekoia in **Description**: `Domains from Sekoia’s Nov. 4, 2026 Poisoned Source report. Public threat intelligence for hunting. No local sightings verified.`
 - Leave **Created** and **Modified** at their defaults. Optional tags: `poisoned-source`, `public-intel`, `domain`.
 
-![Defender domain indicator form showing name, validity dates, source and description](../assets/defender/domain-indicator-validity.png)
+![Defender domain indicator form showing name, validity dates, source and description](../assets/defender/11_domain-indicator-validity.png)
 
 ### Step 3: Review, save and verify
 
@@ -146,7 +146,7 @@ Leave **Revoked** unchecked. Keep **Confidence → Is null** unless you have a s
 
 Confirm the workspace, hostnames, **OR** pattern and dates. Select **Add** only in the authorized workspace, then reopen the entry from **Indicators** to verify it was saved. **No conflict found** is a form check, not proof of a saved indicator or a local sighting. Saving this record doesn't block the domains. To search retained endpoint telemetry without importing anything, use [Poisoned Source query 10, Block 1](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql).
 
-![Defender domain indicator review showing confidence, sharing label, severity, relationship fields and Add](../assets/defender/domain-indicator-review.png)
+![Defender domain indicator review showing confidence, sharing label, severity, relationship fields and Add](../assets/defender/12_domain-indicator-review.png)
 
 ## 7. Add SHA-256 indicators in Intel explorer
 
@@ -158,7 +158,7 @@ Use the nine published SHA-256 values in the [Sekoia Poisoned Source IOC list](p
 2. Paste one complete, 64-character value per **Hash** field. In the screenshot, **New observable** is disabled after five rows. Use two records: `Poisoned Source: SHA-256 (1 of 2)` for the first five and `Poisoned Source: SHA-256 (2 of 2)` for the last four.
 3. Set **Indicator types** to **Malicious activity**. Select **Any of** for each group and verify the preview uses **OR**. The screenshot shows **All of** selected; change it before saving so any one listed hash can match.
 
-![New TI object with five SHA-256 file rows and the All of and Any of controls](../assets/defender/sha256-indicator-pattern.png)
+![New TI object with five SHA-256 file rows and the All of and Any of controls](../assets/defender/13_sha256-indicator-pattern.png)
 
 **Group 1 (five hashes):**
 
@@ -181,7 +181,7 @@ c170fda024183645c0aa681149304e50506509c3498bb6b9a5f5ced6aa73e5fa
 
 **Group 2 screenshot:** The draft below shows five rows because the first row (starting with `69b6cb32`) repeats the last hash in Group 1. Remove that row using its trash icon, leaving the four hashes listed above. Then change **All of** to **Any of** and confirm the preview uses **OR** before saving.
 
-![Group 2 draft showing the duplicated first SHA-256 row and All of selected before correction](../assets/defender/sha256-indicator-group2-pattern.png)
+![Group 2 draft showing the duplicated first SHA-256 row and All of selected before correction](../assets/defender/14_sha256-indicator-group2-pattern.png)
 
 If the intended analytics rule doesn't support a grouped pattern, or you need separate expiry dates, use one record per hash and validate matching in the approved workspace.
 
@@ -191,9 +191,9 @@ If the intended analytics rule doesn't support a grouped pattern, or you need se
 - Keep **Confidence → Is null** checked unless you have a supported score. Leave **Revoked** unchecked. Leave **Severity level** and **Target reference** blank unless required and supported by evidence. Use **White** (the legacy label for **TLP:CLEAR**) only if the source and your policy permit public sharing and the record has no restricted details.
 - Select **Add** only in the approved workspace. Reopen both objects from **Indicators** and verify the five and four values, their **OR** patterns, and the validity window. **No conflict found** is a form check, not proof of a saved object or a local match.
 
-![SHA-256 indicator review showing dates, source, confidence, sharing label and the Add button](../assets/defender/sha256-indicator-review.png)
+![SHA-256 indicator review showing dates, source, confidence, sharing label and the Add button](../assets/defender/15_sha256-indicator-review.png)
 
-![Group 2 draft review showing validity dates, public-source description, sharing label and Add](../assets/defender/sha256-indicator-group2-review.png)
+![Group 2 draft review showing validity dates, public-source description, sharing label and Add](../assets/defender/16_sha256-indicator-group2-review.png)
 
 *Group 2 review before submission. Reopen the saved record to verify it contains four unique hashes and the correct matching logic.*
 
