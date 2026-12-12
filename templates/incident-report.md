@@ -154,6 +154,18 @@ All times are UTC on December 12, 2026. The first row uses the phone's reported 
 
 [Reproduce the Galaxy DNS lab in Splunk](../hunts/APT29/beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it)
 
+## December 12 follow-up: Sentinel identity coverage
+
+**Record type:** Lab setup and telemetry validation. **Disposition:** Ingestion verification pending; local CaptiveCrunch exposure and impact **not assessed**. **Severity:** Not assigned.
+
+| Evidence | What it shows | Limit |
+| --- | --- | --- |
+| Native Entra sign-in logs | Successful interactive sign-ins were visible at the source. | This does not establish delivery to Sentinel. |
+| Initial workspace queries | No interactive sign-in events returned in the checked windows. | This is a visibility gap, not a campaign finding. |
+| Diagnostic export and entitlement | Four categories were selected for the workspace; the diagnostic save was reported and Entra ID P2 was activated. | Post-setup export has not been verified. |
+
+**Next analyst:** Confirm the saved route, generate one approved benign interactive sign-in, and match its correlation ID and UTC event time in `SigninLogs`. Record coverage and retention by source before any campaign-window search. [Reproduce the lab](../hunts/APT29/beginner-sentinel-identity-lab.md).
+
 ## Current TheHive-style IR summary (December 2026)
 
 **Title:** APT29 public-source hunt review: Poisoned Source mobile exposure lead
