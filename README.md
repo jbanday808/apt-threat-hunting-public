@@ -6,7 +6,9 @@ A proactive, public-source hunt for APT29 / Midnight Blizzard. The project start
 
 ## Start here
 
-**New: [Senior SOC walkthrough](labs/soc-escalation/README.md).** A short synthetic case shows how I review an automated verdict, prioritize a mailbox investigation, document the escalation, and hand it to the next shift. The case includes a tested, read-only Python timeline helper and explicit limits on what automation can do.
+**New to the repo?** Open the [beginner setup guide](hunts/APT29/setup-guide.md). Start with [no-account practice and Jira handoff](hunts/APT29/beginner-hunt-and-jira.md), or [build and verify a private Splunk lab](hunts/APT29/beginner-splunk-lab.md) first.
+
+**[Senior SOC walkthrough](labs/soc-escalation/README.md).** A short synthetic case shows how I review an automated verdict, prioritize a mailbox investigation, document the escalation, and hand it to the next shift. The case includes a tested, read-only Python timeline helper and explicit limits on what automation can do.
 
 | What you want to do | Where to go |
 | --- | --- |
