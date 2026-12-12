@@ -8,6 +8,5 @@ Line 1: Find recent mentions of the test name across approved indexes.
 Line 2: Count mentions by source to see which feeds saw them.
 Before you run: Run just after the test or substitute its recorded time window. Scope index=* outside your personal lab.
 Expected result: Inspect any matching record for device and time; no rows may mean no handset feed.
-Interview: I check which feed saw the test and tie it to the device.
 Takeaway: A hostname match alone does not identify the phone.
 ```

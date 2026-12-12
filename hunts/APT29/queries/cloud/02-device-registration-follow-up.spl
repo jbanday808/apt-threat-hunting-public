@@ -30,6 +30,5 @@ Line 12: Show the time, actor, tenant, operation, device and audit ID.
 
 Before you run: Replace the tenant, user-object and index placeholders. Use the picker from the sign-in through two hours later, then confirm exact native times and operation names.
 Expected result: Candidate device changes with audit IDs for native verification. This does not cover app-initiated registrations or alternate operation labels.
-Interview: I check the same tenant and user, then verify the native device registration and its approval.
 Takeaway: Close timing is a lead, not proof one event caused the other.
 ```

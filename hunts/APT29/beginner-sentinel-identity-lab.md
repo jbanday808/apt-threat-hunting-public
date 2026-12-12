@@ -48,6 +48,4 @@ Compare the result to Entra by correlation ID, UTC event time, app, and outcome.
 - After the control passes, run the [coverage inventory](queries/00-coverage.kql), review warnings, and confirm which authorized logs cover the actual campaign dates. Today's test does not establish historical coverage.
 - Until verified, record **ingestion validation pending**, not **no matches**. Keep raw logs, account identifiers, and billing details private.
 
-**Interview:** I start by matching a normal sign-in at the source and in Sentinel. Then I verify which dates and feeds I can actually search before drawing a conclusion.
-
 **Takeaway:** Seeing a sign-in in Entra does not prove it reached Sentinel.

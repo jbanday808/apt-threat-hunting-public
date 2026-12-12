@@ -9,5 +9,4 @@ SigninLogs
 // Line 3: Count workspace records.
 // Before you run: Run in the destination workspace and include the last hour in the time picker.
 // Expected result: Zero means no workspace rows in scope; a missing table is a different result.
-// Interview: I check whether Sentinel has sign-in records before running a hunt.
 // Takeaway: This is a record count, not a count of unique sign-ins or campaign matches.

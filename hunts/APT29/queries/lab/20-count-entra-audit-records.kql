@@ -9,5 +9,4 @@ AuditLogs
 // Line 3: Count workspace records.
 // Before you run: Run in the destination workspace; widen the time range if the lab is quiet.
 // Expected result: A count for the audit feed, which must be verified separately from sign-ins.
-// Interview: I check directory audit coverage separately from sign-in coverage.
 // Takeaway: Audit records do not prove interactive sign-ins are being delivered.

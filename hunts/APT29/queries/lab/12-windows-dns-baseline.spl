@@ -14,6 +14,5 @@ Line 4: Count requests per extracted name; events without a name are not grouped
 Line 5: Show the most requested names first.
 Before you run: Replace LAB-WINDOWS. Check extraction, then gather ordinary sessions for a real baseline.
 Expected result: Rows with hostnames and their counts.
-Interview: I validate the DNS field before deciding what normal looks like.
 Takeaway: A daily count is not a count of visits or incidents.
 ```

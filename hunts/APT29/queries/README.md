@@ -12,11 +12,11 @@
 
 ## Download the annotated SPL files
 
-Each file starts with the search. Copy the lines **above** the separator into **Search & Reporting** in **SPL** mode. The explanation below is a [Splunk search comment](https://help.splunk.com/en/splunk-enterprise/search/search-manual/10.6/use-the-search-app/add-comments-to-searches), numbered to match the query lines. It includes what to change, what to expect, an interview explanation, and what the evidence cannot prove. Numbering restarts in every file.
+Each file starts with the search. Copy the lines **above** the separator into **Search & Reporting** in **SPL** mode. The explanation below is a [Splunk search comment](https://help.splunk.com/en/splunk-enterprise/search/search-manual/10.6/use-the-search-app/add-comments-to-searches), numbered to match the query lines. It includes what to change, what to expect, and what the evidence cannot prove. Numbering restarts in every file.
 
 ### Splunk lab and practice searches
 
-[Open the lab interview reference](lab/README.md) for all 18 lab SPL searches and three Sentinel KQL coverage checks.
+[Open the lab query reference](lab/README.md) for all 18 lab SPL searches and three Sentinel KQL coverage checks.
 
 Use these for the [beginner walkthrough](../beginner-spl-walkthrough.md). Start with Log Inventory before interpreting an empty search. **01 and 18** generate fictional records; **14 and 15** use the manually imported Galaxy practice event. Other files are lab coverage and troubleshooting checks. The **10- and 15-minute delivery checks** use the same logic; the file notes show which time filter to change.
 
@@ -102,16 +102,16 @@ Follow the [cloud pivots guide](cloud-pivots-spl.md) for scope and order. These 
 
 **Try the pivot:** In the lab, `uid=CTlsA01` returns the connection and TLS records. Copy `cert_chain_fps[0]` from the TLS record and rerun for `fingerprint`; it returns the certificate record. For the file path, look up `CHttpB01`, copy the response file ID from `resp_fuids`, then rerun for `fuid=FStatus01`. A DNS lookup is not a visit; a TLS handshake and a file hash do not prove execution.
 
-### Explain the four SPL searches in an interview
+### Verify the SPL results
 
-| Search | What I would say | What I would verify next |
-| --- | --- | --- |
-| [Zeek coverage](zeek-coverage.spl) | I check which logs and dates are actually searchable before looking for indicators. | Trace a known event from Zeek to Splunk and compare event time with index time. |
-| [Zeek indicator matches](zeek-ioc-matches.spl) | I compare one campaign at a time and keep types separate, so a domain is not compared with an IP or file hash. | Count records separately from field matches and inspect the source event. |
-| [Zeek evidence pivot](zeek-evidence-pivot.spl) | I follow one exact connection, file, or certificate ID and use the originals to build the timeline. | Explain what the records prove, and what they cannot prove. A TLS handshake does not establish file execution. |
-| [Entra device-code sign-ins](device-code-signins.spl) | I filter for successful device-code sign-ins, then check who initiated the sign-in and what the session accessed. | Use native Entra and workload records to verify the session; a successful sign-in is not compromise. |
+| Search | What to verify next |
+| --- | --- |
+| [Zeek coverage](zeek-coverage.spl) | Trace a known event from Zeek to Splunk and compare event time with index time. |
+| [Zeek indicator matches](zeek-ioc-matches.spl) | Count records separately from field matches and inspect the source event. |
+| [Zeek evidence pivot](zeek-evidence-pivot.spl) | Check what the records establish and document the limits. A TLS handshake does not establish file execution. |
+| [Entra device-code sign-ins](device-code-signins.spl) | Use native Entra and workload records to verify the session; a successful sign-in is not compromise. |
 
-**Spoken summary:** “I start by proving coverage. Then I search for leads and check each one against the original evidence. If I can’t see the right logs or dates, I report a visibility gap, not a clean result.” The bundled Zeek data is a practice example, not an internal hunt finding.
+The bundled Zeek data is a practice example, not an internal hunt finding.
 
 ## 2. Sentinel / Log Analytics: Zeek JSON
 

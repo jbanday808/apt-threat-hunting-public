@@ -30,6 +30,5 @@ Line 12: Order the three cases.
 Line 13: Show the result next to the original name.
 Before you run: Complete the import first and select All time, not real-time.
 Expected result: One MATCH: REVIEW.EXAMPLE. The handset event and lookalike do not match.
-Interview: I test an exact hit, a lookalike, and a normal event before trusting the comparison.
 Takeaway: This test does not assess real campaign exposure.
 ```

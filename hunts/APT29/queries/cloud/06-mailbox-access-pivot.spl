@@ -16,6 +16,5 @@ Line 5: Show native event ID, mailbox owner, acting identity and original detail
 
 Before you run: Use the approved Office tenant, mailbox owner, search window, and audited workload. Confirm what the account and role can see.
 Expected result: Matching mailbox events if that workload and audit type were logged. Verify the actor, native session and Bind versus Sync in Purview.
-Interview: I confirm the native mailbox action and actor before reporting impact.
 Takeaway: A mailbox audit event does not by itself prove data disclosure.
 ```

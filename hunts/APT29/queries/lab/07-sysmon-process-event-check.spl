@@ -12,6 +12,5 @@ Line 3: Keep process starts (1) and exits (5).
 Line 4: Show the timestamp and event details.
 Before you run: Replace LAB-WINDOWS. Open and close Notepad. If neither ID field is extracted, check the original event.
 Expected result: Look for the test process in the corresponding original event.
-Interview: I generate a known process event and check it reached Splunk.
 Takeaway: No rows may reflect configuration or missing field extraction.
 ```

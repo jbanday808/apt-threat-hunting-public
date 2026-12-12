@@ -8,6 +8,5 @@ Line 1: Find the manual phone import by file and evidence label.
 Line 2: Show the fields needed to compare to the capture.
 Before you run: Import the sanitized CSV and choose All time. Adapt the index and filename if needed.
 Expected result: One row matching the original test timestamp and hostname.
-Interview: I checked that the manually imported row matched the original phone capture.
 Takeaway: A manual import is not continuous collection.
 ```

@@ -12,6 +12,5 @@ Line 3: Make the timestamps readable.
 Line 4: Show the largest feeds first.
 Before you run: Use approved indexes. Compare against 02 if names do not match.
 Expected result: Candidate feeds to inspect, or no matching names.
-Interview: I use names to find likely feeds, then inspect a sample event.
 Takeaway: An empty name search can miss an oddly named feed.
 ```

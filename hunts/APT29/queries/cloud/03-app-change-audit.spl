@@ -20,6 +20,5 @@ Line 7: Show original records so the actor and affected application can be check
 
 Before you run: Set the approved index, tenant and time window. Confirm operation and category labels with an original audit record.
 Expected result: Candidate changes. Verify the affected service-principal object and the approval with the record owner.
-Interview: I use native audit details to distinguish an authorized change from an unexplained one.
 Takeaway: An app change alone does not prove unauthorized use.
 ```

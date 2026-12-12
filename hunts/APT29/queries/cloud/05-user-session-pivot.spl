@@ -16,6 +16,5 @@ Line 5: Display each original record with its time and source type.
 
 Before you run: Set the approved time window and replace both placeholders. Confirm sign-in ID and correlation fields from the native source.
 Expected result: Rows for the scoped user. Compare IDs and times to check whether the same session was involved.
-Interview: I use the original session details to connect activity, not just close timestamps.
 Takeaway: A shared IP or timestamp is not proof of the same session.
 ```

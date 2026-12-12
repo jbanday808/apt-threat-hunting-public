@@ -8,6 +8,5 @@ Line 1: Count Linux syslog events by the input that supplied them.
 Line 2: Put the most active inputs first.
 Before you run: Change the index and sourcetype if your lab uses different names.
 Expected result: One row per input or file.
-Interview: I check what is behind a generic syslog label.
 Takeaway: Linux syslog does not establish mobile DNS or web coverage.
 ```

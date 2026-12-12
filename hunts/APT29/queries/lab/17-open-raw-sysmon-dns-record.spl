@@ -6,6 +6,5 @@ Plain-English explanation (line numbers refer to the query above)
 Line 1: Find the Windows DNS test and leave the raw event available.
 Before you run: Replace LAB-WINDOWS and expand the matching row in Events.
 Expected result: Find the original event ID and query name in the XML.
-Interview: I read the original event before trusting an extracted field.
 Takeaway: This is the raw view of the same event, not another source.
 ```

@@ -10,6 +10,5 @@ Line 2: Group approved data by index and sourcetype for the fixed UTC range.
 Line 3: Show the largest feeds first.
 Before you run: Use approved indexes. The window is Oct 10 through Nov 4, 2026 UTC; Nov 5 midnight is excluded.
 Expected result: Available records by feed, not proof of continuous coverage.
-Interview: I check retention and device coverage before comparing indicators.
 Takeaway: This is a coverage check, not an indicator search.
 ```

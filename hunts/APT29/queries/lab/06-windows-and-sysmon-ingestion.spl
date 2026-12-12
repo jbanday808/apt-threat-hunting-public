@@ -10,6 +10,5 @@ Line 2: Count rows and get the latest event time for each feed and host.
 Line 3: Make the latest event time readable.
 Before you run: Use your Windows and Sysmon indexes.
 Expected result: Rows for recent feeds; check missing channels natively.
-Interview: I look for events in Splunk, not just a green forwarder status.
 Takeaway: One working channel does not verify the others.
 ```

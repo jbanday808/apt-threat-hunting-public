@@ -10,6 +10,5 @@ Line 2: Count reports and show the latest report time.
 Line 3: Make that timestamp readable.
 Before you run: Use your forwarder IP and confirm the receiver exposes sourceIp and fwdType.
 Expected result: Rows if the receiver recorded the connection and fields are available.
-Interview: I check receiver activity, then verify actual log delivery.
 Takeaway: A connection report proves neither event delivery nor TLS.
 ```

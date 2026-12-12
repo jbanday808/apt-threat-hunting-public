@@ -20,6 +20,5 @@ Line 7: Show the 95th-percentile indexing delay per day, host, and log type.
 
 Before you run: Use one approved sensor and the required UTC window. Set YOUR_ZEEK_INDEX and TRAINING_SENSOR. For the bundled fixture, see the Query Desk for the five-second training window.
 Expected result: One row per day, sensor and stream. Compare native timestamps with the indexed event time and investigate any missing streams or unusual lag.
-Interview: I check which Zeek feeds and dates are visible before I hunt. I keep capture time and indexing delay separate.
 Takeaway: A missing feed is a coverage gap, not a clean result.
 ```

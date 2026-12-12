@@ -8,6 +8,5 @@ Line 1: Count seven days of telemetry and Splunk system logs separately.
 Line 2: Put the largest counts first.
 Before you run: You need permission to read _internal. Scope index=* to approved indexes.
 Expected result: Look for event feeds in addition to _internal.
-Interview: I separate Splunk health logs from the data I need for a hunt.
 Takeaway: A healthy Splunk instance does not prove device coverage.
 ```

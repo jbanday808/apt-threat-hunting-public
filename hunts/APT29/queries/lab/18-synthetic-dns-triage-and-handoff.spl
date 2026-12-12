@@ -16,6 +16,5 @@ Line 5: Put each case in time order.
 Line 6: Show the handoff evidence.
 Before you run: No import or Jira account needed.
 Expected result: Eight rows: verified expected activity, a coverage gap, and evidence for escalation.
-Interview: I close expected activity, keep gaps open, and escalate corroborated leads.
 Takeaway: None of these records describe a real incident.
 ```

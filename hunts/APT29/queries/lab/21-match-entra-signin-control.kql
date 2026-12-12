@@ -17,5 +17,4 @@ SigninLogs
 // Line 7: Return the fields needed to compare to Entra.
 // Before you run: Replace the sample timestamps and ID. Include the test date through the recheck in the time picker.
 // Expected result: Compare the returned details to the source; one sign-in can have multiple related rows.
-// Interview: I match a known sign-in in Entra and Sentinel before trusting the feed.
 // Takeaway: One test verifies one path, not historical coverage.

@@ -46,6 +46,5 @@ Line 20: Show the match and original Zeek record. Use the original JSON to verif
 
 Before you run: Start with the training fixture and its training lookup. Replace the index and sensor, choose the approved UTC window, and verify the lookup contains one intended campaign with campaign, type, indicator and context columns. Do not visit or resolve indicators.
 Expected result: The bundled fixture and lookup give nine matching fields, not nine events or infections. If nothing returns, verify the source window and lookup together before interpreting it.
-Interview: I match one campaign's indicators by type, then review the original record before escalating.
 Takeaway: One event can match multiple fields. A DNS lookup is not a visit.
 ```

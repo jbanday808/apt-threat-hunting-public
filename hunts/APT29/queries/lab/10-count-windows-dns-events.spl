@@ -10,6 +10,5 @@ Line 2: Count the events and show the most recent one.
 Line 3: Make the timestamp readable.
 Before you run: Replace LAB-WINDOWS and confirm Sysmon captures and extracts event code 22.
 Expected result: A row if the host produced visible DNS events.
-Interview: I check Windows DNS collection before interpreting an empty hunt.
 Takeaway: A DNS lookup does not prove a visit or show handset coverage.
 ```

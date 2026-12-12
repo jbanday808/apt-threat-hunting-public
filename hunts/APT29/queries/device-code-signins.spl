@@ -26,6 +26,5 @@ Line 10: Show the timeline fields, identifiers, and raw record. Use the raw even
 
 Before you run: Replace identity and entra:signin with authorized index and source type, verify one native JSON event, and apply the approved tenant and UTC scope. The example looks back 14 days; set the correct time for the case.
 Expected result: Rows are successful device-code sign-ins with result code 0. Check authentication method, native sign-in ID and the exact resource before acting.
-Interview: I filter for successful device-code sign-ins, then check whether the user started the sign-in and what the session accessed.
 Takeaway: A successful sign-in does not prove the account was compromised.
 ```

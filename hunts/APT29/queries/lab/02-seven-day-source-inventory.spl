@@ -8,6 +8,5 @@ Line 1: Count seven days of events by index and sourcetype.
 Line 2: Show the largest feeds first.
 Before you run: Use approved indexes in place of index=* outside your own lab.
 Expected result: One row per visible index and sourcetype.
-Interview: I inventory available logs before picking a hunt query.
 Takeaway: Counts do not tell me which devices or dates are covered.
 ```

@@ -10,6 +10,5 @@ Line 2: Count arrivals and find the latest receipt per feed and host.
 Line 3: Make the receipt time readable.
 Before you run: Use your own indexes and the All time picker for index-time checks.
 Expected result: Recently received records may have old event timestamps.
-Interview: I separate when events happened from when Splunk received them.
 Takeaway: Late arrivals do not prove a fresh control arrived.
 ```

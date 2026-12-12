@@ -10,6 +10,5 @@ Line 2: Count listed values by campaign and indicator type.
 
 Before you run: Make the authorized lookup available in Search & Reporting and check it has campaign, type and indicator fields (the match search also uses context).
 Expected result: The expected counts for the chosen pack. If you find unexpected or missing campaign rows, fix the lookup before matching.
-Interview: I reconcile the lookup to the selected campaign before running a comparison.
 Takeaway: A loaded lookup is not evidence of a match, alert or block.
 ```

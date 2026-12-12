@@ -12,6 +12,5 @@ Line 3: Show the indexed receipt time in a readable format.
 Line 4: Show the fields needed to compare with the original.
 Before you run: Replace LAB-WINDOWS. Generate the Windows test in walkthrough Step 4B.
 Expected result: Match the host, record ID, and event time in Windows.
-Interview: I match the indexed event to the original by record ID and time.
 Takeaway: Two copies of one event are not independent evidence.
 ```
