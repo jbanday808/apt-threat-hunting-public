@@ -6,6 +6,8 @@ A public-source APT29 / Midnight Blizzard hunt, with read-only SPL and KQL and a
 
 **Lab milestone (December 12, 2026):** Verified Windows DNS delivery to Splunk and [one controlled handset DNS capture, manual import, and exact-match test](hunts/APT29/beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it). [Read the analyst handoff](templates/incident-report.md#december-12-follow-up-handset-dns-lab-validation).
 
+**Identity lab checkpoint:** Entra sign-in export was configured, but delivery into Sentinel has not yet been verified. [Follow the beginner identity lab](hunts/APT29/beginner-sentinel-identity-lab.md).
+
 ## Start here
 
 | I want to… | Open |
