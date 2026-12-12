@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "case_id": "LAB-001",
+  "subject": "analyst@example.invalid",
+  "alert_at": "2026-01-15T14:08:00Z",
+  "review_started_at": "2026-01-15T14:20:00Z",
+  "coverage": {
+    "identity": "checked",
+    "mail": "checked",
+    "endpoint": "checked",
+    "cloud": "unavailable",
+    "dlp": "checked"
+  },
+  "events": [
+    {
+      "id": "mail-02",
+      "time": "2026-01-15T14:05:00Z",
+      "source": "mail",
+      "action": "mail_rule_created",
+      "subject": "analyst@example.invalid"
+    },
+    {
+      "id": "id-01",
+      "time": "2026-01-15T14:02:00Z",
+      "source": "identity",
+      "action": "signin_success",
+      "subject": "analyst@example.invalid"
+    },
+    {
+      "id": "dlp-03",
+      "time": "2026-01-15T14:09:00Z",
+      "source": "dlp",
+      "action": "dlp_alert",
+      "subject": "other@example.invalid"
+    }
+  ]
+}

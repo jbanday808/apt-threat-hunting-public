@@ -6,6 +6,8 @@ A proactive, public-source hunt for APT29 / Midnight Blizzard. The project start
 
 ## Start here
 
+**New: [Senior SOC walkthrough](labs/soc-escalation/README.md).** A short synthetic case shows how I review an automated verdict, prioritize a mailbox investigation, document the escalation, and hand it to the next shift. The case includes a tested, read-only Python timeline helper and explicit limits on what automation can do.
+
 | What you want to do | Where to go |
 | --- | --- |
 | Read the findings and next decision | [December 6, 2026 public-source report](hunts/APT29/public-threat-hunt-2026-12-06.md) · [Poisoned Source hunt walkthrough](hunts/APT29/training-hunt-report.md) · [Leadership briefing (PowerPoint)](hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx) |
