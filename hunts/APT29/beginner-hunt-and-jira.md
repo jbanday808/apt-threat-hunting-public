@@ -6,7 +6,7 @@
 
 - **No lab or accounts:** Use the [offline Zeek exercise](zeek/) for network evidence or the [offline SOC walkthrough](../../labs/soc-escalation/README.md) for identity and mailbox evidence. Write the case locally if Jira is unavailable.
 - **Splunk lab:** First confirm Splunk Web and a known event in [the lab setup guide](beginner-splunk-lab.md). Then run section 3 below.
-- **Authorized logs:** Follow the [campaign workflow](README.md#run-in-this-order) and [telemetry guide](telemetry-and-log-sources.md). Record the owner, approved scope, devices, UTC dates, and retention before searching. No production access is required for the practice path.
+- **Authorized logs:** Follow the [campaign workflow](README.md#run-in-this-order) and [telemetry guide](reference/telemetry-and-log-sources.md). Record the owner, approved scope, devices, UTC dates, and retention before searching. No production access is required for the practice path.
 
 ## 2. Choose one campaign and prove coverage
 
@@ -78,4 +78,4 @@ Closure evidence: Pending.
 3. Share a sanitized case, coverage note, and three-row test matrix. Include the query revision, input scope, evidence limits, owner and next action. Keep private Jira links, tokens, DNS challenges, lab addresses, and raw logs out of public artifacts.
 4. For a real authorized hunt, use **no matches in the reviewed records** only for verified coverage. Use **not assessed** or **inconclusive** for missing sources, and escalate corroborated unauthorized activity without waiting for attribution.
 
-[Main setup guide](setup-guide.md) · [Validation and turnover checklist](hunt-validation-checklist.md) · [Incident report template](../../templates/incident-report.md)
+[Main setup guide](setup-guide.md) · [Validation and turnover checklist](reference/hunt-validation-checklist.md) · [Incident report template](../../templates/incident-report.md)

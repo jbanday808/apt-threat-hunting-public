@@ -97,7 +97,7 @@ in_window "$LOGS/files.log" |
 
 > Two clients looked up the training hostname and contacted its shared IP. Only `CTlsA01` showed that hostname. `CHttpB01` requested a different name. The lab has no endpoint or identity evidence of execution or compromise.
 
-Use the [synthetic lab report](../synthetic-zeek-lab-report.md) to reproduce all **9 matching fields** or review the full timeline. For SIEM practice, use the [Splunk and Sentinel equivalents](../queries/README.md). A field match count is not a visit or device count.
+Use the [synthetic lab report](../reference/synthetic-zeek-lab-report.md) to reproduce all **9 matching fields** or review the full timeline. For SIEM practice, use the [Splunk and Sentinel equivalents](../queries/README.md). A field match count is not a visit or device count.
 
 ## Apply the pivot to authorized logs
 
@@ -106,4 +106,4 @@ Use the [synthetic lab report](../synthetic-zeek-lab-report.md) to reproduce all
 3. **Use the right file format.** The examples above read JSON Lines. For native tab-separated Zeek files, see the [zeek-cut examples](commands.md#5-optional-inspect-native-zeek-tsv-not-json). For reading an already authorized capture, use the [offline PCAP steps](commands.md#6-optional-produce-logs-from-an-already-authorized-pcap). Do not start a live capture or visit, resolve, or probe indicator destinations.
 4. **Document the result.** Save the sensor, UTC dates, original UIDs/file IDs, observed fields and missing coverage in the approved case system. Do not upload raw logs to GitHub. If required traffic was not visible, say **inconclusive** for that route, not “no matches.”
 
-[Zeek log reference](https://docs.zeek.org/en/current/reference/zeekscript/log-files.html) · [Telemetry and coverage checklist](../telemetry-and-log-sources.md#start-here) · [Proactive hunt playbook](../proactive-hunt-playbook.md)
+[Zeek log reference](https://docs.zeek.org/en/current/reference/zeekscript/log-files.html) · [Telemetry and coverage checklist](../reference/telemetry-and-log-sources.md#start-here) · [Proactive hunt playbook](../proactive-hunt-playbook.md)

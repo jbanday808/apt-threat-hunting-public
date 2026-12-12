@@ -23,7 +23,7 @@ If you have both Azure Home and Advanced Hunting open, switch to the **Advanced 
 
 ![Defender navigation showing Investigation & response, Hunting, and Advanced hunting](../assets/defender/advanced-hunting-navigation.png)
 
-1. Open **Advanced hunting → New query** in Advanced mode. Confirm tenant, authorized devices and search window. Start with the [known-device visibility check](../defender-advanced-hunting.md#3-prove-visibility-before-looking-for-indicators).
+1. Open **Advanced hunting → New query** in Advanced mode. Confirm tenant, authorized devices and search window. Start with the [known-device visibility check](../reference/defender-advanced-hunting.md#3-prove-visibility-before-looking-for-indicators).
 2. Open [Defender query 09](../queries/09-captivecrunch-ioc-matches-mde.kql). Run **Block 1** for seven domains and eight IP addresses against network records. In a separate tab, run **Block 2** for two hashes against file records. The query includes the values already; there is nothing to import or visit.
 3. Use **Run query**. For this read-only route, do not use **Create detection rule** or **Create summary rule**. Set the time picker to cover the query window where data is retained, rather than leaving it at **Last 7 days**.
 

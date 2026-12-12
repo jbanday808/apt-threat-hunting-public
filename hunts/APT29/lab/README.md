@@ -59,7 +59,7 @@ This folder contains **two separate exercises using synthetic data**. The identi
 | `12` | Which fields match the training lookup? | **9 field matches**: 2 DNS questions, 3 DNS answers, 2 connection destinations, 1 TLS name, and 1 file SHA-256. No HTTP hostname match. This is not a count of visits or compromised devices. |
 | `13` | Which records share the connection ID? | The default `CTlsA01` returns **two** records: a connection and a TLS record. Compare the `LogType` and original `Event` fields. |
 
-The helper includes synthetic logs and a training lookup in the printed query. You do not need to import data or create a Sentinel watchlist. These results do not use the real Poisoned Source or CaptiveCrunch packs. See the [worked Zeek lab](../synthetic-zeek-lab-report.md) for the next certificate and file pivots, or the [Query Desk](../queries/README.md#2-sentinel--log-analytics-zeek-json) for the authorized workspace version.
+The helper includes synthetic logs and a training lookup in the printed query. You do not need to import data or create a Sentinel watchlist. These results do not use the real Poisoned Source or CaptiveCrunch packs. See the [worked Zeek lab](../reference/synthetic-zeek-lab-report.md) for the next certificate and file pivots, or the [Query Desk](../queries/README.md#2-sentinel--log-analytics-zeek-json) for the authorized workspace version.
 
 ## Optional: Run the offline Zeek self-check
 
@@ -81,4 +81,4 @@ In Bash or WSL, run `jq --version` and `python3 hunts/APT29/lab/test_zeek_hunt.p
 | The identity result is empty | Verify the whole query ran and that any editor time restriction includes January 1, 2026. Compare against the expected row. |
 | The terminal cannot find the Python file | Check that you are in the repository root and use the matching PowerShell or Bash path. |
 | The Python test cannot find `jq` | Check `jq --version` in the same shell. Use your approved installation or the Bash/WSL setup in the [Zeek command guide](../zeek/commands.md). |
-| You do not have a KQL editor | Follow the [offline Zeek lab](../synthetic-zeek-lab-report.md) for practice without a tenant or KQL editor. You can still read the identity fixture and expected row side by side. |
+| You do not have a KQL editor | Follow the [offline Zeek lab](../reference/synthetic-zeek-lab-report.md) for practice without a tenant or KQL editor. You can still read the identity fixture and expected row side by side. |

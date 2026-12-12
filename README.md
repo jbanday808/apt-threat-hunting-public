@@ -17,7 +17,7 @@ A public-source APT29 / Midnight Blizzard hunt, with read-only SPL and KQL and a
 
 ## Reference
 
-[Query desk](hunts/APT29/queries/README.md) · [Leadership briefing](hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx) · [Word runbook](hunts/APT29/APT29_Threat_Hunting_Runbook.docx)
+[Query desk](hunts/APT29/queries/README.md) · [Leadership briefing](hunts/APT29/deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx) · [Word runbook](hunts/APT29/deliverables/APT29_Threat_Hunting_Runbook.docx)
 
 Search only approved logs. Don't visit or probe published indicators. Keep real logs, credentials, and case records out of GitHub.
 

@@ -6,7 +6,7 @@ Use this playbook for suspected unauthorized Entra, Microsoft 365, or related en
 
 The seven phases below are the playbook’s operational sequence, not the phase names in [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), which integrates incident response throughout CSF 2.0. Phases can overlap. Do not delay urgent, authorized containment to complete evidence collection.
 
-**Status boundary:** The [public-source hunt report](public-threat-hunt-2026-12-06.md) records public reporting and the maintainer-reported entry of 18 Poisoned Source indicators into threat intelligence. No local incident was confirmed. This playbook describes what responders would do if internal evidence warrants action.
+**Status boundary:** The [public-source hunt report](../public-threat-hunt-2026-12-06.md) records public reporting and the maintainer-reported entry of 18 Poisoned Source indicators into threat intelligence. No local incident was confirmed. This playbook describes what responders would do if internal evidence warrants action.
 
 ### 1. Preparation
 
@@ -18,7 +18,7 @@ The seven phases below are the playbook’s operational sequence, not the phase 
 
 ### 2. Detection
 
-- Open a triage case for a credible alert, user report, or hunt lead. Record the source, UTC time, query version, coverage, and original record IDs. Use the [APT29 hunt runbook](README.md) to compare device-code sign-ins, registrations, application changes, and mailbox activity as relevant.
+- Open a triage case for a credible alert, user report, or hunt lead. Record the source, UTC time, query version, coverage, and original record IDs. Use the [APT29 hunt runbook](../README.md) to compare device-code sign-ins, registrations, application changes, and mailbox activity as relevant.
 - Verify the native event and compare it against approved enrollments, application activity, and owner explanations. For mobile leads, distinguish DNS resolution, blocked browsing, and an allowed connection. A stored IOC or one matching event is a lead, not a confirmed incident.
 
 **Record:** What triggered the review and whether the signal is benign, inconclusive, or ready for deeper analysis.

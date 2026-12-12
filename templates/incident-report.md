@@ -25,7 +25,7 @@ Copy the [blank template](#blank-template) into your approved case system. Use i
 | A match needs more evidence | **Lead requiring validation** |
 | Evidence corroborates unauthorized activity | **Escalated to incident response**; record who owns the incident and next update |
 
-Keep raw logs, screenshots with sensitive details, and evidence exports in the approved evidence store. Reference native IDs and custody records in the case, not in a public copy. Follow the [incident response playbook](../hunts/APT29/incident-response-and-mitigation.md) and the [5 Ws and turnover checklist](../hunts/APT29/hunt-validation-checklist.md#the-5-ws-of-threat-hunt-turnover).
+Keep raw logs, screenshots with sensitive details, and evidence exports in the approved evidence store. Reference native IDs and custody records in the case, not in a public copy. Follow the [incident response playbook](../hunts/APT29/reference/incident-response-and-mitigation.md) and the [5 Ws and turnover checklist](../hunts/APT29/reference/hunt-validation-checklist.md#the-5-ws-of-threat-hunt-turnover).
 
 ## Blank template
 
@@ -117,7 +117,7 @@ The review did not search internal telemetry. It therefore cannot establish loca
 
 The repository maintainer reported adding **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to **Microsoft Sentinel threat intelligence** through **Microsoft Defender → Threat intelligence → Intel explorer**. The saved workspace records were not independently verified for this report. Entry alone does not show a local match, a detection rule, or an active block.
 
-No containment, eradication, recovery, or incident notification was performed as part of this public review. Use the [incident response and mitigation playbook](../hunts/APT29/incident-response-and-mitigation.md) if local evidence warrants escalation.
+No containment, eradication, recovery, or incident notification was performed as part of this public review. Use the [incident response and mitigation playbook](../hunts/APT29/reference/incident-response-and-mitigation.md) if local evidence warrants escalation.
 
 ### Corrective actions and handoff
 
@@ -139,4 +139,4 @@ No containment, eradication, recovery, or incident notification was performed as
 
 **Closure decision:** Close the public research task only. Do not close an internal hunt or assert a negative finding without searching authorized records and documenting coverage.
 
-[Full public-source hunt report](../hunts/APT29/public-threat-hunt-2026-12-06.md) · [Leadership briefing with speaker notes](../hunts/APT29/APT29_Leadership_Threat_Hunt_Brief.pptx)
+[Full public-source hunt report](../hunts/APT29/public-threat-hunt-2026-12-06.md) · [Leadership briefing with speaker notes](../hunts/APT29/deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx)

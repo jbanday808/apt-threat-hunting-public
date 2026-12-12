@@ -96,7 +96,7 @@ Sentinel **Logs** and **Defender Advanced Hunting** use different tables. Open [
 
 ### Follow a mapped endpoint lead
 
-1. In **Defender → Investigation & response → Hunting → Advanced hunting**, follow the [known-device visibility check](../defender-advanced-hunting.md#3-prove-visibility-before-looking-for-indicators). Verify the intended tenant, authorized device group, event tables, and retained time window. Copy the Defender for Endpoint device ID, not the Entra device ID.
+1. In **Defender → Investigation & response → Hunting → Advanced hunting**, follow the [known-device visibility check](../reference/defender-advanced-hunting.md#3-prove-visibility-before-looking-for-indicators). Verify the intended tenant, authorized device group, event tables, and retained time window. Copy the Defender for Endpoint device ID, not the Entra device ID.
 2. Run **07** for endpoint network context, then choose **09 for CaptiveCrunch** or **10 for Poisoned Source**. Paste and run the network block first, then run the file block separately. Limit each branch to the authorized devices and UTC dates. Defender domain searches may include subdomains; check the observed hostname rather than comparing totals across tools.
 3. Check the original device record. If you have a verified file SHA-256, use **14** for the recorded process image. A matching file event is not execution, and missing hashes or devices make a negative result inconclusive. For Poisoned Source patch triage, use **15** where supported and compare against dated device-management records. Current vulnerability inventory does not prove historical patch status or exploitation.
 
@@ -104,7 +104,7 @@ Sentinel **Logs** and **Defender Advanced Hunting** use different tables. Open [
 
 | Question and order | Sentinel / Log Analytics | Microsoft Defender XDR | Splunk with the corresponding data |
 | --- | --- | --- | --- |
-| Did relevant sources and operation names exist? | [00: coverage](00-coverage.kql), [08: operation inventory](08-audit-operation-inventory.kql) | Check device onboarding, event and hash availability in the [Defender walkthrough](../defender-advanced-hunting.md). | [Cloud search preparation](cloud-pivots-spl.md) |
+| Did relevant sources and operation names exist? | [00: coverage](00-coverage.kql), [08: operation inventory](08-audit-operation-inventory.kql) | Check device onboarding, event and hash availability in the [Defender walkthrough](../reference/defender-advanced-hunting.md). | [Cloud search preparation](cloud-pivots-spl.md) |
 | Did a successful device-code sign-in precede a registration by the same tenant/user? | [01: sign-ins](01-device-code-signins.kql), [02: registration](02-device-registration-correlation.kql); [synthetic control](../lab/README.md) | Use Entra native records to verify authentication. | [Device-code search](device-code-signins.spl), then [registration pivot](cloud-pivots-spl.md#2-check-for-a-subsequent-device-registration) |
 | Were app permissions or credentials changed, and did the affected principal sign in? | [03: app changes](03-application-changes.kql), [04: workload sign-ins](04-workload-signins.kql) | Validate approval and enterprise-app object ID with the app owner. | [App and workload pivots](cloud-pivots-spl.md#3-review-app-changes-and-workload-sign-ins) |
 | Which sessions and mailbox actions are documented? | [06: user/session](06-user-session-pivot.kql), [05: mailbox audit](05-mailbox-access.kql) | Verify session and Bind/Sync details in native Purview. | [User and mailbox pivots](cloud-pivots-spl.md#4-check-user-sessions-and-mailbox-impact) |
@@ -118,4 +118,4 @@ Save the query file and Git revision, case ID, approved scope, actual parameters
 - **No matches in the records reviewed:** only after coverage is verified for that scope.
 - **Inconclusive:** the required sources, fields, devices or dates were missing.
 - **Lead requiring validation:** a hit needs an original record and independent corroboration.
-- **Escalate:** corroborated unauthorized activity goes through the approved [incident response playbook](../incident-response-and-mitigation.md).
+- **Escalate:** corroborated unauthorized activity goes through the approved [incident response playbook](../reference/incident-response-and-mitigation.md).

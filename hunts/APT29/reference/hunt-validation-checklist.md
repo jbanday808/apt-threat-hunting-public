@@ -1,6 +1,6 @@
 # Hunt validation and handoff checklist
 
-Use this worksheet before interpreting results or reporting ATT&CK coverage. It applies to the [Sentinel and Splunk workflow](setup-guide.md) and the [Defender workflow](defender-advanced-hunting.md). **Copy into the approved case system. Never commit filled-in production records to this public repo.** Start with [scope](#1-define-the-question-and-scope), then [validate the evidence](#2-validate-before-interpreting-a-result), and finish with the [5 Ws and handoff note](#4-conducting-a-good-turnover).
+Use this worksheet before interpreting results or reporting ATT&CK coverage. It applies to the [Sentinel and Splunk workflow](../setup-guide.md) and the [Defender workflow](defender-advanced-hunting.md). **Copy into the approved case system. Never commit filled-in production records to this public repo.** Start with [scope](#1-define-the-question-and-scope), then [validate the evidence](#2-validate-before-interpreting-a-result), and finish with the [5 Ws and handoff note](#4-conducting-a-good-turnover).
 
 ## 1. Define the question and scope
 
@@ -14,8 +14,8 @@ Use this worksheet before interpreting results or reporting ATT&CK coverage. It 
 
 ## 2. Validate before interpreting a result
 
-1. **Check the fixture.** The [synthetic correlation test](lab/README.md) should return only S-021 with A-087. Check the control examples: the different tenant, the registration before sign-in and the out-of-window registration are excluded. This validates the intended matching logic on sample records only.
-2. **Check coverage.** Use [query 00](queries/00-coverage.kql) or the equivalent native source check. Confirm a known record passed from each required source to the query platform. Record available dates, late arrivals, excluded devices, sensor gaps, missing fields, table permissions and retention. A missing group or day in an aggregation is not a zero.
+1. **Check the fixture.** The [synthetic correlation test](../lab/README.md) should return only S-021 with A-087. Check the control examples: the different tenant, the registration before sign-in and the out-of-window registration are excluded. This validates the intended matching logic on sample records only.
+2. **Check coverage.** Use [query 00](../queries/00-coverage.kql) or the equivalent native source check. Confirm a known record passed from each required source to the query platform. Record available dates, late arrivals, excluded devices, sensor gaps, missing fields, table permissions and retention. A missing group or day in an aggregation is not a zero.
 3. **Check a legitimate lookalike.** For example, verify that an approved enrollment, routine app credential rotation, or shared network address is explained by an owner or change record. Do not assume the query filters benign activity out for you.
 4. **Check a positive control using approved synthetic or sanitized records.** Use the expected tenant, identity and time relationship; verify the query preserved the original event IDs. Do not reproduce the attack to test this guide.
 5. **Record validation honestly.** Distinguish source documentation checked, synthetic logic reviewed, a KQL fixture executed, and live validation. Only mark the step that actually happened. This repository makes no claim that production searches ran.
@@ -30,7 +30,7 @@ Use this worksheet before interpreting results or reporting ATT&CK coverage. It 
 | No matches in scope | Sources, UTC range, retained coverage and verified controls, without claiming the environment is clear |
 | Inconclusive | Missing or inconsistent evidence, which claim it prevents, responsible owner and next checkpoint |
 
-**Shift handoff:** Report what happened, when it was last verified, who/what is in scope, what remains uncertain, and the approved next action. Keep raw exports and hashes in the approved evidence store. Follow the [incident response playbook](incident-response-and-mitigation.md) for case handling or use the [report template](../../templates/incident-report.md) for the written record.
+**Shift handoff:** Report what happened, when it was last verified, who/what is in scope, what remains uncertain, and the approved next action. Keep raw exports and hashes in the approved evidence store. Follow the [incident response playbook](incident-response-and-mitigation.md) for case handling or use the [report template](../../../templates/incident-report.md) for the written record.
 
 ## 4. Conducting a good turnover
 
@@ -79,8 +79,8 @@ Incoming analyst acceptance / time (UTC):
 
 > **Status:** The December 6, 2026 public-source review is complete. Internal validation is pending. The maintainer reported adding all 18 Poisoned Source indicators to Sentinel threat intelligence. No internal logs were reviewed for the report, so local exposure and impact remain unassessed.
 >
-> **First action:** Mobile/Endpoint Security and Network Security should verify whether retained logs cover the mid-October campaign window and which devices were visible. Record the exact UTC window and gaps before running the [read-only Defender search](queries/10-poisoned-source-mobile-ioc-matches-mde.kql). If the records do not cover the relevant dates, record the coverage gap rather than reporting “no matches.”
+> **First action:** Mobile/Endpoint Security and Network Security should verify whether retained logs cover the mid-October campaign window and which devices were visible. Record the exact UTC window and gaps before running the [read-only Defender search](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql). If the records do not cover the relevant dates, record the coverage gap rather than reporting “no matches.”
 >
 > **Escalation:** If a credible indicator match appears, confirm the device and time in native records, then ask Identity or Endpoint Security to corroborate the activity. Escalate corroborated unauthorized activity to the incident lead. Assign the receiving analyst and a UTC checkpoint in the case system.
 
-See the [public-source hunt report](public-threat-hunt-2026-12-06.md#thehive-style-ir-summary) and the [incident report template](../../templates/incident-report.md) for the written record.
+See the [public-source hunt report](../public-threat-hunt-2026-12-06.md#thehive-style-ir-summary) and the [incident report template](../../../templates/incident-report.md) for the written record.

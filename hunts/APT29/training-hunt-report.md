@@ -2,7 +2,7 @@
 
 **Hunt status:** Public-source review complete. Internal log validation pending. Local exposure and impact have not been assessed.
 
-This walkthrough uses [Sekoia’s published Poisoned Source investigation](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) and the [December 6, 2026 public-source hunt report](public-threat-hunt-2026-12-06.md). The filename is retained so existing links still work. The [synthetic Zeek exercise](synthetic-zeek-lab-report.md) is separate and is not evidence for this hunt.
+This walkthrough uses [Sekoia’s published Poisoned Source investigation](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) and the [December 6, 2026 public-source hunt report](public-threat-hunt-2026-12-06.md). The filename is retained so existing links still work. The [synthetic Zeek exercise](reference/synthetic-zeek-lab-report.md) is separate and is not evidence for this hunt.
 
 ## What the public review established
 
@@ -48,7 +48,7 @@ Expect **6 domain, 3 IPv4 and 9 SHA-256** entries. If the count differs, reconci
 | Mobile device management | You have a stable device identifier and dated model/OS/browser evidence, not just today’s enrollment. |
 | Endpoint and identity | The device was reporting, the required tables or sign-in logs contain its records, and you can link the activity to the right device/account. |
 
-Trace one known event from its original source to the platform you will search. Save the source, device group, UTC dates, native event ID and limitations. Follow the [mobile telemetry checklist](telemetry-and-log-sources.md#poisoned-source-mobile-exposure-first).
+Trace one known event from its original source to the platform you will search. Save the source, device group, UTC dates, native event ID and limitations. Follow the [mobile telemetry checklist](reference/telemetry-and-log-sources.md#poisoned-source-mobile-exposure-first).
 
 **Stop if:** an essential source or period is missing. Record which part of the hunt is **inconclusive** and assign an owner. Continue only where coverage is established.
 
@@ -74,12 +74,12 @@ Trace one known event from its original source to the platform you will search. 
 | Missing dates, fields or relevant mobile routes | **Inconclusive** for the missing scope; name the owner and next check. |
 | Verified coverage and no hits | **No matches in the records reviewed**; state the exact dates, devices and exclusions. |
 | One credible hit without independent confirmation | **Lead requiring validation**; preserve the source record and assign the next check. |
-| Independent evidence corroborates unauthorized activity | **Escalate to incident response** under the [approved playbook](incident-response-and-mitigation.md). Do not wait for actor attribution. |
+| Independent evidence corroborates unauthorized activity | **Escalate to incident response** under the [approved playbook](reference/incident-response-and-mitigation.md). Do not wait for actor attribution. |
 
-For turnover, record **who** owns the next check; **what** was observed and what remains unknown; **when** it occurred and when to update; **where** it was observed, including the source references; and **why** the result matters or warrants escalation. Use the [5 Ws and handoff template](hunt-validation-checklist.md#the-5-ws-of-threat-hunt-turnover). Keep raw logs and private identifiers out of GitHub.
+For turnover, record **who** owns the next check; **what** was observed and what remains unknown; **when** it occurred and when to update; **where** it was observed, including the source references; and **why** the result matters or warrants escalation. Use the [5 Ws and handoff template](reference/hunt-validation-checklist.md#the-5-ws-of-threat-hunt-turnover). Keep raw logs and private identifiers out of GitHub.
 
 ## Leadership update
 
 > The public-source review is complete. Sekoia’s Poisoned Source reporting supplies a mobile exposure lead, but no internal logs were searched for this report. The next decision is to authorize a scoped coverage check and name a mobile/network owner. Local exposure and impact remain unassessed.
 
-[Full public-source report](public-threat-hunt-2026-12-06.md) · [Public-source leadership briefing (PowerPoint)](APT29_Leadership_Threat_Hunt_Brief.pptx)
+[Full public-source report](public-threat-hunt-2026-12-06.md) · [Public-source leadership briefing (PowerPoint)](deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx)

@@ -50,7 +50,7 @@ Decision needed / next UTC update:
 
 ## 2. Gather and preserve the OSINT inventory
 
-1. Use the [publisher reports and indicator tables](references.md#campaign-intelligence-and-actor-context), not the listed destinations. Save the report URL, observed dates, publication/update dates, retrieval time in UTC, and the publisher’s attribution confidence. A domain creation date is not necessarily an activity date.
+1. Use the [publisher reports and indicator tables](reference/references.md#campaign-intelligence-and-actor-context), not the listed destinations. Save the report URL, observed dates, publication/update dates, retrieval time in UTC, and the publisher’s attribution confidence. A domain creation date is not necessarily an activity date.
 2. Select and version **one** campaign pack. Keep domains, IPv4 addresses and file SHA-256 hashes separate. Do not treat paths, CVEs, malware names or certificate fingerprints as file hashes. Keep values defanged in shared documentation; use normalized values only in approved lookups and queries.
 3. Reconcile the pack to the source and record the Git revision. From the repository root in Bash:
 
@@ -80,13 +80,13 @@ Write: **“If [activity] happened in [approved group and dates], [source A] sho
 | **Poisoned Source** | A monitored phone looked up or contacted a published destination. A proxy request or TLS hostname may support exposure; look for independent endpoint, mobile or identity evidence of unauthorized activity. | DNS prefetch, filtering or a shared IP can explain a match. No off-network records means that route is unassessed. |
 | **CaptiveCrunch** | An unusual device-code sign-in was followed by a registration for the same tenant and user, or by unauthorized resource access. Separately check an app change and later activity for the affected workload. | An approved enrollment or credential rotation can explain the sequence. Confirm the owner, native identifiers and what the session actually accessed. |
 
-**Checkpoint:** Set thresholds before searching. An indicator hit opens a lead; corroborated unauthorized activity goes to incident response. The [ATT&CK mapping](mitre-attack-mapping.md) guides evidence collection; it does not establish local tactics or actor identity.
+**Checkpoint:** Set thresholds before searching. An indicator hit opens a lead; corroborated unauthorized activity goes to incident response. The [ATT&CK mapping](reference/mitre-attack-mapping.md) guides evidence collection; it does not establish local tactics or actor identity.
 
 ## 4. Set the UTC window and prove visibility
 
 1. **Pick an event window.** Start with the activity dates in the publisher’s report, then check actual retention. A 30-day December search may miss the reported mid-October Poisoned Source activity. Set the query and portal to the same UTC window. Use an inclusive start and exclusive end where supported.
 2. **Confirm who and what you can see.** For mobile, verify the relevant app/device and whether its historical traffic reached a corporate resolver, proxy, per-app VPN or mobile protection service. A Windows Defender result does not cover phones. For identity, verify the directory tenant, interactive and non-interactive logs, audit records and any required workload logs.
-3. **Test a known event.** Find an approved known-good event in the native source and the indexed copy. Check the event ID, event vs. ingestion time, selected sensor/tenant and required fields. For Splunk use the Zeek [coverage search](queries/zeek-coverage.spl), for Sentinel use [Zeek 11](queries/11-zeek-coverage.kql) or [cloud 00](queries/00-coverage.kql), and for endpoints use the [Defender visibility check](defender-advanced-hunting.md#3-prove-visibility-before-looking-for-indicators). On historic backfill, use the native timestamp if the workspace replaced its stored event timestamp; see the [query desk](queries/README.md#2-sentinel--log-analytics-zeek-json).
+3. **Test a known event.** Find an approved known-good event in the native source and the indexed copy. Check the event ID, event vs. ingestion time, selected sensor/tenant and required fields. For Splunk use the Zeek [coverage search](queries/zeek-coverage.spl), for Sentinel use [Zeek 11](queries/11-zeek-coverage.kql) or [cloud 00](queries/00-coverage.kql), and for endpoints use the [Defender visibility check](reference/defender-advanced-hunting.md#3-prove-visibility-before-looking-for-indicators). On historic backfill, use the native timestamp if the workspace replaced its stored event timestamp; see the [query desk](queries/README.md#2-sentinel--log-analytics-zeek-json).
 4. **Record the result:** `source | sensor/tenant | covered devices/routes | UTC dates available | required fields present | known event ID | delay/gap | owner`. Record missing hashes, unsupported devices, access restrictions, late arrival, truncation or missing periods.
 
 **Checkpoint:** Search only the parts you have verified. Report missing devices, routes, records or time windows as **inconclusive**, not as “no matches.”
@@ -160,7 +160,7 @@ jq -c 'select(.fuid == "FStatus01") | {fuid,sha256,seen_bytes,missing_bytes}' "$
 
 The first connection has the matching TLS hostname. The HTTP request went to a **different name on the same IP** and returned the benign file `FStatus01`. The certificate fingerprint and file SHA-256 identify different artifacts. None of this establishes execution, compromise, or local campaign exposure.
 
-**5. Record the training outcome.** Write: “Two clients queried the training name. One connection showed the matching TLS hostname. The other HTTP request used a different hostname at the shared IP. No independent endpoint or identity evidence was part of the exercise.” Compare with the [worked report](synthetic-zeek-lab-report.md). For additional formats, see the [Zeek command sheet](zeek/commands.md) or [inline KQL helper](queries/README.md#2-sentinel--log-analytics-zeek-json). The [inline Entra correlation control](lab/) is a separate exercise; expect only **S-021 → A-087** and do not join the fixtures.
+**5. Record the training outcome.** Write: “Two clients queried the training name. One connection showed the matching TLS hostname. The other HTTP request used a different hostname at the shared IP. No independent endpoint or identity evidence was part of the exercise.” Compare with the [worked report](reference/synthetic-zeek-lab-report.md). For additional formats, see the [Zeek command sheet](zeek/commands.md) or [inline KQL helper](queries/README.md#2-sentinel--log-analytics-zeek-json). The [inline Entra correlation control](lab/) is a separate exercise; expect only **S-021 → A-087** and do not join the fixtures.
 
 **Checkpoint:** Save the query revision, parameters, UTC window, original IDs, matched field, warnings, counts and verified scope in the approved case system. Count **fields**, **unique events** and **distinct assets** separately.
 
@@ -179,7 +179,7 @@ The first connection has the matching TLS hostname. The HTTP request went to a *
    | Business evidence explains the activity | **Explained** | Record the owner’s evidence and why it resolves the lead. |
    | Unauthorized activity is corroborated | **Escalate to incident response** | Notify the incident lead under the approved playbook; do not wait for attribution. |
 
-**Checkpoint:** Another analyst can trace each conclusion back to the original records and identify the coverage limits. See the [training example](synthetic-zeek-lab-report.md) or the [separate synthetic incident example](example-incident-report.md) for how the dispositions differ.
+**Checkpoint:** Another analyst can trace each conclusion back to the original records and identify the coverage limits. See the [training example](reference/synthetic-zeek-lab-report.md) or the [separate synthetic incident example](reference/example-incident-report.md) for how the dispositions differ.
 
 ## 7. Write the incident-response record and mitigations
 
@@ -188,7 +188,7 @@ The first connection has the matching TLS hostname. The HTTP request went to a *
 - **Propose the narrowest useful control:** For mobile, verify OS/browser and manufacturer firmware and test logging coverage. For identity, evaluate device-code restrictions or account/session controls with the owner; protect emergency access and approved workflows. For apps or mailboxes, validate grants, affected resource and service impact before changes.
 - **Verify and hand off:** Record `decision UTC | evidence | approver | operator | action | rollback | verified outcome`. Confirm the action stopped unauthorized activity in the applicable identity and workload logs, then check safe recovery with the service owner. Record monitoring, rollback triggers and residual risk. Legal/Privacy owns notification decisions.
 
-Use the [seven-phase incident-response lifecycle and mitigation guide](incident-response-and-mitigation.md) for the full procedure.
+Use the [seven-phase incident-response lifecycle and mitigation guide](reference/incident-response-and-mitigation.md) for the full procedure.
 
 ## 8. Write the incident or hunt report
 
@@ -198,13 +198,13 @@ Copy the [report template](../../templates/incident-report.md) into the approved
 2. **Scope and method:** Which campaign, indicator revision, UTC dates, accounts/devices, queries and coverage checks? What was excluded or unavailable?
 3. **Findings:** What happened in UTC, what source proves it, and what alternative explanation did you check? Separate access, execution and disclosure.
 4. **Actions:** What was proposed, authorized, performed and verified? Do not turn a proposal into a completed action.
-5. **Turnover:** Record the 5 Ws, one owner and a due time per open item, the next verification step, and when to escalate. Use the [turnover checklist](hunt-validation-checklist.md#4-conducting-a-good-turnover). Have a second analyst trace the headline to the evidence before closing.
+5. **Turnover:** Record the 5 Ws, one owner and a due time per open item, the next verification step, and when to escalate. Use the [turnover checklist](reference/hunt-validation-checklist.md#4-conducting-a-good-turnover). Have a second analyst trace the headline to the evidence before closing.
 
 **Copy-ready public-review wording:** “Public-source review complete. Internal log validation pending. Local exposure and impact have not been assessed.” Do not use this wording for a completed internal search.
 
 ## 9. Write and deliver the PowerPoint leadership brief
 
-Use the [public-source deck](APT29_Leadership_Threat_Hunt_Brief.pptx) for an authorization request. Use the [training deck](APT29_Training_Hunt_Readout.pptx) to practice presenting results. Do not present synthetic evidence as an internal finding.
+Use the [public-source deck](deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx) for an authorization request. Use the [training deck](deliverables/APT29_Training_Hunt_Readout.pptx) to practice presenting results. Do not present synthetic evidence as an internal finding.
 
 | Slide | Include |
 | --- | --- |

@@ -4,10 +4,10 @@ Use approved accounts and log sources. These commands do not recreate the report
 
 | Task | Where to start |
 | --- | --- |
-| Clone on Windows, use Sentinel Logs or Azure CLI, or check an Entra sign-in in Splunk | [Complete setup and copy-ready commands](setup-guide.md) |
-| Search Zeek logs in Splunk or Sentinel | [Query desk](queries/README.md) |
+| Clone on Windows, use Sentinel Logs or Azure CLI, or check an Entra sign-in in Splunk | [Complete setup and copy-ready commands](../setup-guide.md) |
+| Search Zeek logs in Splunk or Sentinel | [Query desk](../queries/README.md) |
 | Search Defender endpoint records | [Advanced Hunting walkthrough](defender-advanced-hunting.md) |
-| Practice without tenant logs | [Offline Zeek command sheet](zeek/commands.md) or [inline identity exercise](lab/) |
+| Practice without tenant logs | [Offline Zeek command sheet](../zeek/commands.md) or [inline identity exercise](../lab/) |
 | Decide what to report | [Validation and turnover checklist](hunt-validation-checklist.md) |
 
 ## Quick start: clone and inspect
@@ -21,4 +21,4 @@ git log -1 --oneline
 Get-ChildItem .\hunts\APT29\queries
 ```
 
-Open the [query desk](queries/README.md) and choose your platform. Verify a known event and the approved UTC window before matching indicators. Save event references and findings in your restricted case system.
+Open the [query desk](../queries/README.md) and choose your platform. Verify a known event and the approved UTC window before matching indicators. Save event references and findings in your restricted case system.

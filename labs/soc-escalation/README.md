@@ -51,4 +51,4 @@ The helper sorts normalized records, ignores unrelated subjects, labels visibili
 - **DLP and audit evidence:** Check whether the policy matched or blocked a transfer and whether a receiving system confirms delivery. Preserve the original alert, approval history and closure evidence in the authorized case system. Don’t lower a DLP policy based on one alert.
 - **Measures:** Track time to first review and time to first action separately; record missing timestamps instead of counting them as success. Track automated verdict overrides by reason and recheck detection misses after tuning. Report alert counts alongside rates.
 
-See the [incident report template](../../templates/incident-report.md) and [existing hunt turnover checklist](../../hunts/APT29/hunt-validation-checklist.md).
+See the [incident report template](../../templates/incident-report.md) and [existing hunt turnover checklist](../../hunts/APT29/reference/hunt-validation-checklist.md).

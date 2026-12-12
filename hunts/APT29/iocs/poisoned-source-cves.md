@@ -40,9 +40,9 @@ Sekoia reported **eight distinct CVEs** in delivered variants. Use this list to 
 ## 4. Check exposure separately from exploitation
 
 1. Verify that DNS, proxy, per-app VPN or mobile threat-defense records covered the relevant app, device and date. For off-network phones, a corporate resolver may not see cellular traffic. If visibility is missing, mark that route **inconclusive**.
-2. Use the [mobile telemetry guide](../telemetry-and-log-sources.md#poisoned-source-mobile-exposure-first) to check the original hostname, whether traffic was blocked or allowed, and whether a connection was recorded. A DNS answer does not prove a visit; a connection does not establish exploitation.
+2. Use the [mobile telemetry guide](../reference/telemetry-and-log-sources.md#poisoned-source-mobile-exposure-first) to check the original hostname, whether traffic was blocked or allowed, and whether a connection was recorded. A DNS answer does not prove a visit; a connection does not establish exploitation.
 3. Corroborate a credible device-linked lead with authorized mobile, endpoint, identity or workload records. A vulnerable build plus a hostname match is a reason to investigate, not a finding of compromise or data theft. Missing file hashes on mobile do not rule out activity.
-4. Escalate corroborated unauthorized activity through the [incident response playbook](../incident-response-and-mitigation.md). Do not wait for APT29 attribution. For an unverified lead, preserve evidence and name the next verification step.
+4. Escalate corroborated unauthorized activity through the [incident response playbook](../reference/incident-response-and-mitigation.md). Do not wait for APT29 attribution. For an unverified lead, preserve evidence and name the next verification step.
 
 ## What to record from MalwareBazaar
 

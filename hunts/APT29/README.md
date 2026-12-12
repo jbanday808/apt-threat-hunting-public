@@ -1,49 +1,20 @@
-# Run the APT29 proactive threat hunt
+# APT29 proactive threat hunt
 
 **Status:** Public-source review complete. Internal log validation is pending. Local exposure and impact have not been assessed.
 
-## Current public-source report
+## Start here
 
-The [public report](public-threat-hunt-2026-12-06.md) explains what was reviewed. Pick **one** campaign before searching.
-
-| Route | What to check first |
+| Goal | Open |
 | --- | --- |
-| **Poisoned Source** | Verify mobile DNS or web coverage, including off-network devices. Then use the [campaign pack](iocs/poisoned-source.md) and [Zeek workflow](zeek-lab-report.md). |
-| **CaptiveCrunch** | Check authorized identity and directory audit records first. Keep its [indicators](iocs/README.md) separate. |
-| **Crop Up** | Use as public intelligence context only. The cited sighting doesn't supply a campaign query or indicator set. |
+| Review the findings | [Public-source report](public-threat-hunt-2026-12-06.md) · [Leadership briefing](deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx) |
+| Run a read-only hunt | [Full playbook](proactive-hunt-playbook.md) · [SPL and KQL query desk](queries/README.md) |
+| Practice or set up a lab | [Setup guide](setup-guide.md) · [Offline Zeek lab](zeek/) · [Jira practice](beginner-hunt-and-jira.md) |
+| Fix Splunk forwarding | [Troubleshooting runbook](troubleshooting-runbook.md) |
+| Browse supporting materials | [Reference library](reference/README.md) · [Word and PowerPoint files](deliverables/) |
 
 ## Run in this order
 
-### 1. Open the hunt and set scope
-Record the question, approved assets and sources, time window in UTC, owner, and how much history is available.
-
-### 2. Choose the search platform
-Use the [setup guide](setup-guide.md) to get started. Open the [query desk](queries/README.md) for the applicable SPL or KQL; use the [Defender walkthrough](defender-advanced-hunting.md) for authorized endpoint records.
-
-### 3. Verify coverage before matching
-Find a known benign event in the native source and in the SIEM. Record missing dates, assets, and fields. Windows or Sysmon data alone does not cover mobile browsing.
-
-### 4. Search one campaign
-Use only the matching campaign's queries. For Poisoned Source, start with mobile DNS or web records. For CaptiveCrunch, start with identity and audit records, then follow the applicable endpoint or workload pivots. Don't visit, resolve, or probe indicators.
-
-### 5. Check the original evidence and possible impact
-Corroborate a lead with an independent source. A DNS lookup doesn't establish a visit, a sign-in doesn't establish mailbox access, and an indicator match doesn't establish compromise or attribution.
-
-### 6. Choose a disposition and hand off
-Use **no matches in records reviewed** only when coverage was verified. Use **not assessed** or **inconclusive** when essential records are missing. Give each open lead an owner, next update, and decision point. See the [turnover checklist](hunt-validation-checklist.md#4-conducting-a-good-turnover) or [incident report template](../../templates/incident-report.md#blank-template).
-
-## Practice and verify
-
-Start with the [synthetic SOC case](../../labs/soc-escalation/README.md), [offline Zeek exercise](zeek/), or [Splunk and Jira walkthrough](beginner-hunt-and-jira.md). Practice results are not evidence of local exposure.
-
-## Evidence and validation
-
-[Full hunt playbook](proactive-hunt-playbook.md) · [Telemetry and evidence limits](telemetry-and-log-sources.md) · [ATT&CK mapping](mitre-attack-mapping.md) · [Incident response](incident-response-and-mitigation.md) · [Sources](references.md)
-
-## Leadership briefing
-
-[Open the PowerPoint](APT29_Leadership_Threat_Hunt_Brief.pptx). Lead with what was verified, what remains unknown, and the decision needed.
-
-## Published indicators
-
-[Poisoned Source](iocs/poisoned-source.md) · [CaptiveCrunch](iocs/README.md) · [Handling indicator data](iocs/defender-indicator-guide.md)
+1. **Scope one campaign.** For [Poisoned Source](iocs/poisoned-source.md), start with mobile DNS or web coverage. For [CaptiveCrunch](iocs/README.md), start with identity and directory audit records. Crop Up remains public context only.
+2. **Prove coverage.** Record authorized assets, sources, UTC dates and gaps. Match a known benign event in the original source and SIEM. Windows and Sysmon alone do not cover mobile browsing.
+3. **Search and corroborate.** Search approved logs and validate leads against original records and an independent source. Do not contact published indicators. A match is a lead, not proof of compromise or attribution.
+4. **Report and hand off.** Say “no matches in records reviewed” only after verifying coverage. Otherwise record “not assessed” or “inconclusive,” with an owner and next check. Keep real evidence out of GitHub.

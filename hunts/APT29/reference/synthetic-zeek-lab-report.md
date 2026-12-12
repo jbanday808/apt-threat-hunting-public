@@ -1,6 +1,6 @@
 # Worked hunt report: two DNS clients, one matching TLS name
 
-**Exercise:** TRAIN-ZEEK-01. This lab uses synthetic Zeek logs, documentation IPs and reserved example domains. It is not evidence for a real incident or for the [Poisoned Source proactive hunt](training-hunt-report.md).
+**Exercise:** TRAIN-ZEEK-01. This lab uses synthetic Zeek logs, documentation IPs and reserved example domains. It is not evidence for a real incident or for the [Poisoned Source proactive hunt](../training-hunt-report.md).
 
 **Result at a glance:** Two clients looked up the target name, and two connected to the same IP. Only one connection showed the **target hostname**. The other client requested a different name at that IP. Follow the steps below to reproduce the finding.
 
@@ -10,13 +10,13 @@
 
 | Item | Lab scope |
 | --- | --- |
-| Source | Six bundled [Zeek JSON logs](zeek/synthetic/) from one simulated sensor |
+| Source | Six bundled [Zeek JSON logs](../zeek/synthetic/) from one simulated sensor |
 | Event window | January 1, 2026, **12:00:00 inclusive to 12:00:05 exclusive UTC** |
 | Lookup | One training domain, IPv4 address and file SHA-256; no real campaign indicators |
 | Tools | Bash, Python 3.9+ and `jq` 1.6+. No tenant, live capture or network requests are needed. |
 | Limits | No endpoint, identity, mobile-device management or production data |
 
-If you have not cloned the repo, follow the [Windows setup](setup-guide.md#1-set-up-the-files-on-windows), then open an approved Bash shell in the repository root. Run the following blocks in the **same shell**. They read the fixture files and put output in a temporary folder.
+If you have not cloned the repo, follow the [Windows setup](../setup-guide.md#1-set-up-the-files-on-windows), then open an approved Bash shell in the repository root. Run the following blocks in the **same shell**. They read the fixture files and put output in a temporary folder.
 
 ## 1. Prepare the training lookup
 
@@ -108,4 +108,4 @@ jq -c --arg f "$FUID" 'select(.fuid == $f) | {fuid,sha256,seen_bytes,missing_byt
 
 For an authorized hunt, pass the UTC window, native evidence IDs and missing sources to the next analyst using the [turnover checklist](hunt-validation-checklist.md#4-conducting-a-good-turnover). Corroborated unauthorized activity belongs in the [incident response workflow](incident-response-and-mitigation.md), not in this lab report.
 
-[Full Zeek command reference](zeek/commands.md) · [Equivalent SPL and KQL](queries/README.md) · [Training PowerPoint](APT29_Training_Hunt_Readout.pptx)
+[Full Zeek command reference](../zeek/commands.md) · [Equivalent SPL and KQL](../queries/README.md) · [Training PowerPoint](../deliverables/APT29_Training_Hunt_Readout.pptx)

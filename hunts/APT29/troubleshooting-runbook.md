@@ -151,6 +151,37 @@ openssl s_client -connect 127.0.0.1:9997 \
 
 [Splunk forwarding TLS settings](https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.6/configuration-file-reference/10.6.0-configuration-file-reference/outputs.conf)
 
+### Latest case: from plaintext resets to a forwarder upgrade
+
+**Verified before the upgrade:** The Windows guest reached the TLS listener. A separate Windows TLS 1.2 probe accepted the receiver's chain and hostname after the lab root was trusted. Sysmon wrote recent native events, but neither destination index received new Windows events. A short lab-only capture showed the forwarder start a connection with readable '--splunk-cooked-mode-v3--' bytes. That proves plaintext on that attempt; the receiver's 'wrong version number' message did not mean it needed older TLS.
+
+| Error or observation | What was checked or changed |
+| --- | --- |
+| Root CA path not found; Windows import or hash failed with file not found | Locate the real lab CA with the receiver's effective TLS configuration. Export the **public CA only**. Verify SHA-256 against the known source before importing into the lab guest's local machine trust store. Never copy a receiver key or a PEM bundle containing one. |
+| SCP timed out; Base64 or PEM decoding reported invalid data | Do not open SSH just to move a certificate. Transfer the public certificate by an approved channel. Verify file existence and hash before import. A placeholder, incomplete copy, or terminal prompt is not certificate data. |
+| Manual TLS worked, but the forwarder still logged remote resets | Check the receiver's corresponding error and the forwarder's first TCP payload. A manual handshake proves only that the listener can negotiate TLS with that test client. Warnings involving the deployment server are separate from data forwarding. |
+| 'UniversalForwarder not configured' and capture showed zero packets | Effective configuration had a receiver-specific stanza but no output group. Restore '[tcpout]' with 'defaultGroup = lab_tls', then '[tcpout:lab_tls]' with the receiver's 'server = splunk.lab.test:9997'. A server-specific stanza applies options but cannot replace the group destination. |
+| Backup or Notepad used the wrong directory; defaults tab was edited | Use the full path to the forwarder's 'etc\system\local\outputs.conf' in an Administrator shell. Back it up first. Leave 'etc\system\default\outputs.conf' as shipped. In 'btool ... --debug', verify both the setting and the file it came from. |
+| Group- and server-level 'useSSL = true' still produced plaintext | Confirm the running service uses the expected executable and check for a second process. Explicit top-level 'useSSL = true' was also tried; the subsequent capture still showed plaintext. Keep the receiver TLS-only and leave certificate and hostname checks enabled. |
+| 'tshark: command not found' or the capture had zero packets | Use existing 'tcpdump'. Limit the capture to the two lab hosts and the receiver port, and capture briefly while the forwarder attempts a connection. Capture the first client payload, not just TCP handshake packets. Never publish capture output. |
+| Windows MSI reported 'wv_1001' was using files | Stop only the 'SplunkForwarder' service in Administrator PowerShell or Windows Services, verify it is stopped, and use **Retry**. If the lock persists, exit the installer and retry after a controlled guest reboot and service stop. Do not stop Windows Event Log or bypass the lock. |
+
+Sample Windows checks (assuming the default install directory):
+
+~~~powershell
+$uf = "$env:ProgramFiles\SplunkUniversalForwarder"
+Get-CimInstance Win32_Service -Filter "Name='SplunkForwarder'" |
+  Select-Object State,ProcessId,PathName
+& "$uf\bin\splunk.exe" btool outputs list --debug |
+  Select-String '\[tcpout|\b(defaultGroup|server|useSSL|sslVerifyServerCert|sslVerifyServerName)\s*='
+Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -MaxEvents 1 |
+  Select-Object TimeCreated,Id,RecordId
+~~~
+
+**Upgrade status:** The Windows installer reported the in-place upgrade completed. Verify the executable reports the intended build and that the expected settings survived before claiming results. The newer build is a troubleshooting test, not a documented fix for this particular plaintext symptom. [Forwarder downloads](https://www.splunk.com/en_us/download/previous-releases-universal-forwarder.html) · [Supported forwarder and indexer combinations](https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers).
+
+**Next checkpoint:** Recheck the first payload and look for a TLS handshake record instead of readable Splunk framing. Then run the ingestion checks below and match a fresh native event to its indexed copy. If the new build still sends plaintext, document the version and effective settings, and stop changing certificates or repeatedly restarting.
+
 ## 5. Receiver works but Windows/Sysmon searches return zero
 
 1. In **Settings → Indexes**, clear filters and confirm the destination indexes exist and are **Active**. If the Windows inputs are configured for 'windows' and it is missing, create it as an **Events** index. Select the lab app if available. Use your approved disk paths or the defaults, a size appropriate to your lab (for example 5 GB), default bucket sizing, and no TSIDX reduction for this practice. An empty Frozen path means Splunk does not archive aged-out buckets automatically. Leave existing indexes alone.
@@ -174,6 +205,6 @@ Match one harmless native event to its indexed copy using host, timestamp, and r
 | Secure event delivery recovered | The forwarder and receiver complete TLS, and a known native event appears in the intended index. |
 | Campaign visibility established | The specific devices, records and UTC time window needed for the hunt are covered. Windows/Sysmon alone does not establish mobile DNS or web coverage. |
 
-The first two checkpoints were demonstrated in the reference recovery; the Windows/Sysmon end-to-end ingestion checkpoint was still pending when this runbook was written. Do not report 'no matches' or local APT29 exposure from an empty search. Document the gap in the [Jira practice walkthrough](beginner-hunt-and-jira.md), or continue the [offline exercise](zeek/) while collecting evidence.
+The browser and TCP checkpoints passed. Native Sysmon events and a separate TLS probe were verified. The installer reported a successful in-place upgrade; post-upgrade secure event delivery and campaign coverage are still pending. Do not report 'no matches' or local APT29 exposure from an empty search. Document the gap in the [Jira practice walkthrough](beginner-hunt-and-jira.md), or continue the [offline exercise](zeek/) while collecting evidence.
 
 [Back to setup](setup-guide.md) · [Beginner Splunk lab](beginner-splunk-lab.md)

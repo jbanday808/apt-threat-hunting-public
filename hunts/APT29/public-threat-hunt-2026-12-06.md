@@ -8,7 +8,7 @@
 
 **Trigger:** Recent APT29 reporting, not an internal alert or confirmed security incident.
 
-[Download the leadership briefing (PowerPoint)](APT29_Leadership_Threat_Hunt_Brief.pptx).
+[Download the leadership briefing (PowerPoint)](deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx).
 
 ## Executive summary
 
@@ -38,7 +38,7 @@ The repository maintainer reported adding all **18 published Poisoned Source ind
 
 ## Internal hunt to run with authorized telemetry
 
-Use the [campaign-specific telemetry and log-source guide](telemetry-and-log-sources.md) to select and verify sources before searching. It distinguishes mobile DNS and web visibility from identity and endpoint corroboration.
+Use the [campaign-specific telemetry and log-source guide](reference/telemetry-and-log-sources.md) to select and verify sources before searching. It distinguishes mobile DNS and web visibility from identity and endpoint corroboration.
 
 **Hypothesis:** A managed phone or tablet encountered campaign-related web infrastructure and then produced independent signs of compromise or unusual account activity. Consider authorized BYOD data only if company policy and the investigation scope allow it.
 
@@ -54,9 +54,9 @@ ATT&CK reference: [T1189 Drive-by Compromise](https://attack.mitre.org/technique
 
 - **Exposure lead only:** Check whether access was blocked, verify patch status and device identity, and record evidentiary gaps. Revalidate any proposed block with the network owner because infrastructure may be shared or reassigned.
 - **Corroborated unauthorized device or account activity:** Escalate under the approved incident process, preserve records, and coordinate targeted device restrictions and session revocation with Endpoint and Identity. Confirm that the suspect access stopped and that legitimate users can recover securely. Do not declare data disclosure without evidence.
-- **Reduce recurrence:** Update supported mobile operating systems and browsers, verify device compliance coverage, and review sensitive app/session access policies. Re-test logging and detection with approved benign or synthetic records. Follow the [full incident response lifecycle](incident-response-and-mitigation.md#full-incident-response-lifecycle) for preparation through post-incident review. These are proposed response steps, not actions performed in this public-source review.
+- **Reduce recurrence:** Update supported mobile operating systems and browsers, verify device compliance coverage, and review sensitive app/session access policies. Re-test logging and detection with approved benign or synthetic records. Follow the [full incident response lifecycle](reference/incident-response-and-mitigation.md#full-incident-response-lifecycle) for preparation through post-incident review. These are proposed response steps, not actions performed in this public-source review.
 
-**Recommended controls:** See the [Microsoft-based mitigation checklist](incident-response-and-mitigation.md#microsoft-based-mitigation) for phased Entra device-code restrictions, phishing-resistant authentication, safer travel connectivity, OAuth and mailbox access review, and managed mobile compliance. These are proposed mitigations; this review did not change policies or apply containment.
+**Recommended controls:** See the [Microsoft-based mitigation checklist](reference/incident-response-and-mitigation.md#microsoft-based-mitigation) for phased Entra device-code restrictions, phishing-resistant authentication, safer travel connectivity, OAuth and mailbox access review, and managed mobile compliance. These are proposed mitigations; this review did not change policies or apply containment.
 
 ## TheHive-style IR summary
 
@@ -79,10 +79,10 @@ ATT&CK reference: [T1189 Drive-by Compromise](https://attack.mitre.org/technique
 | Response actions taken | Public reporting reviewed and documented. The repository maintainer reported adding all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through **Microsoft Defender → Threat intelligence → Intel explorer**. No containment, eradication, recovery, or notifications were performed as part of this review. |
 | Handoff and escalation | Proposed owner: Mobile/Endpoint Security. Verify available mobile and network records, then ask Identity to validate any credible device-linked lead. Escalate if independent evidence corroborates unauthorized activity. |
 
-**Shift turnover:** Start with the [5 Ws](hunt-validation-checklist.md#the-5-ws-of-threat-hunt-turnover), then use the [handoff template](hunt-validation-checklist.md#copy-ready-turnover-note) to pass the authorized scope, coverage gaps, and next validation step to the incoming analyst.
+**Shift turnover:** Start with the [5 Ws](reference/hunt-validation-checklist.md#the-5-ws-of-threat-hunt-turnover), then use the [handoff template](reference/hunt-validation-checklist.md#copy-ready-turnover-note) to pass the authorized scope, coverage gaps, and next validation step to the incoming analyst.
 
 **Closure decision:** Close the public research task after recording the source findings and the proposed validation steps. Do not close an internal hunt or report “no matches” without searching approved telemetry and documenting its coverage.
 
 ## References
 
-See the [consolidated APT29 references](references.md) for the original campaign reporting, IOC tables, platform documentation, ATT&CK mappings, and response guidance used in this hunt.
+See the [consolidated APT29 references](reference/references.md) for the original campaign reporting, IOC tables, platform documentation, ATT&CK mappings, and response guidance used in this hunt.

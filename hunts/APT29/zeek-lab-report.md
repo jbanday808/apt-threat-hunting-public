@@ -2,7 +2,7 @@
 
 **Hunt status:** Public-source review complete. Internal log validation pending. Local exposure and impact have not been assessed.
 
-This is the **network investigation workflow** for the real Poisoned Source hunt, based on [Sekoia’s public reporting](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits). Use it to determine what authorized network records can show about mobile exposure. It does not document local hits or a confirmed incident. The [offline Zeek lab](synthetic-zeek-lab-report.md) is separate.
+This is the **network investigation workflow** for the real Poisoned Source hunt, based on [Sekoia’s public reporting](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits). Use it to determine what authorized network records can show about mobile exposure. It does not document local hits or a confirmed incident. The [offline Zeek lab](reference/synthetic-zeek-lab-report.md) is separate.
 
 ## 1. Open the hunt and select the campaign
 
@@ -48,7 +48,7 @@ See the [Query Desk](queries/README.md) for setup and parameters. Domain, addres
 
 1. Compare the device’s dated OS, browser and manufacturer patch level with [vendor fixes](iocs/poisoned-source-cves.md). A vulnerable build plus a hostname match still does not establish exploitation.
 2. For a credible mapped lead, check approved mobile-protection, endpoint, sign-in and workload records. Verify the device/session relationship and exactly what was accessed. A new IP or missing fresh MFA prompt alone does not prove session theft.
-3. If the authorized Defender data supports it, run the network and file blocks of [query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql) separately. Do not infer handset coverage from results for a Windows endpoint. Use [mobile telemetry guidance](telemetry-and-log-sources.md#poisoned-source-mobile-exposure-first) for unmonitored paths.
+3. If the authorized Defender data supports it, run the network and file blocks of [query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql) separately. Do not infer handset coverage from results for a Windows endpoint. Use [mobile telemetry guidance](reference/telemetry-and-log-sources.md#poisoned-source-mobile-exposure-first) for unmonitored paths.
 
 **Output:** Corroborating record references, the strongest benign explanation, the patch evidence date, and unresolved evidence.
 
@@ -60,8 +60,8 @@ See the [Query Desk](queries/README.md) for setup and parameters. Domain, addres
 | Required route, dates or data are missing | **Inconclusive for that scope**. Assign a source owner and a check time. |
 | No hits after coverage is established | **No matches in the records reviewed**. State dates, sources and exclusions. |
 | A match needs validation | **Exposure lead**, not a confirmed incident. Preserve the source event and assign the next check. |
-| Independent evidence supports unauthorized activity | Escalate through the [incident response playbook](incident-response-and-mitigation.md); do not wait for actor attribution. |
+| Independent evidence supports unauthorized activity | Escalate through the [incident response playbook](reference/incident-response-and-mitigation.md); do not wait for actor attribution. |
 
-**Handoff:** Record the UTC window, coverage gaps, source IDs, what the evidence supports, who owns the next action, and when to escalate. Use the [turnover checklist](hunt-validation-checklist.md#4-conducting-a-good-turnover). Keep internal evidence in the approved case system, not GitHub.
+**Handoff:** Record the UTC window, coverage gaps, source IDs, what the evidence supports, who owns the next action, and when to escalate. Use the [turnover checklist](reference/hunt-validation-checklist.md#4-conducting-a-good-turnover). Keep internal evidence in the approved case system, not GitHub.
 
-[Full public-source report](public-threat-hunt-2026-12-06.md) · [Proactive hunt playbook](proactive-hunt-playbook.md) · [Public-source leadership brief](APT29_Leadership_Threat_Hunt_Brief.pptx)
+[Full public-source report](public-threat-hunt-2026-12-06.md) · [Proactive hunt playbook](proactive-hunt-playbook.md) · [Public-source leadership brief](deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx)
