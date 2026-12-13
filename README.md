@@ -10,10 +10,6 @@ A public-source APT29 / Midnight Blizzard hunt, with read-only SPL and KQL and a
 
 **Identity lab checkpoint:** Entra sign-in export was configured, but delivery into Sentinel has not yet been verified. [Follow the beginner identity lab](hunts/APT29/beginner-sentinel-identity-lab.md).
 
-## Separate Windows lab: ShadowWraith
-
-[ShadowWraith findings](hunts/ShadowWraith/README.md) combine a read-only Splunk hash hunt with third-party VirusTotal evidence. ShadowWraith is associated with Storm-2453, a suspected Secret Blizzard subgroup; it is not part of the APT29 hunt.
-
 ## Start here
 
 | I want to… | Open |
