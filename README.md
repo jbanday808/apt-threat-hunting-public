@@ -6,6 +6,8 @@ A public-source APT29 / Midnight Blizzard hunt, with read-only SPL and KQL and a
 
 **Lab milestone (December 12, 2026):** Verified Windows DNS delivery to Splunk and [one controlled handset DNS capture, manual import, and exact-match test](hunts/APT29/beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it). [Read the analyst handoff](templates/incident-report.md#december-12-follow-up-handset-dns-lab-validation).
 
+**AndroSnitch checkpoint:** The [public SHA-256 was verified in Sentinel](hunts/APT29/iocs/defender-indicator-guide.md#8-verify-a-standalone-androsnitch-indicator). The Splunk lab confirmed an Android telemetry gap for October 10–November 4, 2026 UTC, so historical exposure remains **not assessed**. See the [sanitized screenshot index](hunts/APT29/assets/defender/README.md#androsnitch-and-hunt-coverage).
+
 **Identity lab checkpoint:** Entra sign-in export was configured, but delivery into Sentinel has not yet been verified. [Follow the beginner identity lab](hunts/APT29/beginner-sentinel-identity-lab.md).
 
 ## Start here

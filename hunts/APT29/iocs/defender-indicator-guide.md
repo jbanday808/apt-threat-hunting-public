@@ -198,3 +198,21 @@ If the intended analytics rule doesn't support a grouped pattern, or you need se
 *Group 2 review before submission. Reopen the saved record to verify it contains four unique hashes and the correct matching logic.*
 
 To look for the hashes in retained endpoint logs without saving indicators, use [Poisoned Source query 10, Block 2](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql). A matching file record alone doesn't prove execution; records missing SHA-256 are outside the file search's coverage.
+
+## 8. Verify a standalone AndroSnitch indicator
+
+Use this for the one public AndroSnitch SHA-256, not for all APT29 activity. Check for the value in the existing Poisoned Source group before adding a record. If the exact value is already present and active, don't add a duplicate unless a standalone record is needed for a distinct, approved reason.
+
+1. Under **Threat intelligence → Intel explorer → Indicators**, use **New → Indicator → Pattern builder → File → SHA-256**. Paste the exact AndroSnitch value from the [Poisoned Source CSV](poisoned-source-iocs.csv).
+2. Under **Kill chains**, select **Mitre → Collection** for this payload. In the description note the published source, and **Mobile ATT&CK TA0035 / T1533 (Data from Local System)** as the analyst mapping. This describes collection from the device, not the earlier campaign delivery. See [MITRE T1533](https://attack.mitre.org/techniques/T1533/).
+3. Set your approved review window, leave **Revoked** unchecked, and don't select a relationship target unless there's a separate, supported object to link. Review the file-hash pattern and save. See [the form](../assets/defender/29_androsnitch-indicator-form.png) and [validity and relationship fields](../assets/defender/30_androsnitch-indicator-validity.png).
+4. [The kill-chain draft](../assets/defender/31_androsnitch-kill-chain-draft.png) shows the controls, **not recommended values or the saved mapping**. The draft's LateralMovement and CommandAndControl entries should not be copied for this hash.
+5. Reopen the saved object and check the hash and phase. In Advanced Hunting or Sentinel Logs, select the same workspace and a time range that contains the entry. Run this short intake check and expand the candidate row to compare the full hash:
+
+```kusto
+ThreatIntelIndicators
+| top 10 by TimeGenerated desc
+| project TimeGenerated, Pattern, ObservableValue, IsDeleted, Revoked
+```
+
+**Verified lab result:** The expanded [Sentinel output](../assets/defender/32_sentinel-androsnitch-indicator-query.png) showed the exact SHA-256 and `IsDeleted = false`. This query does not show the saved phase and does not search device telemetry. A row verifies intelligence intake, not a block or detection. If no row appears, inspect the saved indicator and workspace before creating another entry.

@@ -2,6 +2,8 @@
 
 **Run in this order: check coverage → search for leads → verify the original records.** Use authorized logs only. These searches do not visit indicator destinations, block traffic, or change account/device settings. See the [proactive hunt playbook](../proactive-hunt-playbook.md) for scoping, disposition, and reporting.
 
+**AndroSnitch follow-up:** Use the [Splunk coverage and synthetic hash exercise](../beginner-spl-walkthrough.md#8-androsnitch-coverage-and-sha-256-practice) for practice, or the [Sentinel indicator-intake query](../iocs/defender-indicator-guide.md#8-verify-a-standalone-androsnitch-indicator) to check whether the public hash is saved and queryable. Neither is a device sighting.
+
 | What you have | Open this section |
 | --- | --- |
 | Zeek JSON in Splunk | [Splunk: coverage, matches and evidence pivot](#1-splunk-zeek-json) |

@@ -162,7 +162,9 @@ All times are UTC on December 12, 2026. The first row uses the phone's reported 
 | --- | --- | --- |
 | October 10 through November 4, 2026 UTC | The Splunk coverage query returned no searchable events in the scoped window. | This was an inventory check, not an indicator search. |
 | All-time source inventory | Oldest visible data was from December 6. Sources were Windows event logs, Sysmon, Linux syslog, and one manual phone CSV. No separate historical router, DNS resolver, or mobile security records were available. | A December phone test cannot establish coverage for October or November. |
-| Synthetic SHA-256 check | A seeded row returned **EXACT MATCH**; a row without a hash returned **NO HASH RECORDED**. | Both rows were synthetic. No file presence, execution, or detection was established. |
+| [Synthetic SHA-256 check](../hunts/APT29/assets/defender/26_androsnitch-synthetic-sha256-test.png) | A seeded row returned **EXACT MATCH**; a row without a hash returned **NO HASH RECORDED**. | Both rows were synthetic. No file presence, execution, or detection was established. |
+| [Windows PowerShell DNS control](../hunts/APT29/assets/defender/28_splunk-sysmon-dns-control.png) | One benign `example.com` lookup was recorded as Sysmon Event ID 22. | Verifies Windows DNS ingestion only. |
+| [Sentinel indicator intake](../hunts/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png) | The public AndroSnitch SHA-256 was queryable and not deleted. | No Android telemetry, detection, or block was verified. |
 
 **Closure and handoff:** Close this historical Splunk review as a coverage gap, not as “no matches.” No local exposure or impact determination, incident declaration, or response action resulted. Resume historical review only if authorized records covering the relevant devices and dates become available. For future hunts, retain mobile telemetry and validate it with a known benign event. [Reproduce the Splunk check](../hunts/APT29/beginner-spl-walkthrough.md#8-androsnitch-coverage-and-sha-256-practice).
 

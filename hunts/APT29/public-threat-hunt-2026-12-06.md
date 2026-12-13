@@ -36,6 +36,8 @@ Use the [Sekoia mobile-campaign IOC pack](iocs/poisoned-source.md) for this repo
 
 The repository maintainer reported adding all **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to Microsoft Sentinel threat intelligence through **Microsoft Defender → Threat intelligence → Intel explorer**. The published review did not independently verify the saved workspace records. This was an intelligence intake action. It does not establish a local sighting, prove compromise, or show that a detection rule or block was enabled. See the [Defender indicator walkthrough](iocs/defender-indicator-guide.md#4-find-the-right-place-from-threat-intelligence-overview) for how the indicators were entered.
 
+**December 12, 2026 HST follow-up:** The exact AndroSnitch SHA-256 returned a non-deleted [Sentinel intelligence row](assets/defender/32_sentinel-androsnitch-indicator-query.png). This verification covers one hash, not all 18 reported entries. Historical Android telemetry was unavailable in the scoped Splunk review; local exposure and impact remain **not assessed**. See the [case disposition](../../templates/incident-report.md#december-12-follow-up-androsnitch-splunk-coverage).
+
 ## Internal hunt to run with authorized telemetry
 
 Use the [campaign-specific telemetry and log-source guide](reference/telemetry-and-log-sources.md) to select and verify sources before searching. It distinguishes mobile DNS and web visibility from identity and endpoint corroboration.

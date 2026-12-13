@@ -275,6 +275,8 @@ The December 12, 2026 HST review repeated the [coverage check in Step 6](#6-deci
 | sort -events
 ~~~
 
+[Screenshot 25: all-time source inventory](assets/defender/25_splunk-source-retention-inventory.png).
+
 Read each row as one index and log type. First and last seen show the visible range, not continuous collection. In this lab, no separate router, DNS resolver, or mobile security records were available for the campaign window. Record **historical Android exposure not assessed**. Do not report “no AndroSnitch matches” because the required device data was unavailable.
 
 ### 8B. Verify hash matching with two synthetic rows
@@ -293,6 +295,12 @@ Open **Search & Reporting**, use **SPL**, and run the search below. It creates t
 Line 1 creates two practice rows. Line 2 numbers them. Line 3 sets the published reference hash. Line 4 puts that hash on row 1 and labels both rows synthetic. Line 5 distinguishes an exact match from a missing hash. Line 6 shows the inputs and result.
 
 **Verified result:** Row 1 returned **EXACT MATCH** and row 2 returned **NO HASH RECORDED**. A missing hash is not a non-match. This test validates the comparison for the two cases only; it does not establish file presence, execution, exposure, or a detection. For future hunts, verify that an authorized Android source is collected and retained, then trace one harmless lookup from the source to Splunk. New collection does not restore older records. See the [case disposition](../../templates/incident-report.md#december-12-follow-up-androsnitch-splunk-coverage).
+
+[Screenshot 26: synthetic SHA-256 results](assets/defender/26_androsnitch-synthetic-sha256-test.png).
+
+### 8C. Keep the Windows control separate
+
+A benign PowerShell lookup of `example.com` generated one Sysmon Event ID 22 in Splunk. The [PowerShell control](assets/defender/27_powershell-benign-dns-control.png) and [cropped Splunk result](assets/defender/28_splunk-sysmon-dns-control.png) demonstrate Windows DNS ingestion only. They do not establish Android logging, file execution, or historical exposure.
 
 ## More SPL already in the repo
 

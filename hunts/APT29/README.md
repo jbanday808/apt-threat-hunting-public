@@ -6,6 +6,8 @@
 
 **Poisoned Source / AndroSnitch update (December 12, 2026 HST):** Splunk returned no searchable events for October 10 through November 4 UTC, and no separate historical Android telemetry was available. **Local exposure was not assessed.** A two-row synthetic SHA-256 comparison passed; it was not a detection. See the [Splunk exercise](beginner-spl-walkthrough.md#8-androsnitch-coverage-and-sha-256-practice) and [case disposition](../../templates/incident-report.md#december-12-follow-up-androsnitch-splunk-coverage).
 
+**AndroSnitch intake verification:** The exact public SHA-256 returned a non-deleted `ThreatIntelIndicators` row. That confirms a queryable intelligence record, not a device sighting, detection, or block. See the [indicator setup and verification](iocs/defender-indicator-guide.md#8-verify-a-standalone-androsnitch-indicator) and the [sanitized screenshots](assets/defender/README.md#androsnitch-and-hunt-coverage).
+
 **Separate CaptiveCrunch identity track:** Entra sign-ins were visible at the source, but the initial workspace checks found none. Diagnostic export was configured and P2 activated; the next step is to match a benign post-setup sign-in in Sentinel. [Use the beginner walkthrough](beginner-sentinel-identity-lab.md).
 
 ## Start here

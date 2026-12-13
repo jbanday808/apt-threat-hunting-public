@@ -4,6 +4,8 @@
 
 The [defanged reference CSV](poisoned-source-iocs.csv) contains **18 unique public indicators from Sekoia’s dedicated IOC tables**: 6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes. The count includes the delivery domain listed beside a lookalike site and deduplicates repeated domain references. It excludes narrative-only details outside those tables and any restricted indicators, rules, samples, or victim details. The domain dates are **creation dates reported by Sekoia**, not first-seen or last-active dates. A blank date means the table did not provide that value for the indicator.
 
+**AndroSnitch intake checkpoint:** The exact public SHA-256 was verified in the [Sentinel indicator table](defender-indicator-guide.md#8-verify-a-standalone-androsnitch-indicator). Historical Android coverage was unavailable in the lab; [local exposure was not assessed](../../../templates/incident-report.md#december-12-follow-up-androsnitch-splunk-coverage).
+
 ## Search retained records first
 
 For patch triage and malware identification, see the [eight campaign CVEs and AndroSnitch metadata exercise](poisoned-source-cves.md). CVEs describe vulnerabilities, not indicators that a device was compromised.
