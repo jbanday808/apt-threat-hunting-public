@@ -2,7 +2,7 @@
 
 Copy the [blank template](#blank-template) into your approved case system. Use it to write either a hunt report or an incident report. A public-source lead or unverified match is **not** a confirmed incident; leave incident severity **not assigned** unless the incident lead assigns it.
 
-[Jump to the completed APT29 public-source example](#complete-example-apt29-informed-incident-report) · [December 12 handset lab follow-up](#december-12-follow-up-handset-dns-lab-validation) · [TheHive-style summary](#current-thehive-style-ir-summary-december-2026)
+[Jump to the completed APT29 public-source example](#complete-example-apt29-informed-incident-report) · [December 12 handset lab follow-up](#december-12-follow-up-handset-dns-lab-validation) · [AndroSnitch Splunk follow-up](#december-12-follow-up-androsnitch-splunk-coverage) · [TheHive-style summary](#current-thehive-style-ir-summary-december-2026)
 
 ## How to fill out the report
 
@@ -150,9 +150,21 @@ All times are UTC on December 12, 2026. The first row uses the phone's reported 
 - **Verified scope:** One test handset, one benign query, one manual Splunk import, and two fictional comparison rows. Before the manual upload, a search of the existing Splunk feeds did not yield a record that could be tied to the phone.
 - **Coverage gap:** No retained, device-attributable mobile DNS or web feed was verified for **October 10 through November 4, 2026 UTC**. The December test cannot fill that historical gap, and it does not verify the phone's ordinary browsing path, cellular traffic, or other devices.
 - **Next analyst:** With the approved network or mobile logging owner, confirm which devices, apps, and network paths were covered, which campaign dates were retained, and whether a known event can be tied to a device. Search only the verified scope. Without that evidence, leave the real hunt **not assessed**; do not report “no matches.”
-- **Closure decision:** Close the practice checks only. Keep the real hunt pending coverage verification. No incident, containment, or impact determination resulted from this test.
+- **Closure decision:** The practice checks passed. The subsequent [AndroSnitch follow-up](#december-12-follow-up-androsnitch-splunk-coverage) closed the historical Splunk review as **not assessed**. No incident, containment, or impact determination resulted.
 
 [Reproduce the Galaxy DNS lab in Splunk](../hunts/APT29/beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it)
+
+## December 12 follow-up: AndroSnitch Splunk coverage
+
+**Record type:** Poisoned Source coverage review and synthetic search validation, completed December 12, 2026 HST. **Disposition:** Historical Android exposure **not assessed**. **Severity:** Not assigned.
+
+| Check | Result | Limit |
+| --- | --- | --- |
+| October 10 through November 4, 2026 UTC | The Splunk coverage query returned no searchable events in the scoped window. | This was an inventory check, not an indicator search. |
+| All-time source inventory | Oldest visible data was from December 6. Sources were Windows event logs, Sysmon, Linux syslog, and one manual phone CSV. No separate historical router, DNS resolver, or mobile security records were available. | A December phone test cannot establish coverage for October or November. |
+| Synthetic SHA-256 check | A seeded row returned **EXACT MATCH**; a row without a hash returned **NO HASH RECORDED**. | Both rows were synthetic. No file presence, execution, or detection was established. |
+
+**Closure and handoff:** Close this historical Splunk review as a coverage gap, not as “no matches.” No local exposure or impact determination, incident declaration, or response action resulted. Resume historical review only if authorized records covering the relevant devices and dates become available. For future hunts, retain mobile telemetry and validate it with a known benign event. [Reproduce the Splunk check](../hunts/APT29/beginner-spl-walkthrough.md#8-androsnitch-coverage-and-sha-256-practice).
 
 ## December 12 follow-up: Sentinel identity coverage
 

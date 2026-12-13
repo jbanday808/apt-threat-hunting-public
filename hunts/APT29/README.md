@@ -4,6 +4,8 @@
 
 **December 12 lab checkpoint:** Windows DNS delivery and one [controlled handset DNS capture and manual Splunk import](beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it) were verified. The three-row hostname test passed. Continuous handset collection and campaign-window coverage were not verified. See the [case handoff](../../templates/incident-report.md#december-12-follow-up-handset-dns-lab-validation).
 
+**Poisoned Source / AndroSnitch update (December 12, 2026 HST):** Splunk returned no searchable events for October 10 through November 4 UTC, and no separate historical Android telemetry was available. **Local exposure was not assessed.** A two-row synthetic SHA-256 comparison passed; it was not a detection. See the [Splunk exercise](beginner-spl-walkthrough.md#8-androsnitch-coverage-and-sha-256-practice) and [case disposition](../../templates/incident-report.md#december-12-follow-up-androsnitch-splunk-coverage).
+
 **Separate CaptiveCrunch identity track:** Entra sign-ins were visible at the source, but the initial workspace checks found none. Diagnostic export was configured and P2 activated; the next step is to match a benign post-setup sign-in in Sentinel. [Use the beginner walkthrough](beginner-sentinel-identity-lab.md).
 
 ## Start here

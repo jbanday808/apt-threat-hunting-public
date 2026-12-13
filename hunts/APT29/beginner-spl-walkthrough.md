@@ -261,6 +261,39 @@ index=mobile_lab source="galaxy_dns_test.csv" evidence_source="pcapdroid_manual"
 
 **Record the decision:** Controlled handset capture, manual Splunk import, and exact-hostname practice test passed. Continuous collection and historical Poisoned Source exposure **were not assessed**. Do not substitute this practice index for retained mobile DNS or web logs from the campaign window.
 
+## 8. AndroSnitch coverage and SHA-256 practice
+
+AndroSnitch is the Android payload described in the [Poisoned Source report](iocs/poisoned-source.md). Keep this check separate from the CaptiveCrunch identity hunt.
+
+### 8A. Record the historical coverage decision
+
+The December 12, 2026 HST review repeated the [coverage check in Step 6](#6-decide-whether-you-can-actually-hunt-the-mobile-campaign). Splunk returned no searchable events for **October 10 through November 4, 2026 UTC**. With the picker set to **All time**, this inventory showed that the oldest visible event was from December 6. The visible sources were Windows event logs, Sysmon, Linux syslog, and one manually imported phone CSV.
+
+~~~spl
+| tstats count AS events min(_time) AS first_seen max(_time) AS last_seen WHERE index=* BY index sourcetype
+| convert ctime(first_seen) ctime(last_seen)
+| sort -events
+~~~
+
+Read each row as one index and log type. First and last seen show the visible range, not continuous collection. In this lab, no separate router, DNS resolver, or mobile security records were available for the campaign window. Record **historical Android exposure not assessed**. Do not report “no AndroSnitch matches” because the required device data was unavailable.
+
+### 8B. Verify hash matching with two synthetic rows
+
+Open **Search & Reporting**, use **SPL**, and run the search below. It creates two temporary rows. The first is deliberately seeded with the published AndroSnitch SHA-256; the second has no hash. Neither row is indexed, and the search does not download or execute a sample.
+
+~~~spl
+| makeresults count=2
+| streamstats count AS row
+| eval target="387a7fb768db1350a9788d9704e7a72abe07152734e0ff026af72b417e36268c"
+| eval sha256=if(row=1,target,""), evidence="SYNTHETIC"
+| eval result=case(sha256=target,"EXACT MATCH",sha256="","NO HASH RECORDED")
+| table row evidence sha256 result
+~~~
+
+Line 1 creates two practice rows. Line 2 numbers them. Line 3 sets the published reference hash. Line 4 puts that hash on row 1 and labels both rows synthetic. Line 5 distinguishes an exact match from a missing hash. Line 6 shows the inputs and result.
+
+**Verified result:** Row 1 returned **EXACT MATCH** and row 2 returned **NO HASH RECORDED**. A missing hash is not a non-match. This test validates the comparison for the two cases only; it does not establish file presence, execution, exposure, or a detection. For future hunts, verify that an authorized Android source is collected and retained, then trace one harmless lookup from the source to Splunk. New collection does not restore older records. See the [case disposition](../../templates/incident-report.md#december-12-follow-up-androsnitch-splunk-coverage).
+
 ## More SPL already in the repo
 
 The searches above cover the lab and troubleshooting sequence. The [query desk](queries/README.md) holds the reusable Zeek coverage, indicator comparison, and event-pivot SPL. The [cloud cross-checks](queries/cloud-pivots-spl.md) and [Entra setup cross-check](setup-guide.md#4-run-the-splunk-cross-check-and-record-what-you-found) are for approved identity and mailbox records. Those need different data; the Windows DNS test did not validate them.
