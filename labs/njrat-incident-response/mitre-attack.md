@@ -2,7 +2,7 @@
 
 [Back to the proactive hunt](README.md) · [Figures 1–14](evidence.md) · [Incident report](incident-report.md)
 
-**Bottom line:** No adversary technique was confirmed on WINHUNT01. The table maps published njRAT family behaviors to defensive leads and describes what the lab evidence actually supports. MITRE identifies the Windows malware as [njRAT (S0385)](https://attack.mitre.org/software/S0385/); that reference is not attribution of local activity.
+**Bottom line:** No adversary technique was confirmed on the Windows lab VM. The table maps published njRAT family behaviors to defensive leads and describes what the lab evidence actually supports. MITRE identifies the Windows malware as [njRAT (S0385)](https://attack.mitre.org/software/S0385/); that reference is not attribution of local activity.
 
 | Technique | Family context and lab evidence | Status / evidence needed |
 | --- | --- | --- |

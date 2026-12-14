@@ -8,7 +8,7 @@
 
 **Disposition:** Scoped lab hunt complete. No incident confirmed. Historical network connection activity and local impact were not established. No incident severity was assigned.
 
-**Summary:** On **December 13, 2026 HST (December 14 UTC for the Splunk checks)**, the **Cyber Threat Hunter** completed static inspection of `Stub.exe` in Kali. The local SHA-256 matched the file MalwareBazaar labels njRAT. The combined YARA rule matched the sample; the benign Linux control did not match. The sample was not executed. A read-only Splunk hunt on **WINHUNT01** found **zero exact sample hash matches in 11,540 Sysmon Event 1 process-start records with SHA-256** and **zero exact hostname matches in three Sysmon Event 22 DNS records**.
+**Summary:** On **December 13, 2026 HST (December 14 UTC for the Splunk checks)**, the **Cyber Threat Hunter** completed static inspection of `Stub.exe` in Kali. The local SHA-256 matched the file MalwareBazaar labels njRAT. The combined YARA rule matched the sample; the benign Linux control did not match. The sample was not executed. A read-only Splunk hunt on **the Windows lab VM** found **zero exact sample hash matches in 11,540 Sysmon Event 1 process-start records with SHA-256** and **zero exact hostname matches in three Sysmon Event 22 DNS records**.
 
 **Lab update:** A separate benign PowerShell connection generated one Sysmon Event 3 that was matched between the Windows log and Splunk by record ID and process GUID. This verified delivery of that control event only and did not change the hunt disposition. See [Figure 13](#figure-13-raw-sysmon-event-3) and [Figure 14](#figure-14-sysmon-event-3-delivery-verified).
 
@@ -24,7 +24,7 @@
 | --- | --- |
 | Record type | Authorized defensive lab hunt; incident-report format |
 | Hunt date | December 13, 2026 HST; Splunk checks on December 14 UTC |
-| Scope | Static inspection of one sample in Kali and read-only searches of retained WINHUNT01 Sysmon records in Splunk |
+| Scope | Static inspection of one sample in Kali and read-only searches of retained the Windows lab VM Sysmon records in Splunk |
 | Disposition | No incident confirmed; no severity assigned |
 | Impact and attribution | No local compromise attributed to the sample. Impact was not established. |
 
@@ -32,7 +32,7 @@
 
 Kali verified that the SHA-256 of `Stub.exe` matched the file MalwareBazaar labels njRAT. Static inspection identified a 22,528-byte PE32 .NET executable. A sample-derived YARA rule matched the file. The executable was not run in this exercise.
 
-The exact hash did not match any of the **11,540** reviewed Sysmon process-start records; all contained a SHA-256. None of the **three** DNS query records matched the eight embedded hostnames. A separate benign test verified delivery of one Sysmon Event 3 from WINHUNT01 to Splunk. That control did not establish historical connection coverage.
+The exact hash did not match any of the **11,540** reviewed Sysmon process-start records; all contained a SHA-256. None of the **three** DNS query records matched the eight embedded hostnames. A separate benign test verified delivery of one Sysmon Event 3 from the Windows lab VM to Splunk. That control did not establish historical connection coverage.
 
 ## Evidence and timeline
 

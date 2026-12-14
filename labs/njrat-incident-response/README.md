@@ -7,7 +7,7 @@
 
 ## Scenario and scope
 
-Static inspection of one Windows executable in Kali surfaced a file fingerprint and eight embedded hostnames. The proactive hunt checked whether the exact file ran or whether any of the exact hostnames appeared in retained Sysmon events from one separate Windows lab host, WINHUNT01. The hunt was read-only; no live sample was executed as part of this case, and no extracted destinations were contacted.
+Static inspection of one Windows executable in Kali surfaced a file fingerprint and eight embedded hostnames. The proactive hunt checked whether the exact file ran or whether any of the exact hostnames appeared in retained Sysmon events from one separate Windows lab host. The hunt was read-only; no live sample was executed as part of this case, and no extracted destinations were contacted.
 
 This is an njRAT lab case, not an APT29 campaign or a simulated incident. [MITRE ATT&CK: njRAT (S0385)](https://attack.mitre.org/software/S0385/) provides family context. The sample's family label comes from MalwareBazaar.
 
@@ -20,14 +20,14 @@ This is an njRAT lab case, not an APT29 campaign or a simulated incident. [MITRE
 
 ## 2. Hunt the executable hash and the exact hostnames
 
-Use authorized data only. The two searches below reproduced the review against the retained records visible in Splunk at the time. For a repeat review, pick and record explicit start and end times; `All time` describes what was searchable, not the host's entire history.
+Use authorized data only. Replace `YOUR_LAB_HOST` with the hostname in your own authorized environment. The two searches below reproduced the review against the retained records visible in Splunk at the time. For a repeat review, pick and record explicit start and end times; `All time` describes what was searchable, not the host's entire history.
 
 ### Process-start evidence
 
 This search counts records with and without an extractable SHA-256 before interpreting matches.
 
 ```spl
-index=sysmon host=WINHUNT01 EventCode=1
+index=sysmon host="YOUR_LAB_HOST" EventCode=1
 | rex field=Hashes "(?i)SHA256=(?<sha256>[0-9a-f]{64})"
 | eval indicator_match=if(lower(sha256)="5f5a534fc3d35be3f514f82ff73fd893940ba7e76d33323ea8dd4dcca271bcde",1,0)
 | stats count AS process_starts count(sha256) AS with_sha256 sum(indicator_match) AS exact_matches
@@ -41,7 +41,7 @@ index=sysmon host=WINHUNT01 EventCode=1
 The hostnames below are search strings taken from the file, not destinations to visit. Separating Event 22 from Event 3 avoids treating DNS as proof of a connection.
 
 ```spl
-index=sysmon host=WINHUNT01 EventCode IN (22,3)
+index=sysmon host="YOUR_LAB_HOST" EventCode IN (22,3)
 | eval observed_host=case(EventCode=22,QueryName,EventCode=3,DestinationHostname)
 | eval observed_host=lower(replace(trim(observed_host),"[.]$",""))
 | eval observed_host=if(in(observed_host,"","-"),null(),observed_host)
@@ -53,7 +53,7 @@ index=sysmon host=WINHUNT01 EventCode IN (22,3)
 
 ## 3. Verify a gap with a benign control
 
-After the hunt, one authorized PowerShell TCP connection from WINHUNT01 to the lab Splunk receiver generated Sysmon Event 3. The local record and the Splunk record matched on event record ID, process GUID, and destination. This verified collection and delivery for **one benign event**, not historical coverage or contact with an njRAT indicator.
+After the hunt, one authorized PowerShell TCP connection from the Windows lab VM to the lab Splunk receiver generated Sysmon Event 3. The local record and the Splunk record matched on event record ID, process GUID, and destination. This verified collection and delivery for **one benign event**, not historical coverage or contact with an njRAT indicator.
 
 ## Disposition and next actions
 
