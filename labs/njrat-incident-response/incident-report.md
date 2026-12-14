@@ -33,3 +33,91 @@ The investigation did not establish local malware execution, initial access, una
 **Next owner:** SOC / SIEM engineering. Record a fixed observation window and validate Event 3 collection and delivery over it. Test the YARA rule against known-good 32-bit Windows .NET files before expanding deployment. Escalate a future exact execution match or corroborated unauthorized activity under the [response playbook](incident-response.md).
 
 Keep original event exports, unredacted screenshots, and any case custody records in the approved private evidence store. GitHub contains sanitized screenshots only.
+
+## Evidence screenshots
+
+The figures below are sanitized. The original evidence remains private.
+
+### Figure 1: VirusTotal file details
+
+![VirusTotal file details](assets/01_virustotal_sample_details.png)
+
+VirusTotal reported 51 of 69 vendor detections and identified a Windows .NET executable.
+
+### Figure 2: MalwareBazaar sample identification
+
+![MalwareBazaar sample identification](assets/02_malwarebazaar_sample_metadata.png)
+
+MalwareBazaar labeled the file njRAT and listed the same SHA-256.
+
+### Figure 3: Archive staged in Kali
+
+![Archive staged in Kali](assets/03_archive_staged_in_kali.png)
+
+The encrypted ZIP was moved and renamed without opening it.
+
+### Figure 4: Encrypted archive fingerprint
+
+![Encrypted archive fingerprint](assets/04_encrypted_archive_fingerprint.png)
+
+Kali identified the AES-encrypted ZIP. Its SHA-256 is separate from the executable's hash.
+
+### Figure 5: Local executable verification
+
+![Local executable verification](assets/05_executable_type_and_sha256.png)
+
+Kali confirmed a 22,528-byte PE32 .NET file with the published executable SHA-256.
+
+### Figure 6: Embedded UTF-16 strings
+
+![Embedded UTF-16 strings](assets/06_embedded_utf16_strings.png)
+
+Static inspection found 16 URL strings across eight hostnames. No connection was demonstrated.
+
+### Figure 7: Historical URL reputation
+
+![Historical URL reputation](assets/07_virustotal_url_reputation.png)
+
+VirusTotal reported 16 of 94 vendors flagging one embedded URL. This did not establish a local connection.
+
+### Figure 8: Combined YARA rule
+
+![Combined YARA rule](assets/08_combined_yara_rule_source.png)
+
+The rule checks the PE format, .NET startup import, and hostname strings from both groups.
+
+### Figure 9: YARA sample and control results
+
+![YARA sample and control results](assets/09_yara_sample_match_and_linux_control.png)
+
+The rule matched the sample at eight offsets. The Linux control did not match.
+
+### Figure 10: Splunk exact-hash hunt
+
+![Splunk exact-hash hunt](assets/10_splunk_sha256_hunt.png)
+
+No exact match in 11,540 process-start records with SHA-256.
+
+### Figure 11: Splunk DNS hostname hunt
+
+![Splunk DNS hostname hunt](assets/11_splunk_dns_hostname_hunt.png)
+
+No exact match in three DNS records. Historical connection activity was not assessed.
+
+### Figure 12: Benign DNS event
+
+![Benign DNS event](assets/12_splunk_benign_dns_event.png)
+
+Splunk captured a controlled lookup of example.com. A lookup alone does not show a connection.
+
+### Figure 13: Raw Sysmon Event 3
+
+![Raw Sysmon Event 3](assets/13_splunk_event3_raw_record.png)
+
+The sanitized raw record shows the known benign connection to the lab receiver.
+
+### Figure 14: Sysmon Event 3 delivery verified
+
+![Sysmon Event 3 delivery verified](assets/14_splunk_event3_delivery_verified.png)
+
+The same benign record appeared in Splunk, confirming delivery for one controlled event.
