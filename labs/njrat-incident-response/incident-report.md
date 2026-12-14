@@ -24,7 +24,7 @@
 | --- | --- |
 | Record type | Authorized defensive lab hunt; incident-report format |
 | Hunt date | December 13, 2026 HST; Splunk checks on December 14 UTC |
-| Scope | Static inspection of one sample in Kali and read-only searches of retained the Windows lab VM Sysmon records in Splunk |
+| Scope | Static inspection of one sample in Kali and read-only searches of Sysmon records retained in Splunk for the Windows lab VM |
 | Disposition | No incident confirmed; no severity assigned |
 | Impact and attribution | No local compromise attributed to the sample. Impact was not established. |
 
@@ -41,8 +41,8 @@ The exact hash did not match any of the **11,540** reviewed Sysmon process-start
 | 1 | [MalwareBazaar](assets/02_malwarebazaar_sample_metadata.png), [VirusTotal](assets/01_virustotal_sample_details.png), and [Kali file and hash output](assets/05_executable_type_and_sha256.png) | Same SHA-256 across the local file and public reports. Family name is vendor-reported. |
 | 2 | [UTF-16 strings](assets/06_embedded_utf16_strings.png) and [historical URL reputation](assets/07_virustotal_url_reputation.png) | 16 URL strings across eight hostnames. VirusTotal flagged one URL in a historical report; the executable was not observed contacting it. |
 | 3 | [YARA sample and control](assets/09_yara_sample_match_and_linux_control.png) | The rule matched the sample at eight string offsets and did not match the Linux control. That does not establish a Windows false-positive rate. |
-| 4 | [Exact SHA-256 search](assets/10_splunk_sha256_hunt.png) and [DNS search](assets/11_splunk_dns_hostname_hunt.png) | No exact match within the retained records reviewed. No Event 3 rows appeared in the initial search. |
-| 5 | [Benign Event 3 in Splunk](assets/14_splunk_event3_delivery_verified.png) | One later, known benign connection reached Splunk. Local and indexed records were correlated by record ID and process GUID. |
+| 4 | [Exact SHA-256 search](assets/10_splunk_sha256_hunt_redacted.png) and [DNS search](assets/11_splunk_dns_hostname_hunt_redacted.png) | No exact match within the retained records reviewed. No Event 3 rows appeared in the initial search. |
+| 5 | [Benign Event 3 in Splunk](assets/14_splunk_event3_delivery_verified_redacted.png) | One later, known benign connection reached Splunk. Local and indexed records were correlated by record ID and process GUID. |
 
 ## Impact, response, and handoff
 
@@ -54,7 +54,7 @@ Keep original event exports, unredacted screenshots, and any case custody record
 
 ## Evidence screenshots
 
-The figures below are sanitized. The original evidence remains private.
+The figures below are sanitized. Figures 10–14 omit the search bars and private lab identifiers. The original evidence remains private.
 
 ### Figure 1: VirusTotal file details
 
@@ -112,30 +112,30 @@ The rule matched the sample at eight offsets. The Linux control did not match.
 
 ### Figure 10: Splunk exact-hash hunt
 
-![Splunk exact-hash hunt](assets/10_splunk_sha256_hunt.png)
+![Splunk exact-hash hunt](assets/10_splunk_sha256_hunt_redacted.png)
 
 No exact match in 11,540 process-start records with SHA-256.
 
 ### Figure 11: Splunk DNS hostname hunt
 
-![Splunk DNS hostname hunt](assets/11_splunk_dns_hostname_hunt.png)
+![Splunk DNS hostname hunt](assets/11_splunk_dns_hostname_hunt_redacted.png)
 
 No exact match in three DNS records. Historical connection activity was not assessed.
 
 ### Figure 12: Benign DNS event
 
-![Benign DNS event](assets/12_splunk_benign_dns_event.png)
+![Benign DNS event](assets/12_splunk_benign_dns_event_redacted.png)
 
 Splunk captured a controlled lookup of example.com. A lookup alone does not show a connection.
 
 ### Figure 13: Raw Sysmon Event 3
 
-![Raw Sysmon Event 3](assets/13_splunk_event3_raw_record.png)
+![Raw Sysmon Event 3](assets/13_splunk_event3_raw_record_redacted.png)
 
 The sanitized raw record shows the known benign connection to the lab receiver.
 
 ### Figure 14: Sysmon Event 3 delivery verified
 
-![Sysmon Event 3 delivery verified](assets/14_splunk_event3_delivery_verified.png)
+![Sysmon Event 3 delivery verified](assets/14_splunk_event3_delivery_verified_redacted.png)
 
 The same benign record appeared in Splunk, confirming delivery for one controlled event.

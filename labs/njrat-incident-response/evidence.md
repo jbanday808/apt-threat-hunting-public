@@ -60,30 +60,30 @@ Shows the combined rule matching the local sample at eight offsets and no match 
 
 ## Figure 10: Splunk exact-hash hunt
 
-![Splunk exact-hash hunt](assets/10_splunk_sha256_hunt.png)
+![Splunk exact-hash hunt](assets/10_splunk_sha256_hunt_redacted.png)
 
 Shows zero exact matches in 11,540 retained Sysmon Event 1 process-start records. All 11,540 had extractable SHA-256 values.
 
 ## Figure 11: Splunk exact-hostname DNS hunt
 
-![Splunk exact-hostname DNS hunt](assets/11_splunk_dns_hostname_hunt.png)
+![Splunk exact-hostname DNS hunt](assets/11_splunk_dns_hostname_hunt_redacted.png)
 
 Shows zero matches across three Sysmon Event 22 DNS queries with query names. The initial search returned no Event 3 rows; historical connection activity was not assessed.
 
 ## Figure 12: Original benign DNS event in Splunk
 
-![Original benign DNS event in Splunk](assets/12_splunk_benign_dns_event.png)
+![Original benign DNS event in Splunk](assets/12_splunk_benign_dns_event_redacted.png)
 
 Shows a PowerShell lookup of `example.com` in a Sysmon Event 22 record. This confirms a benign lookup was captured; it does not show an HTTP visit.
 
 ## Figure 13: Benign Event 3 raw record in Splunk
 
-![Benign Event 3 raw record in Splunk](assets/13_splunk_event3_raw_record.png)
+![Benign Event 3 raw record in Splunk](assets/13_splunk_event3_raw_record_redacted.png)
 
 Shows the raw Sysmon connection event used to corroborate the local record by record ID and process GUID. Internal addresses and account details are masked.
 
 ## Figure 14: Benign Event 3 delivery verified
 
-![Benign Event 3 delivery verified](assets/14_splunk_event3_delivery_verified.png)
+![Benign Event 3 delivery verified](assets/14_splunk_event3_delivery_verified_redacted.png)
 
 Shows the same record in a cleaner Splunk table. It verifies delivery for one controlled connection, not another connection, historical coverage, or njRAT execution.
