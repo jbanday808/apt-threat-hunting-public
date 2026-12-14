@@ -3,6 +3,8 @@
 **Hunt date:** December 13, 2026 HST (December 14 UTC for the Splunk checks).  
 **Disposition:** Real lab observations. No incident confirmed.
 
+[Incident report](incident-report.md) · [Seven-phase response and mitigation](incident-response.md) · [Screenshot evidence](evidence.md) · [YARA rule line-by-line explanation](rules/README.md)
+
 ## Scenario and scope
 
 Static inspection of one Windows executable in Kali surfaced a file fingerprint and eight embedded hostnames. The proactive hunt checked whether the exact file ran or whether any of the exact hostnames appeared in retained Sysmon events from one separate Windows lab host, WINHUNT01. The hunt was read-only; no live sample was executed as part of this case, and no extracted destinations were contacted.
