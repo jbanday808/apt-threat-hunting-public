@@ -2,6 +2,24 @@
 
 [Back to the proactive hunt](README.md) · [Evidence index](evidence.md) · [Response and mitigation](incident-response.md)
 
+## Current TheHive-style IR summary (December 2026)
+
+**Title:** njRAT proactive lab hunt: Static validation of `Stub.exe` and Windows telemetry review
+
+**Disposition:** Scoped lab hunt complete. No incident confirmed. Historical network connection activity and local impact were not established. No incident severity was assigned.
+
+**Summary:** On **December 13, 2026 HST (December 14 UTC for the Splunk checks)**, the **Cyber Threat Hunter** completed static inspection of `Stub.exe` in Kali. The local SHA-256 matched the file MalwareBazaar labels njRAT. The combined YARA rule matched the sample; the benign Linux control did not match. The sample was not executed. A read-only Splunk hunt on **WINHUNT01** found **zero exact sample hash matches in 11,540 Sysmon Event 1 process-start records with SHA-256** and **zero exact hostname matches in three Sysmon Event 22 DNS records**.
+
+**Lab update:** A separate benign PowerShell connection generated one Sysmon Event 3 that was matched between the Windows log and Splunk by record ID and process GUID. This verified delivery of that control event only and did not change the hunt disposition. See [Figure 13](#figure-13-raw-sysmon-event-3) and [Figure 14](#figure-14-sysmon-event-3-delivery-verified).
+
+**Next action:** Verify Event 3 coverage over a fixed observation window and test the YARA rule against known-good 32-bit Windows .NET files before broader use. If an exact execution match or other corroborated unauthorized activity appears, preserve the source evidence and escalate under the response playbook.
+
+**Closure decision:** Close the scoped lab hunt only. Do not declare the host clear, claim historical connection coverage, or assign an incident root cause. No containment, eradication, or recovery was performed.
+
+[Full proactive hunt](README.md) · [Incident response and mitigation](incident-response.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Figures 1–14](#evidence-screenshots)
+
+## Case details
+
 | Field | Entry |
 | --- | --- |
 | Record type | Authorized defensive lab hunt; incident-report format |
