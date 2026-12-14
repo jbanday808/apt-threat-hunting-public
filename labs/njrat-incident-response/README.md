@@ -3,7 +3,7 @@
 **Hunt date:** December 13, 2026 HST (December 14 UTC for the Splunk checks).  
 **Disposition:** Real lab observations. No incident confirmed.
 
-[Incident report](incident-report.md) · [Seven-phase response and mitigation](incident-response.md) · [Screenshot evidence](evidence.md) · [YARA rule line-by-line explanation](rules/README.md)
+[Incident report](incident-report.md) · [Seven-phase response and mitigation](incident-response.md) · [Screenshot evidence](evidence.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [YARA rule line-by-line explanation](rules/README.md)
 
 ## Scenario and scope
 
