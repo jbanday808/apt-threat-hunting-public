@@ -22,6 +22,10 @@ A public-source APT29 / Midnight Blizzard hunt, with read-only SPL and KQL and a
 
 **First time?** Use the step-by-step Splunk guide if you have Splunk, or start with the offline synthetic SOC investigation if you don’t. Both explain what to record and how to hand off the next check. The [Jira walkthrough](hunts/APT29/beginner-hunt-and-jira.md) includes a case template; Jira is optional.
 
+## Separate lab case studies
+
+[Proactive njRAT threat hunt](labs/njrat-incident-response/README.md) documents real Kali static analysis and a read-only Splunk hunt on one Windows lab host. It is separate from APT29 and did not identify a confirmed incident.
+
 ## Reference
 
 [Query desk](hunts/APT29/queries/README.md) · [Leadership briefing](hunts/APT29/deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx) · [Word runbook](hunts/APT29/deliverables/APT29_Threat_Hunting_Runbook.docx)
