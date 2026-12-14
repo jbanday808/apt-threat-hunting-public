@@ -14,7 +14,7 @@ This is an njRAT lab case, not an APT29 campaign or a simulated incident. [MITRE
 - Kali identified `Stub.exe` as a 22,528-byte, 32-bit Windows .NET executable. Its SHA-256 matched the MalwareBazaar and VirusTotal reports.
 - PE inspection showed `.text`, `.rsrc`, `.reloc`, a CLR header, and the native `mscoree.dll!_CorExeMain` import. Packing was not established.
 - Static Unicode strings contained 16 URLs representing eight unique hostnames. A historical VirusTotal URL report flagged one of the URLs with 16/94 vendor detections. The URLs are search leads, not verified command-and-control or evidence of a connection.
-- The sample-derived `NJRat_Stub_Combined_Static_IOC` YARA rule matched `Stub.exe` at eight string offsets. It did not match the Linux control. This checks the observed pattern in one sample; the Linux control does not establish a false-positive rate for Windows software, and family-wide detection was not validated.
+- The sample-derived [`NJRat_Stub_Combined_Static_IOC` YARA rule](rules/njrat_combined_static_ioc.yar) matched `Stub.exe` at eight string offsets. It did not match the Linux control. This checks the observed pattern in one sample; the Linux control does not establish a false-positive rate for Windows software, and family-wide detection was not validated. The reference hash in the rule metadata identifies the test sample; it is not part of the match condition.
 
 ## 2. Hunt the executable hash and the exact hostnames
 
