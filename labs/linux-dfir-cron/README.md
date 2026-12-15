@@ -411,15 +411,11 @@ Make sure `extracted` has **four nonempty files**, the image verification report
 
 ## MITRE ATT&CK mapping
 
-**[T1053.003: Scheduled Task/Job — Cron](https://attack.mitre.org/techniques/T1053/003/)** is the best fit for the behavior demonstrated. Cron is Linux’s scheduler: it runs commands automatically at set times. MITRE lists **Execution, Persistence, and Privilege Escalation** as possible adversary goals for this technique. This lab demonstrates scheduled execution in simulated records, not the other two goals.
+**[T1053.003: Cron](https://attack.mitre.org/techniques/T1053/003/)** covers misuse of Linux’s built-in scheduler, which runs jobs automatically.
 
-| Evidence | What it supports |
-|---|---|
-| The image contains `/etc/cron.d/sync-check`; session 81 ties a sign-in to the recorded file write. | The job was configured in the fixture, and the sample records link the change to a session. The file and sign-in do not establish execution or attacker access. |
-| A separate process-start event lists `cron` as the parent and `root` as the running account. | The simulated record shows the job ran. Running as root does not by itself establish privilege escalation. |
-| Change ticket `CHG-0042` approves the comparison job, `approved-health`, only. | Authorization for `sync-check` remains unverified. A missing ticket does not prove malicious persistence. |
-
-**Watch decision:** Use this mapping to guide the hunt, not to declare an incident. In a real case, verify the job owner, the command it runs, and the change authorization before escalating. In this practice case, no compromise was established.
+- **What the lab showed:** A file defined the `sync-check` job. A separate simulated log showed that the job ran.
+- **What was still unknown:** The only approval ticket covered a different job. Approval for `sync-check` was unverified, and the evidence did not show a break-in.
+- **Next step:** Ask the system owner who set up the job and whether it was approved.
 
 ## Screenshots from the rerun
 
