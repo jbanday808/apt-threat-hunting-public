@@ -6,6 +6,8 @@ This beginner lab shows how to make and verify a forensic working copy, extract 
 
 **Result:** The acquired image matched the source. The working image later returned `OK` against its recorded SHA-256. The supplied records show that `sync-check` ran, but the available change record approves only the separate `approved-health` job. No compromise was established.
 
+**Training case:** [Incident report and CAT 0 disposition](incident-report.md).
+
 ## The digital forensics process
 
 Use the seven steps below as a checklist for a real investigation. [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) groups the core work into collection, examination, analysis, and reporting. The seven-step version separates the decisions about authority, evidence sources, and preservation that come before examination. The Kali walkthrough below uses a practice image and simulated records, not a live system.
