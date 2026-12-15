@@ -606,7 +606,7 @@ Saves the fingerprints for later verification.
 </details>
 
 <details>
-<summary>Figures 28–33: Timeline, integrity, and handoff</summary>
+<summary>Figures 28–32: Timeline, integrity, and handoff</summary>
 
 ### Figure 28: Read the two cron definitions
 
@@ -632,13 +632,7 @@ Shows CHG-0042 covers `approved-health`, not `sync-check`.
 
 The working copy returns `OK` against its starting hash.
 
-### Figure 32: Write the watch handoff
-
-![Write the watch handoff](assets/32_write_watch_handoff.png)
-
-Records the alert, evidence, verdict, and next action.
-
-### Figure 33: Review the saved handoff
+### Figure 32: Review the saved handoff
 
 ![Review the saved handoff](assets/33_review_watch_handoff.png)
 
