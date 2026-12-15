@@ -2,7 +2,7 @@
 
 **Category:** [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51). No live system was investigated.
 
-**Summary:** On **December 14, 2026 HST (December 15 UTC)**, the Cyber Threat Hunter verified a practice Linux disk image using SHA-256 and extracted four files with The Sleuth Kit. Session 81 linked a sign-in to the file change. A separate simulated log showed the `sync-check` job ran as root. The only approval ticket covered a different job, `approved-health`. The lab was classified as **CAT 0: Training and Exercises**.
+**Summary:** On **December 14, 2026 HST (December 15 UTC)**, the Cyber Threat Hunter verified a practice Linux disk image using SHA-256 and extracted four files with The Sleuth Kit. Session 81 linked a sign-in to the file change. A separate simulated log showed the `sync-check` job ran as root. The only approval ticket covered a different job, `approved-health`. This activity was classified as **CAT 0: Training and Exercises**.
 
 ## The 5 Ws
 
