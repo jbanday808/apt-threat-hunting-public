@@ -403,11 +403,23 @@ cat reports/watch-handoff.txt
 
 Expect the four handoff lines. Check that the verdict separates what the logs show from what the watch still needs to verify.
 
-For an ATT&CK follow-up, **T1053.003, Cron** describes adversary misuse of the scheduler. It’s relevant to the hypothesis, not proof of an attack in this exercise. The workflow follows NIST’s forensic sequence: collection, examination, analysis, and reporting. [MITRE ATT&CK: Cron](https://attack.mitre.org/techniques/T1053/003/) · [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final)
+The workflow follows [NIST’s forensic sequence](https://csrc.nist.gov/pubs/sp/800/86/final): collection, examination, analysis, and reporting.
 
 ## Step 7: Close out the lab
 
 Make sure `extracted` has **four nonempty files**, the image verification reports **`OK`**, and your notes separate the approved control from the **unverified** `sync-check` job. Save the timeline and handoff in `reports/`. The best next investigative step is to check the change system and ask the Linux owner whether session 81 and the job were expected. Don't treat a missing ticket in a limited export as proof a change was unauthorized.
+
+## MITRE ATT&CK mapping
+
+**[T1053.003: Scheduled Task/Job — Cron](https://attack.mitre.org/techniques/T1053/003/)** is the best fit for the behavior demonstrated. Cron is Linux’s scheduler: it runs commands automatically at set times. MITRE lists **Execution, Persistence, and Privilege Escalation** as possible adversary goals for this technique. This lab demonstrates scheduled execution in simulated records, not the other two goals.
+
+| Evidence | What it supports |
+|---|---|
+| The image contains `/etc/cron.d/sync-check`; session 81 ties a sign-in to the recorded file write. | The job was configured in the fixture, and the sample records link the change to a session. The file and sign-in do not establish execution or attacker access. |
+| A separate process-start event lists `cron` as the parent and `root` as the running account. | The simulated record shows the job ran. Running as root does not by itself establish privilege escalation. |
+| Change ticket `CHG-0042` approves the comparison job, `approved-health`, only. | Authorization for `sync-check` remains unverified. A missing ticket does not prove malicious persistence. |
+
+**Watch decision:** Use this mapping to guide the hunt, not to declare an incident. In a real case, verify the job owner, the command it runs, and the change authorization before escalating. In this practice case, no compromise was established.
 
 ## Screenshots from the rerun
 
