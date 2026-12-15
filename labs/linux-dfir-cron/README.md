@@ -6,6 +6,20 @@ This beginner lab shows how to make and verify a forensic working copy, extract 
 
 **Result:** The acquired image matched the source. The working image later returned `OK` against its recorded SHA-256. The supplied records show that `sync-check` ran, but the available change record approves only the separate `approved-health` job. No compromise was established.
 
+## The digital forensics process
+
+Use the seven steps below as a checklist for a real investigation. [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) groups the core work into collection, examination, analysis, and reporting. The seven-step version separates the decisions about authority, evidence sources, and preservation that come before examination. The Kali walkthrough below uses a practice image and simulated records, not a live system.
+
+1. **Preparation: Get authority and set the scope.** Confirm written authorization under the applicable policy, legal process, or warrant before accessing a system. Agree on which systems, accounts, and dates are in scope, who can authorize response actions, and where evidence will be stored. Prepare validated imaging tools, write blockers where appropriate, and secure storage.
+2. **Identification: Find likely evidence sources.** List relevant computers, phones, servers, cloud accounts, network logs, and removable drives. Note which records might disappear first. Assign an evidence ID and start a **chain of custody** record: what was collected, who handled it, when in UTC, and where it went.
+3. **Preservation: Protect the original.** Follow the incident response plan to limit changes or remote wiping. Coordinate any decision to disconnect or power down a device with the response lead: shutdown can lose memory and access to decrypted data. Secure the original, restrict access, and document any changes the collection itself causes.
+4. **Acquisition: Make and verify a copy.** When appropriate and authorized, use a validated imaging tool and a write blocker to make a bit-for-bit copy of storage. Some sources, such as a cloud audit log, call for a targeted export instead. Record the tool and version, method, evidence ID, and SHA-256 hash. For a raw copy like this lab's, compare its hash with the source. Store the original securely and examine a separate working copy.
+5. **Examination: Pull out relevant artifacts.** Use the working copy to find relevant files, logs, and file details such as timestamps. Look for hidden or deleted data if it matters and your tools support it. In this lab, `fls` lists files and `icat` extracts four allocated files without mounting the image; the lab does not recover deleted files.
+6. **Analysis: Decide what the evidence supports.** Build a UTC timeline and link records using shared IDs, not just close timestamps. In the lab, session 81 connects the sign-in to the job write. A separate process record shows the job ran. Neither record identifies the person behind the account or proves compromise.
+7. **Reporting and presentation: Explain the findings and gaps.** Record the evidence IDs, tools, commands, timeline, limitations, and next action so another examiner can repeat the work. Use plain language for leadership and, where applicable, legal teams or courts. The lab ends with a watch handoff that separates the alert, evidence, verdict, and action.
+
+**Further reading:** [SWGDE: Best practices for forensic acquisition](https://www.swgde.org/documents/published-complete-listing/17-f-002-2-1/) · [The Open University: The digital forensic process](https://www.open.edu/openlearn/science-maths-technology/digital-forensics/content-section-4.1) · [Champlain College: Digital forensics overview](https://www.champlain.edu/blog/stories/what-is-digital-forensics/).
+
 ## Before you start
 
 - Allow about 30–40 minutes and use an authorized Kali VM. Start `bash` and keep the same terminal open.
@@ -73,7 +87,15 @@ mkdir -p fixture/etc/cron.d fixture/var/log/lab source evidence working extracte
 
 `fixture` holds the sample input. `source`, `evidence`, and `working` keep the three images separate. `extracted` holds recovered copies, and `reports` holds verification notes.
 
-### 1H. Check the required tools
+### 1H. Verify the case subfolders
+
+```bash
+ls -d fixture source evidence working extracted reports
+```
+
+Expect all six folder names. If a name is missing, check your working directory and Step 1G.
+
+### 1I. Check the required tools
 
 ```bash
 command -v mkfs.ext4 dd sha256sum fls icat
@@ -186,7 +208,7 @@ The two 64-character fingerprints must match. `tee` displays them and saves the 
 ### 3C. Compare the copies byte for byte
 
 ```bash
-cmp -s source/linux-lab.ext4 evidence/EVID-001.ext4 && echo "Acquired image matches the source byte for byte"
+cmp -s source/linux-lab.ext4 evidence/EVID-001.ext4 && echo "Source and evidence copy match"
 ```
 
 Expect the match message. If it does not appear, stop and check the files.
@@ -248,7 +270,7 @@ extract() {
 }
 ```
 
-Paste the complete block through the closing `}`. This only defines `extract`. Later calls look up the inode from your own listing and use `icat` to copy the contents out of the image. They do not open or run the files.
+Paste the complete block through the closing `}`. This only defines `extract`. Later calls look up the inode from your own listing and use `icat` to copy the contents out of the image. They do not execute the extracted files.
 
 ### 4D. Extract the investigated job
 
@@ -302,7 +324,7 @@ This lab used The Sleuth Kit, not Velociraptor, FTK Imager, or KAPE. [Sleuth Kit
 
 ## Step 5: Verify the evidence and reconstruct the timeline
 
-### 5A. Check the extracted-file hashes
+### 5A. Check the extracted-file hashes (optional checkpoint)
 
 ```bash
 (cd extracted && sha256sum -c ../reports/artifact-hashes.txt)
@@ -360,81 +382,259 @@ Use **Alert → Evidence → Verdict → Action** and save the final note in `re
 - **Verdict:** Execution verified **in the supplied lab records**. Authorization is unresolved. No confirmed compromise.
 - **Action:** Ask the Linux owner to verify the change and session. Have the incoming analyst check other hosts for the same job and document the result in the ticket. If real evidence showed unauthorized execution or active harm, escalate and coordinate containment under the watch playbook. Don’t label this CAT 7 or confirmed attacker persistence based on an unfamiliar job alone.
 
+### 6A. Save the handoff
+
+```bash
+cat > reports/watch-handoff.txt <<'EOF'
+Alert: SOC-017 flagged sync-check on linux-lab-01.
+Evidence: The verified image held the job definition. Session 81 links the sign-in to the file write. A separate process-start record shows cron ran the job. CHG-0042 approves approved-health, not sync-check.
+Verdict: Execution confirmed in the simulated records. Authorization unverified. No compromise established.
+Action: Ask the Linux owner to verify the change and session, and record the result for the next watch.
+EOF
+```
+
+Paste the full block through `EOF`. It saves your handoff without printing anything.
+
+### 6B. Read the saved handoff
+
+```bash
+cat reports/watch-handoff.txt
+```
+
+Expect the four handoff lines. Check that the verdict separates what the logs show from what the watch still needs to verify.
+
 For an ATT&CK follow-up, **T1053.003, Cron** describes adversary misuse of the scheduler. It’s relevant to the hypothesis, not proof of an attack in this exercise. The workflow follows NIST’s forensic sequence: collection, examination, analysis, and reporting. [MITRE ATT&CK: Cron](https://attack.mitre.org/techniques/T1053/003/) · [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final)
 
 ## Step 7: Close out the lab
 
 Make sure `extracted` has **four nonempty files**, the image verification reports **`OK`**, and your notes separate the approved control from the **unverified** `sync-check` job. Save the timeline and handoff in `reports/`. The best next investigative step is to check the change system and ask the Linux owner whether session 81 and the job were expected. Don't treat a missing ticket in a limited export as proof a change was unauthorized.
 
-**Optional folder rename.** The original run started in a temporary folder before being renamed. A clean run can keep the name printed in Step 1. If you want to use `~/linux-dfir-cron`, wait for any collection or file operation to finish and run this in the same shell:
+## Screenshots from the rerun
 
-```bash
-if [[ -n ${case_dir:-} && -d "$case_dir/extracted" && ! -e "$HOME/linux-dfir-cron" ]]; then
-  mv -T -- "$case_dir" "$HOME/linux-dfir-cron" &&
-    case_dir="$HOME/linux-dfir-cron" &&
-    cd "$case_dir" && pwd
-else
-  printf '%s\n' 'Keep the current folder: original missing or destination already in use.'
-fi
-```
+Expand a group to see the screenshots in terminal order. The four extraction commands share one screenshot; run them individually as shown in Step 4.
 
-Because the hash manifest uses a relative path, run the verification from the new case root after moving it. The screenshots show the original temporary name and the renamed workspace; the instructions use a neutral name throughout.
+<details>
+<summary>Figures 1–8: Workspace and tools</summary>
 
-## Screenshots from the lab
+### Figure 1: Create a fresh case directory
 
-### Figure 1: Case setup and tool check
+![Create a fresh case directory](assets/01_create_case_directory.png)
 
-![Case setup and tool check](assets/01_case_setup.png)
+Makes a new folder without overwriting an earlier case.
 
-The analyst created a private case workspace, used UTC, and confirmed that the imaging and extraction tools were available.
+### Figure 2: Enter the case directory
 
-### Figure 2: Synthetic records and source image
+![Enter the case directory](assets/02_enter_new_case.png)
 
-![Synthetic records and source image](assets/02_fixture_and_ext4_image.png)
+Moves the shell into the new workspace.
 
-Two harmless jobs, a sample event timeline, and one change ticket were written under the fixture directory and packaged in a 64 MiB ext4 image file.
+### Figure 3: Verify the case path
 
-### Figure 3: Image acquisition and hash comparison
+![Verify the case path](assets/03_verify_case_path.png)
 
-![Image acquisition and hash comparison](assets/03_acquisition_and_sha256.png)
+Confirms the location before writing any files.
 
-The source, evidence, and working images had the same SHA-256. The byte comparison also reported a match.
+### Figure 4: Set private defaults
 
-### Figure 4: Finding artifacts by path and inode
+![Set private defaults](assets/04_set_private_permissions.png)
 
-![Finding artifacts by path and inode](assets/04_filesystem_listing.png)
+Restricts permissions on newly created files.
 
-The filesystem listing identifies both job files and both CSVs without mounting the image. Inode numbers can differ on a fresh build.
+### Figure 5: Use UTC
 
-### Figure 5: Targeted extraction with icat
+![Use UTC](assets/05_set_utc.png)
 
-![Targeted extraction with icat](assets/05_artifact_extraction.png)
+Sets a shared time reference for this shell.
 
-The extraction function reads each selected file by inode and writes it into the case’s extracted folder. It does not execute the contents.
+### Figure 6: Create the case subfolders
 
-### Figure 6: Initial timeline and integrity check
+![Create the case subfolders](assets/06_create_case_subfolders.png)
 
-![Initial timeline and integrity check](assets/06_timeline_and_integrity_check.png)
+Separates fixtures, images, extracted files, and reports.
 
-The event records connect the job write to session 81 and show a separate process start; the image hash still verifies.
+### Figure 7: Verify the case subfolders
 
-### Figure 7: Renaming the case folder
+![Verify the case subfolders](assets/07_verify_case_subfolders.png)
 
-![Renaming the case folder](assets/07_neutral_case_directory.png)
+Lists all six expected folders.
 
-The temporary lab directory was renamed to linux-dfir-cron. This did not change the stored image or its relative manifest paths.
+### Figure 8: Check the forensic tools
 
-### Figure 8: Checking artifact presence
+![Check the forensic tools](assets/08_check_tools.png)
 
-![Checking artifact presence](assets/08_verify_extracted_artifacts.png)
+Confirms the required programs are on the command path.
 
-All four extracted files are listed and the working-image hash check returns OK.
+</details>
 
-### Figure 9: Final evidence review
+<details>
+<summary>Figures 9–15: Practice evidence and source image</summary>
 
-![Final evidence review](assets/09_final_evidence_review.png)
+### Figure 9: Create the approved job fixture
 
-The final check shows four nonempty files, a verified image, the approved control in the change log, and the simulated timeline for sync-check.
+![Create the approved job fixture](assets/09_write_approved_job.png)
+
+Adds a harmless comparison job inside the fixture.
+
+### Figure 10: Create the job under review
+
+![Create the job under review](assets/10_write_sync_check_job.png)
+
+Adds the harmless `sync-check` definition inside the fixture.
+
+### Figure 11: Build the sample event log
+
+![Build the sample event log](assets/11_write_simulated_event_log.png)
+
+Records the simulated sign-in, file write, process start, and alert.
+
+### Figure 12: Build the change log
+
+![Build the change log](assets/12_write_change_log.png)
+
+Records the approved change for `approved-health`.
+
+### Figure 13: Create an empty image file
+
+![Create an empty image file](assets/13_create_empty_image.png)
+
+Uses overwrite protection when creating the source file.
+
+### Figure 14: Set the image size
+
+![Set the image size](assets/14_size_source_image.png)
+
+Sizes the regular file to 64 MiB.
+
+### Figure 15: Build the ext4 fixture
+
+![Build the ext4 fixture](assets/15_build_ext4_fixture.png)
+
+Packages the practice files in the ext4 image.
+
+</details>
+
+<details>
+<summary>Figures 16–21: Acquisition and verification</summary>
+
+### Figure 16: Acquire the evidence image
+
+![Acquire the evidence image](assets/16_acquire_evidence_image.png)
+
+Copies 67,108,864 bytes from the source file.
+
+### Figure 17: Compare acquisition hashes
+
+![Compare acquisition hashes](assets/17_compare_acquisition_hashes.png)
+
+Shows matching SHA-256 values for the source and evidence copy.
+
+### Figure 18: Verify the byte comparison
+
+![Verify the byte comparison](assets/18_verify_byte_comparison.png)
+
+Confirms both files match byte for byte.
+
+### Figure 19: Make the working copy
+
+![Make the working copy](assets/19_copy_working_image.png)
+
+Keeps the acquired evidence separate from the analysis copy.
+
+### Figure 20: Record the working-copy hash
+
+![Record the working-copy hash](assets/20_hash_working_image.png)
+
+Saves the starting fingerprint for the final integrity check.
+
+### Figure 21: Protect both copies
+
+![Protect both copies](assets/21_protect_image_copies.png)
+
+Removes write permission to help prevent accidental changes.
+
+</details>
+
+<details>
+<summary>Figures 22–27: Artifact listing and extraction</summary>
+
+### Figure 22: List files without mounting
+
+![List files without mounting](assets/22_list_image_files.png)
+
+Saves the filesystem listing from `fls`.
+
+### Figure 23: Locate the four artifacts
+
+![Locate the four artifacts](assets/23_locate_target_artifacts.png)
+
+Shows the paths and inode numbers for both jobs and both logs.
+
+### Figure 24: Define the extraction helper
+
+![Define the extraction helper](assets/24_define_extraction_helper.png)
+
+Finds each inode by path and reads it with `icat`.
+
+### Figure 25: Extract all four files
+
+![Extract all four files](assets/25_extract_four_artifacts.png)
+
+Copies both job definitions and both CSV files without running anything.
+
+### Figure 26: Check the extracted files
+
+![Check the extracted files](assets/26_verify_four_extracted_files.png)
+
+Shows all four extracted files are present and nonempty.
+
+### Figure 27: Record the extracted-file hashes
+
+![Record the extracted-file hashes](assets/27_record_artifact_hashes.png)
+
+Saves the fingerprints for later verification.
+
+</details>
+
+<details>
+<summary>Figures 28–33: Timeline, integrity, and handoff</summary>
+
+### Figure 28: Read the two cron definitions
+
+![Read the two cron definitions](assets/28_compare_cron_definitions.png)
+
+Shows what each job was set to run, not whether it ran.
+
+### Figure 29: Trace the alert back to its supporting events
+
+![Trace the alert back to its supporting events](assets/29_reconstruct_alert_timeline.png)
+
+Links the sign-in and file write by session 81; a separate event shows execution in the simulated records.
+
+### Figure 30: Check the approval record
+
+![Check the approval record](assets/30_verify_change_ticket.png)
+
+Shows CHG-0042 covers `approved-health`, not `sync-check`.
+
+### Figure 31: Recheck image integrity
+
+![Recheck image integrity](assets/31_verify_working_image_integrity.png)
+
+The working copy returns `OK` against its starting hash.
+
+### Figure 32: Write the watch handoff
+
+![Write the watch handoff](assets/32_write_watch_handoff.png)
+
+Records the alert, evidence, verdict, and next action.
+
+### Figure 33: Review the saved handoff
+
+![Review the saved handoff](assets/33_review_watch_handoff.png)
+
+Confirms the notes distinguish simulated execution, unverified authorization, and no established compromise.
+
+</details>
 
 ## References
 
