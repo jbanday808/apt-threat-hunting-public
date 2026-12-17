@@ -28,6 +28,8 @@ A public-source APT29 / Midnight Blizzard hunt, with read-only SPL and KQL and a
 
 [Linux forensic imaging and cron investigation](labs/linux-dfir-cron/README.md) walks beginners through acquiring a synthetic ext4 image, verifying hashes, extracting artifacts with The Sleuth Kit, and documenting a SOC handoff.
 
+[Phishing awareness and email investigation lab](labs/defender-email-awareness/README.md) shows how to verify a harmless email in Defender and search a manually imported delivery record in Splunk.
+
 ## Reference
 
 [Query desk](hunts/APT29/queries/README.md) · [Leadership briefing](hunts/APT29/deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx) · [Word runbook](hunts/APT29/deliverables/APT29_Threat_Hunting_Runbook.docx)
