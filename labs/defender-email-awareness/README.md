@@ -1,6 +1,6 @@
 # Phishing awareness and email investigation with Microsoft Defender and Splunk
 
-[TheHive-style CAT 0 report](incident-report.md) · [Screenshot index: Figures 1–49](screenshot-index.md)
+[TheHive-style CAT 0 report](incident-report.md) · [Screenshot gallery](screenshot-index.md)
 
 **Goal:** Recognize a suspicious request, verify delivery of a separate harmless test email, and find the same record in Splunk. This is a defensive lab, not a live phishing campaign. Allow about 20 minutes if you already have access.
 
