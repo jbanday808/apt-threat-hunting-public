@@ -1,35 +1,39 @@
 # Phishing awareness and email investigation with Microsoft Defender and Splunk
 
-[TheHive-style CAT 0 incident report](incident-report.md)
+[TheHive-style CAT 0 report](incident-report.md) · [Screenshot index: Figures 1–49](screenshot-index.md)
 
-**Goal:** Practice spotting a suspicious email, verify how a separate test message was delivered, and find the delivery record in Splunk. This is a defensive training lab, not a live phishing campaign. Allow about 20 minutes if you already have both tools.
+**Goal:** Recognize a suspicious request, verify delivery of a separate harmless test email, and find the same record in Splunk. This is a defensive lab, not a live phishing campaign. Allow about 20 minutes if you already have access.
 
-**What you need:** A Microsoft 365 lab mailbox you control, access to Defender Threat Explorer, and Splunk access to upload a CSV into a lab index. No credentials, attachments, or tracking links are needed. If you don't have Defender, use the [synthetic CSV](samples/inbound-control.csv) and start at Step 4.
+**Before you start:** Use a Microsoft 365 lab mailbox you control, a second mailbox you control, read access to Defender Threat Explorer, and permission to upload a file to a Splunk lab index. No links, attachments, or credentials are needed in the test message. **No Defender access?** Complete Step 1, download the [sample CSV](samples/inbound-control.csv) using GitHub’s download button, then skip to Step 4.
 
-## 1. Practice spotting a suspicious message
+## Step 1: Recognize and report a suspicious request
 
-Read this fictional example **on screen**. Do not send it:
+Read this fictional example on screen. **Do not send it.**
 
-> **Training example:** An unexpected task notice asks you to sign in to review an assignment you don't recognize.
+> An unexpected task notice asks you to sign in to review an assignment you don’t recognize.
 
-Before acting, ask: Did I expect the request? Does the sender address match the claimed organization? Can I check the assignment by opening the trusted app directly? In a real case, use your organization's approved **Report phishing** process. Don't open the link, reply, or forward the message. A familiar display name isn't proof of identity.
+Ask: Was I expecting this? Does the sender’s full address match the organization? Can I verify the assignment by opening the trusted app directly? For a real suspicious email, don’t click or reply. Use your organization’s approved **Report phishing** process.
 
-## 2. Send an ordinary delivery test
+**Checkpoint:** You can explain why a familiar display name does not prove who sent the email.
 
-From a second mailbox you control, send a plain-text message to your lab mailbox. Use **Inbound Control Test – NET** as the subject and **Testing inbound delivery.** as the body. Don't add any links or attachments.
+## Step 2: Send a harmless delivery test
 
-Open your lab inbox and find the message. Write down the sender, recipient, and receipt time with its time zone. If it bounces, check the address and the domain's inbound mail setup before trying again.
+1. From your second mailbox, start a new email addressed to your Microsoft 365 lab mailbox.
+2. Set the subject to `Inbound Control Test - NET` and the body to `Testing inbound delivery.` Send it with no links or attachments.
+3. Open the lab inbox, find the message, and note the sender, recipient, and receipt time with its time zone.
 
-## 3. Verify the delivery in Defender
+**Checkpoint:** The test appears in the lab inbox. If it bounces, check the exact recipient address and the mailbox’s inbound mail setup before continuing.
 
-1. In Microsoft Defender, open **Email & collaboration → Explorer → All email**.
-2. Select a date range that includes the receipt time. Choose **Recipients → Equal any of**, enter your lab mailbox, then click **Refresh**.
-3. Find the test subject and confirm **Delivered**. If multiple messages appear, narrow the search by subject and time before exporting.
-4. Use **Export** above the email table, not **Export chart data**. Open the CSV and confirm it contains only your test row. Keep real exports and message IDs private.
+## Step 3: Verify and export the record in Defender
 
-![Defender Explorer showing one delivered control message](screenshots/01_defender_delivery.png)
+1. In the [Microsoft Defender portal](https://security.microsoft.com), open **Email & collaboration → Explorer → All email**.
+2. Choose a date range around the receipt time. Set **Recipients → Equal any of** to your lab address and select **Refresh**. Narrow by subject or time if the search gives more than one match.
+3. Find the test subject. Confirm that **Delivery action** is **Delivered**.
+4. Select **Export** above the results table, not **Export chart data**. Open the CSV and verify that it has a header and one matching data row. Keep the original export private.
 
-**Optional KQL check:** In Advanced Hunting, use the query below for a test sent in the last day. Replace the sample address with your lab mailbox. For an older test, replace the time filter with the UTC range around your own test.
+**Checkpoint:** Outlook shows the actual message and Defender shows its delivery record. [Figure 47](screenshot-index.md#figure-47) · [Microsoft’s Explorer guide](https://learn.microsoft.com/en-us/defender-office-365/threat-explorer-real-time-detections-about#all-email-view-in-threat-explorer)
+
+**Optional KQL check:** Open **Hunting → Advanced hunting** and run the query below. Replace the sample address with your lab mailbox. For an older test, use the UTC range around its receipt time.
 
 ```kusto
 EmailEvents
@@ -39,16 +43,20 @@ EmailEvents
 | project Timestamp, Subject, RecipientEmailAddress, DeliveryAction, EmailDirection
 ```
 
-Explorer confirmed delivery in this lab, but Advanced Hunting returned zero rows, including when using the query generated by Explorer. That did not mean the email failed, and it did not establish why Advanced Hunting showed no events. Don't broaden permissions just to make this exercise pass. [Microsoft's Explorer guide](https://learn.microsoft.com/en-us/defender-office-365/threat-explorer#all-email-view-in-threat-explorer) · [EmailEvents reference](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table)
+Advanced Hunting returned no rows for the control in this lab. That did not invalidate the inbox and Explorer evidence or explain the missing hunting data. Don’t increase permissions just to make the query return a result. [Microsoft’s EmailEvents reference](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table)
 
-## 4. Import the CSV into Splunk
+## Step 4: Upload the CSV to Splunk
 
-1. Open **Splunk → Add Data → Upload** and choose your exported CSV or the synthetic sample.
-2. On **Set Source Type**, choose **csv**. Confirm the preview shows one event with separate columns for subject, recipient, and delivery action. If the export's date column says **UTC**, verify the parsed time against UTC before submitting.
-3. Under **Input Settings**, set **Host** to a constant value of **defender-explorer**. Select an existing **Events** lab index named **m365_lab**, or create it if you have permission.
-4. Choose **Review → Submit** once. Then open **Search & Reporting** and set the time picker to **All time** for this one-file check.
+1. In Splunk, go to **Settings → Add Data → Upload**. Select your private export or the sample CSV and choose **Next**.
+2. On **Set Source Type**, choose **csv**. Check the preview: one event should contain separate fields for the subject, recipient, and delivery action. The sample’s **Email date (UTC)** is **December 17, 2026 at 03:34 UTC**. Check that Splunk interprets it as UTC; the displayed time may use your Splunk time zone.
+3. On **Input Settings**, set **Host** to the constant value `defender-explorer`. Choose the **Events** lab index `m365_lab`. If it doesn’t exist, use a permitted lab index and substitute its name in Step 5.
+4. Select **Review**, verify the host, index, and source type, then **Submit** once.
 
-## 5. Find the delivery record with SPL
+**Checkpoint:** Splunk confirms the upload. This is a one-time file upload, not a live Defender feed.
+
+## Step 5: Find the record with SPL
+
+Open **Search & Reporting**. For the sample or an older export, use **All time** on your lab index, then run:
 
 ```spl
 index=m365_lab sourcetype=csv host=defender-explorer "Inbound Control Test"
@@ -56,14 +64,11 @@ index=m365_lab sourcetype=csv host=defender-explorer "Inbound Control Test"
 | table _time Subject Recipients Delivery Direction
 ```
 
-**Expected:** One row marked **Delivered** and **Inbound**. Compare the recipient and time to Explorer. If Splunk returns no results, first check the time range and run `index=m365_lab` alone. If the row is missing, verify the destination index and that the upload was submitted; don't upload a duplicate.
+**Checkpoint:** A single upload of the one-row CSV should return one **Delivered / Inbound** row. Compare its subject, recipient, and time with the Defender export. If nothing appears, search `index=m365_lab` alone and check the time range, index, host, and source type. Don’t re-upload until you know the row is missing. [Figure 49](screenshot-index.md#figure-49)
 
-![Splunk table showing one delivered inbound record with the mailbox redacted](screenshots/02_splunk_delivery_table.png)
+## Step 6: Write and close the handoff
 
-## 6. Write the handoff
-
-**Verified:** On December 16, 2026, at 5:34 p.m. HST (December 17, 03:34 UTC), Outlook and Defender Explorer showed the plain-text control was delivered. A manual CSV upload produced one matching Splunk event.
-
-**Not verified:** Live Microsoft-to-Splunk ingestion, click tracking, and Advanced Hunting visibility for the control. A separate built-in training preview reached the lab mailbox, but it was not a launched campaign or a confirmed incident.
-
-**Before sharing:** Remove account names, real email addresses, tenant and message IDs, internal URLs, and tracking links from screenshots and exports. Use the two redacted evidence images here as examples.
+- **Classification:** CAT 0, Training and Exercise. No malicious incident confirmed.
+- **Verified:** Outlook and Defender Explorer confirmed delivery of the plain-text control on December 16, 2026 at 5:34 p.m. HST (December 17 at 03:34 UTC). A manual CSV import produced one matching Splunk record.
+- **Not verified:** Advanced Hunting visibility, click tracking, or a live Defender-to-Splunk feed. No campaign was launched. If you used the sample, report only that Splunk found the synthetic record; you didn’t independently verify email delivery.
+- **Before sharing:** Remove real addresses, account names, tenant and message IDs, internal URLs, and tracking links from screenshots and exports. Use the redacted figures or the sample CSV in public work.
