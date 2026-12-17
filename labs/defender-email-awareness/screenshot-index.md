@@ -40,6 +40,12 @@ The portal confirmed that the preview was sent.
 
 ## Outbound mail and delivery trace
 
+### Figure 17
+
+Exchange message trace was scoped by sender, recipient, and time.
+
+![Figure 17: Exchange message trace was scoped by sender, recipient, and time.](screenshots/17_trace-filters.png)
+
 ### Figure 18
 
 The summary report provided an immediate trace view.
@@ -51,6 +57,18 @@ The summary report provided an immediate trace view.
 Exchange returned one matching trace result.
 
 ![Figure 19: Exchange returned one matching trace result.](screenshots/19_trace-result-count.png)
+
+### Figure 20
+
+Exchange recorded three stages: Received, Processed, and Sent.
+
+![Figure 20: Exchange recorded three stages: Received, Processed, and Sent.](screenshots/20_trace-delivery-stages.png)
+
+### Figure 21
+
+Detailed trace events confirmed handoff to an external mail server.
+
+![Figure 21: Detailed trace events confirmed handoff to an external mail server.](screenshots/21_trace-external-handoff.png)
 
 ## Advanced Hunting and permissions
 
@@ -84,6 +102,12 @@ Enabled metadata read access and left message content access off.
 
 ![Figure 27: Enabled metadata read access and left message content access off.](screenshots/27_metadata-read-only.png)
 
+### Figure 29
+
+The metadata reader assignment was scoped to one lab account and email data.
+
+![Figure 29: The metadata reader assignment was scoped to one lab account and email data.](screenshots/29_metadata-role-scope.png)
+
 ### Figure 31
 
 Defender confirmed role creation; this did not prove hunting data was available.
@@ -116,6 +140,12 @@ Microsoft displayed the required mail DNS records.
 
 ![Figure 37: Microsoft displayed the required mail DNS records.](screenshots/37_dns-requirements.png)
 
+### Figure 39
+
+The MX record directs incoming email to the configured mail server.
+
+![Figure 39: The MX record directs incoming email to the configured mail server.](screenshots/39_mx-mail-routing.png)
+
 ### Figure 40
 
 Set Autodiscover to DNS only.
@@ -128,13 +158,31 @@ Entered the SPF record for authorized mail senders.
 
 ![Figure 41: Entered the SPF record for authorized mail senders.](screenshots/41_spf-record.png)
 
+### Figure 44
+
+Exchange listed the lab mailbox after the domain update.
+
+![Figure 44: Exchange listed the lab mailbox after the domain update.](screenshots/44_exchange-mailbox-check.png)
+
 ## Inbound delivery and Splunk
+
+### Figure 46
+
+Outlook showed the harmless inbound test message and receipt time.
+
+![Figure 46: Outlook showed the harmless inbound test message and receipt time.](screenshots/46_outlook-inbound-control.png)
 
 ### Figure 47
 
 Defender Explorer confirmed the inbound test was delivered.
 
 ![Figure 47: Defender Explorer confirmed the inbound test was delivered.](screenshots/01_defender_delivery.png)
+
+### Figure 48
+
+Splunk returned one event from the CSV import. The raw record is not shown.
+
+![Figure 48: Splunk returned one event from the CSV import. The raw record is not shown.](screenshots/48_splunk-event-count.png)
 
 ### Figure 49
 
