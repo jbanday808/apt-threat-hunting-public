@@ -18,6 +18,16 @@ Ask: Was I expecting this? Does the sender’s full address match the organizati
 
 **Checkpoint:** You can explain why a familiar display name does not prove who sent the email.
 
+## What I did in Defender: Training preview
+
+I used a built-in Microsoft Defender training template for a preview. I did not author a custom template or launch a campaign.
+
+1. **Reviewed the training options.** In Microsoft Defender’s Attack Simulation Training area, I reviewed the built-in templates and prepared a preview for my own lab mailbox. [Figure 7](screenshot-index.md#figure-7)
+2. **Checked that Defender sent the preview.** The portal confirmed the test message was sent. That confirmed the send, not receipt or user interaction. [Figure 11](screenshot-index.md#figure-11)
+3. **Verified receipt in Outlook.** I found the preview in the lab inbox at **3:50 p.m. HST on December 16, 2026** (**01:50 UTC on December 17**). The public screenshot omits message content and sender details. [Figure 13](screenshot-index.md#figure-13)
+4. **Recorded what the evidence did not show.** A separate URL reputation lookup was a screening signal. It did not confirm a click, credential submission, or compromise. [Figure 14](screenshot-index.md#figure-14)
+5. **Ran a separate mail delivery test.** I used a plain-text control with no links or attachments to validate delivery in Defender and the subsequent CSV import into Splunk. That is the test in Steps 2–5 below, not the training preview.
+
 ## Step 2: Send a harmless delivery test
 
 1. From your second mailbox, start a new email addressed to your Microsoft 365 lab mailbox.
