@@ -47,6 +47,8 @@
 
 **Checkpoint:** One upload of the one-row file should return one **Delivered / Inbound** event. That verifies the imported record, not a live connection to Defender. [Figure 49: Splunk evidence](screenshot-index.md#figure-49)
 
+**Using the sample CSV only?** Skip to [Step 4](#step-4-write-the-finding-and-its-limits).
+
 ### 3C. Check Advanced Hunting (optional)
 
 1. Open **Hunting → Advanced hunting** in Microsoft Defender and use the [EmailEvents query](README.md#step-3-verify-and-export-the-record-in-defender).
@@ -70,3 +72,5 @@ For a future suspicious email, start with the reported message and look for matc
 3. If a future hunt finds corroborated suspicious activity, follow the [incident response workflow](incident-response.md) rather than using this lab’s disposition.
 
 **Example handoff:** “Outlook and Defender Explorer confirmed test delivery. Splunk matched one manually imported event. Advanced Hunting returned no matching rows; cause unverified. No incident confirmed.”
+
+**Example handoff (sample CSV only):** “Splunk returned one synthetic Delivered / Inbound row after a manual CSV upload. I didn’t test Outlook, Advanced Hunting, or live ingestion.”
