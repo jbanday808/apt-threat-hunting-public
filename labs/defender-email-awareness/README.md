@@ -28,6 +28,19 @@ I used a built-in Microsoft Defender training template for a preview. I did not 
 4. **Recorded what the evidence did not show.** A separate URL reputation lookup was a screening signal. It did not confirm a click, credential submission, or compromise. [Figure 14](screenshot-index.md#figure-14)
 5. **Ran a separate mail delivery test.** I used a plain-text control with no links or attachments to validate delivery in Defender and the subsequent CSV import into Splunk. That is the test in Steps 2–5 below, not the training preview.
 
+### Worked example: Did the training preview reach the lab inbox?
+
+1. **Use the built-in preview as the test.** In this run, I used a Microsoft Defender training template and sent a preview only to my own lab mailbox. I did not launch a campaign.
+2. **Verify the send.** Defender displayed **Test email successfully sent**. That confirmed the preview was sent from the portal.
+
+   ![Defender confirms the test preview was sent](screenshots/11_preview-confirmation.png)
+
+3. **Verify receipt separately.** I opened the lab Outlook inbox and found the preview at **3:50 p.m. HST**. The screenshot preserves the receipt time and Outlook’s blocked-content banner. The message body and identifying details are omitted.
+
+   ![Redacted Outlook screenshot showing the preview receipt time](screenshots/13_preview-received.png)
+
+**Result: Pass for preview receipt only.** The send confirmation and inbox copy verify that the preview reached the lab mailbox. They do not verify click tracking, credential submission, or delivery to anyone else. The plain-text test in Step 2 is separate.
+
 ## Step 2: Send a harmless delivery test
 
 1. From your second mailbox, start a new email addressed to your Microsoft 365 lab mailbox.
