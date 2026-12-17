@@ -1,5 +1,7 @@
 # Phishing awareness and email investigation with Microsoft Defender and Splunk
 
+[TheHive-style CAT 0 incident report](incident-report.md)
+
 **Goal:** Practice spotting a suspicious email, verify how a separate test message was delivered, and find the delivery record in Splunk. This is a defensive training lab, not a live phishing campaign. Allow about 20 minutes if you already have both tools.
 
 **What you need:** A Microsoft 365 lab mailbox you control, access to Defender Threat Explorer, and Splunk access to upload a CSV into a lab index. No credentials, attachments, or tracking links are needed. If you don't have Defender, use the [synthetic CSV](samples/inbound-control.csv) and start at Step 4.
