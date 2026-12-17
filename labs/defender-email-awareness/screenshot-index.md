@@ -40,7 +40,7 @@ Expand a group to see its screenshots. Select an image to open it at full size. 
 </details>
 
 <details>
-<summary><strong>Licensing and training preview</strong> (5 figures)</summary>
+<summary><strong>Licensing and training preview</strong> (7 figures)</summary>
 
 ### Figure 3
 
@@ -71,6 +71,18 @@ Expand a group to see its screenshots. Select an image to open it at full size. 
 **Preview send confirmation.** The portal confirmed that the preview was sent.
 
 <a href="screenshots/11_preview-confirmation.png"><img src="screenshots/11_preview-confirmation.png" alt="Preview send confirmation" width="338"></a>
+
+### Figure 13
+
+**Preview receipt in Outlook.** The authorized preview reached the lab inbox at 3:50 p.m. HST. The message body and sender details are withheld.
+
+<a href="screenshots/13_preview-received.png"><img src="screenshots/13_preview-received.png" alt="Preview receipt in Outlook" width="520"></a>
+
+### Figure 14
+
+**URL reputation snapshot.** One of 93 vendors flagged the URL at the time of the lookup. This is a reputation signal, not proof of a click or a final verdict.
+
+<a href="screenshots/14_url-reputation-result.png"><img src="screenshots/14_url-reputation-result.png" alt="URL reputation snapshot" width="520"></a>
 
 </details>
 

@@ -29,7 +29,7 @@ Ask: Was I expecting this? Does the sender’s full address match the organizati
 ## Step 3: Verify and export the record in Defender
 
 1. In the [Microsoft Defender portal](https://security.microsoft.com), open **Email & collaboration → Explorer → All email**.
-2. Choose a date range around the receipt time. Set **Recipients → Equal any of** to your lab address and select **Refresh**. Narrow by subject or time if the search gives more than one match.
+2. Set the date range around the Outlook receipt time. Select **Recipients → Equal any of**, enter your lab mailbox address, then select **Refresh**. If more than one message appears, add a **Subject** filter using `Inbound Control Test` or narrow the time range. Search by recipient first; leave **Delivery action** unfiltered so you don’t hide blocked or junked results.
 3. Find the test subject. Confirm that **Delivery action** is **Delivered**.
 4. Select **Export** above the results table, not **Export chart data**. Open the CSV and verify that it has a header and one matching data row. Keep the original export private.
 
