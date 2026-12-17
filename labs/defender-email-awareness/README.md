@@ -8,7 +8,7 @@
 
 ## Step 1: Recognize and report a suspicious request
 
-Read this fictional example on screen. **Do not send it.**
+Read this example on screen. **Do not send it.**
 
 > An unexpected task notice asks you to sign in to review an assignment you don’t recognize.
 
