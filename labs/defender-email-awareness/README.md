@@ -1,5 +1,7 @@
 # Phishing awareness and email investigation with Microsoft Defender and Splunk
 
+[Proactive Threat Hunt](proactive-threat-hunt.md) · [Incident Response and Mitigation](incident-response.md) · [MITRE ATT&CK Mapping](mitre-attack.md)
+
 [TheHive-style CAT 0 report](incident-report.md) · [Screenshot gallery](screenshot-index.md)
 
 **Goal:** Recognize a suspicious request, verify delivery of a separate harmless test email, and find the same record in Splunk. This is a defensive lab, not a live phishing campaign. Allow about 20 minutes if you already have access.
@@ -66,29 +68,7 @@ index=m365_lab sourcetype=csv host=defender-explorer "Inbound Control Test"
 
 **Checkpoint:** A single upload of the one-row CSV should return one **Delivered / Inbound** row. Compare its subject, recipient, and time with the Defender export. If nothing appears, search `index=m365_lab` alone and check the time range, index, host, and source type. Don’t re-upload until you know the row is missing. [Figure 49](screenshot-index.md#figure-49)
 
-## Step 6: Proactive Threat Hunt
-
-A proactive hunt starts with a question, not an alert. In this lab, use the harmless test as a known example to practice finding and cross-checking email evidence.
-
-1. **State the hypothesis.** If Microsoft 365 processed the test message, Defender Explorer should show a record for the sender, recipient, and time. If the CSV containing that record was imported, Splunk should show the same message.
-2. **Set the scope.** Start with the lab mailbox and the known test time. For a real investigation, use an approved search window and expand the scope only when the evidence supports it.
-3. **Search and compare.** Use the Explorer filters and Splunk search from Steps 3–5. In a real case, start from the reported message and look for matching copies across authorized mailboxes. Confirm matches with the message ID when available; subject alone isn’t enough.
-4. **Record the result and its limits.** Explorer showed **Delivered**, and Splunk found one manually imported record. Advanced Hunting returned no matching rows. A delivery record does not prove a click, and a one-row import cannot tell you whether other mailboxes received a message.
-
-**Checkpoint:** You can say which source answered each question. If you used the sample CSV, you verified only the Splunk search.
-
-## Step 7: Incident Response
-
-Use this checklist to practice the decision you would make after a phishing report. Do not perform live containment in this lab.
-
-1. **Triage and preserve evidence.** Record when the report came in, who received the message, the message ID if available, and its delivery status. Keep original evidence in the approved case system. Don’t open suspicious links or attachments.
-2. **Determine the impact.** Verify who received the message and, if the relevant logs are available, look for user interaction or suspicious sign-ins. Record missing evidence as **unknown**, not as proof nothing happened.
-3. **Escalate and contain if needed.** For a real incident, follow the playbook and coordinate with the authorized response team. The next action depends on the evidence: a confirmed malicious message may need removal; suspected account compromise may need account containment.
-4. **Document the decision.** This lab used a training preview and a separate harmless delivery test. No live campaign was launched, no compromise was confirmed, and no containment or recovery was performed. See the [TheHive-style CAT 0 report](incident-report.md).
-
-**Checkpoint:** The case notes explain what was confirmed, what remains unknown, and why the lab did not require containment.
-
-## Step 8: Write and close the handoff
+## Step 6: Write and close the handoff
 
 - **Classification:** CAT 0, Training and Exercise. No malicious incident confirmed.
 - **Verified:** Outlook and Defender Explorer confirmed delivery of the plain-text control on December 16, 2026 at 5:34 p.m. HST (December 17 at 03:34 UTC). A manual CSV import produced one matching Splunk record.

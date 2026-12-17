@@ -1,6 +1,6 @@
 # Incident report: Microsoft Defender phishing-awareness lab
 
-[Back to the lab guide](README.md)
+[Back to the lab guide](README.md) · [Proactive threat hunt](proactive-threat-hunt.md) · [Incident response and mitigation](incident-response.md) · [MITRE ATT&CK mapping](mitre-attack.md)
 
 ## Current TheHive-style IR summary (December 2026)
 
