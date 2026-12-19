@@ -1,5 +1,11 @@
 # Digital forensics: disk and memory on a Windows lab VM
 
+## Evidence screenshots
+
+- [Disk forensics: Figures 3–33](disk/screenshots/README.md)
+- [Memory forensics: Figures 34–40](memory/screenshots/README.md)
+- [Separate HashWhisker hunt: Figures 1–2 and 41–49](../../hunts/hashwhisker/screenshots/README.md)
+
 [Repository home](../../README.md) · [Disk exercise](disk/README.md) · [Memory exercise](memory/README.md) · [Separate HashWhisker hunt](../../hunts/hashwhisker/README.md)
 
 **Goal:** Verify a forensic copy, read the same harmless file in two tools, then independently find a known process in a RAM capture. This is training, not a production incident or evidence of HashWhisker.

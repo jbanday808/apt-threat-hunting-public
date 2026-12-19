@@ -1,5 +1,9 @@
 # Investigation 2: Find a known process in a Windows memory capture
 
+## Evidence screenshots
+
+[Open the numbered figures and short captions](screenshots/README.md).
+
 [DFIR overview](../README.md) · [Completed memory report](incident-report.md) · [Disk investigation](../disk/README.md)
 
 **Question:** Can Volatility find the same Notepad++ process that PowerShell saw before a RAM capture?

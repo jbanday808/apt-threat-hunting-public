@@ -1,5 +1,9 @@
 # Investigation 1: Verify and read a synthetic disk image
 
+## Evidence screenshots
+
+[Open the numbered figures and short captions](screenshots/README.md).
+
 [DFIR overview](../README.md) · [Completed disk report](incident-report.md) · [Next: Memory investigation](../memory/README.md)
 
 **Question:** Can two tools read the same known file from a synthetic filesystem image without changing the evidence?

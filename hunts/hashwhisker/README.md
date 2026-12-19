@@ -1,5 +1,9 @@
 # Proactive threat hunt: HashWhisker
 
+## Evidence screenshots
+
+[Open the numbered figures and short captions](screenshots/README.md).
+
 [Repository home](../../README.md) · [Completed hunt report](incident-report.md) · [Exact-file YARA rule](rules/hashwhisker_exact.yar)
 
 **Question:** Did the known HashWhisker Windows sample run on the lab endpoint, or do existing logs show contact with infrastructure named in the report?
