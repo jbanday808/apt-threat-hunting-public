@@ -10,13 +10,13 @@ Every screenshot is placed beside the check it documents. [Open the complete fig
 
 **Recorded result:** Zero exact matches in 1,844 Windows process-start records with SHA-256. Network activity was not assessed because the checked sources did not provide usable connection records. No incident was confirmed.
 
-**Tools:** Splunk (searches the logs), Sysmon (records Windows activity), optional Zeek (records network metadata), and optional YARA on Kali (examines a file without running it). Allow about 25–40 minutes if the tools and relevant logs already exist.
+**Time:** About 25–40 minutes if the tools and logs are already available.
 
-## Step 1. Define what you expect to see
+## Threat Intelligence
 
-If the exact published sample runs on a computer that logs Sysmon Event 1 with SHA-256, its checksum should appear in that event. If the process makes a connection and the relevant sensor records it, Sysmon Event 3 or a network log may show the destination. Treat these as separate tests.
+Threat intelligence is information about a threat that helps an analyst decide what to look for and how to interpret a match. It gives you leads to check; it does not tell you what happened on your own computer.
 
-Write down an authorized Windows host, the fixed start and end times, the display time zone, and the indexes you can query. For the examples, replace `YOUR_LAB_HOST` with the actual Splunk `host` value. Use the same absolute time range throughout. Search approved logs only. Do not browse, ping, probe, or connect to a reported IP. No malware download, execution, or tunnel is needed.
+**What the research reported:** Recorded Future’s Insikt Group describes HashWhisker as a Windows remote-access trojan. The checksum identifies one published file. The configured HTTPS server and the open-directory host serve different roles in that report.
 
 | Published indicator | What it means |
 | --- | --- |
@@ -36,6 +36,29 @@ Write down an authorized Windows host, the fixed start and end times, the displa
 [![Figure 49: virustotal open directory](screenshots/49_virustotal_open_directory.png)](screenshots/49_virustotal_open_directory.png)
 
 </details>
+
+**How to use Figures 48–49:** VirusTotal provides a snapshot of public reputation, not a finding about this lab. Vendor counts can change. Location and network ownership do not establish who controlled an address. The lab did not contact either indicator. In the **Threat Hunt** below, validate leads against your own telemetry before drawing a conclusion.
+
+## Tools used in the hunt
+
+| Tool | What it did here |
+| --- | --- |
+| **Splunk and SPL** | Splunk searches indexed logs. SPL is the search language used to count process starts and look for the published checksum. |
+| **Sysmon and PowerShell** | Sysmon records Windows events. Event 1 shows process starts, Event 3 can record connections, and Event 22 shows DNS queries. PowerShell checked the local Event 3 log. |
+| **Zeek** | A network monitor. `conn.log` summarizes connections, `ssl.log` describes TLS sessions, and `dns.log` lists DNS lookups. The checked index had no usable Zeek records for the lab window. |
+| **Kali Linux and YARA** | Kali was used for the read-only file and process checks. YARA applied an exact checksum rule to a harmless file; the reported sample itself was not scanned. |
+| **VirusTotal** | Provided public reputation context for the two IPs. It did not provide evidence of local traffic. |
+| **Ligolo agent** | A tunneling client considered in a separate Kali check. The generic process resolved to GeoClue, so no Ligolo binary or traffic was verified. |
+
+**Terms:** A SHA-256 checksum identifies a file by its bytes. An indicator of compromise (IOC) is a lead such as a published checksum or IP. MITRE ATT&CK names attacker behaviors; a mapping to reported behavior is not proof that it happened here.
+
+## Threat Hunt
+
+## Step 1. Define what you expect to see
+
+If the exact published sample runs on a computer that logs Sysmon Event 1 with SHA-256, its checksum should appear in that event. If the process makes a connection and the relevant sensor records it, Sysmon Event 3 or a network log may show the destination. Treat these as separate tests.
+
+Write down an authorized Windows host, the fixed start and end times, the display time zone, and the indexes you can query. For the examples, replace `YOUR_LAB_HOST` with the actual Splunk `host` value. Use the same absolute time range throughout. Search approved logs only. Do not browse, ping, probe, or connect to a reported IP. No malware download, execution, or tunnel is needed.
 
 ## Step 2. Confirm you have Windows logs
 
@@ -222,4 +245,10 @@ Use **Question → Evidence → Finding → Limits → Next action**. Record sou
 | A known process exists locally but not in Splunk. | Confirm the host field, time zone, index and input/forwarding coverage. Preserve the local record and label central visibility unverified. |
 | Event 3 or Zeek returned no data. | Separate collection from search filters. Inspect the local source or another authorized sensor if available. Otherwise mark network contact not assessed. |
 
-**References:** [Recorded Future / Insikt Group](https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis) · [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) · [Zeek connection logs](https://docs.zeek.org/en/current/reference/logs/conn.html) · [YARA hash module](https://yara.readthedocs.io/en/stable/modules/hash.html)
+## References
+
+- [Recorded Future / Insikt Group: HashWhisker research](https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis)
+- [VirusTotal: IP report documentation](https://docs.virustotal.com/reference/ip-info)
+- [Splunk: Search Manual](https://help.splunk.com/en/splunk-enterprise/search/search-manual) · [Microsoft: Sysmon event IDs](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
+- [Zeek: Connection logs](https://docs.zeek.org/en/current/reference/logs/conn.html) · [YARA: Hash module](https://yara.readthedocs.io/en/stable/modules/hash.html)
+- [MITRE ATT&CK: Web Protocols](https://attack.mitre.org/techniques/T1071/001/)
