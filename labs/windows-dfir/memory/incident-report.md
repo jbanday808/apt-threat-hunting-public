@@ -2,11 +2,11 @@
 
 **Category:** [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51), used as a lab label. Live RAM was captured on an authorized training VM; no production incident was investigated.
 
-**Summary:** On **December 19, 2026 HST (December 19 UTC)**, the analyst recorded the live Notepad++ process with PowerShell, captured RAM using FTK Imager 8.3.1.6, and found the same process with Volatility 3 2.28.2. A separate Splunk review found a corresponding Sysmon Event 1. This verified the training workflow, not malicious activity.
+**Summary:** On **December 19, 2026 HST (December 19 UTC)**, the Senior Forensic Analyst recorded the live Notepad++ process with PowerShell, captured RAM using FTK Imager 8.3.1.6, and found the same process with Volatility 3 2.28.2. A separate Splunk review found a corresponding Sysmon Event 1. This verified the training workflow, not malicious activity.
 
 ## The 5 Ws
 
-- **Who:** The lab analyst intentionally opened Notepad++ and collected and reviewed the capture. No adversary was identified or sought.
+- **Who:** The Senior Forensic Analyst intentionally opened Notepad++ and collected and reviewed the capture. No adversary was identified or sought.
 - **What:** Volatility listed `notepad++.exe` as **PID 9952**, **parent PID 8524**, with a creation time matching the live baseline.
 - **When:** Notepad++ started at **17:20:33 UTC (7:20:33 a.m. HST)** on December 19. Splunk displayed the corresponding Event 1 about one second later. The exact RAM capture completion time is not stated in this report.
 - **Where:** An authorized Windows lab VM; the memory image was handled locally and was not published.
