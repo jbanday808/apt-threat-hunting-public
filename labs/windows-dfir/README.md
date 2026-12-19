@@ -1,25 +1,18 @@
-# Digital forensics: disk and memory on a Windows lab VM
+# Digital forensics lab: Disk and memory
 
-## Evidence index
+[Repository home](../../README.md) · [Disk exercise](#disk-forensics-autopsy-and-ftk-imager) · [Memory exercise](#memory-forensics-ftk-imager-and-volatility-3)
 
-- [Disk forensics: Figures 3–33](#disk-forensics-autopsy-and-ftk-imager)
-- [Memory forensics: Figures 34–40](#memory-forensics-ftk-imager-and-volatility-3)
-- [Separate HashWhisker hunt: Figures 1–2 and 41–49](#separate-hashwhisker-threat-hunt)
+Start with **disk forensics**, then move to **memory forensics**. Each guide tells you which computer to use, what to do, and what to check before moving on.
 
-[Repository home](../../README.md) · [Disk exercise](disk/README.md) · [Memory exercise](memory/README.md) · [Separate HashWhisker hunt](../../hunts/hashwhisker/README.md)
-
-**Goal:** Verify a forensic copy, read the same harmless file in two tools, then independently find a known process in a RAM capture. This is training, not a production incident or evidence of HashWhisker.
-
-| Start here | You will verify | Report |
-| --- | --- | --- |
-| [Disk: Kali Autopsy + Windows FTK Imager](disk/README.md) | A known file is readable from two copies of the same synthetic filesystem image. | [Disk investigation report](disk/incident-report.md) |
-| [Memory: FTK Imager + Volatility 3](memory/README.md) | A process you observed live is present in an authorized RAM capture. | [Memory investigation report](memory/incident-report.md) |
+**Before you start:** Use only authorized lab VMs. The disk exercise uses a practice file you create. The memory exercise uses a separate capture from a clean Windows lab VM. Do not upload the raw disk or memory files.
 
 ## Disk forensics: Autopsy and FTK Imager
 
-[Disk walkthrough](disk/README.md) · [Incident report](disk/incident-report.md) · [Figure index](disk/screenshots/README.md)
+**Start with the [disk walkthrough](disk/README.md).** Use Kali to create a practice disk image and open a note in Autopsy. Then verify the Windows copy and open the same note in FTK Imager.
 
-**Result:** The Windows copy matched the recorded SHA-256, and both tools displayed the same known note.
+**You’re done when:** The Windows checksum matches the saved SHA-256 and both tools show the same note.
+
+[Completed disk report](disk/incident-report.md) · [Disk figure index](disk/screenshots/README.md)
 
 **Figure 33.** FTK Imager recognizes Ext2 and displays the same training note as Autopsy.
 
@@ -162,9 +155,11 @@
 
 ## Memory forensics: FTK Imager and Volatility 3
 
-[Memory walkthrough](memory/README.md) · [Incident report](memory/incident-report.md) · [Figure index](memory/screenshots/README.md)
+**Open the [memory walkthrough](memory/README.md).** Record the ID and start time of Notepad++ on the Windows VM. Capture RAM with FTK Imager, then look for that same process in Volatility.
 
-**Result:** Volatility found the known Notepad++ process by its PID and creation time. The RAM capture itself is private.
+**You’re done when:** Volatility shows the same process name, ID, and start time. Keep the memory capture private.
+
+[Completed memory report](memory/incident-report.md) · [Memory figure index](memory/screenshots/README.md)
 
 **Figure 40.** Volatility lists Notepad++ PID 9952, parent PID 8524, and the matching start time.
 
@@ -199,11 +194,20 @@
 
 </details>
 
+## What to record in either exercise
+
+1. **Collect:** Record what you collected, when (UTC), and which tool and version you used.
+2. **Examine:** Check the checksum before working from a copy. Read the file or capture without running anything from it.
+3. **Analyze:** Compare what you found with the expected note or process. If the values don’t match, stop and check the evidence source.
+4. **Report:** Write what you verified, what you could not verify, and what you would check next. A successful lab is not evidence of a real incident.
+
+This checklist follows the collection, examination, analysis, and reporting workflow in [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final).
+
 ## Separate HashWhisker threat hunt
 
 [Hunt walkthrough](../../hunts/hashwhisker/README.md) · [Hunt report](../../hunts/hashwhisker/incident-report.md) · [Figure index](../../hunts/hashwhisker/screenshots/README.md)
 
-This evidence belongs to a separate proactive hunt. The Notepad++ event was a benign telemetry check, not evidence of HashWhisker.
+Optional follow-on. This hunt is separate from the disk and memory exercises. The Notepad++ event only confirmed that a known process start reached Splunk.
 
 <details>
 <summary>Kali checks · Figures 1–2</summary>
@@ -258,15 +262,3 @@ This evidence belongs to a separate proactive hunt. The Notepad++ event was a be
 [![Figure 49: virustotal open directory](../../hunts/hashwhisker/screenshots/49_virustotal_open_directory.png)](../../hunts/hashwhisker/screenshots/49_virustotal_open_directory.png)
 
 </details>
-
-## The forensic process
-
-1. **Prepare:** Get authorization and define which systems, evidence and time ranges are in scope.
-2. **Identify:** List what could answer the question and what might disappear first. RAM and disk answer different questions.
-3. **Preserve:** Protect originals, restrict access, use UTC and assign evidence IDs. In real cases, coordinate power and isolation decisions with the incident lead.
-4. **Collect:** Record the collector, tool and version, source, UTC time, destination and integrity checksum. A live RAM capture necessarily changes some system state.
-5. **Examine:** Work from a verified copy where practical. Read artifacts without executing them. Avoid mounting the practice disk image.
-6. **Analyze:** Compare known values and build a short timeline. Identify what the evidence does not establish.
-7. **Report:** Keep a private record of evidence handling, findings, limits, next action and owner. Never upload memory images, original logs, credentials, private addresses or unsanitized screenshots.
-
-This lab uses the collection, examination, analysis and reporting sequence in [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final). The investigation reports are examples of training closeout, not incident declarations.
