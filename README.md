@@ -22,6 +22,15 @@ A public-source APT29 / Midnight Blizzard hunt, with read-only SPL and KQL and a
 
 **First time?** Use the step-by-step Splunk guide if you have Splunk, or start with the offline synthetic SOC investigation if you don’t. Both explain what to record and how to hand off the next check. The [Jira walkthrough](hunts/APT29/beginner-hunt-and-jira.md) includes a case template; Jira is optional.
 
+## Proactive Threat Hunting and Digital Forensics
+
+| Start here | What you will learn | Findings |
+| --- | --- | --- |
+| [HashWhisker proactive threat hunt](hunts/hashwhisker/README.md) | Check coverage, hunt an exact SHA-256, and evaluate reported infrastructure without contacting it. | [Hunt report](hunts/hashwhisker/incident-report.md) |
+| [Digital forensics: Autopsy, FTK Imager, and Volatility](labs/windows-dfir/README.md) | Verify a synthetic disk image, compare tool previews, and find a known process in a lab memory capture. | [Disk report](labs/windows-dfir/disk/incident-report.md) · [Memory report](labs/windows-dfir/memory/incident-report.md) |
+
+The forensic training outcomes and the HashWhisker hunt are independent. No production incident was confirmed.
+
 ## Separate lab case studies
 
 [Proactive njRAT threat hunt](labs/njrat-incident-response/README.md) documents real Kali static analysis and a read-only Splunk hunt on one Windows lab host. It is separate from APT29 and did not identify a confirmed incident.

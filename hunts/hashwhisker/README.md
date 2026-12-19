@@ -1,0 +1,142 @@
+# Proactive threat hunt: HashWhisker
+
+[Repository home](../../README.md) · [Completed hunt report](incident-report.md) · [Exact-file YARA rule](rules/hashwhisker_exact.yar)
+
+**Question:** Did the known HashWhisker Windows sample run on the lab endpoint, or do existing logs show contact with infrastructure named in the report?
+
+**Recorded result:** Zero exact matches in 1,844 Windows process-start records with SHA-256. Network activity was not assessed because the checked sources did not provide usable connection records. No incident was confirmed.
+
+**Tools:** Splunk (searches the logs), Sysmon (records Windows activity), optional Zeek (records network metadata), and optional YARA on Kali (examines a file without running it). Allow about 25–40 minutes if the tools and relevant logs already exist.
+
+## Step 1. Define what you expect to see
+
+If the exact published sample runs on a computer that logs Sysmon Event 1 with SHA-256, its checksum should appear in that event. If the process makes a connection and the relevant sensor records it, Sysmon Event 3 or a network log may show the destination. Treat these as separate tests.
+
+Write down an authorized Windows host, the fixed start and end times, the display time zone, and the indexes you can query. For the examples, replace `YOUR_LAB_HOST` with the actual Splunk `host` value. Use the same absolute time range throughout. Search approved logs only. Do not browse, ping, probe, or connect to a reported IP. No malware download, execution, or tunnel is needed.
+
+| Published indicator | What it means |
+| --- | --- |
+| `fd03cd69a821f19b82f76f6f52cc2f3d13ec9714a6cf5699009644e74934c2cc` | SHA-256 of one reported Windows sample. |
+| `38.60.203.112:443` | Configured command-and-control destination in the sample; not proof of live traffic. |
+| `207.148.122.97` | Separate open-directory host where researchers found files. Do not label it the configured C2. |
+
+## Step 2. Confirm you have Windows logs
+
+In **Splunk → Search & Reporting**, choose the fixed range and run:
+
+~~~spl
+index=sysmon host="YOUR_LAB_HOST" EventCode IN (1,3,22)
+| stats count BY EventCode
+~~~
+
+**Expected:** Event 1 is process creation, Event 3 is network connection, and Event 22 is DNS query. If a row is absent, that event type was not found with the current inputs and filters. Check a known event to confirm the index, host label, time zone, and whether the event ID field is `EventCode` or `EventID`. Event 3 is disabled by default and may be filtered. A missing row is not a negative indicator result.
+
+### Check one known process event
+
+Use an existing, benign process whose image name, PID and creation time you know. This test does not require running anything new.
+
+~~~spl
+index=sysmon host="YOUR_LAB_HOST" EventCode=1 Image="*notepad++.exe"
+| table _time UtcTime Image ProcessId ProcessGuid Hashes
+~~~
+
+**Expected:** Compare host, image, start time and PID with your baseline. If using Volatility as a separate source, compare the PID and creation time; the Sysmon ProcessGuid belongs to the Sysmon record, not the memory output. Use UTC when comparing tools. A single match verifies one delivered event, not continuous logging.
+
+## Step 3. Count usable process starts
+
+~~~spl
+index=sysmon host="YOUR_LAB_HOST" EventCode=1 Hashes="*SHA256=*"
+| stats count AS process_starts_with_sha256
+~~~
+
+Write down the count and the fixed time range. These are records, not alerts. If zero, first verify field extraction and the source policy. Do not report an exact-checksum negative without usable records.
+
+## Step 4. Search for the sample checksum
+
+~~~spl
+index=sysmon host="YOUR_LAB_HOST" EventCode=1 Hashes="*SHA256=fd03cd69a821f19b82f76f6f52cc2f3d13ec9714a6cf5699009644e74934c2cc*"
+| table _time Image ParentImage ProcessGuid Hashes
+~~~
+
+**Hit:** Open the original record and compare all 64 characters after `SHA256=`. Record the host, original timestamp, image, parent and ProcessGuid. An exact match in a process-start event supports that the known sample started; it does not prove data theft, persistence, or the entry path.
+
+**No hits:** Write “0 exact matches in [count] process starts with SHA-256 during [window].” That conclusion covers only one published sample and the records reviewed.
+
+## Step 5. Check the reported IPs in existing connection logs
+
+### 5A. Verify endpoint network coverage
+
+~~~spl
+index=sysmon host="YOUR_LAB_HOST" EventCode=3 DestinationIp=*
+| stats count AS network_events_with_destination
+~~~
+
+If zero, remove `DestinationIp=*` and check Event 3 again. If records appear, inspect one raw event for the destination field. If none appear, check the local **Event Viewer → Applications and Services Logs → Microsoft → Windows → Sysmon → Operational**, filtering for Event 3 and the same time range. A missing or inaccessible source is a coverage gap, not proof of no traffic.
+
+### 5B. Search the IPs only if the destination field is populated
+
+~~~spl
+index=sysmon host="YOUR_LAB_HOST" EventCode=3 DestinationIp IN ("38.60.203.112","207.148.122.97")
+| table _time Image ProcessGuid DestinationIp DestinationPort Initiated
+~~~
+
+A match on `38.60.203.112` at port 443 is consistent with the reported configuration. Confirm the process, direction, time and connection status independently. Treat the open-directory IP as its own lead. A connection alone does not identify the malware or prove any data transfer.
+
+### 5C. Check for Zeek or other approved network logs
+
+~~~spl
+index=* (sourcetype=*zeek* OR sourcetype=*bro* OR source="*conn.log*")
+| stats count BY index sourcetype source
+~~~
+
+If you find a connection-log source, use its actual index and sourcetype and confirm the sensor covers the endpoint's path. The example uses an index named `zeek` and an extracted field called `id.resp_h`; your field names may differ.
+
+~~~spl
+index=zeek source="*conn.log*" id.resp_h IN ("38.60.203.112","207.148.122.97")
+| table _time uid id.orig_h id.resp_h id.resp_p conn_state
+~~~
+
+Verify the originating computer and connection state. A shared NAT address alone does not identify one endpoint. For a TLS pivot, match the connection's `uid` in `ssl.log` on the same sensor. Use `dns.log` only if you have a name to check; the published configuration used a direct IP. A DNS query does not prove a connection, and ordinary TLS metadata does not disclose encrypted content. If Zeek isn't available, check an existing firewall or proxy log only if it covered the path and window.
+
+## Step 6. Pivot only when the evidence gives you a process
+
+~~~spl
+index=sysmon host="YOUR_LAB_HOST" ProcessGuid="PASTE_GUID" EventCode IN (1,3,22)
+| sort 0 _time
+| table _time EventCode Image ParentImage DestinationIp DestinationPort QueryName
+~~~
+
+Copy the GUID from an original Sysmon event, including braces if present. Compare process creation, DNS and connections without assuming events that did not exist. No case hit means no malicious process pivot.
+
+## Step 7. Optional: Validate the YARA rule on an approved file
+
+Save [the rule](rules/hashwhisker_exact.yar) in a lab folder. On Kali, in that folder:
+
+~~~bash
+yara --version
+~~~
+
+This verifies YARA is available before you test.
+
+~~~bash
+yara hashwhisker_exact.yar /etc/os-release
+~~~
+
+**Expected:** No match and no error on this harmless control. The rule checks file size and the SHA-256 of the whole file. Its author and version are labels, not match conditions. If you already have an authorized evidence copy, substitute its local path without executing it. Otherwise mark the real-sample check **not run**. A match identifies file presence, not execution, and cannot identify modified samples. The reported co-location with a modified Ligolo tool does not establish joint use or compromise of a Kali agent.
+
+## Step 8. Write the decision and handoff
+
+Use **Question → Evidence → Finding → Limits → Next action**. Record source, UTC window, exact counts, which checks returned no usable logs, and who should verify the gap. Preserve corroborated evidence and follow the approved incident-response process if you verify execution or unauthorized activity. Otherwise close the **scoped hunt** without calling the computer clean. For future coverage testing, use a harmless connection to an approved lab service, not either reported IP.
+
+**MITRE ATT&CK:** [T1071.001 Web Protocols](https://attack.mitre.org/techniques/T1071/001/) is a reported capability, not a technique observed in this lab. A port, an IP reputation flag, or a TLS session alone does not establish command and control.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| The event count looks like hundreds of alerts. | The Splunk Events counter is records entering the search. A summary search can review many records and return one row. Use the match-only search to list just hits. |
+| Count and checksum results use different dates. | Set an absolute time range and rerun both searches. Do not pair an All time result with a shorter denominator. |
+| A known process exists locally but not in Splunk. | Confirm the host field, time zone, index and input/forwarding coverage. Preserve the local record and label central visibility unverified. |
+| Event 3 or Zeek returned no data. | Separate collection from search filters. Inspect the local source or another authorized sensor if available. Otherwise mark network contact not assessed. |
+
+**References:** [Recorded Future / Insikt Group](https://www.recordedfuture.com/research/hashwhisker-windows-rat-analysis) · [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) · [Zeek connection logs](https://docs.zeek.org/en/current/reference/logs/conn.html) · [YARA hash module](https://yara.readthedocs.io/en/stable/modules/hash.html)
