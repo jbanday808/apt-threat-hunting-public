@@ -25,7 +25,7 @@ Copy the [blank template](#blank-template) into your approved case system. Use i
 | A match needs more evidence | **Lead requiring validation** |
 | Evidence corroborates unauthorized activity | **Escalated to incident response**; record who owns the incident and next update |
 
-Keep raw logs, screenshots with sensitive details, and evidence exports in the approved evidence store. Reference native IDs and custody records in the case, not in a public copy. Follow the [incident response playbook](../hunts/APT29/reference/incident-response-and-mitigation.md) and the [5 Ws and turnover checklist](../hunts/APT29/reference/hunt-validation-checklist.md#the-5-ws-of-threat-hunt-turnover).
+Keep raw logs, screenshots with sensitive details, and evidence exports in the approved evidence store. Reference native IDs and custody records in the case, not in a public copy. Follow the [incident response playbook](../threat-hunt/APT29/reference/incident-response-and-mitigation.md) and the [5 Ws and turnover checklist](../threat-hunt/APT29/reference/hunt-validation-checklist.md#the-5-ws-of-threat-hunt-turnover).
 
 ## Blank template
 
@@ -107,7 +107,7 @@ If no changes were made, state that explicitly. For incident recovery, record wh
 | September 29, 2026 | [Microsoft’s October 5 CaptiveCrunch update](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/) describes Storm-2945 resuming the campaign on September 29. | A separate identity and endpoint hunt. Do not apply CaptiveCrunch indicators to the mobile campaign or to Crop Up as though they were the same activity. |
 | November 4, 2026 | [Sekoia published Poisoned Source](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) after observing activity in mid-October. | A testable mobile exposure hypothesis. A matching visit alone would not prove compromise or data loss. |
 | November 28, 2026 | [CYFIRMA’s December 2 profile](https://www.cyfirma.com/research/adversary-unmasked-apt29/) lists a Crop Up sighting dated November 28 without further technical detail. | Context only. The public material reviewed does not establish a link to Poisoned Source. |
-| December 6, 2026 | The [public-source hunt report](../hunts/APT29/public-threat-hunt-2026-12-06.md) records the source findings and the proposed validation plan. | Completion of the public review, not completion of an internal hunt. |
+| December 6, 2026 | The [public-source hunt report](../threat-hunt/APT29/public-threat-hunt-2026-12-06.md) records the source findings and the proposed validation plan. | Completion of the public review, not completion of an internal hunt. |
 
 ### Scope and impact
 
@@ -117,7 +117,7 @@ The review did not search internal telemetry. It therefore cannot establish loca
 
 The repository maintainer reported adding **18 published Poisoned Source indicators** (6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes) to **Microsoft Sentinel threat intelligence** through **Microsoft Defender → Threat intelligence → Intel explorer**. The saved workspace records were not independently verified for this report. Entry alone does not show a local match, a detection rule, or an active block.
 
-No containment, eradication, recovery, or incident notification was performed as part of this public review. Use the [incident response and mitigation playbook](../hunts/APT29/reference/incident-response-and-mitigation.md) if local evidence warrants escalation.
+No containment, eradication, recovery, or incident notification was performed as part of this public review. Use the [incident response and mitigation playbook](../threat-hunt/APT29/reference/incident-response-and-mitigation.md) if local evidence warrants escalation.
 
 ### Corrective actions and handoff
 
@@ -142,8 +142,8 @@ All times are UTC on December 12, 2026. The first row uses the phone's reported 
 | Event or validation time (UTC) | Evidence | Verified result | What it does not prove |
 | --- | --- | --- | --- |
 | 21:21:09.099 | Controlled PCAPdroid capture | Samsung Internet made a DNS/UDP query for the documentation hostname **example.com**. | A DNS lookup does not establish that the page loaded or that any campaign destination was contacted. |
-| After the capture | [Splunk manual import verification](../hunts/APT29/assets/defender/23_galaxy-dns-manual-import.png) | One CSV record was searchable in the lab index. The query name and event time matched the captured record. | This was a manual file upload, not continuous collection. The event time is not the upload time. |
-| After the import | [Three-row exact-match test](../hunts/APT29/assets/defender/24_galaxy-dns-exact-match-test.png) | Only the fictional exact hostname matched after lowercasing and removing its trailing dot. The fictional lookalike and benign handset query did not match. | This validates the search logic on practice cases. No real campaign indicators or exposed devices were assessed. |
+| After the capture | [Splunk manual import verification](../threat-hunt/APT29/assets/defender/23_galaxy-dns-manual-import.png) | One CSV record was searchable in the lab index. The query name and event time matched the captured record. | This was a manual file upload, not continuous collection. The event time is not the upload time. |
+| After the import | [Three-row exact-match test](../threat-hunt/APT29/assets/defender/24_galaxy-dns-exact-match-test.png) | Only the fictional exact hostname matched after lowercasing and removing its trailing dot. The fictional lookalike and benign handset query did not match. | This validates the search logic on practice cases. No real campaign indicators or exposed devices were assessed. |
 
 ### Scope and handoff
 
@@ -152,7 +152,7 @@ All times are UTC on December 12, 2026. The first row uses the phone's reported 
 - **Next analyst:** With the approved network or mobile logging owner, confirm which devices, apps, and network paths were covered, which campaign dates were retained, and whether a known event can be tied to a device. Search only the verified scope. Without that evidence, leave the real hunt **not assessed**; do not report “no matches.”
 - **Closure decision:** The practice checks passed. The subsequent [AndroSnitch follow-up](#december-12-follow-up-androsnitch-splunk-coverage) closed the historical Splunk review as **not assessed**. No incident, containment, or impact determination resulted.
 
-[Reproduce the Galaxy DNS lab in Splunk](../hunts/APT29/beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it)
+[Reproduce the Galaxy DNS lab in Splunk](../threat-hunt/APT29/beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it)
 
 ## December 12 follow-up: AndroSnitch Splunk coverage
 
@@ -162,11 +162,11 @@ All times are UTC on December 12, 2026. The first row uses the phone's reported 
 | --- | --- | --- |
 | October 10 through November 4, 2026 UTC | The Splunk coverage query returned no searchable events in the scoped window. | This was an inventory check, not an indicator search. |
 | All-time source inventory | Oldest visible data was from December 6. Sources were Windows event logs, Sysmon, Linux syslog, and one manual phone CSV. No separate historical router, DNS resolver, or mobile security records were available. | A December phone test cannot establish coverage for October or November. |
-| [Synthetic SHA-256 check](../hunts/APT29/assets/defender/26_androsnitch-synthetic-sha256-test.png) | A seeded row returned **EXACT MATCH**; a row without a hash returned **NO HASH RECORDED**. | Both rows were synthetic. No file presence, execution, or detection was established. |
-| [Windows PowerShell DNS control](../hunts/APT29/assets/defender/28_splunk-sysmon-dns-control.png) | One benign `example.com` lookup was recorded as Sysmon Event ID 22. | Verifies Windows DNS ingestion only. |
-| [Sentinel indicator intake](../hunts/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png) | The public AndroSnitch SHA-256 was queryable and not deleted. | No Android telemetry, detection, or block was verified. |
+| [Synthetic SHA-256 check](../threat-hunt/APT29/assets/defender/26_androsnitch-synthetic-sha256-test.png) | A seeded row returned **EXACT MATCH**; a row without a hash returned **NO HASH RECORDED**. | Both rows were synthetic. No file presence, execution, or detection was established. |
+| [Windows PowerShell DNS control](../threat-hunt/APT29/assets/defender/28_splunk-sysmon-dns-control.png) | One benign `example.com` lookup was recorded as Sysmon Event ID 22. | Verifies Windows DNS ingestion only. |
+| [Sentinel indicator intake](../threat-hunt/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png) | The public AndroSnitch SHA-256 was queryable and not deleted. | No Android telemetry, detection, or block was verified. |
 
-**Closure and handoff:** Close this historical Splunk review as a coverage gap, not as “no matches.” No local exposure or impact determination, incident declaration, or response action resulted. Resume historical review only if authorized records covering the relevant devices and dates become available. For future hunts, retain mobile telemetry and validate it with a known benign event. [Reproduce the Splunk check](../hunts/APT29/beginner-spl-walkthrough.md#8-androsnitch-coverage-and-sha-256-practice).
+**Closure and handoff:** Close this historical Splunk review as a coverage gap, not as “no matches.” No local exposure or impact determination, incident declaration, or response action resulted. Resume historical review only if authorized records covering the relevant devices and dates become available. For future hunts, retain mobile telemetry and validate it with a known benign event. [Reproduce the Splunk check](../threat-hunt/APT29/beginner-spl-walkthrough.md#8-androsnitch-coverage-and-sha-256-practice).
 
 ## December 12 follow-up: Sentinel identity coverage
 
@@ -178,7 +178,7 @@ All times are UTC on December 12, 2026. The first row uses the phone's reported 
 | Initial workspace queries | No interactive sign-in events returned in the checked windows. | This is a visibility gap, not a campaign finding. |
 | Diagnostic export and entitlement | Four categories were selected for the workspace; the diagnostic save was reported and Entra ID P2 was activated. | Post-setup export has not been verified. |
 
-**Next analyst:** Confirm the saved route, generate one approved benign interactive sign-in, and match its correlation ID and UTC event time in `SigninLogs`. Record coverage and retention by source before any campaign-window search. [Reproduce the lab](../hunts/APT29/beginner-sentinel-identity-lab.md).
+**Next analyst:** Confirm the saved route, generate one approved benign interactive sign-in, and match its correlation ID and UTC event time in `SigninLogs`. Record coverage and retention by source before any campaign-window search. [Reproduce the lab](../threat-hunt/APT29/beginner-sentinel-identity-lab.md).
 
 ## Current TheHive-style IR summary (December 2026)
 
@@ -194,4 +194,4 @@ All times are UTC on December 12, 2026. The first row uses the phone's reported 
 
 **Closure decision:** Close the public research task only. Do not close an internal hunt or assert a negative finding without searching authorized records and documenting coverage.
 
-[Full public-source hunt report](../hunts/APT29/public-threat-hunt-2026-12-06.md) · [Leadership briefing with speaker notes](../hunts/APT29/deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx)
+[Full public-source hunt report](../threat-hunt/APT29/public-threat-hunt-2026-12-06.md) · [Leadership briefing with speaker notes](../threat-hunt/APT29/deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx)

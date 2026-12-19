@@ -1,0 +1,225 @@
+# Digital forensics lab: Disk and memory
+
+[Repository home](../../README.md) · [Disk exercise](#disk-forensics-autopsy-and-ftk-imager) · [Memory exercise](#memory-forensics-ftk-imager-and-volatility-3) · [Separate HashWhisker hunt](../../threat-hunt/hashwhisker/README.md#threat-hunt)
+
+Start with **disk forensics**, then move to **memory forensics**. Each guide tells you which computer to use, what to do, and what to check before moving on.
+
+**Before you start:** Use only authorized lab VMs. The disk exercise uses a practice file you create. The memory exercise uses a separate capture from a clean Windows lab VM. Do not upload the raw disk or memory files.
+
+## Disk forensics: Autopsy and FTK Imager
+
+**Start with the [disk walkthrough](disk/README.md).** Use Kali to create a practice disk image and open a note in Autopsy. Then verify the Windows copy and open the same note in FTK Imager.
+
+**You’re done when:** The Windows checksum matches the saved SHA-256 and both tools show the same note.
+
+[Completed disk report](disk/incident-report.md) · [Disk figure index](disk/screenshots/README.md)
+
+**Figure 33.** FTK Imager recognizes Ext2 and displays the same training note as Autopsy.
+
+[![Figure 33: FTK Imager displays the same note](disk/screenshots/33_ftk_note_preview.png)](disk/screenshots/33_ftk_note_preview.png)
+
+<details>
+<summary>Kali and Autopsy setup · Figures 3–14</summary>
+
+**Figure 3.** Starts Autopsy 2.24 on the Kali VM's loopback address.
+
+[![Figure 3: autopsy started](disk/screenshots/03_autopsy_started.png)](disk/screenshots/03_autopsy_started.png)
+
+**Figure 4.** Opens the local Autopsy home page to create a case.
+
+[![Figure 4: autopsy home](disk/screenshots/04_autopsy_home.png)](disk/screenshots/04_autopsy_home.png)
+
+**Figure 5.** Sets the case name and a short description for the practice image.
+
+[![Figure 5: autopsy new case](disk/screenshots/05_autopsy_new_case.png)](disk/screenshots/05_autopsy_new_case.png)
+
+**Figure 6.** Sets up the case host with UTC and no clock adjustment.
+
+[![Figure 6: autopsy host settings](disk/screenshots/06_autopsy_host_settings.png)](disk/screenshots/06_autopsy_host_settings.png)
+
+**Figure 7.** Confirms the host was created and is ready for image intake.
+
+[![Figure 7: autopsy host created](disk/screenshots/07_autopsy_host_created.png)](disk/screenshots/07_autopsy_host_created.png)
+
+**Figure 8.** Opens the host's Add Image File screen.
+
+[![Figure 8: autopsy add image](disk/screenshots/08_autopsy_add_image.png)](disk/screenshots/08_autopsy_add_image.png)
+
+**Figure 9.** Creates the 16 MiB Ext2 practice image, records its SHA-256, and removes write permission.
+
+[![Figure 9: synthetic disk created](disk/screenshots/09_synthetic_disk_created.png)](disk/screenshots/09_synthetic_disk_created.png)
+
+**Figure 10.** Adds the raw image as a single partition using a symbolic link.
+
+[![Figure 10: autopsy image import](disk/screenshots/10_autopsy_image_import.png)](disk/screenshots/10_autopsy_image_import.png)
+
+**Figure 11.** Autopsy identifies Ext2. The exercise checks integrity separately with SHA-256.
+
+[![Figure 11: autopsy ext2 details](disk/screenshots/11_autopsy_ext2_details.png)](disk/screenshots/11_autopsy_ext2_details.png)
+
+**Figure 12.** Autopsy confirms image `img1` and volume `vol1` were added.
+
+[![Figure 12: autopsy import success](disk/screenshots/12_autopsy_import_success.png)](disk/screenshots/12_autopsy_import_success.png)
+
+**Figure 13.** Shows the raw image format, Ext filesystem and mount point.
+
+[![Figure 13: autopsy volume details](disk/screenshots/13_autopsy_volume_details.png)](disk/screenshots/13_autopsy_volume_details.png)
+
+**Figure 14.** Selects the imported volume for file analysis.
+
+[![Figure 14: autopsy select volume](disk/screenshots/14_autopsy_select_volume.png)](disk/screenshots/14_autopsy_select_volume.png)
+
+</details>
+
+<details>
+<summary>Autopsy finding, integrity checks, and transfer · Figures 15–19</summary>
+
+**Figure 15.** Opens the expected note. The separate `$OrphanFiles` warning did not prevent reading it.
+
+[![Figure 15: Autopsy displays the training note](disk/screenshots/15_autopsy_note_preview.png)](disk/screenshots/15_autopsy_note_preview.png)
+
+**Figure 16.** The post-review SHA-256 check returns `training.img: OK`.
+
+[![Figure 16: kali checksum verified](disk/screenshots/16_kali_checksum_verified.png)](disk/screenshots/16_kali_checksum_verified.png)
+
+**Figure 17.** Creates a Windows folder for the practice image and checksum file.
+
+[![Figure 17: windows evidence folder](disk/screenshots/17_windows_evidence_folder.png)](disk/screenshots/17_windows_evidence_folder.png)
+
+**Figure 18.** Copies `training.img` and `training.sha256` to the Windows lab over SCP.
+
+[![Figure 18: scp transfer](disk/screenshots/18_scp_transfer.png)](disk/screenshots/18_scp_transfer.png)
+
+**Figure 19.** PowerShell returns `True`: the Windows copy matches the recorded SHA-256.
+
+[![Figure 19: PowerShell verifies the Windows copy](disk/screenshots/19_windows_checksum_match.png)](disk/screenshots/19_windows_checksum_match.png)
+
+</details>
+
+<details>
+<summary>FTK Imager setup and image intake · Figures 20–32</summary>
+
+**Figure 20.** Opens the signed installer properties and identifies the publisher.
+
+[![Figure 20: ftk installer signature](disk/screenshots/20_ftk_installer_signature.png)](disk/screenshots/20_ftk_installer_signature.png)
+
+**Figure 21.** Windows reports that the installer's digital signature is valid.
+
+[![Figure 21: ftk signature valid](disk/screenshots/21_ftk_signature_valid.png)](disk/screenshots/21_ftk_signature_valid.png)
+
+**Figure 22.** Shows technical details for the installer's signature.
+
+[![Figure 22: ftk signature details](disk/screenshots/22_ftk_signature_details.png)](disk/screenshots/22_ftk_signature_details.png)
+
+**Figure 23.** The installer lists CodeMeter Runtime as a prerequisite.
+
+[![Figure 23: ftk prerequisite](disk/screenshots/23_ftk_prerequisite.png)](disk/screenshots/23_ftk_prerequisite.png)
+
+**Figure 24.** Starts the FTK Imager installation wizard.
+
+[![Figure 24: ftk setup welcome](disk/screenshots/24_ftk_setup_welcome.png)](disk/screenshots/24_ftk_setup_welcome.png)
+
+**Figure 25.** The installer presents the license terms for review.
+
+[![Figure 25: ftk license screen](disk/screenshots/25_ftk_license_screen.png)](disk/screenshots/25_ftk_license_screen.png)
+
+**Figure 26.** Shows optional setup checkboxes. Leave unnecessary add-ons and the Defender exclusion unchecked.
+
+[![Figure 26: ftk optional settings](disk/screenshots/26_ftk_optional_settings.png)](disk/screenshots/26_ftk_optional_settings.png)
+
+**Figure 27.** The installer is ready to apply the selected settings.
+
+[![Figure 27: ftk ready to install](disk/screenshots/27_ftk_ready_to_install.png)](disk/screenshots/27_ftk_ready_to_install.png)
+
+**Figure 28.** The wizard reports that FTK Imager installed successfully.
+
+[![Figure 28: ftk install complete](disk/screenshots/28_ftk_install_complete.png)](disk/screenshots/28_ftk_install_complete.png)
+
+**Figure 29.** Opens Add Evidence Item to examine an existing image.
+
+[![Figure 29: ftk add evidence menu](disk/screenshots/29_ftk_add_evidence_menu.png)](disk/screenshots/29_ftk_add_evidence_menu.png)
+
+**Figure 30.** Selects Image File, not Physical Drive, for the synthetic evidence.
+
+[![Figure 30: ftk image file source](disk/screenshots/30_ftk_image_file_source.png)](disk/screenshots/30_ftk_image_file_source.png)
+
+**Figure 31.** Selects the verified `training.img` copy.
+
+[![Figure 31: ftk browse image](disk/screenshots/31_ftk_browse_image.png)](disk/screenshots/31_ftk_browse_image.png)
+
+**Figure 32.** Confirms the image path before adding the file to FTK Imager.
+
+[![Figure 32: ftk confirm image](disk/screenshots/32_ftk_confirm_image.png)](disk/screenshots/32_ftk_confirm_image.png)
+
+</details>
+
+## Memory forensics: FTK Imager and Volatility 3
+
+**Open the [memory walkthrough](memory/README.md).** Record the ID and start time of Notepad++ on the Windows VM. Capture RAM with FTK Imager, then look for that same process in Volatility.
+
+**You’re done when:** Volatility shows the same process name, ID, and start time. Keep the memory capture private.
+
+[Completed memory report](memory/incident-report.md) · [Memory figure index](memory/screenshots/README.md)
+
+**Figure 40.** Volatility lists Notepad++ PID 9952, parent PID 8524, and the matching start time.
+
+[![Figure 40: Volatility finds the known Notepad++ process](memory/screenshots/40_volatility_notepad_match.png)](memory/screenshots/40_volatility_notepad_match.png)
+
+<details>
+<summary>Live process, RAM capture, and Volatility checks · Figures 34–39</summary>
+
+**Figure 34.** PowerShell records Notepad++ PID 9952 and its start time before memory capture.
+
+[![Figure 34: notepad process baseline](memory/screenshots/34_notepad_process_baseline.png)](memory/screenshots/34_notepad_process_baseline.png)
+
+**Figure 35.** Opens the FTK Imager Capture Memory dialog.
+
+[![Figure 35: ftk capture memory menu](memory/screenshots/35_ftk_capture_memory_menu.png)](memory/screenshots/35_ftk_capture_memory_menu.png)
+
+**Figure 36.** Sets the raw memory destination; pagefile and AD1 capture are not selected.
+
+[![Figure 36: ftk memory options](memory/screenshots/36_ftk_memory_options.png)](memory/screenshots/36_ftk_memory_options.png)
+
+**Figure 37.** FTK Imager reports that memory capture finished successfully.
+
+[![Figure 37: ftk memory complete](memory/screenshots/37_ftk_memory_complete.png)](memory/screenshots/37_ftk_memory_complete.png)
+
+**Figure 38.** PowerShell computes a SHA-256 baseline for the capture. No later comparison is shown.
+
+[![Figure 38: memory sha256 recorded](memory/screenshots/38_memory_sha256_recorded.png)](memory/screenshots/38_memory_sha256_recorded.png)
+
+**Figure 39.** Volatility reads the capture and identifies a 64-bit Windows system.
+
+[![Figure 39: volatility windows info](memory/screenshots/39_volatility_windows_info.png)](memory/screenshots/39_volatility_windows_info.png)
+
+</details>
+
+## Tools used in the forensic lab
+
+| Tool | What it did here |
+| --- | --- |
+| **Kali Linux and Ext2 tools** | Created a small practice filesystem image. `sha256sum` recorded and rechecked its checksum. |
+| **Autopsy and The Sleuth Kit** | Autopsy is the browser interface used to open the image and read the practice note. The Sleuth Kit provides the filesystem analysis behind it. |
+| **Windows PowerShell and SCP** | PowerShell checked the Windows copy’s checksum and recorded the live process ID. SCP securely copied the two practice files between the lab VMs. |
+| **Exterro FTK Imager** | Opened the verified disk copy and, in the separate memory exercise, captured the Windows VM’s RAM. |
+| **Notepad++** | A harmless process started on purpose so there was something known to find in memory. |
+| **Python and Volatility 3** | Python ran Volatility in a separate environment. Volatility read the RAM capture and found the Notepad++ process. |
+
+## What to record in either exercise: 7-step DFIR checklist
+
+1. **Prepare:** Confirm authorization and write down the lab computer, what’s in scope, and the question you’re trying to answer.
+2. **Identify:** Choose the evidence that can answer the question: a disk image for the saved note, or a RAM capture for the running process.
+3. **Preserve:** Give the evidence an ID, restrict access, and protect the original. Work from a verified copy when practical.
+4. **Collect:** Record what you collected, who collected it, the UTC time, the tool and version, and where you saved it. Record a SHA-256 checksum for the saved image or capture.
+5. **Examine:** Verify the working copy against the recorded checksum. Use the forensic tool to read the note or find the process without running anything from the evidence.
+6. **Analyze:** Compare the note or the process name, ID, and start time with the known result. If they don’t match, stop and verify the source before drawing a conclusion.
+7. **Report:** Write what you verified, what you could not verify, and what you would check next. A successful lab doesn’t establish a real incident.
+
+The seven steps are a practical lab checklist. [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) groups the core forensic work into four phases: collection, examination, analysis, and reporting.
+
+
+## References
+
+- [NIST SP 800-86: Forensic techniques in incident response](https://csrc.nist.gov/pubs/sp/800/86/final)
+- [Kali: Autopsy package](https://www.kali.org/tools/autopsy/) · [The Sleuth Kit: Autopsy](https://www.sleuthkit.org/autopsy/)
+- [Exterro: FTK Imager](https://www.exterro.com/digital-forensics-software/ftk-imager) · [Volatility 3: Official project and quick start](https://github.com/volatilityfoundation/volatility3#quick-start)
