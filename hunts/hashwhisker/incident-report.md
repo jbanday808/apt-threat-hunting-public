@@ -1,23 +1,35 @@
-# Hunt report: HashWhisker on one Windows lab host
+# TheHive-style hunt report: HashWhisker on one Windows lab host
 
-[Walkthrough](README.md) · [Separate DFIR exercise](../../labs/windows-dfir/README.md)
+**Case type:** Proactive threat hunt on an authorized lab host. No incident was confirmed. No incident category, severity, or attribution was assigned.
 
-**Date:** December 19, 2026 HST. **Disposition:** Scoped hunt closed; no incident confirmed. No incident severity or compromise attribution was assigned.
+**Summary:** On **December 19, 2026 HST (December 19 UTC)**, the Cyber Threat Hunter found **zero exact matches across 1,844 indexed Windows process-start records with SHA-256**. The search covered one published HashWhisker sample on one Windows lab host. No usable connection records were found in the sources checked, so **historical contact with either reported IP was not assessed**.
 
-**Question and scope:** Search one authorized Windows lab endpoint for one published HashWhisker sample and two reported infrastructure IPs. The checksum search and denominator came from the same Splunk job: December 18, 17:00 UTC through December 19, 17:41:36 UTC (December 18, 07:00 to December 19, 07:41:36 HST). Host and account identifiers are omitted from this public report.
+## The 5 Ws
 
-| Check | Verified finding | Limit |
+- **Who:** The Cyber Threat Hunter reviewed the lab evidence. No user or threat actor was identified. Host and account identifiers are omitted from this public report.
+- **What:** The analyst searched for one published sample checksum, checked whether logs could support a search for two reported IPs, and ran a harmless YARA negative control.
+- **When:** The checksum and record count came from the same Splunk job: **December 18, 17:00 UTC to December 19, 17:41:36 UTC** (December 18, 7:00 a.m. to December 19, 7:41:36 a.m. HST).
+- **Where:** One authorized Windows lab host and its indexed Sysmon records. A separate Kali check reviewed the identity of a generic `agent` process.
+- **Why:** Determine whether the exact sample appeared in process-start records and whether available network logs could establish contact with either reported IP.
+
+## Evidence and limits
+
+| Check | Verified finding | What it does not establish |
 | --- | --- | --- |
-| Process telemetry control | One intentional Notepad++ start was found in Splunk Sysmon Event 1 and matched the lab memory process by image, PID and creation time. The event included SHA-256. | This confirms one delivered event, not continuous process coverage or network coverage. |
-| Exact checksum | Zero exact matches across **1,844** indexed process-start records with SHA-256 on the scoped host. | Covers the one published sample and the recorded events only. Hashless or missing events and alternate builds were not assessed. |
-| Endpoint connections | No Sysmon Event 3 records were found for the host in the Splunk check. A local Event 3 query for the fixed window returned no matching events. | Cannot infer that either address was never contacted. Collection and filtering were not diagnosed. |
-| Network sensor | The `index=zeek` inventory returned zero events in the checked window. | No usable Zeek coverage established. Other logs, sensors, and alternative indexes were not verified. |
-| YARA | The exact-file rule completed a harmless negative control without a match. | No authorized HashWhisker sample was scanned or executed. Positive validation and family coverage were not assessed. |
-| Kali agent | The generic `agent` process resolved to GeoClue; no running Ligolo agent was identified by the check. | Ligolo executable provenance and network history were not assessed. |
-| External intelligence | The publisher identifies the configured server and the separate open-directory host. Public reputation was reviewed separately. | Reputation and geolocation do not establish lab activity or actor attribution. No live indicator was contacted for this hunt. |
+| Process telemetry control | Splunk showed one intentional Notepad++ start in Sysmon Event 1 with SHA-256. Its image, PID, and creation time matched the separate memory exercise. | One delivered record does not prove continuous process or network coverage. |
+| Exact checksum | Zero exact matches in **1,844** indexed process starts with SHA-256. | Covers one published file and the reviewed records only. Missing records, records without SHA-256, and alternate builds were not assessed. |
+| Endpoint connections | Splunk found no Sysmon Event 3 records for the host in the check. The local Sysmon query also returned no Event 3 records in the fixed window. | Collection and filtering were not diagnosed. Zero records do not prove either address was never contacted. |
+| Zeek sensor | The `index=zeek` search returned zero events in the checked window. | Other indexes, logs, and sensors were not verified. |
+| YARA | The exact-file rule returned no match on the harmless control. | No HashWhisker sample was scanned or run. Positive validation and family-wide detection were not tested. |
+| Kali process | The generic `agent` process resolved to GeoClue, not Ligolo. No running Ligolo agent was identified by that check. | The Ligolo binary's provenance and network history were not assessed. |
+| External intelligence | Public reporting identifies `38.60.203.112:443` as the sample's configured destination and `207.148.122.97` as a separate open-directory host. Public reputation was reviewed independently. | Reputation and geolocation do not establish lab activity, compromise, or attribution. Neither IP was contacted as part of the hunt. |
 
-**Confidence:** High that the specific Splunk search returned no exact match in the counted records. Network exposure is **not assessed**, not “low risk.” No containment, eradication, or recovery was performed or warranted by the findings.
+**Evidence timeline:** Verify one known process start → count process records and search for the published checksum in the same Splunk job → check endpoint and Zeek connection coverage → document the evidence gaps. No security alert triggered this hunt.
 
-**Next action:** Verify one harmless, authorized connection locally and in Splunk or Zeek. Record which endpoint/path, event ID, timestamp and source showed it, and which did not. Only then repeat the network indicator search in a newly documented window. Preserve any corroborated hit and use the approved incident-response process.
+**Disposition:** Scoped hunt closed. **High confidence** in the exact-checksum result for the records reviewed. Network activity was **not assessed**, not rated low risk. No incident was confirmed and no containment, eradication, or recovery was performed.
 
-**Handoff:** “No exact match in 1,844 process starts with SHA-256. Network records were unavailable in the tested sources; no conclusion about historical contact. No incident confirmed.”
+**Next action:** Make one harmless connection to an approved lab service. Check whether the same event appears locally and in Splunk or Zeek. Record the endpoint, path, event ID or identifier, UTC time, and where the event did or did not appear. Once coverage is verified, repeat the indicator search in a newly documented window. Preserve and escalate any corroborated hit under the approved response process.
+
+**Handoff:** “No exact match in 1,844 process starts with SHA-256. The checked sources did not provide usable connection records, so historical contact remains unassessed. No incident confirmed.”
+
+[Hunt walkthrough](README.md) · [Evidence screenshots](screenshots/README.md) · [Exact-file YARA rule](rules/hashwhisker_exact.yar) · [Separate DFIR exercise](../../labs/windows-dfir/README.md)
