@@ -58,6 +58,8 @@ Record the PID and UTC creation time. If there is more than one instance, identi
 
 ## Step 3. Capture RAM with FTK Imager
 
+**Download requirement:** The [free FTK Imager registration form](https://go.exterro.com/l/43312/2023-05-03/fc4b78) asks for a **business email address**. A personal email address was not accepted in this lab. Use a business address you’re authorized to use.
+
 Use **File → Capture Memory** in FTK Imager on the lab VM. Choose a private, existing local folder such as `DFIR-Training` under your Windows user folder and name the output `windows-lab-training.mem` (or your own lab filename). Keep **Include pagefile** and **Create AD1 file** unchecked. Start the capture while the known process is still running. Wait for the completed status before touching the output. If FTK cannot capture, record the error and use an approved acquisition option; don't bypass security.
 
 <details>
