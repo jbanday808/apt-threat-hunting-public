@@ -207,13 +207,33 @@ Start with **disk forensics**, then move to **memory forensics**. Each guide tel
 
 ## What to record in either exercise: 7-step DFIR checklist
 
-1. **Prepare:** Confirm authorization and write down the lab computer, what’s in scope, and the question you’re trying to answer.
-2. **Identify:** Choose the evidence that can answer the question: a disk image for the saved note, or a RAM capture for the running process.
-3. **Preserve:** Give the evidence an ID, restrict access, and protect the original. Work from a verified copy when practical.
-4. **Collect:** Record what you collected, who collected it, the UTC time, the tool and version, and where you saved it. Record a SHA-256 checksum for the saved image or capture.
-5. **Examine:** Verify the working copy against the recorded checksum. Use the forensic tool to read the note or find the process without running anything from the evidence.
-6. **Analyze:** Compare the note or the process name, ID, and start time with the known result. If they don’t match, stop and verify the source before drawing a conclusion.
-7. **Report:** Write what you verified, what you could not verify, and what you would check next. A successful lab doesn’t establish a real incident.
+### Step 1. Prepare
+
+Confirm authorization and write down the lab computer, what’s in scope, and the question you’re trying to answer.
+
+### Step 2. Identify
+
+Choose the evidence that can answer the question: a disk image for the saved note, or a RAM capture for the running process.
+
+### Step 3. Preserve
+
+Give the evidence an ID, restrict access, and protect the original. Work from a verified copy when practical.
+
+### Step 4. Collect
+
+Record what you collected, who collected it, the UTC time, the tool and version, and where you saved it. Record a SHA-256 checksum for the saved image or capture.
+
+### Step 5. Examine
+
+Verify the working copy against the recorded checksum. Use the forensic tool to read the note or find the process without running anything from the evidence.
+
+### Step 6. Analyze
+
+Compare the note or the process name, ID, and start time with the known result. If they don’t match, stop and verify the source before drawing a conclusion.
+
+### Step 7. Report
+
+Write what you verified, what you could not verify, and what you would check next. A successful lab doesn’t establish a real incident.
 
 The seven steps are a practical lab checklist. [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) groups the core forensic work into four phases: collection, examination, analysis, and reporting.
 
