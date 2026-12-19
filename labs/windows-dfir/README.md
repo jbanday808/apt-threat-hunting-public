@@ -226,43 +226,4 @@ Optional follow-on. This hunt is separate from the disk and memory exercises. Th
 
 </details>
 
-<details>
-<summary>Splunk and external intelligence · Figures 41–49</summary>
-
-**Figure 41.** A matching Sysmon Event 1 confirms one benign Notepad++ process-start event reached Splunk.
-
-[![Figure 41: splunk notepad control](../../hunts/hashwhisker/screenshots/41_splunk_notepad_control.png)](../../hunts/hashwhisker/screenshots/41_splunk_notepad_control.png)
-
-**Figure 42.** An interim search counted 1,210 process starts with SHA-256; it was not the final hunt count.
-
-[![Figure 42: splunk hash coverage](../../hunts/hashwhisker/screenshots/42_splunk_hash_coverage.png)](../../hunts/hashwhisker/screenshots/42_splunk_hash_coverage.png)
-
-**Figure 43.** The exact published HashWhisker checksum returned no matching process-start events in this search.
-
-[![Figure 43: splunk exact hash search](../../hunts/hashwhisker/screenshots/43_splunk_exact_hash_search.png)](../../hunts/hashwhisker/screenshots/43_splunk_exact_hash_search.png)
-
-**Figure 44.** No Sysmon Event 3 rows with a destination IP appeared in the selected search window.
-
-[![Figure 44: splunk network field check](../../hunts/hashwhisker/screenshots/44_splunk_network_field_check.png)](../../hunts/hashwhisker/screenshots/44_splunk_network_field_check.png)
-
-**Figure 45.** The two published IP indicators returned no rows; missing Event 3 coverage limits the finding.
-
-[![Figure 45: splunk indicator network search](../../hunts/hashwhisker/screenshots/45_splunk_indicator_network_search.png)](../../hunts/hashwhisker/screenshots/45_splunk_indicator_network_search.png)
-
-**Figure 46.** Dropping the destination filter still returned zero Sysmon Event 3 records.
-
-[![Figure 46: splunk event3 coverage](../../hunts/hashwhisker/screenshots/46_splunk_event3_coverage.png)](../../hunts/hashwhisker/screenshots/46_splunk_event3_coverage.png)
-
-**Figure 47.** The `zeek` index returned no events in the selected window; network activity was not assessed.
-
-[![Figure 47: splunk zeek inventory](../../hunts/hashwhisker/screenshots/47_splunk_zeek_inventory.png)](../../hunts/hashwhisker/screenshots/47_splunk_zeek_inventory.png)
-
-**Figure 48.** VirusTotal showed 6 of 92 detections for the sample's reported HTTPS destination. This is external context, not local telemetry.
-
-[![Figure 48: virustotal reported c2](../../hunts/hashwhisker/screenshots/48_virustotal_reported_c2.png)](../../hunts/hashwhisker/screenshots/48_virustotal_reported_c2.png)
-
-**Figure 49.** VirusTotal showed 1 of 92 detections for the separate open-directory IP. This does not establish its use in the lab.
-
-[![Figure 49: virustotal open directory](../../hunts/hashwhisker/screenshots/49_virustotal_open_directory.png)](../../hunts/hashwhisker/screenshots/49_virustotal_open_directory.png)
-
-</details>
+See the [HashWhisker threat hunt guide](../../hunts/hashwhisker/README.md) for Figures 41–49, placed beside the Splunk and external intelligence checks they document.
