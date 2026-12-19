@@ -41,22 +41,29 @@ Threat intelligence is information about a threat that helps an analyst decide w
 
 ## Tools used in the hunt
 
-| Tool | What it did here |
+| Tool | What it did in this lab |
 | --- | --- |
-| **Splunk and SPL** | Splunk searches indexed logs. SPL is the search language used to count process starts and look for the published checksum. |
-| **Sysmon and PowerShell** | Sysmon records Windows events. Event 1 shows process starts, Event 3 can record connections, and Event 22 shows DNS queries. PowerShell checked the local Event 3 log. |
-| **Zeek** | A network monitor. `conn.log` summarizes connections, `ssl.log` describes TLS sessions, and `dns.log` lists DNS lookups. The checked index had no usable Zeek records for the lab window. |
-| **Kali Linux and YARA** | Kali was used for the read-only file and process checks. YARA applied an exact checksum rule to a harmless file; the reported sample itself was not scanned. |
-| **VirusTotal** | Provided public reputation context for the two IPs. It did not provide evidence of local traffic. |
-| **Ligolo agent** | A tunneling client considered in a separate Kali check. The generic process resolved to GeoClue, so no Ligolo binary or traffic was verified. |
+| **Splunk and SPL** | Splunk held the Windows logs. I used SPL, its search language, to count process starts with SHA-256 and look for the exact published checksum. |
+| **Sysmon and PowerShell** | Sysmon records Windows activity: **Event 1** is a process start, **Event 3** is a network connection when collection is enabled, and **Event 22** is a DNS lookup. I used PowerShell to check whether Event 3 records were available on the Windows computer itself. None appeared in the checked window. |
+| **Zeek** | Zeek records network activity. `conn.log` shows connections, `ssl.log` describes encrypted sessions, and `dns.log` shows name lookups. The Splunk index I checked returned no Zeek records for the hunt window, so it could not answer the network question. |
+| **Kali Linux and YARA** | Kali was the workspace for read-only checks. YARA compared a harmless file against the exact-checksum rule and did not match. The reported sample was neither scanned nor run. |
+| **VirusTotal** | I used its public reports to look up reputation for the two published IP addresses. A reputation flag did not show that the lab contacted either IP. |
+| **Ligolo agent** | Ligolo is a tool for tunneling network traffic. The process named `agent` turned out to be GeoClue, not Ligolo. I did not verify a Ligolo executable or its traffic. |
+
 
 **Terms:** A SHA-256 checksum identifies a file by its bytes. An indicator of compromise (IOC) is a lead such as a published checksum or IP. MITRE ATT&CK names attacker behaviors; a mapping to reported behavior is not proof that it happened here.
 
 ## Threat Hunt
 
+**Proactive threat hunting** means looking for signs of a threat in existing logs or files without waiting for an alert. Start with a specific question and use the evidence to decide what you can confirm.
+
+**Hypothesis** is an expectation you can test. A useful one says what you expect to see and where you’d look for it.
+
 ## Step 1. Define what you expect to see
 
-If the exact published sample runs on a computer that logs Sysmon Event 1 with SHA-256, its checksum should appear in that event. If the process makes a connection and the relevant sensor records it, Sysmon Event 3 or a network log may show the destination. Treat these as separate tests.
+**Hypothesis for this lab:** If the exact HashWhisker sample ran on the Windows lab computer and Sysmon captured its SHA-256, the published checksum should appear in a process-start record (Event 1). If the computer connected to either reported IP and a sensor recorded it, a connection log should show the destination.
+
+Test execution and network contact separately. A search with usable records and no match is different from a search that had no usable records.
 
 Write down an authorized Windows host, the fixed start and end times, the display time zone, and the indexes you can query. For the examples, replace `YOUR_LAB_HOST` with the actual Splunk `host` value. Use the same absolute time range throughout. Search approved logs only. Do not browse, ping, probe, or connect to a reported IP. No malware download, execution, or tunnel is needed.
 
