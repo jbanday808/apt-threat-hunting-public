@@ -1,6 +1,6 @@
 # Digital forensics lab: Disk and memory
 
-[Repository home](../../README.md) · [Disk exercise](#disk-forensics-autopsy-and-ftk-imager) · [Memory exercise](#memory-forensics-ftk-imager-and-volatility-3)
+[Repository home](../../README.md) · [Disk exercise](#disk-forensics-autopsy-and-ftk-imager) · [Memory exercise](#memory-forensics-ftk-imager-and-volatility-3) · [Separate HashWhisker hunt](../../hunts/hashwhisker/README.md#threat-hunt)
 
 Start with **disk forensics**, then move to **memory forensics**. Each guide tells you which computer to use, what to do, and what to check before moving on.
 
@@ -217,27 +217,6 @@ Start with **disk forensics**, then move to **memory forensics**. Each guide tel
 
 The seven steps are a practical lab checklist. [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) groups the core forensic work into four phases: collection, examination, analysis, and reporting.
 
-
-## Separate HashWhisker threat hunt
-
-[Hunt walkthrough](../../hunts/hashwhisker/README.md) · [Threat intelligence](../../hunts/hashwhisker/README.md#threat-intelligence) · [Hunt report](../../hunts/hashwhisker/incident-report.md) · [Figure index](../../hunts/hashwhisker/screenshots/README.md)
-
-Optional follow-on. This hunt is separate from the disk and memory exercises. The Notepad++ event only confirmed that a known process start reached Splunk.
-
-<details>
-<summary>Kali checks · Figures 1–2</summary>
-
-**Figure 1.** Creates an exact-file YARA rule for the published sample.
-
-[![Figure 1: yara rule](../../hunts/hashwhisker/screenshots/01_yara_rule.png)](../../hunts/hashwhisker/screenshots/01_yara_rule.png)
-
-**Figure 2.** The generic agent process was later identified as GeoClue, not Ligolo.
-
-[![Figure 2: kali process candidate](../../hunts/hashwhisker/screenshots/02_kali_process_candidate.png)](../../hunts/hashwhisker/screenshots/02_kali_process_candidate.png)
-
-</details>
-
-See the [HashWhisker threat hunt guide](../../hunts/hashwhisker/README.md) for Figures 41–49, placed beside the Splunk and external intelligence checks they document.
 
 ## References
 
