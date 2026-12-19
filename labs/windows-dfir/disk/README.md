@@ -264,4 +264,25 @@ Record the filenames, tools and versions, UTC time, checksum results, note text,
 
 **Example:** “Autopsy and FTK Imager displayed the same training note. The Kali image passed its post-review checksum check, and the Windows copy matched before FTK review. A Windows post-review checksum was not recorded. No live system or compromise was investigated.”
 
+## Troubleshooting and verification
+
+### Errors observed in the lab
+
+| What you see | Fix | Verify |
+| --- | --- | --- |
+| Autopsy says **Image file not found**. | In Kali, return to the Step 1 lab folder and run `ls -lh -- training.img training.sha256`. If the image is missing, finish Step 1 in a fresh lab folder. If it exists, run `realpath training.img` and paste the full path into **Add Image File**. | Both files are present and Autopsy shows an Ext2 volume you can select. |
+| Autopsy shows a **$OrphanFiles** warning. | Note the warning, then open the root file list and check `training-note.txt` separately. Do not dismiss a warning that affects the target file. | The expected note is readable and `sha256sum -c training.sha256` returns `training.img: OK`. This does not explain the warning. |
+| Exterro’s form won’t accept a personal email. | Use a business email you are authorized to use on the [official download form](https://go.exterro.com/l/43312/2023-05-03/fc4b78). If you don’t have one, complete the Autopsy portion and mark the FTK comparison **not performed**. Avoid unofficial installers. | The official download succeeds, and Windows reports the installer’s digital signature is valid before you run it. |
+
+### Other checks if you get stuck
+
+- **PowerShell says a file is missing or returns `False`:** Run `Get-ChildItem -LiteralPath $Dest` and check that both files are present and from the same Kali run. If needed, transfer both files to a fresh folder. Rerun Step 3 and wait for `True` before opening the image in FTK.
+- **FTK shows hex or the wrong file:** Select the verified image, expand the Ext2 root, open `training-note.txt`, and choose **Text**. Check for the same sentence you saw in Autopsy. If it differs, stop and verify the image and file path.
+
+## Lessons learned
+
+- **Verify before you trust the copy.** Record the original SHA-256, recheck it after the Kali review, then compare the Windows copy before opening it. Record a later check as **not performed** if you did not run it.
+- **Separate tool warnings from findings.** The Autopsy warning was separate from the note. Report what you could actually read and verify.
+- **Keep the conclusion within the lab’s scope.** Both tools displayed the same known note. That confirms the exercise worked; it does not show that a real computer was acquired or cleared.
+
 [Completed incident report](incident-report.md) · [Kali Autopsy package](https://www.kali.org/tools/autopsy/) · [NIST forensic guidance](https://csrc.nist.gov/pubs/sp/800/86/final)
