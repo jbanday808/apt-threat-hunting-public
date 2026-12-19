@@ -194,6 +194,17 @@ Start with **disk forensics**, then move to **memory forensics**. Each guide tel
 
 </details>
 
+## Tools used in the forensic lab
+
+| Tool | What it did here |
+| --- | --- |
+| **Kali Linux and Ext2 tools** | Created a small practice filesystem image. `sha256sum` recorded and rechecked its checksum. |
+| **Autopsy and The Sleuth Kit** | Autopsy is the browser interface used to open the image and read the practice note. The Sleuth Kit provides the filesystem analysis behind it. |
+| **Windows PowerShell and SCP** | PowerShell checked the Windows copy’s checksum and recorded the live process ID. SCP securely copied the two practice files between the lab VMs. |
+| **Exterro FTK Imager** | Opened the verified disk copy and, in the separate memory exercise, captured the Windows VM’s RAM. |
+| **Notepad++** | A harmless process started on purpose so there was something known to find in memory. |
+| **Python and Volatility 3** | Python ran Volatility in a separate environment. Volatility read the RAM capture and found the Notepad++ process. |
+
 ## What to record in either exercise: 7-step DFIR checklist
 
 1. **Prepare:** Confirm authorization and write down the lab computer, what’s in scope, and the question you’re trying to answer.
@@ -209,7 +220,7 @@ The seven steps are a practical lab checklist. [NIST SP 800-86](https://csrc.nis
 
 ## Separate HashWhisker threat hunt
 
-[Hunt walkthrough](../../hunts/hashwhisker/README.md) · [Hunt report](../../hunts/hashwhisker/incident-report.md) · [Figure index](../../hunts/hashwhisker/screenshots/README.md)
+[Hunt walkthrough](../../hunts/hashwhisker/README.md) · [Threat intelligence](../../hunts/hashwhisker/README.md#threat-intelligence) · [Hunt report](../../hunts/hashwhisker/incident-report.md) · [Figure index](../../hunts/hashwhisker/screenshots/README.md)
 
 Optional follow-on. This hunt is separate from the disk and memory exercises. The Notepad++ event only confirmed that a known process start reached Splunk.
 
@@ -227,3 +238,9 @@ Optional follow-on. This hunt is separate from the disk and memory exercises. Th
 </details>
 
 See the [HashWhisker threat hunt guide](../../hunts/hashwhisker/README.md) for Figures 41–49, placed beside the Splunk and external intelligence checks they document.
+
+## References
+
+- [NIST SP 800-86: Forensic techniques in incident response](https://csrc.nist.gov/pubs/sp/800/86/final)
+- [Kali: Autopsy package](https://www.kali.org/tools/autopsy/) · [The Sleuth Kit: Autopsy](https://www.sleuthkit.org/autopsy/)
+- [Exterro: FTK Imager](https://www.exterro.com/digital-forensics-software/ftk-imager) · [Volatility 3: Official project and quick start](https://github.com/volatilityfoundation/volatility3#quick-start)
