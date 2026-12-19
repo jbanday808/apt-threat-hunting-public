@@ -8,7 +8,7 @@
 
 **Lab result:** Autopsy and FTK Imager both displayed the expected text in `training-note.txt`. The Kali SHA-256 still matched after review, and the transferred Windows copy matched before FTK analysis.
 
-**In this guide:** [Create](#step-1-create-the-image-on-kali) · [Examine](#step-2-read-the-note-in-classic-autopsy) · [Transfer and verify](#step-3-transfer-only-the-image-and-checksum-to-windows) · [Cross-check](#step-4-read-the-same-note-in-ftk-imager) · [Report](#step-5-write-the-disk-finding) · [Evidence appendix](#evidence-appendix)
+**In this guide:** [Create](#step-1-create-the-image-on-kali) · [Examine](#step-2-read-the-note-in-classic-autopsy) · [Transfer and verify](#step-3-transfer-only-the-image-and-checksum-to-windows) · [Cross-check](#step-4-read-the-same-note-in-ftk-imager) · [Report](#step-5-write-the-disk-finding) · [Figure index](screenshots/README.md)
 
 ## Step 1. Create the image on Kali
 
@@ -80,7 +80,11 @@ realpath training.img
 
 Copy the printed path for the Autopsy import.
 
-[See image creation evidence in the appendix](#image-creation-and-autopsy-import).
+### Image creation evidence
+
+**Figure 9.** Creates the 16 MiB Ext2 practice image, records its SHA-256, and removes write permission.
+
+[![Figure 9: synthetic disk created](screenshots/09_synthetic_disk_created.png)](screenshots/09_synthetic_disk_created.png)
 
 ## Step 2. Read the note in classic Autopsy
 
@@ -102,11 +106,69 @@ sha256sum -c training.sha256
 
 Run this in the lab directory. Expect `training.img: OK`. If it fails, stop and resolve the mismatch before relying on the analysis. If Autopsy can't find the image, confirm the image exists at the printed absolute path; don't create a duplicate case or substitute a different file. If a warning references an unrelated virtual entry, document it separately and verify whether it actually affects the target file.
 
+<details>
+<summary>Autopsy setup and image import · Figures 3–8 and 10–14</summary>
+
+**Figure 3.** Starts Autopsy 2.24 on the Kali VM's loopback address.
+
+[![Figure 3: autopsy started](screenshots/03_autopsy_started.png)](screenshots/03_autopsy_started.png)
+
+**Figure 4.** Opens the local Autopsy home page to create a case.
+
+[![Figure 4: autopsy home](screenshots/04_autopsy_home.png)](screenshots/04_autopsy_home.png)
+
+**Figure 5.** Sets the case name and a short description for the practice image.
+
+[![Figure 5: autopsy new case](screenshots/05_autopsy_new_case.png)](screenshots/05_autopsy_new_case.png)
+
+**Figure 6.** Sets up the case host with UTC and no clock adjustment.
+
+[![Figure 6: autopsy host settings](screenshots/06_autopsy_host_settings.png)](screenshots/06_autopsy_host_settings.png)
+
+**Figure 7.** Confirms the host was created and is ready for image intake.
+
+[![Figure 7: autopsy host created](screenshots/07_autopsy_host_created.png)](screenshots/07_autopsy_host_created.png)
+
+**Figure 8.** Opens the host's Add Image File screen.
+
+[![Figure 8: autopsy add image](screenshots/08_autopsy_add_image.png)](screenshots/08_autopsy_add_image.png)
+
+**Figure 10.** Adds the raw image as a single partition using a symbolic link.
+
+[![Figure 10: autopsy image import](screenshots/10_autopsy_image_import.png)](screenshots/10_autopsy_image_import.png)
+
+**Figure 11.** Autopsy identifies Ext2. The exercise checks integrity separately with SHA-256.
+
+[![Figure 11: autopsy ext2 details](screenshots/11_autopsy_ext2_details.png)](screenshots/11_autopsy_ext2_details.png)
+
+**Figure 12.** Autopsy confirms image `img1` and volume `vol1` were added.
+
+[![Figure 12: autopsy import success](screenshots/12_autopsy_import_success.png)](screenshots/12_autopsy_import_success.png)
+
+**Figure 13.** Shows the raw image format, Ext filesystem and mount point.
+
+[![Figure 13: autopsy volume details](screenshots/13_autopsy_volume_details.png)](screenshots/13_autopsy_volume_details.png)
+
+**Figure 14.** Selects the imported volume for file analysis.
+
+[![Figure 14: autopsy select volume](screenshots/14_autopsy_select_volume.png)](screenshots/14_autopsy_select_volume.png)
+
+</details>
+
 ### Figure 15. Autopsy displays the expected training note
 
 [![Figure 15: Autopsy displays the expected training note](screenshots/15_autopsy_note_preview.png)](screenshots/15_autopsy_note_preview.png)
 
 Opens the expected note. The separate `$OrphanFiles` warning did not prevent reading it.
+
+<details>
+<summary>Post-review checksum · Figure 16</summary>
+
+**Figure 16.** The post-review SHA-256 check returns `training.img: OK`.
+
+[![Figure 16: kali checksum verified](screenshots/16_kali_checksum_verified.png)](screenshots/16_kali_checksum_verified.png)
+
+</details>
 
 ## Step 3. Transfer only the image and checksum to Windows
 
@@ -174,6 +236,19 @@ $Actual -eq $Expected
 
 Expect `True`. If `False`, don't rely on the Windows copy; compare the source, destination and transfer path.
 
+<details>
+<summary>Windows folder and SCP transfer · Figures 17–18</summary>
+
+**Figure 17.** Creates a Windows folder for the practice image and checksum file.
+
+[![Figure 17: windows evidence folder](screenshots/17_windows_evidence_folder.png)](screenshots/17_windows_evidence_folder.png)
+
+**Figure 18.** Copies `training.img` and `training.sha256` to the Windows lab over SCP.
+
+[![Figure 18: scp transfer](screenshots/18_scp_transfer.png)](screenshots/18_scp_transfer.png)
+
+</details>
+
 ### Figure 19. The Windows copy matches the recorded SHA-256
 
 [![Figure 19: The Windows copy matches the recorded SHA-256](screenshots/19_windows_checksum_match.png)](screenshots/19_windows_checksum_match.png)
@@ -184,121 +259,8 @@ PowerShell returns `True`: the Windows copy matches the recorded SHA-256.
 
 If you need the free Windows edition, get it from [Exterro](https://www.exterro.com/digital-forensics-software/ftk-imager). Extract the download first, then check the **installer's** digital signature, not the ZIP's. For this exercise, skip optional Apple device and Bonjour components and leave Defender exclusions unchecked. Do not disable endpoint protection.
 
-1. Choose **File → Add Evidence Item → Image File** and open `training.img` from the Windows folder. Do not choose **Create Disk Image** or **Image Mounting**.
-2. Expand `training.img` in the **Evidence Tree**, then expand the Ext2 volume and select its root.
-3. Select `training-note.txt` in **File List**. If the preview is hex, switch to **Text**. Expect the same sentence you read in Autopsy.
-4. Optional integrity checkpoint: rerun `Get-FileHash` and compare with `$Expected` after closing the evidence item.
-
-### Figure 33. FTK Imager displays the same training note
-
-[![Figure 33: FTK Imager displays the same training note](screenshots/33_ftk_note_preview.png)](screenshots/33_ftk_note_preview.png)
-
-FTK Imager recognizes Ext2 and displays the same training note as Autopsy.
-
-## Step 5. Write the disk finding
-
-Record **question, evidence IDs, filenames, tools/versions, checksum comparison, file path and content, limits, and next action**. Keep absolute user paths, private values, and raw evidence out of public reports. Passing this lab demonstrates two tools can read a known file from matching copies, not that a real computer was acquired or cleared. [Read the completed disk report](incident-report.md).
-
-## Evidence appendix
-
-Figures 3–33 are listed in capture order. Expand a group to review the setup screenshots and their captions. The three result screenshots are shown in the walkthrough above.
-
-### Autopsy case and host setup
-
 <details>
-<summary>Figures 3–8</summary>
-
-**Figure 3.** Starts Autopsy 2.24 on the Kali VM's loopback address.
-
-[![Figure 3: autopsy started](screenshots/03_autopsy_started.png)](screenshots/03_autopsy_started.png)
-
-**Figure 4.** Opens the local Autopsy home page to create a case.
-
-[![Figure 4: autopsy home](screenshots/04_autopsy_home.png)](screenshots/04_autopsy_home.png)
-
-**Figure 5.** Sets the case name and a short description for the practice image.
-
-[![Figure 5: autopsy new case](screenshots/05_autopsy_new_case.png)](screenshots/05_autopsy_new_case.png)
-
-**Figure 6.** Sets up the case host with UTC and no clock adjustment.
-
-[![Figure 6: autopsy host settings](screenshots/06_autopsy_host_settings.png)](screenshots/06_autopsy_host_settings.png)
-
-**Figure 7.** Confirms the host was created and is ready for image intake.
-
-[![Figure 7: autopsy host created](screenshots/07_autopsy_host_created.png)](screenshots/07_autopsy_host_created.png)
-
-**Figure 8.** Opens the host's Add Image File screen.
-
-[![Figure 8: autopsy add image](screenshots/08_autopsy_add_image.png)](screenshots/08_autopsy_add_image.png)
-
-</details>
-
-### Image creation and Autopsy import
-
-<details>
-<summary>Figures 9–14</summary>
-
-**Figure 9.** Creates the 16 MiB Ext2 practice image, records its SHA-256, and removes write permission.
-
-[![Figure 9: synthetic disk created](screenshots/09_synthetic_disk_created.png)](screenshots/09_synthetic_disk_created.png)
-
-**Figure 10.** Adds the raw image as a single partition using a symbolic link.
-
-[![Figure 10: autopsy image import](screenshots/10_autopsy_image_import.png)](screenshots/10_autopsy_image_import.png)
-
-**Figure 11.** Autopsy identifies Ext2. The exercise checks integrity separately with SHA-256.
-
-[![Figure 11: autopsy ext2 details](screenshots/11_autopsy_ext2_details.png)](screenshots/11_autopsy_ext2_details.png)
-
-**Figure 12.** Autopsy confirms image `img1` and volume `vol1` were added.
-
-[![Figure 12: autopsy import success](screenshots/12_autopsy_import_success.png)](screenshots/12_autopsy_import_success.png)
-
-**Figure 13.** Shows the raw image format, Ext filesystem and mount point.
-
-[![Figure 13: autopsy volume details](screenshots/13_autopsy_volume_details.png)](screenshots/13_autopsy_volume_details.png)
-
-**Figure 14.** Selects the imported volume for file analysis.
-
-[![Figure 14: autopsy select volume](screenshots/14_autopsy_select_volume.png)](screenshots/14_autopsy_select_volume.png)
-
-</details>
-
-### Autopsy result and Kali integrity check
-
-<details>
-<summary>Figures 15–16</summary>
-
-**[Figure 15. Autopsy displays the expected training note](#figure-15-autopsy-displays-the-expected-training-note)** · Shown in the walkthrough.
-
-**Figure 16.** The post-review SHA-256 check returns `training.img: OK`.
-
-[![Figure 16: kali checksum verified](screenshots/16_kali_checksum_verified.png)](screenshots/16_kali_checksum_verified.png)
-
-</details>
-
-### Windows transfer and checksum
-
-<details>
-<summary>Figures 17–19</summary>
-
-**Figure 17.** Creates a Windows folder for the practice image and checksum file.
-
-[![Figure 17: windows evidence folder](screenshots/17_windows_evidence_folder.png)](screenshots/17_windows_evidence_folder.png)
-
-**Figure 18.** Copies `training.img` and `training.sha256` to the Windows lab over SCP.
-
-[![Figure 18: scp transfer](screenshots/18_scp_transfer.png)](screenshots/18_scp_transfer.png)
-
-**[Figure 19. The Windows copy matches the recorded SHA-256](#figure-19-the-windows-copy-matches-the-recorded-sha-256)** · Shown in the walkthrough.
-
-</details>
-
-### FTK Imager installation
-
-<details>
-<summary>Figures 20–28</summary>
+<summary>FTK Imager installation and signature checks · Figures 20–28</summary>
 
 **Figure 20.** Opens the signed installer properties and identifies the publisher.
 
@@ -338,10 +300,13 @@ Figures 3–33 are listed in capture order. Expand a group to review the setup s
 
 </details>
 
-### FTK Imager examination
+1. Choose **File → Add Evidence Item → Image File** and open `training.img` from the Windows folder. Do not choose **Create Disk Image** or **Image Mounting**.
+2. Expand `training.img` in the **Evidence Tree**, then expand the Ext2 volume and select its root.
+3. Select `training-note.txt` in **File List**. If the preview is hex, switch to **Text**. Expect the same sentence you read in Autopsy.
+4. Optional integrity checkpoint: rerun `Get-FileHash` and compare with `$Expected` after closing the evidence item.
 
 <details>
-<summary>Figures 29–33</summary>
+<summary>FTK Imager evidence intake · Figures 29–32</summary>
 
 **Figure 29.** Opens Add Evidence Item to examine an existing image.
 
@@ -359,8 +324,18 @@ Figures 3–33 are listed in capture order. Expand a group to review the setup s
 
 [![Figure 32: ftk confirm image](screenshots/32_ftk_confirm_image.png)](screenshots/32_ftk_confirm_image.png)
 
-**[Figure 33. FTK Imager displays the same training note](#figure-33-ftk-imager-displays-the-same-training-note)** · Shown in the walkthrough.
-
 </details>
+
+### Figure 33. FTK Imager displays the same training note
+
+[![Figure 33: FTK Imager displays the same training note](screenshots/33_ftk_note_preview.png)](screenshots/33_ftk_note_preview.png)
+
+FTK Imager recognizes Ext2 and displays the same training note as Autopsy.
+
+## Step 5. Write the disk finding
+
+Record **question, evidence IDs, filenames, tools/versions, checksum comparison, file path and content, limits, and next action**. Keep absolute user paths, private values, and raw evidence out of public reports. Passing this lab demonstrates two tools can read a known file from matching copies, not that a real computer was acquired or cleared. [Read the completed disk report](incident-report.md).
+
+**Evidence to cite:** [Figure 15: Autopsy finding](#figure-15-autopsy-displays-the-expected-training-note) · [Figure 19: Windows checksum](#figure-19-the-windows-copy-matches-the-recorded-sha-256) · [Figure 33: FTK Imager finding](#figure-33-ftk-imager-displays-the-same-training-note).
 
 **References:** [Kali Autopsy package](https://www.kali.org/tools/autopsy/) · [Exterro FTK Imager](https://www.exterro.com/digital-forensics-software/ftk-imager) · [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final)
