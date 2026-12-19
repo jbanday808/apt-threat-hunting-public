@@ -24,6 +24,19 @@ Write down an authorized Windows host, the fixed start and end times, the displa
 | `38.60.203.112:443` | Configured command-and-control destination in the sample; not proof of live traffic. |
 | `207.148.122.97` | Separate open-directory host where researchers found files. Do not label it the configured C2. |
 
+<details>
+<summary>Public threat intelligence for the two IPs (Figures 48–49)</summary>
+
+**Figure 48.** VirusTotal showed 6 of 92 detections for the sample's reported HTTPS destination. This is external context, not local telemetry.
+
+[![Figure 48: virustotal reported c2](screenshots/48_virustotal_reported_c2.png)](screenshots/48_virustotal_reported_c2.png)
+
+**Figure 49.** VirusTotal showed 1 of 92 detections for the separate open-directory IP. This does not establish its use in the lab.
+
+[![Figure 49: virustotal open directory](screenshots/49_virustotal_open_directory.png)](screenshots/49_virustotal_open_directory.png)
+
+</details>
+
 ## Step 2. Confirm you have Windows logs
 
 In **Splunk → Search & Reporting**, choose the fixed range and run:
@@ -46,6 +59,15 @@ index=sysmon host="YOUR_LAB_HOST" EventCode=1 Image="*notepad++.exe"
 
 **Expected:** Compare host, image, start time and PID with your baseline. If using Volatility as a separate source, compare the PID and creation time; the Sysmon ProcessGuid belongs to the Sysmon record, not the memory output. Use UTC when comparing tools. A single match verifies one delivered event, not continuous logging.
 
+<details>
+<summary>Splunk: Verify one known process record (Figure 41)</summary>
+
+**Figure 41.** A matching Sysmon Event 1 confirms one benign Notepad++ process-start event reached Splunk.
+
+[![Figure 41: splunk notepad control](screenshots/41_splunk_notepad_control.png)](screenshots/41_splunk_notepad_control.png)
+
+</details>
+
 ## Step 3. Count usable process starts
 
 ~~~spl
@@ -54,6 +76,15 @@ index=sysmon host="YOUR_LAB_HOST" EventCode=1 Hashes="*SHA256=*"
 ~~~
 
 Write down the count and the fixed time range. These are records, not alerts. If zero, first verify field extraction and the source policy. Do not report an exact-checksum negative without usable records.
+
+<details>
+<summary>Splunk: Count process starts with SHA-256 (Figure 42)</summary>
+
+**Figure 42.** An interim search counted 1,210 process starts with SHA-256; it was not the final hunt count.
+
+[![Figure 42: splunk hash coverage](screenshots/42_splunk_hash_coverage.png)](screenshots/42_splunk_hash_coverage.png)
+
+</details>
 
 ## Step 4. Search for the sample checksum
 
@@ -66,6 +97,15 @@ index=sysmon host="YOUR_LAB_HOST" EventCode=1 Hashes="*SHA256=fd03cd69a821f19b82
 
 **No hits:** Write “0 exact matches in [count] process starts with SHA-256 during [window].” That conclusion covers only one published sample and the records reviewed.
 
+<details>
+<summary>Splunk: Search for the published checksum (Figure 43)</summary>
+
+**Figure 43.** The exact published HashWhisker checksum returned no matching process-start events in this search.
+
+[![Figure 43: splunk exact hash search](screenshots/43_splunk_exact_hash_search.png)](screenshots/43_splunk_exact_hash_search.png)
+
+</details>
+
 ## Step 5. Check the reported IPs in existing connection logs
 
 ### 5A. Verify endpoint network coverage
@@ -77,6 +117,19 @@ index=sysmon host="YOUR_LAB_HOST" EventCode=3 DestinationIp=*
 
 If zero, remove `DestinationIp=*` and check Event 3 again. If records appear, inspect one raw event for the destination field. If none appear, check the local **Event Viewer → Applications and Services Logs → Microsoft → Windows → Sysmon → Operational**, filtering for Event 3 and the same time range. A missing or inaccessible source is a coverage gap, not proof of no traffic.
 
+<details>
+<summary>Splunk: Check Event 3 with and without a destination filter (Figures 44 and 46)</summary>
+
+**Figure 44.** No Sysmon Event 3 rows with a destination IP appeared in the selected search window.
+
+[![Figure 44: splunk network field check](screenshots/44_splunk_network_field_check.png)](screenshots/44_splunk_network_field_check.png)
+
+**Figure 46.** Dropping the destination filter still returned zero Sysmon Event 3 records.
+
+[![Figure 46: splunk event3 coverage](screenshots/46_splunk_event3_coverage.png)](screenshots/46_splunk_event3_coverage.png)
+
+</details>
+
 ### 5B. Search the IPs only if the destination field is populated
 
 ~~~spl
@@ -85,6 +138,15 @@ index=sysmon host="YOUR_LAB_HOST" EventCode=3 DestinationIp IN ("38.60.203.112",
 ~~~
 
 A match on `38.60.203.112` at port 443 is consistent with the reported configuration. Confirm the process, direction, time and connection status independently. Treat the open-directory IP as its own lead. A connection alone does not identify the malware or prove any data transfer.
+
+<details>
+<summary>Splunk: Search for the two reported IPs (Figure 45)</summary>
+
+**Figure 45.** The two published IP indicators returned no rows; missing Event 3 coverage limits the finding.
+
+[![Figure 45: splunk indicator network search](screenshots/45_splunk_indicator_network_search.png)](screenshots/45_splunk_indicator_network_search.png)
+
+</details>
 
 ### 5C. Check for Zeek or other approved network logs
 
@@ -101,6 +163,15 @@ index=zeek source="*conn.log*" id.resp_h IN ("38.60.203.112","207.148.122.97")
 ~~~
 
 Verify the originating computer and connection state. A shared NAT address alone does not identify one endpoint. For a TLS pivot, match the connection's `uid` in `ssl.log` on the same sensor. Use `dns.log` only if you have a name to check; the published configuration used a direct IP. A DNS query does not prove a connection, and ordinary TLS metadata does not disclose encrypted content. If Zeek isn't available, check an existing firewall or proxy log only if it covered the path and window.
+
+<details>
+<summary>Splunk: Check Zeek data availability (Figure 47)</summary>
+
+**Figure 47.** The `zeek` index returned no events in the selected window; network activity was not assessed.
+
+[![Figure 47: splunk zeek inventory](screenshots/47_splunk_zeek_inventory.png)](screenshots/47_splunk_zeek_inventory.png)
+
+</details>
 
 ## Step 6. Pivot only when the evidence gives you a process
 
@@ -127,6 +198,19 @@ yara hashwhisker_exact.yar /etc/os-release
 ~~~
 
 **Expected:** No match and no error on this harmless control. The rule checks file size and the SHA-256 of the whole file. Its author and version are labels, not match conditions. If you already have an authorized evidence copy, substitute its local path without executing it. Otherwise mark the real-sample check **not run**. A match identifies file presence, not execution, and cannot identify modified samples. The reported co-location with a modified Ligolo tool does not establish joint use or compromise of a Kali agent.
+
+<details>
+<summary>Kali: Review the YARA rule and the separate process check (Figures 1–2)</summary>
+
+**Figure 1.** Creates an exact-file YARA rule for the published sample.
+
+[![Figure 1: yara rule](screenshots/01_yara_rule.png)](screenshots/01_yara_rule.png)
+
+**Figure 2.** The generic agent process was later identified as GeoClue, not Ligolo.
+
+[![Figure 2: kali process candidate](screenshots/02_kali_process_candidate.png)](screenshots/02_kali_process_candidate.png)
+
+</details>
 
 ## Step 8. Write the decision and handoff
 
