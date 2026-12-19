@@ -1,113 +1,78 @@
-# Disk forensics lab: Verify a synthetic disk image
+# Disk forensics lab: Verify a practice disk image
 
-[DFIR overview](../README.md) · [Completed disk report](incident-report.md) · [Next: Memory investigation](../memory/README.md)
+[DFIR overview](../README.md) · [Completed incident report](incident-report.md) · [Figure index](screenshots/README.md) · [Next: Memory forensics](../memory/README.md)
 
-**Question:** Can two tools read the same known file from a synthetic filesystem image without changing the evidence?
+**Goal:** Create a practice disk image, verify it with SHA-256, and read the same note in Autopsy and FTK Imager. SHA-256 gives you a checksum to compare. A match tells you the file’s bytes did not change.
 
-**You need:** An authorized Kali VM (classic Autopsy, `mkfs.ext2`, `sha256sum`), an authorized Windows VM (free FTK Imager and PowerShell), and an approved way to transfer two files between them. Allow about 25 minutes if tools are installed. Only the synthetic image and its checksum are transferred; do not use a physical disk or mount the image.
+**Before you start:** Use authorized Kali and Windows lab VMs. You need classic Autopsy and Ext2 tools on Kali, FTK Imager and PowerShell on Windows, and an approved way to transfer files. The [official FTK Imager download form](https://go.exterro.com/l/43312/2023-05-03/fc4b78) asks for a **business email**; a personal address was not accepted in this lab. Use a business address you’re authorized to use.
 
-**Lab result:** Autopsy and FTK Imager both displayed the expected text in `training-note.txt`. The Kali SHA-256 still matched after review, and the transferred Windows copy matched before FTK analysis.
-
-**In this guide:** [Create](#step-1-create-the-image-on-kali) · [Examine](#step-2-read-the-note-in-classic-autopsy) · [Transfer and verify](#step-3-transfer-only-the-image-and-checksum-to-windows) · [Cross-check](#step-4-read-the-same-note-in-ftk-imager) · [Report](#step-5-write-the-disk-finding) · [Figure index](screenshots/README.md)
+> **Practice files only.** A disk image is a file that represents a disk or volume. Work only with `training.img`. Do not use a physical disk, a `/dev/` path, or an image from a real computer.
 
 ## Step 1. Create the image on Kali
 
-Run each command separately in the **same terminal**. A quiet return to the shell usually means success. If a command errors, stop before running the next one.
+**Where:** Kali terminal. Run one line at a time in the same terminal. Stop if a command fails.
 
 ~~~bash
 command -v autopsy mkfs.ext2 sha256sum
 ~~~
 
-Expect a path for each command. If Autopsy is missing, install it from your authorized Kali package source. The Kali package is the classic browser version, not the newer desktop interface.
+Expect three paths. If Autopsy or `mkfs.ext2` is missing, install the tools from Kali’s package manager and repeat the check:
 
 ~~~bash
 sudo apt install autopsy e2fsprogs
 ~~~
 
-Run the install command only if a relevant package is missing. Then check the paths again. The remaining image-building commands do not need `sudo`.
+Create the lab folder and training note. Then build the 16 MiB Ext2 image, save its checksum, and remove regular write permission to prevent accidental edits.
 
 ~~~bash
 LAB=$(mktemp -d "$HOME/dfir-practice.XXXXXX")
-~~~
-
-Creates a fresh private workspace and remembers its path.
-
-~~~bash
 cd "$LAB"
-~~~
-
-Enters that workspace. Stop if it fails.
-
-~~~bash
 mkdir source cases
-~~~
-
-Separates the practice input from Autopsy case files.
-
-~~~bash
 printf '%s\n' 'DFIR training evidence: review complete.' > source/training-note.txt
-~~~
-
-Creates the known file you will find in both tools.
-
-~~~bash
 (set -C; : > training.img) && truncate -s 16M training.img
-~~~
-
-Creates a blank 16 MiB **regular file** and refuses to replace an existing image.
-
-~~~bash
 mkfs.ext2 -q -F -d source training.img
-~~~
-
-Formats only that new file as Ext2 and copies the note into it. Never substitute a `/dev/` path.
-
-~~~bash
 sha256sum training.img > training.sha256
-~~~
-
-Saves the before-analysis checksum.
-
-~~~bash
 chmod a-w training.img
-~~~
-
-Removes the regular write bits to prevent accidental edits. It is not a hardware write blocker.
-
-~~~bash
 realpath training.img
 ~~~
 
-Copy the printed path for the Autopsy import.
+**Check:** The last line prints a path ending in `/training.img`. Copy that full path for Step 2. Keep `training.sha256` with the image.
 
-### Image creation evidence
+<details>
+<summary>Step 1 screenshot · Figure 9</summary>
 
 **Figure 9.** Creates the 16 MiB Ext2 practice image, records its SHA-256, and removes write permission.
 
 [![Figure 9: synthetic disk created](screenshots/09_synthetic_disk_created.png)](screenshots/09_synthetic_disk_created.png)
 
+</details>
+
 ## Step 2. Read the note in classic Autopsy
+
+**Where:** Same Kali terminal, then the Kali browser.
 
 ~~~bash
 autopsy -d "$LAB/cases"
 ~~~
 
-Open the local URL printed in the terminal, usually `http://localhost:9999/autopsy`, **inside the Kali browser**. Keep the terminal running and don't expose the local service to other machines.
-
-1. Create case `DFIR-Training` and add a lab host label such as `LAB-LINUX-01`. Use UTC and leave timeskew at zero unless you measured an offset.
-2. Choose **Add Image File**. Paste the absolute path from Step 1. Select **Partition** (one filesystem) and **Symlink** (reference the existing file, do not move it).
-3. Click **Next**. Keep the detected Ext2 type (`ext` in classic Autopsy) and its suggested mount-point label. Skip the optional MD5 check; you already saved a SHA-256 baseline. Click **Add → OK**.
-4. Select the volume and choose **Analyze → File Analysis**. Open `training-note.txt` in the root file list. Expect **DFIR training evidence: review complete.** The `details` link shows image information, not the file list.
-5. Press **Ctrl+C** in the Autopsy terminal when done.
+1. Open the address printed in the terminal, usually `http://localhost:9999/autopsy`, in the **Kali browser**. Leave the terminal running.
+2. Choose **New Case**. Name it **DFIR-Training**, then add a host such as **LAB-LINUX-01**. Set **UTC** and leave timeskew at **0**.
+3. Choose **Add Image File** and paste the full path from Step 1. Select **Partition** and **Symlink**, then click **Next**. Keep the detected **Ext2** type and leave the optional MD5 check off; you already saved SHA-256. Choose **Add → OK**.
+4. Select the volume, choose **Analyze → File Analysis**, and open **training-note.txt** in the root file list. Look for **“DFIR training evidence: review complete.”**
+5. Stop Autopsy with **Ctrl+C** in its terminal. In the same lab folder, verify the image:
 
 ~~~bash
 sha256sum -c training.sha256
 ~~~
 
-Run this in the lab directory. Expect `training.img: OK`. If it fails, stop and resolve the mismatch before relying on the analysis. If Autopsy can't find the image, confirm the image exists at the printed absolute path; don't create a duplicate case or substitute a different file. If a warning references an unrelated virtual entry, document it separately and verify whether it actually affects the target file.
+**Check:** Expect `training.img: OK`. If Autopsy can’t find the image, double-check the full path from Step 1. If the checksum fails, stop; do not transfer or rely on the image.
+
+**Figure 15.** Opens the expected note. The separate `$OrphanFiles` warning did not prevent reading it.
+
+[![Figure 15: autopsy note preview](screenshots/15_autopsy_note_preview.png)](screenshots/15_autopsy_note_preview.png)
 
 <details>
-<summary>Autopsy setup and image import · Figures 3–8 and 10–14</summary>
+<summary>Step 2 screenshots · Figures 3–8, 10–14, and 16</summary>
 
 **Figure 3.** Starts Autopsy 2.24 on the Kali VM's loopback address.
 
@@ -153,91 +118,59 @@ Run this in the lab directory. Expect `training.img: OK`. If it fails, stop and 
 
 [![Figure 14: autopsy select volume](screenshots/14_autopsy_select_volume.png)](screenshots/14_autopsy_select_volume.png)
 
-</details>
-
-### Figure 15. Autopsy displays the expected training note
-
-[![Figure 15: Autopsy displays the expected training note](screenshots/15_autopsy_note_preview.png)](screenshots/15_autopsy_note_preview.png)
-
-Opens the expected note. The separate `$OrphanFiles` warning did not prevent reading it.
-
-<details>
-<summary>Post-review checksum · Figure 16</summary>
-
 **Figure 16.** The post-review SHA-256 check returns `training.img: OK`.
 
 [![Figure 16: kali checksum verified](screenshots/16_kali_checksum_verified.png)](screenshots/16_kali_checksum_verified.png)
 
 </details>
 
-## Step 3. Transfer only the image and checksum to Windows
+## Step 3. Copy the files to Windows and check SHA-256
 
-Use your approved lab file transfer. If the Kali VM already runs SSH on the private lab network, you may use SCP from Windows. First, on Kali run:
-
-~~~bash
-pwd
-~~~
-
-Use this path in place of `KALI_LAB_DIR` below; include the initial `/`. The example assumes the fresh lab directory has no spaces.
-
-~~~bash
-ip -4 -br addr
-~~~
-
-Use the private VM adapter address, without the subnet suffix. Do not use the VPN interface.
-
-~~~bash
-ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
-~~~
-
-If Windows asks you to trust this SSH server, compare the displayed ED25519 fingerprint with this known value before accepting. Use an approved transfer method instead if SSH is not configured or the key cannot be validated.
-
-Now run in **Windows PowerShell**, replacing `KALI_USER`, `KALI_IP`, and `KALI_LAB_DIR` in each SCP line:
+**Where:** Windows PowerShell. Create a destination folder, then use an approved transfer method to put both **training.img** and **training.sha256** in it.
 
 ~~~powershell
 $Dest = Join-Path $HOME 'DFIR-Training'
-~~~
-
-Sets the destination for this PowerShell session.
-
-~~~powershell
 New-Item -ItemType Directory -Path $Dest -Force
 ~~~
 
-Creates the folder if needed. Keep existing copies in a separate folder if you are repeating the exercise.
+<details>
+<summary>Optional: Copy the two files with SCP</summary>
+
+Use this only if SSH is already enabled on the private lab network. On Kali:
+
+~~~bash
+pwd
+ip -4 -br addr
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+~~~
+
+Use the lab folder shown by `pwd` and the IP of the private VM adapter, without the subnet suffix. Do not use a VPN address. If Windows asks whether to trust the server, compare its ED25519 fingerprint with the Kali result before accepting. If they don’t match, stop and use a different approved transfer method.
+
+In Windows PowerShell, replace `KALI_USER`, `KALI_IP`, and `KALI_LAB_DIR` in both lines. The Kali folder path starts with `/`.
 
 ~~~powershell
 scp 'KALI_USER@KALI_IP:KALI_LAB_DIR/training.img' "$Dest"
-~~~
-
-Copies the practice image. If prompted, type your password only into the terminal.
-
-~~~powershell
 scp 'KALI_USER@KALI_IP:KALI_LAB_DIR/training.sha256' "$Dest"
 ~~~
 
-Copies the previously recorded checksum. Stop if either file failed to copy.
+</details>
+
+In the same Windows PowerShell session, read the recorded checksum, calculate the checksum of the Windows copy, and compare them:
 
 ~~~powershell
 $Expected = ((Get-Content "$Dest\training.sha256" -TotalCount 1) -split '\s+')[0]
-~~~
-
-Reads the first field of the checksum file.
-
-~~~powershell
 $Actual = (Get-FileHash -Algorithm SHA256 "$Dest\training.img").Hash
-~~~
-
-Calculates SHA-256 on the Windows copy.
-
-~~~powershell
 $Actual -eq $Expected
 ~~~
 
-Expect `True`. If `False`, don't rely on the Windows copy; compare the source, destination and transfer path.
+**Check:** Expect `True`. If you get `False` or a file-not-found error, confirm both files came from the same Kali run and are in `$Dest`. Do not open the Windows image in FTK until the check passes.
+
+**Figure 19.** PowerShell returns `True`: the Windows copy matches the recorded SHA-256.
+
+[![Figure 19: windows checksum match](screenshots/19_windows_checksum_match.png)](screenshots/19_windows_checksum_match.png)
 
 <details>
-<summary>Windows folder and SCP transfer · Figures 17–18</summary>
+<summary>Step 3 screenshots · Figures 17–18</summary>
 
 **Figure 17.** Creates a Windows folder for the practice image and checksum file.
 
@@ -249,20 +182,22 @@ Expect `True`. If `False`, don't rely on the Windows copy; compare the source, d
 
 </details>
 
-### Figure 19. The Windows copy matches the recorded SHA-256
-
-[![Figure 19: The Windows copy matches the recorded SHA-256](screenshots/19_windows_checksum_match.png)](screenshots/19_windows_checksum_match.png)
-
-PowerShell returns `True`: the Windows copy matches the recorded SHA-256.
-
 ## Step 4. Read the same note in FTK Imager
 
-**Download requirement:** The [free FTK Imager registration form](https://go.exterro.com/l/43312/2023-05-03/fc4b78) asks for a **business email address**. A personal email address was not accepted in this lab. Use a business address you’re authorized to use.
+**Where:** Windows lab VM. If you still need to install FTK Imager, verify the Exterro installer’s digital signature before running it. Skip optional Apple and Bonjour components and leave the Defender exclusion unchecked.
 
-Extract the download first, then check the **installer's** digital signature, not the ZIP's. For this exercise, skip optional Apple device and Bonjour components and leave Defender exclusions unchecked. Do not disable endpoint protection.
+1. In FTK Imager, choose **File → Add Evidence Item → Image File**. Select the verified **training.img**. Do not choose **Physical Drive** or **Image Mounting**.
+2. Expand **training.img → Ext2 volume → root**. Select **training-note.txt**. If the preview shows hex, switch to **Text**.
+3. Confirm the note reads **“DFIR training evidence: review complete.”**
+
+**Check:** Both tools should show the same filename and sentence. If they don’t, verify you opened the Windows image that passed Step 3.
+
+**Figure 33.** FTK Imager recognizes Ext2 and displays the same training note as Autopsy.
+
+[![Figure 33: ftk note preview](screenshots/33_ftk_note_preview.png)](screenshots/33_ftk_note_preview.png)
 
 <details>
-<summary>FTK Imager installation and signature checks · Figures 20–28</summary>
+<summary>Step 4 screenshots: Installer and signature · Figures 20–28</summary>
 
 **Figure 20.** Opens the signed installer properties and identifies the publisher.
 
@@ -302,13 +237,8 @@ Extract the download first, then check the **installer's** digital signature, no
 
 </details>
 
-1. Choose **File → Add Evidence Item → Image File** and open `training.img` from the Windows folder. Do not choose **Create Disk Image** or **Image Mounting**.
-2. Expand `training.img` in the **Evidence Tree**, then expand the Ext2 volume and select its root.
-3. Select `training-note.txt` in **File List**. If the preview is hex, switch to **Text**. Expect the same sentence you read in Autopsy.
-4. Optional integrity checkpoint: rerun `Get-FileHash` and compare with `$Expected` after closing the evidence item.
-
 <details>
-<summary>FTK Imager evidence intake · Figures 29–32</summary>
+<summary>Step 4 screenshots: Open the verified copy · Figures 29–32</summary>
 
 **Figure 29.** Opens Add Evidence Item to examine an existing image.
 
@@ -328,16 +258,10 @@ Extract the download first, then check the **installer's** digital signature, no
 
 </details>
 
-### Figure 33. FTK Imager displays the same training note
+## Step 5. Record your finding
 
-[![Figure 33: FTK Imager displays the same training note](screenshots/33_ftk_note_preview.png)](screenshots/33_ftk_note_preview.png)
+Record the filenames, tools and versions, UTC time, checksum results, note text, and any checks you did not run. Keep raw evidence and private paths out of public reports.
 
-FTK Imager recognizes Ext2 and displays the same training note as Autopsy.
+**Example:** “Autopsy and FTK Imager displayed the same training note. The Kali image passed its post-review checksum check, and the Windows copy matched before FTK review. A Windows post-review checksum was not recorded. No live system or compromise was investigated.”
 
-## Step 5. Write the disk finding
-
-Record **question, evidence IDs, filenames, tools/versions, checksum comparison, file path and content, limits, and next action**. Keep absolute user paths, private values, and raw evidence out of public reports. Passing this lab demonstrates two tools can read a known file from matching copies, not that a real computer was acquired or cleared. [Read the completed disk report](incident-report.md).
-
-**Evidence to cite:** [Figure 15: Autopsy finding](#figure-15-autopsy-displays-the-expected-training-note) · [Figure 19: Windows checksum](#figure-19-the-windows-copy-matches-the-recorded-sha-256) · [Figure 33: FTK Imager finding](#figure-33-ftk-imager-displays-the-same-training-note).
-
-**References:** [Kali Autopsy package](https://www.kali.org/tools/autopsy/) · [Exterro FTK Imager](https://www.exterro.com/digital-forensics-software/ftk-imager) · [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final)
+[Completed incident report](incident-report.md) · [Kali Autopsy package](https://www.kali.org/tools/autopsy/) · [NIST forensic guidance](https://csrc.nist.gov/pubs/sp/800/86/final)
