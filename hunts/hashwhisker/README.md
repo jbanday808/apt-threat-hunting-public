@@ -2,7 +2,7 @@
 
 ## Evidence screenshots
 
-[Open the numbered figures and short captions](screenshots/README.md).
+Every screenshot is placed beside the check it documents. [Open the complete figure index](screenshots/README.md).
 
 [Repository home](../../README.md) · [Completed hunt report](incident-report.md) · [Exact-file YARA rule](rules/hashwhisker_exact.yar)
 
@@ -59,14 +59,11 @@ index=sysmon host="YOUR_LAB_HOST" EventCode=1 Image="*notepad++.exe"
 
 **Expected:** Compare host, image, start time and PID with your baseline. If using Volatility as a separate source, compare the PID and creation time; the Sysmon ProcessGuid belongs to the Sysmon record, not the memory output. Use UTC when comparing tools. A single match verifies one delivered event, not continuous logging.
 
-<details>
-<summary>Splunk: Verify one known process record (Figure 41)</summary>
+**Evidence checkpoint: One known process-start record reached Splunk (Figure 41)**
 
 **Figure 41.** A matching Sysmon Event 1 confirms one benign Notepad++ process-start event reached Splunk.
 
 [![Figure 41: splunk notepad control](screenshots/41_splunk_notepad_control.png)](screenshots/41_splunk_notepad_control.png)
-
-</details>
 
 ## Step 3. Count usable process starts
 
@@ -97,14 +94,11 @@ index=sysmon host="YOUR_LAB_HOST" EventCode=1 Hashes="*SHA256=fd03cd69a821f19b82
 
 **No hits:** Write “0 exact matches in [count] process starts with SHA-256 during [window].” That conclusion covers only one published sample and the records reviewed.
 
-<details>
-<summary>Splunk: Search for the published checksum (Figure 43)</summary>
+**Evidence checkpoint: The pictured checksum search returned no matches (Figure 43)**
 
 **Figure 43.** The exact published HashWhisker checksum returned no matching process-start events in this search.
 
 [![Figure 43: splunk exact hash search](screenshots/43_splunk_exact_hash_search.png)](screenshots/43_splunk_exact_hash_search.png)
-
-</details>
 
 ## Step 5. Check the reported IPs in existing connection logs
 
@@ -199,18 +193,19 @@ yara hashwhisker_exact.yar /etc/os-release
 
 **Expected:** No match and no error on this harmless control. The rule checks file size and the SHA-256 of the whole file. Its author and version are labels, not match conditions. If you already have an authorized evidence copy, substitute its local path without executing it. Otherwise mark the real-sample check **not run**. A match identifies file presence, not execution, and cannot identify modified samples. The reported co-location with a modified Ligolo tool does not establish joint use or compromise of a Kali agent.
 
-<details>
-<summary>Kali: Review the YARA rule and the separate process check (Figures 1–2)</summary>
+**Evidence checkpoint: The exact-file YARA rule (Figure 1)**
 
 **Figure 1.** Creates an exact-file YARA rule for the published sample.
 
 [![Figure 1: yara rule](screenshots/01_yara_rule.png)](screenshots/01_yara_rule.png)
 
+### Separate Kali check: process identity
+
+This check did not identify a Ligolo agent and is not evidence about the Windows host.
+
 **Figure 2.** The generic agent process was later identified as GeoClue, not Ligolo.
 
 [![Figure 2: kali process candidate](screenshots/02_kali_process_candidate.png)](screenshots/02_kali_process_candidate.png)
-
-</details>
 
 ## Step 8. Write the decision and handoff
 
