@@ -80,6 +80,15 @@ realpath training.img
 
 Copy the printed path for the Autopsy import.
 
+<details>
+<summary>Kali: Create and checksum the synthetic image (Figure 9)</summary>
+
+**Figure 9.** Creates the 16 MiB Ext2 practice image, records its SHA-256, and removes write permission.
+
+[![Figure 9: synthetic disk created](screenshots/09_synthetic_disk_created.png)](screenshots/09_synthetic_disk_created.png)
+
+</details>
+
 ## Step 2. Read the note in classic Autopsy
 
 ~~~bash
@@ -94,11 +103,73 @@ Open the local URL printed in the terminal, usually `http://localhost:9999/autop
 4. Select the volume and choose **Analyze → File Analysis**. Open `training-note.txt` in the root file list. Expect **DFIR training evidence: review complete.** The `details` link shows image information, not the file list.
 5. Press **Ctrl+C** in the Autopsy terminal when done.
 
+<details>
+<summary>Autopsy: Open the case and find the training note (Figures 3–8 and 10–15)</summary>
+
+**Figure 3.** Starts Autopsy 2.24 on the Kali VM's loopback address.
+
+[![Figure 3: autopsy started](screenshots/03_autopsy_started.png)](screenshots/03_autopsy_started.png)
+
+**Figure 4.** Opens the local Autopsy home page to create a case.
+
+[![Figure 4: autopsy home](screenshots/04_autopsy_home.png)](screenshots/04_autopsy_home.png)
+
+**Figure 5.** Sets the case name and a short description for the practice image.
+
+[![Figure 5: autopsy new case](screenshots/05_autopsy_new_case.png)](screenshots/05_autopsy_new_case.png)
+
+**Figure 6.** Sets up the case host with UTC and no clock adjustment.
+
+[![Figure 6: autopsy host settings](screenshots/06_autopsy_host_settings.png)](screenshots/06_autopsy_host_settings.png)
+
+**Figure 7.** Confirms the host was created and is ready for image intake.
+
+[![Figure 7: autopsy host created](screenshots/07_autopsy_host_created.png)](screenshots/07_autopsy_host_created.png)
+
+**Figure 8.** Opens the host's Add Image File screen.
+
+[![Figure 8: autopsy add image](screenshots/08_autopsy_add_image.png)](screenshots/08_autopsy_add_image.png)
+
+**Figure 10.** Adds the raw image as a single partition using a symbolic link.
+
+[![Figure 10: autopsy image import](screenshots/10_autopsy_image_import.png)](screenshots/10_autopsy_image_import.png)
+
+**Figure 11.** Autopsy identifies Ext2. The exercise checks integrity separately with SHA-256.
+
+[![Figure 11: autopsy ext2 details](screenshots/11_autopsy_ext2_details.png)](screenshots/11_autopsy_ext2_details.png)
+
+**Figure 12.** Autopsy confirms image `img1` and volume `vol1` were added.
+
+[![Figure 12: autopsy import success](screenshots/12_autopsy_import_success.png)](screenshots/12_autopsy_import_success.png)
+
+**Figure 13.** Shows the raw image format, Ext filesystem and mount point.
+
+[![Figure 13: autopsy volume details](screenshots/13_autopsy_volume_details.png)](screenshots/13_autopsy_volume_details.png)
+
+**Figure 14.** Selects the imported volume for file analysis.
+
+[![Figure 14: autopsy select volume](screenshots/14_autopsy_select_volume.png)](screenshots/14_autopsy_select_volume.png)
+
+**Figure 15.** Opens the expected note. The separate `$OrphanFiles` warning did not prevent reading it.
+
+[![Figure 15: autopsy note preview](screenshots/15_autopsy_note_preview.png)](screenshots/15_autopsy_note_preview.png)
+
+</details>
+
 ~~~bash
 sha256sum -c training.sha256
 ~~~
 
 Run this in the lab directory. Expect `training.img: OK`. If it fails, stop and resolve the mismatch before relying on the analysis. If Autopsy can't find the image, confirm the image exists at the printed absolute path; don't create a duplicate case or substitute a different file. If a warning references an unrelated virtual entry, document it separately and verify whether it actually affects the target file.
+
+<details>
+<summary>Kali: Verify the image after review (Figure 16)</summary>
+
+**Figure 16.** The post-review SHA-256 check returns `training.img: OK`.
+
+[![Figure 16: kali checksum verified](screenshots/16_kali_checksum_verified.png)](screenshots/16_kali_checksum_verified.png)
+
+</details>
 
 ## Step 3. Transfer only the image and checksum to Windows
 
@@ -166,14 +237,97 @@ $Actual -eq $Expected
 
 Expect `True`. If `False`, don't rely on the Windows copy; compare the source, destination and transfer path.
 
+<details>
+<summary>PowerShell: Transfer the files and verify the Windows copy (Figures 17–19)</summary>
+
+**Figure 17.** Creates a Windows folder for the practice image and checksum file.
+
+[![Figure 17: windows evidence folder](screenshots/17_windows_evidence_folder.png)](screenshots/17_windows_evidence_folder.png)
+
+**Figure 18.** Copies `training.img` and `training.sha256` to the Windows lab over SCP.
+
+[![Figure 18: scp transfer](screenshots/18_scp_transfer.png)](screenshots/18_scp_transfer.png)
+
+**Figure 19.** PowerShell returns `True`: the Windows copy matches the recorded SHA-256.
+
+[![Figure 19: windows checksum match](screenshots/19_windows_checksum_match.png)](screenshots/19_windows_checksum_match.png)
+
+</details>
+
 ## Step 4. Read the same note in FTK Imager
 
 If you need the free Windows edition, get it from [Exterro](https://www.exterro.com/digital-forensics-software/ftk-imager). Extract the download first, then check the **installer's** digital signature, not the ZIP's. For this exercise, skip optional Apple device and Bonjour components and leave Defender exclusions unchecked. Do not disable endpoint protection.
+
+<details>
+<summary>FTK Imager: Verify the installer and complete setup (Figures 20–28)</summary>
+
+**Figure 20.** Opens the signed installer properties and identifies the publisher.
+
+[![Figure 20: ftk installer signature](screenshots/20_ftk_installer_signature.png)](screenshots/20_ftk_installer_signature.png)
+
+**Figure 21.** Windows reports that the installer's digital signature is valid.
+
+[![Figure 21: ftk signature valid](screenshots/21_ftk_signature_valid.png)](screenshots/21_ftk_signature_valid.png)
+
+**Figure 22.** Shows technical details for the installer's signature.
+
+[![Figure 22: ftk signature details](screenshots/22_ftk_signature_details.png)](screenshots/22_ftk_signature_details.png)
+
+**Figure 23.** The installer lists CodeMeter Runtime as a prerequisite.
+
+[![Figure 23: ftk prerequisite](screenshots/23_ftk_prerequisite.png)](screenshots/23_ftk_prerequisite.png)
+
+**Figure 24.** Starts the FTK Imager installation wizard.
+
+[![Figure 24: ftk setup welcome](screenshots/24_ftk_setup_welcome.png)](screenshots/24_ftk_setup_welcome.png)
+
+**Figure 25.** The installer presents the license terms for review.
+
+[![Figure 25: ftk license screen](screenshots/25_ftk_license_screen.png)](screenshots/25_ftk_license_screen.png)
+
+**Figure 26.** Shows optional setup checkboxes. Leave unnecessary add-ons and the Defender exclusion unchecked.
+
+[![Figure 26: ftk optional settings](screenshots/26_ftk_optional_settings.png)](screenshots/26_ftk_optional_settings.png)
+
+**Figure 27.** The installer is ready to apply the selected settings.
+
+[![Figure 27: ftk ready to install](screenshots/27_ftk_ready_to_install.png)](screenshots/27_ftk_ready_to_install.png)
+
+**Figure 28.** The wizard reports that FTK Imager installed successfully.
+
+[![Figure 28: ftk install complete](screenshots/28_ftk_install_complete.png)](screenshots/28_ftk_install_complete.png)
+
+</details>
 
 1. Choose **File → Add Evidence Item → Image File** and open `training.img` from the Windows folder. Do not choose **Create Disk Image** or **Image Mounting**.
 2. Expand `training.img` in the **Evidence Tree**, then expand the Ext2 volume and select its root.
 3. Select `training-note.txt` in **File List**. If the preview is hex, switch to **Text**. Expect the same sentence you read in Autopsy.
 4. Optional integrity checkpoint: rerun `Get-FileHash` and compare with `$Expected` after closing the evidence item.
+
+<details>
+<summary>FTK Imager: Open the verified image and view the note (Figures 29–33)</summary>
+
+**Figure 29.** Opens Add Evidence Item to examine an existing image.
+
+[![Figure 29: ftk add evidence menu](screenshots/29_ftk_add_evidence_menu.png)](screenshots/29_ftk_add_evidence_menu.png)
+
+**Figure 30.** Selects Image File, not Physical Drive, for the synthetic evidence.
+
+[![Figure 30: ftk image file source](screenshots/30_ftk_image_file_source.png)](screenshots/30_ftk_image_file_source.png)
+
+**Figure 31.** Selects the verified `training.img` copy.
+
+[![Figure 31: ftk browse image](screenshots/31_ftk_browse_image.png)](screenshots/31_ftk_browse_image.png)
+
+**Figure 32.** Confirms the image path before adding the file to FTK Imager.
+
+[![Figure 32: ftk confirm image](screenshots/32_ftk_confirm_image.png)](screenshots/32_ftk_confirm_image.png)
+
+**Figure 33.** FTK Imager recognizes Ext2 and displays the same training note as Autopsy.
+
+[![Figure 33: ftk note preview](screenshots/33_ftk_note_preview.png)](screenshots/33_ftk_note_preview.png)
+
+</details>
 
 ## Step 5. Write the disk finding
 
