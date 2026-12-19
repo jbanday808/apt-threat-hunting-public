@@ -50,9 +50,35 @@ Get-Process -Name 'notepad++' | Select-Object Id, @{Name='StartUTC';Expression={
 
 Record the PID and UTC creation time. If there is more than one instance, identify which one you intend to track. Recheck the PID if you restart it. The practice only asks whether the process was listed, not whether the text typed in it could be recovered.
 
+<details>
+<summary>PowerShell: Record the live Notepad++ PID and start time (Figure 34)</summary>
+
+**Figure 34.** PowerShell records Notepad++ PID 9952 and its start time before memory capture.
+
+[![Figure 34: notepad process baseline](screenshots/34_notepad_process_baseline.png)](screenshots/34_notepad_process_baseline.png)
+
+</details>
+
 ## Step 3. Capture RAM with FTK Imager
 
 Use **File → Capture Memory** in FTK Imager on the lab VM. Choose a private, existing local folder such as `DFIR-Training` under your Windows user folder and name the output `windows-lab-training.mem` (or your own lab filename). Keep **Include pagefile** and **Create AD1 file** unchecked. Start the capture while the known process is still running. Wait for the completed status before touching the output. If FTK cannot capture, record the error and use an approved acquisition option; don't bypass security.
+
+<details>
+<summary>FTK Imager: Set up and complete the RAM capture (Figures 35–37)</summary>
+
+**Figure 35.** Opens the FTK Imager Capture Memory dialog.
+
+[![Figure 35: ftk capture memory menu](screenshots/35_ftk_capture_memory_menu.png)](screenshots/35_ftk_capture_memory_menu.png)
+
+**Figure 36.** Sets the raw memory destination; pagefile and AD1 capture are not selected.
+
+[![Figure 36: ftk memory options](screenshots/36_ftk_memory_options.png)](screenshots/36_ftk_memory_options.png)
+
+**Figure 37.** FTK Imager reports that memory capture finished successfully.
+
+[![Figure 37: ftk memory complete](screenshots/37_ftk_memory_complete.png)](screenshots/37_ftk_memory_complete.png)
+
+</details>
 
 ~~~powershell
 $Dump = Join-Path $HOME 'DFIR-Training\windows-lab-training.mem'
@@ -72,6 +98,15 @@ Get-FileHash -LiteralPath $Dump -Algorithm SHA256
 
 Record the checksum, capture date and time in UTC, tool version, image size, and handling details in a private evidence log. If using a separate working copy, hash it and require a match before using it. This walkthrough reads the saved lab capture without mounting, modifying or extracting anything from it. Keep its content private.
 
+<details>
+<summary>PowerShell: Record the RAM capture checksum (Figure 38)</summary>
+
+**Figure 38.** PowerShell computes a SHA-256 baseline for the capture. No later comparison is shown.
+
+[![Figure 38: memory sha256 recorded](screenshots/38_memory_sha256_recorded.png)](screenshots/38_memory_sha256_recorded.png)
+
+</details>
+
 ## Step 4. Check whether Volatility can parse Windows
 
 ~~~powershell
@@ -79,6 +114,15 @@ Record the checksum, capture date and time in UTC, tool version, image size, and
 ~~~
 
 Expect Windows system information if the capture is supported. The first Windows run may retrieve symbols from Microsoft. If Volatility reports a layer or symbol error, first verify the exact file, capture completion, size and permitted symbol-server connectivity. Stop rather than interpreting a parse error as no processes.
+
+<details>
+<summary>Volatility: Read the Windows capture (Figure 39)</summary>
+
+**Figure 39.** Volatility reads the capture and identifies a 64-bit Windows system.
+
+[![Figure 39: volatility windows info](screenshots/39_volatility_windows_info.png)](screenshots/39_volatility_windows_info.png)
+
+</details>
 
 ## Step 5. Find the known process
 
@@ -92,10 +136,21 @@ Check **PID, PPID, ImageFileName, and CreateTime**. Match PID, image and creatio
 
 **Expected:** One row for the live control and a close creation-time match. No row means the process was not identified with this plugin and filter in this capture; check the PID and timing first. It is not proof that the process never ran.
 
+<details>
+<summary>Volatility: Find the same Notepad++ process (Figure 40)</summary>
+
+**Figure 40.** Volatility lists Notepad++ PID 9952, parent PID 8524, and the matching start time.
+
+[![Figure 40: volatility notepad match](screenshots/40_volatility_notepad_match.png)](screenshots/40_volatility_notepad_match.png)
+
+</details>
+
 ## Step 6. Report the result without overclaiming
 
 Record the capture tool, version, source, UTC, checksum location, and process fields. Mark **not run** or **not verified** if you don't have corresponding evidence. Do not publish raw RAM, private paths or unrelated process rows. This result verifies the known process was visible in the training image. It does not establish malware, compromise, or what the process did. [Read the completed memory report](incident-report.md).
 
 **Optional cross-check:** Search the same lab host's existing Sysmon Event 1 in Splunk for the process name, PID and creation time. A matching event validates delivery of that event only. It does not validate network logging or replace the memory result.
+
+[See the matching Splunk Event 1 in Figure 41](../../../hunts/hashwhisker/screenshots/README.md#figure-41-splunk-notepad-control).
 
 **References:** [Volatility 3 quick start](https://github.com/volatilityfoundation/volatility3#quick-start) · [Exterro FTK Imager](https://www.exterro.com/digital-forensics-software/ftk-imager) · [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon)
