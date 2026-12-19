@@ -1,8 +1,8 @@
 # TheHive-style hunt report: HashWhisker on one Windows lab host
 
-**Case type:** Proactive threat hunt on an authorized lab host. No incident was confirmed. No incident category, severity, or attribution was assigned.
+**Category:** [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51), used as a lab label for a proactive threat hunt on one authorized host. No incident was confirmed; no severity or attribution was assigned.
 
-**Summary:** On **December 19, 2026 HST (December 19 UTC)**, the Cyber Threat Hunter found **zero exact matches across 1,844 indexed Windows process-start records with SHA-256**. The search covered one published HashWhisker sample on one Windows lab host. No usable connection records were found in the sources checked, so **historical contact with either reported IP was not assessed**.
+**Summary:** On **December 19, 2026 HST (December 19 UTC)**, the Cyber Threat Hunter found **zero exact matches across 1,844 indexed Windows process-start records with SHA-256**. The search covered one published HashWhisker sample on one Windows lab host. No usable connection records were found in the sources checked, so **historical contact with either reported IP was not assessed**. The hunt was documented as **CAT 0: Training and Exercises**.
 
 ## The 5 Ws
 
