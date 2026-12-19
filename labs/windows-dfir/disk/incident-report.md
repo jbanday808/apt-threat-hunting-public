@@ -1,19 +1,23 @@
-# Investigation report: Synthetic filesystem image
+# TheHive-style incident report: Synthetic disk forensics lab
 
-[Disk walkthrough](README.md) · [DFIR overview](../README.md)
+**Category:** [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51), used as a lab label. No live disk or production incident was investigated.
 
-**Date:** December 19, 2026 HST. **Disposition:** Training complete. No production incident or real disk acquisition.
+**Summary:** On **December 19, 2026 HST (December 19 UTC)**, the analyst created a synthetic Ext2 image on Kali, recorded its SHA-256, and opened it in Autopsy 2.24. After the review, Kali returned `training.img: OK`. The Windows copy matched the same SHA-256 baseline in PowerShell. FTK Imager 8.3.1.6 then displayed the same known file and text as Autopsy.
 
-**Question:** Could two forensic tools locate and read the same known file from verified synthetic evidence?
+## The 5 Ws
 
-| Evidence ID | Handling and finding |
-| --- | --- |
-| DISK-001 | An Ext2 filesystem image generated on an authorized Kali VM contained the harmless file `training-note.txt`. A SHA-256 baseline was recorded before examination. |
-| DISK-001 / Kali review | Classic Autopsy 2.24 added it as a raw Ext2 volume and displayed the expected note. The separate `$OrphanFiles` parsing warning did not prevent reading the target file. Post-review verification returned `training.img: OK`. |
-| DISK-001-W / Windows review | The transferred copy matched the Kali SHA-256 baseline in PowerShell. FTK Imager 8.3.1.6 recognized the Ext2 volume and displayed the same note: **DFIR training evidence: review complete.** |
+- **Who:** The lab analyst created, verified, transferred and examined the image. No user or adversary was under investigation.
+- **What:** A synthetic disk image contained `training-note.txt`. Both tools displayed **“DFIR training evidence: review complete.”**
+- **When:** The exercise ran on **December 19, 2026 HST**. The file's timestamps reflect fixture creation, not a security event.
+- **Where:** A Kali lab VM hosted the original image and Autopsy case. A Windows lab VM hosted the verified copy and FTK preview.
+- **Why:** Test whether two tools could read the same file from copies that matched the recorded checksum.
 
-**Finding:** The known file was readable in both tools. The Kali image matched its before-analysis checksum, and the Windows copy matched the same baseline before FTK preview.
+**Evidence timeline:** Create and hash the image → inspect the note in Autopsy → verify the Kali image → transfer to Windows → match SHA-256 → preview the same note in FTK Imager. There was no security alert.
 
-**Limits:** This was a single generated filesystem, not an image of physical storage, a deleted-file recovery, or evidence about HashWhisker. The Windows post-preview checksum was not separately verified in the recorded walkthrough.
+**Disposition:** Lab complete. The Kali post-review checksum matched, and the Windows copy matched before FTK review. An Autopsy warning on the separate `$OrphanFiles` entry did not prevent reading the note; a Windows post-preview checksum was not separately verified. No compromise was established.
 
-**Next action:** Close the training case. Keep the raw image and the original checksum register private. Reopen only to practice a specific new forensic question.
+**Next action:** Retain the practice evidence and verification notes privately. In a real case, document custody and verify the working copy before analysis.
+
+**MITRE ATT&CK mapping:** None. This exercise verified evidence handling, not attacker behavior.
+
+[Forensic walkthrough](README.md) · [DFIR case index](../README.md)

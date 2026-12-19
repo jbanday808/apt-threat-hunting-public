@@ -1,20 +1,23 @@
-# Investigation report: Known-process memory control
+# TheHive-style incident report: Notepad++ memory forensics lab
 
-[Memory walkthrough](README.md) · [DFIR overview](../README.md) · [Separate HashWhisker report](../../../hunts/hashwhisker/incident-report.md)
+**Category:** [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51), used as a lab label. Live RAM was captured on an authorized training VM; no production incident was investigated.
 
-**Date:** December 19, 2026 HST. **Disposition:** Training complete. No production incident.
+**Summary:** On **December 19, 2026 HST (December 19 UTC)**, the analyst recorded the live Notepad++ process with PowerShell, captured RAM using FTK Imager 8.3.1.6, and found the same process with Volatility 3 2.28.2. A separate Splunk review found a corresponding Sysmon Event 1. This verified the training workflow, not malicious activity.
 
-**Question:** Could Volatility recover the process deliberately left running in the lab VM?
+## The 5 Ws
 
-| Source | Observation |
-| --- | --- |
-| Live control | PowerShell listed Notepad++ as PID **9952** before capture. The VM displayed its start at **07:20:33 HST**. |
-| RAM acquisition | FTK Imager 8.3.1.6 reported the raw memory capture completed successfully. No pagefile or AD1 packaging was selected. |
-| Memory examination | Volatility 3 2.28.2 `windows.pslist --pid 9952` returned `notepad++.exe`, PID **9952**, PPID **8524**, creation **2026-12-19 17:20:33 UTC**. |
-| Optional log comparison | The lab's Splunk Sysmon Event 1 matched the host, process name and PID at approximately the same start time. |
+- **Who:** The lab analyst intentionally opened Notepad++ and collected and reviewed the capture. No adversary was identified or sought.
+- **What:** Volatility listed `notepad++.exe` as **PID 9952**, **parent PID 8524**, with a creation time matching the live baseline.
+- **When:** Notepad++ started at **17:20:33 UTC (7:20:33 a.m. HST)** on December 19. Splunk displayed the corresponding Event 1 about one second later. The exact RAM capture completion time is not stated in this report.
+- **Where:** An authorized Windows lab VM; the memory image was handled locally and was not published.
+- **Why:** Confirm that a process observed before acquisition could be found in the resulting memory image and corroborated in process-start telemetry.
 
-**Finding:** The captured process matched the live control. The separate Splunk observation verifies delivery of one process-start record, not continuous logging or any network coverage.
+**Evidence timeline (December 19 UTC):** **17:20:33** known process start → **about 17:20:34** Sysmon Event 1 → FTK RAM capture completed afterward → Volatility matched PID 9952 and its creation time. There was no security alert.
 
-**Limits:** The memory image and its private evidence register are not published. A memory checksum value and post-analysis integrity check were not independently verified for this public report. The exercise did not extract application content or look for malware; it did not prove a system was uncompromised.
+**Disposition:** Lab complete. The memory row matched the known process, and the Splunk event validated delivery of one process-start record. The RAM checksum value and post-analysis integrity check were not independently verified for this public report. No malware, compromise or network activity was established by this exercise.
 
-**Next action:** Close the training case. Retain the capture only under applicable lab retention rules and document disposition. Validate network collection separately before reporting any network negative.
+**Next action:** Keep RAM and its evidence register private under the lab retention rules. Verify network telemetry independently before making a network finding.
+
+**MITRE ATT&CK mapping:** None. A known benign process in memory and a matching process-start event do not establish attacker behavior.
+
+[Memory walkthrough](README.md) · [DFIR case index](../README.md) · [Separate HashWhisker hunt report](../../../hunts/hashwhisker/incident-report.md)
