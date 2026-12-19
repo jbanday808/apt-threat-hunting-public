@@ -257,7 +257,9 @@ PowerShell returns `True`: the Windows copy matches the recorded SHA-256.
 
 ## Step 4. Read the same note in FTK Imager
 
-If you need the free Windows edition, get it from [Exterro](https://www.exterro.com/digital-forensics-software/ftk-imager). Extract the download first, then check the **installer's** digital signature, not the ZIP's. For this exercise, skip optional Apple device and Bonjour components and leave Defender exclusions unchecked. Do not disable endpoint protection.
+**Download requirement:** The [free FTK Imager registration form](https://go.exterro.com/l/43312/2023-05-03/fc4b78) asks for a **business email address**. A personal email address was not accepted in this lab. Use a business address you’re authorized to use.
+
+Extract the download first, then check the **installer's** digital signature, not the ZIP's. For this exercise, skip optional Apple device and Bonjour components and leave Defender exclusions unchecked. Do not disable endpoint protection.
 
 <details>
 <summary>FTK Imager installation and signature checks · Figures 20–28</summary>
