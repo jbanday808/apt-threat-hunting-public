@@ -2,7 +2,7 @@
 
 ## Evidence screenshots
 
-[Open the numbered figures and short captions](screenshots/README.md).
+The screenshots sit beside the capture and verification steps. [Open the complete figure index](screenshots/README.md).
 
 [DFIR overview](../README.md) · [Completed memory report](incident-report.md) · [Disk investigation](../disk/README.md)
 
@@ -50,14 +50,11 @@ Get-Process -Name 'notepad++' | Select-Object Id, @{Name='StartUTC';Expression={
 
 Record the PID and UTC creation time. If there is more than one instance, identify which one you intend to track. Recheck the PID if you restart it. The practice only asks whether the process was listed, not whether the text typed in it could be recovered.
 
-<details>
-<summary>PowerShell: Record the live Notepad++ PID and start time (Figure 34)</summary>
+**Evidence checkpoint: Record PID and start time before capture (Figure 34)**
 
 **Figure 34.** PowerShell records Notepad++ PID 9952 and its start time before memory capture.
 
 [![Figure 34: notepad process baseline](screenshots/34_notepad_process_baseline.png)](screenshots/34_notepad_process_baseline.png)
-
-</details>
 
 ## Step 3. Capture RAM with FTK Imager
 
@@ -98,14 +95,11 @@ Get-FileHash -LiteralPath $Dump -Algorithm SHA256
 
 Record the checksum, capture date and time in UTC, tool version, image size, and handling details in a private evidence log. If using a separate working copy, hash it and require a match before using it. This walkthrough reads the saved lab capture without mounting, modifying or extracting anything from it. Keep its content private.
 
-<details>
-<summary>PowerShell: Record the RAM capture checksum (Figure 38)</summary>
+**Evidence checkpoint: Record the memory capture checksum (Figure 38)**
 
 **Figure 38.** PowerShell computes a SHA-256 baseline for the capture. No later comparison is shown.
 
 [![Figure 38: memory sha256 recorded](screenshots/38_memory_sha256_recorded.png)](screenshots/38_memory_sha256_recorded.png)
-
-</details>
 
 ## Step 4. Check whether Volatility can parse Windows
 
@@ -115,14 +109,11 @@ Record the checksum, capture date and time in UTC, tool version, image size, and
 
 Expect Windows system information if the capture is supported. The first Windows run may retrieve symbols from Microsoft. If Volatility reports a layer or symbol error, first verify the exact file, capture completion, size and permitted symbol-server connectivity. Stop rather than interpreting a parse error as no processes.
 
-<details>
-<summary>Volatility: Read the Windows capture (Figure 39)</summary>
+**Evidence checkpoint: Confirm Volatility reads the Windows capture (Figure 39)**
 
 **Figure 39.** Volatility reads the capture and identifies a 64-bit Windows system.
 
 [![Figure 39: volatility windows info](screenshots/39_volatility_windows_info.png)](screenshots/39_volatility_windows_info.png)
-
-</details>
 
 ## Step 5. Find the known process
 
@@ -136,14 +127,11 @@ Check **PID, PPID, ImageFileName, and CreateTime**. Match PID, image and creatio
 
 **Expected:** One row for the live control and a close creation-time match. No row means the process was not identified with this plugin and filter in this capture; check the PID and timing first. It is not proof that the process never ran.
 
-<details>
-<summary>Volatility: Find the same Notepad++ process (Figure 40)</summary>
+**Evidence checkpoint: Find the known process in the capture (Figure 40)**
 
 **Figure 40.** Volatility lists Notepad++ PID 9952, parent PID 8524, and the matching start time.
 
 [![Figure 40: volatility notepad match](screenshots/40_volatility_notepad_match.png)](screenshots/40_volatility_notepad_match.png)
-
-</details>
 
 ## Step 6. Report the result without overclaiming
 
