@@ -2,7 +2,7 @@
 
 ## Evidence screenshots
 
-[Open the numbered figures and short captions](screenshots/README.md).
+All 31 disk forensics screenshots (Figures 3–33) are shown below next to the steps they illustrate. [Open the standalone figure index](screenshots/README.md).
 
 [DFIR overview](../README.md) · [Completed disk report](incident-report.md) · [Next: Memory investigation](../memory/README.md)
 
@@ -80,14 +80,11 @@ realpath training.img
 
 Copy the printed path for the Autopsy import.
 
-<details>
-<summary>Kali: Create and checksum the synthetic image (Figure 9)</summary>
+### Kali: Create and checksum the synthetic image (Figure 9)
 
 **Figure 9.** Creates the 16 MiB Ext2 practice image, records its SHA-256, and removes write permission.
 
 [![Figure 9: synthetic disk created](screenshots/09_synthetic_disk_created.png)](screenshots/09_synthetic_disk_created.png)
-
-</details>
 
 ## Step 2. Read the note in classic Autopsy
 
@@ -103,8 +100,7 @@ Open the local URL printed in the terminal, usually `http://localhost:9999/autop
 4. Select the volume and choose **Analyze → File Analysis**. Open `training-note.txt` in the root file list. Expect **DFIR training evidence: review complete.** The `details` link shows image information, not the file list.
 5. Press **Ctrl+C** in the Autopsy terminal when done.
 
-<details>
-<summary>Autopsy: Open the case and find the training note (Figures 3–8 and 10–15)</summary>
+### Autopsy: Open the case and find the training note (Figures 3–8 and 10–15)
 
 **Figure 3.** Starts Autopsy 2.24 on the Kali VM's loopback address.
 
@@ -154,22 +150,17 @@ Open the local URL printed in the terminal, usually `http://localhost:9999/autop
 
 [![Figure 15: autopsy note preview](screenshots/15_autopsy_note_preview.png)](screenshots/15_autopsy_note_preview.png)
 
-</details>
-
 ~~~bash
 sha256sum -c training.sha256
 ~~~
 
 Run this in the lab directory. Expect `training.img: OK`. If it fails, stop and resolve the mismatch before relying on the analysis. If Autopsy can't find the image, confirm the image exists at the printed absolute path; don't create a duplicate case or substitute a different file. If a warning references an unrelated virtual entry, document it separately and verify whether it actually affects the target file.
 
-<details>
-<summary>Kali: Verify the image after review (Figure 16)</summary>
+### Kali: Verify the image after review (Figure 16)
 
 **Figure 16.** The post-review SHA-256 check returns `training.img: OK`.
 
 [![Figure 16: kali checksum verified](screenshots/16_kali_checksum_verified.png)](screenshots/16_kali_checksum_verified.png)
-
-</details>
 
 ## Step 3. Transfer only the image and checksum to Windows
 
@@ -237,8 +228,7 @@ $Actual -eq $Expected
 
 Expect `True`. If `False`, don't rely on the Windows copy; compare the source, destination and transfer path.
 
-<details>
-<summary>PowerShell: Transfer the files and verify the Windows copy (Figures 17–19)</summary>
+### PowerShell: Transfer the files and verify the Windows copy (Figures 17–19)
 
 **Figure 17.** Creates a Windows folder for the practice image and checksum file.
 
@@ -252,14 +242,11 @@ Expect `True`. If `False`, don't rely on the Windows copy; compare the source, d
 
 [![Figure 19: windows checksum match](screenshots/19_windows_checksum_match.png)](screenshots/19_windows_checksum_match.png)
 
-</details>
-
 ## Step 4. Read the same note in FTK Imager
 
 If you need the free Windows edition, get it from [Exterro](https://www.exterro.com/digital-forensics-software/ftk-imager). Extract the download first, then check the **installer's** digital signature, not the ZIP's. For this exercise, skip optional Apple device and Bonjour components and leave Defender exclusions unchecked. Do not disable endpoint protection.
 
-<details>
-<summary>FTK Imager: Verify the installer and complete setup (Figures 20–28)</summary>
+### FTK Imager: Verify the installer and complete setup (Figures 20–28)
 
 **Figure 20.** Opens the signed installer properties and identifies the publisher.
 
@@ -297,15 +284,12 @@ If you need the free Windows edition, get it from [Exterro](https://www.exterro.
 
 [![Figure 28: ftk install complete](screenshots/28_ftk_install_complete.png)](screenshots/28_ftk_install_complete.png)
 
-</details>
-
 1. Choose **File → Add Evidence Item → Image File** and open `training.img` from the Windows folder. Do not choose **Create Disk Image** or **Image Mounting**.
 2. Expand `training.img` in the **Evidence Tree**, then expand the Ext2 volume and select its root.
 3. Select `training-note.txt` in **File List**. If the preview is hex, switch to **Text**. Expect the same sentence you read in Autopsy.
 4. Optional integrity checkpoint: rerun `Get-FileHash` and compare with `$Expected` after closing the evidence item.
 
-<details>
-<summary>FTK Imager: Open the verified image and view the note (Figures 29–33)</summary>
+### FTK Imager: Open the verified image and view the note (Figures 29–33)
 
 **Figure 29.** Opens Add Evidence Item to examine an existing image.
 
@@ -326,8 +310,6 @@ If you need the free Windows edition, get it from [Exterro](https://www.exterro.
 **Figure 33.** FTK Imager recognizes Ext2 and displays the same training note as Autopsy.
 
 [![Figure 33: ftk note preview](screenshots/33_ftk_note_preview.png)](screenshots/33_ftk_note_preview.png)
-
-</details>
 
 ## Step 5. Write the disk finding
 
