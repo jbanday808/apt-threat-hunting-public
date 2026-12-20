@@ -35,7 +35,7 @@ index IN (sysmon, windows)
 | stats count by index host source sourcetype
 ~~~
 
-**What it does:** Lists which hosts and log sources appear in the two example indexes during the selected time range.
+**What it does:** Lists which hosts and log sources appear in the two example indexes during the selected time range. Use the returned `index`, `host`, and `source` values to scope the later searches.
 
 On the Sysmon and Defender rows, note the host and source. Replace **YOUR_LAB_HOST** in the searches below. If a row is missing, check the time range and your accessible indexes before treating that source as unavailable. Confirm the event ID field in one raw row.
 
@@ -44,7 +44,7 @@ index=sysmon host=YOUR_LAB_HOST
 | stats count by EventCode
 ~~~
 
-**What it does:** Counts each kind of Sysmon event for the lab host so you can see whether driver-load events were collected.
+**What it does:** `stats count by EventCode` counts each event type for the selected host and time range so you can see whether driver loads were recorded. See the [Sysmon event reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#events) for what each event ID means.
 
 Event 1 does not establish Event 6 coverage. Check how many driver-load events can actually be searched by checksum:
 
@@ -53,7 +53,7 @@ index=sysmon host=YOUR_LAB_HOST EventCode=6
 | stats count AS driver_loads count(eval(match(_raw,"(?i)SHA256=[0-9a-f]{64}([^0-9a-f]|$)"))) AS with_sha256
 ~~~
 
-**What it does:** Counts recorded driver loads and separately counts how many include a full SHA-256 you can search.
+**What it does:** `stats` counts all recorded loads, and `eval(match(...))` counts the ones that include a complete SHA-256.
 
 If there are no usable Event 6 rows, record a coverage gap, not a negative match.
 
@@ -65,7 +65,7 @@ index=sysmon host=YOUR_LAB_HOST EventCode=6
 | table _time host ImageLoaded Hashes SignatureStatus
 ~~~
 
-**What it does:** Searches driver-load records for the exact sample checksum and displays the recorded path and signature status.
+**What it does:** [`regex _raw`](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.6/search-commands/regex) keeps only raw driver-load records with the exact sample checksum. `table` shows the time, host, driver path, checksum, and signature status.
 
 Open any matching raw event. Record UTC, host, path, full SHA-256 and event record ID. A match documents a recorded driver load, not persistence or concealment. If the table is blank but a raw event exists, check search-time field extraction.
 
@@ -133,7 +133,7 @@ Count the checksum-bearing denominator, count the actual hunt-window records, an
 Get-WinEvent -FilterHashtable @{Path=(Join-Path $Review 'Defender.evtx'); Id=1116,1117} | Where-Object { $_.RecordId -in 3146,3147 } | Format-List TimeCreated,Id,RecordId,Message
 ~~~
 
-**What it does:** Finds the two known Defender records in the saved log and displays the detection and quarantine details.
+**What it does:** Finds the two known records in the saved Defender log. [Event 1116 records detection; Event 1117 records the action taken](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus). Check the action status and path to verify what was quarantined.
 
 For this lab, 1116/3146 was the Downloads detection and 1117/3147 recorded quarantine. Inspect the exact resource and action. The separate copy was not covered by this quarantine.
 
@@ -155,7 +155,7 @@ index=windows host=YOUR_LAB_HOST source="*Defender*"
 | sort 0 _time
 ~~~
 
-**What it does:** Pulls event IDs and record IDs from indexed Defender logs and lists them in time order for comparison with the local export.
+**What it does:** `rex field=_raw` pulls event IDs and record IDs from the original Windows XML. `table` selects the fields to compare, and `sort 0 _time` puts every returned row in time order.
 
 **Figure 43.** Splunk found 19 Defender events in the Windows index for the 24-hour check.
 
@@ -218,23 +218,3 @@ ATT&CK names what an adversary does. Use this table to connect the hunt to possi
 | [T1014 · Rootkit](https://attack.mitre.org/techniques/T1014/) | Hiding software or activity from normal system inspection. | **Hunt context only.** No exact checksum match in 21 retained Sysmon Event 6 records with SHA-256, and no Event 6 records in the scoped hour. Driver loading in that hour was **not assessed**; concealment was not demonstrated. Even a matching load record would not, by itself, prove concealment. |
 | [T1543.003 · Windows Service](https://attack.mitre.org/techniques/T1543/003/) | Creating or changing a Windows service to run code, sometimes for persistence. | **Checked, not observed in the reviewed records.** No System Event 7045 entries appeared in the scoped hour. This does not rule out changes to an existing service or other ways a driver could load. |
 | [T1068 · Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068/) | Exploiting a flaw to gain higher access. | **Not assessed.** The file format and antivirus label do not establish exploitation, abuse of a vulnerable driver, or a change in privileges. |
-
-## Command overview
-
-### Threat hunt: PowerShell and SPL
-
-| **Command**                                      | **What it does**                                                                           |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `$Review / $Start / $End`                        | Set the review folder and time bounds before searching.                                    |
-| `Get-WinEvent -FilterHashtable with Path and Id` | Read the specified event IDs from a preserved EVTX copy, optionally limited by time.       |
-| `Where-Object / Count`                           | Narrow records to the scoped window or SHA-256-bearing rows, then count them.              |
-| `Where-Object -match / Format-List`              | Find the exact checksum and display the raw event message, time, and record ID for review. |
-| `System 7045 / Defender 1116 and 1117 filters`   | Check service installation, detection, and remediation separately.                         |
-| `index=… host=… source=…`                        | Limit a Splunk search to the right index, lab host, and log source.                        |
-| `stats count by EventCode`                       | Show which event IDs are available during the search window.                               |
-| `stats / eval / match`                           | Count driver-load records and how many contain SHA-256.                                    |
-| `regex _raw`                                     | Keep only raw records matching the exact checksum or selected Defender record IDs.         |
-| `rex field=_raw`                                 | Extract event and record IDs from the Windows XML.                                         |
-| `table / sort 0 _time`                           | Show the fields you need and arrange the full result set by time.                          |
-
-**References:** [Sysmon event reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#events) · [Defender event reference](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus) · [Splunk regex reference](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.6/search-commands/regex)
