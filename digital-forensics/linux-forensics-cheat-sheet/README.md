@@ -181,6 +181,52 @@ On Kali, the packaged legacy Autopsy browser interface can be opened at the loca
 
 Practiced distinguishing public-key SSH access from failed password attempts, ranking failures by username and IP, reading Linux Audit permission errors, and separating original login identity from process identity. Used `stat` to identify a file’s modification date, pivoted from an address in a script to an accepted SSH record, and inventoried SUID and SGID without running the files. Observed a command launch that named an output file; successful creation was not verified from that record. The Autopsy section is a reference workflow, not a claim that a new image was acquired in this exercise.
 
+## Evidence screenshots
+
+Captured on December 19, 2026 HST. Figures 2–5 use synthetic logs; Figures 1 and 6 show the Kali practice system. Local identifiers were redacted before publishing.
+
+<details>
+<summary>Figure 1: Kali kernel release, architecture, and capture time. The terminal shows December 20 in UTC, which was still December 19 in Hawaiʻi.</summary>
+
+![Kali kernel release, architecture, and capture time. The terminal shows December 20 in UTC, which was still December 19 in Hawaiʻi.](screenshots/01_kali_kernel_utc.png)
+
+</details>
+
+<details>
+<summary>Figure 2: A synthetic SSH log shows an accepted public-key login and matching session open and close entries.</summary>
+
+![A synthetic SSH log shows an accepted public-key login and matching session open and close entries.](screenshots/02_ssh_key_and_sessions.png)
+
+</details>
+
+<details>
+<summary>Figure 3: A synthetic SSH log ranks failed password attempts by username and source IP.</summary>
+
+![A synthetic SSH log ranks failed password attempts by username and source IP.](screenshots/03_failed_ssh_counts.png)
+
+</details>
+
+<details>
+<summary>Figure 4: A synthetic audit event links a permission-denied operation to its target file.</summary>
+
+![A synthetic audit event links a permission-denied operation to its target file.](screenshots/04_audit_permission_denied.png)
+
+</details>
+
+<details>
+<summary>Figure 5: A synthetic audit event shows the difference between the original login ID (AUID) and the process user ID (UID).</summary>
+
+![A synthetic audit event shows the difference between the original login ID (AUID) and the process user ID (UID).](screenshots/05_audit_auid_uid.png)
+
+</details>
+
+<details>
+<summary>Figure 6: Kali’s systemd journal shows two boot sessions on December 19, 2026 (HST). Boot IDs are redacted.</summary>
+
+![Kali’s systemd journal shows two boot sessions on December 19, 2026 (HST). Boot IDs are redacted.](screenshots/06_kali_boots_2026-12-19.png)
+
+</details>
+
 ## References
 
 [Red Hat: Linux Audit records](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/epub/security_hardening/understanding-audit-log-files_auditing-the-system) · [systemd: journalctl](https://www.freedesktop.org/software/systemd/man/latest/journalctl) · [ngrep manual](https://github.com/jpr5/ngrep/blob/master/ngrep.8) · [GNU dd](https://www.gnu.org/software/coreutils/manual/html_node/dd-invocation.html) · [Kali Autopsy package](https://www.kali.org/tools/autopsy/)
