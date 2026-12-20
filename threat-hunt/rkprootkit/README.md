@@ -1,6 +1,6 @@
 # RKPRootkit: proactive threat hunt
 
-[Threat Hunt index](../README.md) · [Digital forensics](../../digital-forensics/rkprootkit/README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md) · [Incident report](incident-report.md)
+[Threat Hunt index](../README.md) · [Digital forensics](../../digital-forensics/rkprootkit/README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md) · [Incident report](incident-report.md) · [Screenshot index](../../malware/rkprootkit/screenshot-plan.md)
 
 **Lab role:** Threat Hunter. **Question:** Did preserved Windows records show that this exact driver loaded? **Scope:** One authorized lab endpoint, YOUR_LAB_HOST, December 20, 2026, **17:30–18:30 UTC (7:30–8:30 a.m. HST)**. Do not run malware to generate evidence. [MITRE ATT&CK T1014](https://attack.mitre.org/techniques/T1014/) is context, not an observed technique.
 
@@ -94,6 +94,16 @@ Get-WinEvent -FilterHashtable @{Path=(Join-Path $Review 'System.evtx'); Id=7045;
 
 Count the checksum-bearing denominator, count the actual hunt-window records, and then read any exact hits. Event 7045 documents a service installation, not execution. No records within scope and a missing log file are different outcomes.
 
+
+<details>
+<summary>Evidence screenshots (1)</summary>
+
+**Figure 42.** The Sysmon review copy and its original SHA-256 manifest were exported.
+
+![The Sysmon review copy and its original SHA-256 manifest were exported.](screenshots/42_sysmon_review_exports.png)
+
+</details>
+
 ## Step 5: Confirm Defender actions and check Splunk delivery
 
 ~~~powershell
@@ -119,6 +129,28 @@ index=windows host=YOUR_LAB_HOST source="XmlWinEventLog:Microsoft-Windows-Window
 ~~~
 
 Record IDs are channel- and host-specific. A missing indexed copy does not negate the local remediation or diagnose why delivery differed.
+
+
+<details>
+<summary>Evidence screenshots (4)</summary>
+
+**Figure 32.** Preserved Defender records pair detection and quarantine for the Downloads copy.
+
+![Preserved Defender records pair detection and quarantine for the Downloads copy.](screenshots/32_defender_detection_and_quarantine.png)
+
+**Figure 33.** Defender recorded the start and end of the targeted scan, not a second quarantine.
+
+![Defender recorded the start and end of the targeted scan, not a second quarantine.](screenshots/33_defender_targeted_scan_events.png)
+
+**Figure 43.** Splunk found 19 Defender events in the Windows index for the 24-hour check.
+
+![Splunk found 19 Defender events in the Windows index for the 24-hour check.](screenshots/43_splunk_defender_index_inventory.png)
+
+**Figure 44.** The exact detection and quarantine record IDs were not found in the indexed results.
+
+![The exact detection and quarantine record IDs were not found in the indexed results.](screenshots/44_splunk_defender_records_not_found.png)
+
+</details>
 
 ## Step 6: Write the finding and limits
 
