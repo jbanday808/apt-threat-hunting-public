@@ -31,4 +31,4 @@
 
 **Handoff:** “Recovered note matched; source image unchanged. External log-only AD1 verified. No whole-disk or memory acquisition.”
 
-[DFIR walkthrough](README.md) · [Malware analysis report](../../malware/rkprootkit/incident-report.md) · [Proactive hunt report](../../threat-hunt/rkprootkit/incident-report.md)
+[DFIR walkthrough](README.md) · [Malware analysis report](../../malware/rkprootkit/reports/incident-report.md) · [Proactive hunt report](../../threat-hunt/rkprootkit/incident-report.md)
