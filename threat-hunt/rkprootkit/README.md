@@ -133,4 +133,22 @@ Record IDs are channel- and host-specific. A missing indexed copy does not negat
 
 **Next check:** Verify Event 6 and SHA-256 retention on a known-good lab system during normal approved activity. Corroborate local and Splunk records by UTC and record ID. Escalate a confirmed suspicious driver load under the approved response workflow; avoid auto-blocking based on a filename alone.
 
+## Command overview
+
+### Threat hunt: PowerShell and SPL
+
+| **Command**                                      | **What it does**                                                                           |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `$Review / $Start / $End`                        | Set the review folder and time bounds before searching.                                    |
+| `Get-WinEvent -FilterHashtable with Path and Id` | Read the specified event IDs from a preserved EVTX copy, optionally limited by time.       |
+| `Where-Object / Count`                           | Narrow records to the scoped window or SHA-256-bearing rows, then count them.              |
+| `Where-Object -match / Format-List`              | Find the exact checksum and display the raw event message, time, and record ID for review. |
+| `System 7045 / Defender 1116 and 1117 filters`   | Check service installation, detection, and remediation separately.                         |
+| `index=… host=… source=…`                        | Limit a Splunk search to the right index, lab host, and log source.                        |
+| `stats count by EventCode`                       | Show which event IDs are available during the search window.                               |
+| `stats / eval / match`                           | Count driver-load records and how many contain SHA-256.                                    |
+| `regex _raw`                                     | Keep only raw records matching the exact checksum or selected Defender record IDs.         |
+| `rex field=_raw`                                 | Extract event and record IDs from the Windows XML.                                         |
+| `table / sort 0 _time`                           | Show the fields you need and arrange the full result set by time.                          |
+
 **References:** [Sysmon event reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#events) · [Defender event reference](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus) · [Splunk regex reference](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.6/search-commands/regex)

@@ -147,4 +147,25 @@ The note hashes should match and both original files should still show **OK**. F
 - **Windows:** FTK Imager 8.3.1.6 verified the log-only AD1. The external evidence-drive copy reopened in FTK and matched the source AD1 SHA-256 (checksum recorded privately). The report was copied and read back. The extracted Sysmon and System EVTX files separately matched their manifest entries.
 - **Limit:** The Downloads quarantine applied to one copy. The analyst reported copying but not executing the sample. No driver load was confirmed. Three known Windows sample paths returned absent after the pre-transfer revert; that is not a full clean bill of health.
 
+## Command overview
+
+### Digital forensics: preserve and recover
+
+| **Command**                                                 | **What it does**                                                                                       |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `LAB=… / IMAGE=…`                                           | Set the case folder and image paths for later commands.                                                |
+| `mkdir / printf`                                            | Create the case folders and write the known practice note.                                             |
+| `truncate -s 16M`                                           | Create a regular 16 MiB practice image file.                                                           |
+| `mkfs.ext2 -F -d`                                           | Create an Ext2 filesystem in the new image and include the note. Never target a live device.           |
+| `sha256sum … > baseline.sha256 / sha256sum -c`              | Record and recheck checksums for the image and source note.                                            |
+| `realpath`                                                  | Print the full image path for Autopsy.                                                                 |
+| `autopsy -d`                                                | Start the forensic browser with the chosen case folder.                                                |
+| `fls -r -p`                                                 | List files inside the image and show each file’s identifier, or inode.                                 |
+| `INODE=… / icat`                                            | Select the observed inode and recover that file’s bytes to a separate copy.                            |
+| `sha256sum source recovered`                                | Check whether the recovered note and source note match.                                                |
+| `New-Item -ItemType Directory`                              | Create a fresh folder for the Windows exports.                                                         |
+| `wevtutil epl`                                              | Save the named Sysmon, Defender, Code Integrity, or System channel as an EVTX file.                    |
+| `Get-ChildItem / Get-FileHash / Select-Object / Export-Csv` | List the logs, calculate their SHA-256 values, and write a checksum manifest with filenames and paths. |
+| `Get-FileHash on both AD1 paths`                            | Independently verify that the external copy matches the guest AD1.                                     |
+
 **References:** [Kali Autopsy](https://www.kali.org/tools/autopsy/) · [The Sleuth Kit](https://www.kali.org/tools/sleuthkit/) · [FTK Imager export guide](https://d1kpmuwb7gvu1i.cloudfront.net/Imager/8.2/Exterro%20FTK%20Imager%208.2%20-%20User%20Guide%20.pdf#page=94) · [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final)
