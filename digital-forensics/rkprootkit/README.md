@@ -1,6 +1,6 @@
 # RKPRootkit: digital forensics investigation
 
-[Digital Forensics index](../README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Proactive threat hunt](../../threat-hunt/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md)
+[Digital Forensics index](../README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Proactive threat hunt](../../threat-hunt/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md) · [Incident report](incident-report.md)
 
 **Lab role:** Senior Forensic Analyst. **Goal:** Recover a note from a synthetic Kali image, then preserve the actual Windows lab event logs in a separate logical image. Neither image contains the driver or ZIP. CAT 0 training, not a production incident.
 
