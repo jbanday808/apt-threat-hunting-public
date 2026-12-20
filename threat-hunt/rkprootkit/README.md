@@ -201,6 +201,14 @@ Open the raw row to confirm the exact file path and action. If your Defender sou
 
 **Next check:** Verify Event 6 and SHA-256 retention on a known-good lab system during normal approved activity. Corroborate local and Splunk records by UTC and record ID. Escalate a confirmed suspicious driver load under the approved response workflow; avoid auto-blocking based on a filename alone.
 
+## Mitigations
+
+| Priority | Action | How to verify |
+| --- | --- | --- |
+| Close the driver-load visibility gap | Review Sysmon Event 6 configuration, SHA-256 collection, forwarding, and retention for managed Windows hosts. | During approved normal activity, compare an expected [Sysmon driver-load record](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events) from the same host in the local log and Splunk by UTC time, event record ID, and checksum. If no qualifying event occurs, report coverage as unverified. |
+| Fix missing Defender records | Review the forwarder’s Defender input, target index, and parsing with the logging owner. | Compare known local record IDs with indexed results over the same window. Record exactly which events arrived. |
+| Escalate corroborated findings | Preserve the raw events and notify the incident lead when an unexpected driver load is corroborated. Apply approved containment if warranted. | Document the decision, owner, time, and evidence. Do not auto-block based on a filename alone. |
+
 ## MITRE ATT&CK mapping
 
 ATT&CK names what an adversary does. Use this table to connect the hunt to possible behaviors, not to label the lab as a compromise. **No adversary technique was confirmed.** The sample was copied for training, and Defender detected and quarantined the Downloads copy. Neither fact shows that the driver loaded.

@@ -327,6 +327,26 @@ For Windows review, reopen the external AD1 via **Add Evidence Item → Image Fi
 
 **MITRE ATT&CK:** Evidence collection and verification are analyst actions, not adversary techniques. See the [hunt mapping](../../threat-hunt/rkprootkit/README.md#mitre-attck-mapping) for behavior-based checks.
 
+## DFIR workflow at a glance
+
+| Phase | What to do in this lab | What to record |
+| --- | --- | --- |
+| 1. Prepare | Get authorization, define the scope, and choose a private evidence destination. | Case ID, owner, and UTC window. |
+| 2. Identify | Separate the synthetic Kali image from the exported Windows logs. Identify volatile evidence a live incident might require before a change in system state. | Evidence IDs, sources, and what was not collected. |
+| 3. Preserve | Protect originals and document transfers. Coordinate isolation, reboot, or acquisition decisions with the incident lead in a real case. | Handler, UTC time, action, and reason. |
+| 4. Collect | Export the Windows logs, record their SHA-256 values, and package only the intended files in the AD1. | Tool versions, filenames, manifest, and acquisition notes. |
+| 5. Examine | Verify the AD1 and exported working copies before analysis. Review the Kali practice image without mounting it. | Verification results and warnings. |
+| 6. Analyze | Compare the recovered note with its source. Separate file presence, Defender action, and evidence of driver loading. | Matching results and telemetry gaps. |
+| 7. Report | Document verified findings, limits, and ownership of follow-up. | [DFIR report](incident-report.md) and evidence locations kept privately. |
+
+This seven-step lab checklist expands the collection, examination, analysis, and reporting workflow in [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final).
+
+## Mitigations
+
+- **Prevent evidence loss:** Verify the external AD1 copy opens and matches its SHA-256 before reverting the disposable VM. If either check fails, stop and preserve the source.
+- **Prevent evidence changes:** Keep the original restricted and separate. Work on verified copies, record transfers, and recheck checksums after copying or extraction.
+- **Prevent accidental disclosure:** Keep raw EVTX, manifests with private paths, images, and samples out of the public repo. Publish only reviewed summaries and sanitized screenshots.
+
 ## Command overview
 
 ### Digital forensics: preserve and recover
