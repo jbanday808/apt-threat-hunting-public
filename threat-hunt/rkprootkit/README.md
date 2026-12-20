@@ -35,6 +35,8 @@ index IN (sysmon, windows)
 | stats count by index host source sourcetype
 ~~~
 
+**What it does:** Lists which hosts and log sources appear in the two example indexes during the selected time range.
+
 On the Sysmon and Defender rows, note the host and source. Replace **YOUR_LAB_HOST** in the searches below. If a row is missing, check the time range and your accessible indexes before treating that source as unavailable. Confirm the event ID field in one raw row.
 
 ~~~spl
@@ -42,12 +44,16 @@ index=sysmon host=YOUR_LAB_HOST
 | stats count by EventCode
 ~~~
 
+**What it does:** Counts each kind of Sysmon event for the lab host so you can see whether driver-load events were collected.
+
 Event 1 does not establish Event 6 coverage. Check how many driver-load events can actually be searched by checksum:
 
 ~~~spl
 index=sysmon host=YOUR_LAB_HOST EventCode=6
 | stats count AS driver_loads count(eval(match(_raw,"(?i)SHA256=[0-9a-f]{64}([^0-9a-f]|$)"))) AS with_sha256
 ~~~
+
+**What it does:** Counts recorded driver loads and separately counts how many include a full SHA-256 you can search.
 
 If there are no usable Event 6 rows, record a coverage gap, not a negative match.
 
@@ -58,6 +64,8 @@ index=sysmon host=YOUR_LAB_HOST EventCode=6
 | regex _raw="(?i)SHA256=58b7af8b7155b9adca5610fc5b6429b09e0101504d63b673cf5258c7b9631d65([^0-9a-f]|$)"
 | table _time host ImageLoaded Hashes SignatureStatus
 ~~~
+
+**What it does:** Searches driver-load records for the exact sample checksum and displays the recorded path and signature status.
 
 Open any matching raw event. Record UTC, host, path, full SHA-256 and event record ID. A match documents a recorded driver load, not persistence or concealment. If the table is blank but a raw event exists, check search-time field extraction.
 
@@ -125,6 +133,8 @@ Count the checksum-bearing denominator, count the actual hunt-window records, an
 Get-WinEvent -FilterHashtable @{Path=(Join-Path $Review 'Defender.evtx'); Id=1116,1117} | Where-Object { $_.RecordId -in 3146,3147 } | Format-List TimeCreated,Id,RecordId,Message
 ~~~
 
+**What it does:** Finds the two known Defender records in the saved log and displays the detection and quarantine details.
+
 For this lab, 1116/3146 was the Downloads detection and 1117/3147 recorded quarantine. Inspect the exact resource and action. The separate copy was not covered by this quarantine.
 
 **Figure 32.** Preserved Defender records pair detection and quarantine for the Downloads copy.
@@ -145,6 +155,8 @@ index=windows host=YOUR_LAB_HOST source="*Defender*"
 | sort 0 _time
 ~~~
 
+**What it does:** Pulls event IDs and record IDs from indexed Defender logs and lists them in time order for comparison with the local export.
+
 **Figure 43.** Splunk found 19 Defender events in the Windows index for the 24-hour check.
 
 ![Splunk found 19 Defender events in the Windows index for the 24-hour check.](screenshots/43_splunk_defender_index_inventory.png)
@@ -154,6 +166,8 @@ index=windows host=YOUR_LAB_HOST source="XmlWinEventLog:Microsoft-Windows-Window
 | regex _raw="<EventRecordID>314[67]</EventRecordID>"
 | table _time _raw
 ~~~
+
+**What it does:** Looks for the exact detection and quarantine record IDs in Splunk so you can check whether both local records arrived.
 
 **Figure 44.** The exact detection and quarantine record IDs were not found in the indexed results.
 
@@ -169,6 +183,8 @@ index=windows host=YOUR_LAB_HOST source="*Defender*"
 | search event_id IN (1116,1117,1118)
 | table _time event_id _raw
 ~~~
+
+**What it does:** Lists Defender detections, successful actions and failed actions so you can check the affected file path in each record.
 
 Open the raw row to confirm the exact file path and action. If your Defender source is not indexed, use the saved Defender EVTX rather than assuming no detection occurred.
 

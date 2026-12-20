@@ -16,6 +16,8 @@ Check Kali’s required programs. Each installed tool prints a path.
 command -v autopsy fls icat mkfs.ext2
 ~~~
 
+**What it does:** Checks whether Kali can find the four tools needed for this exercise.
+
 If a command is absent, see the Kali package pages under References before proceeding.
 
 ## Step 1: Prepare
@@ -35,17 +37,25 @@ Run each command separately in one Kali terminal. The format command targets a n
 umask 077
 ~~~
 
+**What it does:** Makes new lab files private by default in this terminal.
+
 ~~~bash
 LAB=$(mktemp -d "$HOME/rkp-dfir.XXXXXX")
 ~~~
+
+**What it does:** Creates a fresh lab folder and saves its path as `$LAB`.
 
 ~~~bash
 mkdir -- "$LAB/source" "$LAB/cases"
 ~~~
 
+**What it does:** Creates one folder for the training note and another for the Autopsy case.
+
 ~~~bash
 printf '%s\n' 'Synthetic DFIR training note. The sample was not executed.' > "$LAB/source/static-findings.txt"
 ~~~
+
+**What it does:** Writes a harmless text note that you can recover later to verify the workflow.
 
 **Figure 11.** The synthetic note records separate archive and driver checksums.
 
@@ -55,13 +65,19 @@ printf '%s\n' 'Synthetic DFIR training note. The sample was not executed.' > "$L
 IMAGE="$LAB/rkp-evidence.img"
 ~~~
 
+**What it does:** Sets the path of the practice image. This line does not create the file.
+
 ~~~bash
 truncate -s 16M -- "$IMAGE"
 ~~~
 
+**What it does:** Creates a 16 MiB practice image file. Run it only with the new lab path, since it can resize an existing file.
+
 ~~~bash
 mkfs.ext2 -F -d "$LAB/source" "$IMAGE"
 ~~~
+
+**What it does:** Formats the practice image file as Ext2 and puts the training note inside it. Do not point it at a physical disk.
 
 **Figure 12.** A regular-file Ext2 practice image contains the text note.
 
@@ -71,9 +87,13 @@ mkfs.ext2 -F -d "$LAB/source" "$IMAGE"
 sha256sum -- "$IMAGE" "$LAB/source/static-findings.txt" > "$LAB/baseline.sha256"
 ~~~
 
+**What it does:** Records the image and note checksums in a baseline file for later comparison.
+
 ~~~bash
 sha256sum -c "$LAB/baseline.sha256"
 ~~~
+
+**What it does:** Checks that the image and note still match their recorded SHA-256 values.
 
 **Expected:** Both inputs report **OK**. Keep the image in place while Autopsy references it.
 
@@ -89,25 +109,37 @@ Keep the guest isolated if an unremediated sample is present. Open an authorized
 $Evidence = Join-Path $HOME ('DFIR-Training\RKPRootkit-Logs-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 ~~~
 
+**What it does:** Sets a timestamped path for this Windows log export.
+
 ~~~powershell
 New-Item -ItemType Directory -Path $Evidence
 ~~~
+
+**What it does:** Creates the Windows evidence folder at the path stored in `$Evidence`.
 
 ~~~powershell
 wevtutil epl 'Microsoft-Windows-Sysmon/Operational' "$Evidence\Sysmon.evtx"
 ~~~
 
+**What it does:** Saves the Sysmon event log as a separate `.evtx` file without clearing the live log.
+
 ~~~powershell
 wevtutil epl 'Microsoft-Windows-Windows Defender/Operational' "$Evidence\Defender.evtx"
 ~~~
+
+**What it does:** Saves Defender alerts and remediation history for offline review.
 
 ~~~powershell
 wevtutil epl 'Microsoft-Windows-CodeIntegrity/Operational' "$Evidence\CodeIntegrity.evtx"
 ~~~
 
+**What it does:** Saves Windows Code Integrity events so you can review recorded code and driver policy decisions.
+
 ~~~powershell
 wevtutil epl System "$Evidence\System.evtx"
 ~~~
+
+**What it does:** Saves the Windows System log, which can include service installation records.
 
 **Figure 30.** Sysmon readback succeeded and all four EVTX files were exported.
 
@@ -116,6 +148,8 @@ wevtutil epl System "$Evidence\System.evtx"
 ~~~powershell
 Get-ChildItem -LiteralPath $Evidence -Filter '*.evtx' -File | Get-FileHash -Algorithm SHA256 | Select-Object Hash,Path | Export-Csv -LiteralPath "$Evidence\SHA256.csv" -NoTypeInformation
 ~~~
+
+**What it does:** Calculates a SHA-256 checksum for each exported log and writes the values and paths to `SHA256.csv`.
 
 **Figure 31.** The exported logs were recorded in a SHA-256 manifest.
 
@@ -149,9 +183,13 @@ Wait for FTK to report successful verification. Copy the AD1 and its report to o
 Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\path\to\rkp-log-evidence.ad1'
 ~~~
 
+**What it does:** Calculates the checksum of the original FTK container inside the Windows VM.
+
 ~~~powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath 'D:\path\to\rkp-log-evidence.ad1'
 ~~~
+
+**What it does:** Calculates the checksum of the offline copy so you can compare it with the original.
 
 Replace both example paths with the actual guest and offline paths. Matching SHA-256 values verify the copy. This is separate from FTK's built-in image verification. Do not revert an isolated guest while the only verified evidence is inside it.
 
@@ -169,9 +207,13 @@ Replace both example paths with the actual guest and offline paths. Matching SHA
 realpath -- "$IMAGE"
 ~~~
 
+**What it does:** Prints the full image path to enter in Autopsy.
+
 ~~~bash
 autopsy -d "$LAB/cases"
 ~~~
+
+**What it does:** Starts the local Autopsy interface and tells it where to store the case.
 
 Leave the server terminal running. The startup banner shows the local address.
 
@@ -229,6 +271,8 @@ Stop Autopsy with **Ctrl+C**. Find the note's inode, the filesystem record numbe
 fls -r -p "$IMAGE"
 ~~~
 
+**What it does:** Lists the files in the practice image and shows the number Sleuth Kit uses to identify each file.
+
 **Figure 23.** Sleuth Kit finds the known note at inode 12.
 
 ![Sleuth Kit finds the known note at inode 12.](screenshots/23_fls_identify_findings_inode.png)
@@ -237,19 +281,27 @@ fls -r -p "$IMAGE"
 INODE=12
 ~~~
 
+**What it does:** Saves the note’s file identifier for the extraction command. Use the number from your own listing.
+
 Use the actual inode displayed; 12 was the result in this lab.
 
 ~~~bash
 icat "$IMAGE" "$INODE" > "$LAB/recovered-static-findings.txt"
 ~~~
 
+**What it does:** Reads the note from the image and saves a separate copy without mounting the image.
+
 ~~~bash
 sha256sum -- "$LAB/source/static-findings.txt" "$LAB/recovered-static-findings.txt"
 ~~~
 
+**What it does:** Prints checksums for the original note and recovered copy so you can check that their contents match.
+
 ~~~bash
 sha256sum -c "$LAB/baseline.sha256"
 ~~~
+
+**What it does:** Rechecks the original note and image after the review to confirm they still match the baseline.
 
 The note hashes should match and both original files should still show **OK**.
 
