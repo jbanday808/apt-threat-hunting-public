@@ -4,7 +4,7 @@
 
 A beginner reference for reviewing Linux logs, inspecting files, and examining a disk image. Use authorized systems and verified copies. This is a training recap, not a production incident report.
 
-Follow Steps 1–9 in order, or use the commands as a quick reference. The figures were captured on December 19, 2026 HST. Figures 2–5 use synthetic records; Figures 1 and 6–9 show the Kali practice system. Local identifiers were redacted.
+Follow Steps 1–9 in order, or use the commands as a quick reference. The figures were captured on December 19, 2026 HST. Figures 2–5 use synthetic records; Figures 1 and 6–13 show the Kali practice system and synthetic disk exercise. Local identifiers were redacted.
 
 ## Step 1: Prepare your workspace and choose the right logs
 
@@ -215,9 +215,38 @@ Use `lo` to capture only local traffic. The screenshot confirms tcpdump began li
 
 ![tcpdump started listening on the Kali loopback interface for traffic on TCP port 8765.](screenshots/09_tcpdump_loopback_listening.png)
 
+Continue to [Step 8 for the disk image and checksum screenshots](#step-8-verify-a-working-image-and-review-it-in-autopsy).
+
 ## Step 8: Verify a working image and review it in Autopsy
 
-Use a **known synthetic raw image** for this exercise. The example copies an image file you already have; it does not acquire a live disk. Keep originals and case output separate.
+Use a **known synthetic raw image** for this exercise. This does not acquire a live disk. Keep originals and case output separate.
+
+### Create a synthetic source image if you don’t have one
+
+A missing `training-source.img` means `dd` has no input to copy. Create a harmless note in a fresh lab folder, then put it in a synthetic Ext2 image.
+
+```bash
+mkdir -p disk-fixture
+printf '%s\n' 'DFIR training evidence: review complete.' > disk-fixture/training-note.txt
+```
+
+**Figure 10.** Create a harmless text file to find later in Autopsy.
+
+![Create a harmless text file to find later in Autopsy.](screenshots/10_create_training_note.png)
+
+```bash
+(set -C; : > training-source.img) &&
+truncate -s 16M training-source.img &&
+mkfs.ext2 -F -d disk-fixture training-source.img
+```
+
+The first command stops the sequence if the image already exists. This formats only the new practice file. Never substitute a `/dev/…` path.
+
+**Figure 11.** Build a 16 MiB Ext2 practice image containing the note.
+
+![Build a 16 MiB Ext2 practice image containing the note.](screenshots/11_create_ext2_source_image.png)
+
+### Copy and verify the image
 
 ```bash
 dd if=training-source.img of=training-working.img bs=4M status=progress conv=excl
@@ -225,11 +254,19 @@ dd if=training-source.img of=training-working.img bs=4M status=progress conv=exc
 
 `if` is input and `of` is output. `conv=excl` prevents overwriting an existing output file.
 
+**Figure 12.** Use dd to copy the source image to a separate 16 MiB working file.
+
+![Use dd to copy the source image to a separate 16 MiB working file.](screenshots/12_copy_training_image_dd.png)
+
 ```bash
 sha256sum -- training-source.img training-working.img
 ```
 
 Confirm both SHA-256 checksums match before analysis, then recheck the working copy after examination. Label raw images `.img`, not `.iso`.
+
+**Figure 13.** Matching SHA-256 values verify the source and working copy match before analysis. This screenshot does not show a post-review check.
+
+![Matching SHA-256 values verify the source and working copy match before analysis. This screenshot does not show a post-review check.](screenshots/13_verify_matching_sha256.png)
 
 ```bash
 autopsy
