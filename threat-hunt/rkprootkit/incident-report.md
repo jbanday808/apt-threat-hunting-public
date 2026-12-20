@@ -26,7 +26,7 @@
 
 **Evidence timeline:** Verify offline exports → count retained driver-load records and search the full checksum → check the hour for driver-load and service-install records → compare the known Defender events with indexed telemetry.
 
-**Disposition:** Scoped hunt closed. **High confidence** in the exact comparison for the 21 reviewed records. In-window driver loading remains **not assessed**. No compromise was confirmed. The [MITRE ATT&CK mapping](README.md#mitre-attck-mapping) lists techniques considered, not confirmed.
+**Disposition:** Scoped hunt closed. **High confidence** in the exact comparison for the 21 reviewed records. In-window driver loading remains **not assessed**. No compromise was confirmed. The [MITRE ATT&CK mapping](mitre-attack.md) lists techniques considered, not confirmed.
 
 **Next action:** On a known-good system, verify Event 6 and SHA-256 collection during a fixed window of approved ordinary activity. Compare local and Splunk records by source, raw UTC and record ID. Escalate a corroborated suspicious driver load through the approved incident-response process.
 

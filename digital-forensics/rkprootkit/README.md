@@ -325,7 +325,7 @@ For Windows review, reopen the external AD1 via **Add Evidence Item → Image Fi
 
 ![All three known Windows sample paths were absent at the post-revert check.](screenshots/40_post_revert_sample_paths.png)
 
-**MITRE ATT&CK:** Evidence collection and verification are analyst actions, not adversary techniques. See the [hunt mapping](../../threat-hunt/rkprootkit/README.md#mitre-attck-mapping) for behavior-based checks.
+**MITRE ATT&CK:** Evidence collection and verification are analyst actions, not adversary techniques. See the [hunt mapping](../../threat-hunt/rkprootkit/mitre-attack.md) for behavior-based checks.
 
 ## DFIR workflow at a glance
 
