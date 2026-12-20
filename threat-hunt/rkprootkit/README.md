@@ -1,6 +1,6 @@
 # RKPRootkit: proactive threat hunt
 
-[Threat Hunt index](../README.md) · [Digital forensics](../../digital-forensics/rkprootkit/README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md)
+[Threat Hunt index](../README.md) · [Digital forensics](../../digital-forensics/rkprootkit/README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md)
 
 **Lab role:** Threat Hunter. **Question:** Did preserved Windows records show that this exact driver loaded? **Scope:** One authorized lab endpoint, YOUR_LAB_HOST, December 20, 2026, **17:30–18:30 UTC (7:30–8:30 a.m. HST)**. Do not run malware to generate evidence. [MITRE ATT&CK T1014](https://attack.mitre.org/techniques/T1014/) is context, not an observed technique.
 
