@@ -1,6 +1,6 @@
 # Linux Forensics Cheat Sheet
 
-[Digital Forensics index](../README.md) · [Synthetic Linux disk lab](../linux-dfir-cron/README.md)
+[Digital Forensics index](../README.md) · [Synthetic Linux disk lab](../linux-dfir-cron/README.md) · [Troubleshooting: Errors and Fixes](troubleshooting/README.md)
 
 A beginner reference for reviewing Linux logs, inspecting files, and examining a disk image. Use authorized systems and verified copies. This is a training recap, not a production incident report.
 
