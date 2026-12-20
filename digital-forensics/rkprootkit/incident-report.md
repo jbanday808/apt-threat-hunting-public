@@ -14,6 +14,8 @@
 
 ## Evidence and limits
 
+**See the figures at the investigation steps:** [Kali image and recovery figures](README.md#step-3-preserve-and-build-the-practice-image-on-kali) · [Windows exports and FTK verification figures](README.md#step-4-collect-windows-logs-and-create-the-ad1)
+
 | Check | Verified finding | What it does not establish |
 | --- | --- | --- |
 | Synthetic note | Autopsy displayed the note. Sleuth Kit recovered inode 12 with the same SHA-256. | No acquisition of the live Kali disk, and no malware was in the practice image. |

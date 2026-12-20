@@ -14,6 +14,8 @@
 
 ## Evidence and limits
 
+**See the figures at the investigation steps:** [Verified EVTX review figure](README.md#step-4-cross-check-the-preserved-sysmon-and-system-logs) · [Defender and Splunk comparison figures](README.md#step-5-confirm-defender-actions-and-check-splunk-delivery)
+
 | Check | Verified finding | What it does not establish |
 | --- | --- | --- |
 | Exact checksum | Zero exact matches in **21** retained Event 6 records containing SHA-256. | Covers one exact file and those retained records only. |
