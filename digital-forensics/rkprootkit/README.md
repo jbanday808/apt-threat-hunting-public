@@ -221,7 +221,18 @@ Leave the server terminal running. The startup banner shows the local address.
 
 ![Autopsy starts its local service for the training case.](screenshots/15_autopsy_local_service.png)
 
-In Kali’s browser, open **http://127.0.0.1:9999/autopsy**. If the browser can’t connect, check whether Autopsy is listening before changing anything.
+In the **same Kali VM**, open the address shown in the startup banner. In this lab it was **http://127.0.0.1:9999/autopsy**. The loopback address works only inside Kali, not from your Windows host. See the [Kali Autopsy documentation](https://www.kali.org/tools/autopsy/).
+
+### If the browser says “Unable to connect”
+
+1. In Kali, check the Autopsy terminal. If the service is not running, run the startup command above again and leave the terminal open.
+2. In a second Kali terminal, check whether the lab port is listening:
+
+~~~bash
+ss -ltn 'sport = :9999'
+~~~
+
+**What it does:** Lists a TCP listener on port 9999. If the banner shows a different port, use that port instead. If there is no listener, read the startup error in the first terminal before trying the browser again. If a listener appears, reopen the banner address in Kali’s browser.
 
 **Figure 14.** The local Autopsy browser could not connect before the service was available.
 
@@ -265,7 +276,7 @@ If the image already exists in the case, analyze the existing volume instead of 
 
 ## Step 6: Independently recover and verify
 
-Stop Autopsy with **Ctrl+C**. Find the note's inode, the filesystem record number.
+Stop Autopsy with **Ctrl+C**. Use [The Sleuth Kit](https://www.kali.org/tools/sleuthkit/) to find the note's inode, the filesystem record number.
 
 ~~~bash
 fls -r -p "$IMAGE"
@@ -309,7 +320,7 @@ The note hashes should match and both original files should still show **OK**.
 
 ![Recovered and original note hashes match; both baseline objects still pass.](screenshots/24_icat_verify_recovered_note.png)
 
-For Windows review, reopen the external AD1 via **Add Evidence Item → Image File**, expand the log folder and use **File → Export Files** for the EVTX and manifest. Compare each exported checksum by **filename**, not the old guest path stored in the CSV.
+For Windows review, reopen the external AD1 via **Add Evidence Item → Image File**, expand the log folder and use **File → Export Files** for the EVTX and manifest. Compare each exported checksum by **filename**, not the old guest path stored in the CSV. See the [FTK Imager export guide](https://d1kpmuwb7gvu1i.cloudfront.net/Imager/8.2/Exterro%20FTK%20Imager%208.2%20-%20User%20Guide%20.pdf#page=94).
 
 **Figure 41.** The AD1 displays exported event logs and checksum manifests, not the driver.
 
@@ -346,26 +357,3 @@ This seven-step lab checklist expands the collection, examination, analysis, and
 - **Prevent evidence loss:** Verify the external AD1 copy opens and matches its SHA-256 before reverting the disposable VM. If either check fails, stop and preserve the source.
 - **Prevent evidence changes:** Keep the original restricted and separate. Work on verified copies, record transfers, and recheck checksums after copying or extraction.
 - **Prevent accidental disclosure:** Keep raw EVTX, manifests with private paths, images, and samples out of the public repo. Publish only reviewed summaries and sanitized screenshots.
-
-## Command overview
-
-### Digital forensics: preserve and recover
-
-| **Command**                                                 | **What it does**                                                                                       |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `LAB=… / IMAGE=…`                                           | Set the case folder and image paths for later commands.                                                |
-| `mkdir / printf`                                            | Create the case folders and write the known practice note.                                             |
-| `truncate -s 16M`                                           | Create a regular 16 MiB practice image file.                                                           |
-| `mkfs.ext2 -F -d`                                           | Create an Ext2 filesystem in the new image and include the note. Never target a live device.           |
-| `sha256sum … > baseline.sha256 / sha256sum -c`              | Record and recheck checksums for the image and source note.                                            |
-| `realpath`                                                  | Print the full image path for Autopsy.                                                                 |
-| `autopsy -d`                                                | Start the forensic browser with the chosen case folder.                                                |
-| `fls -r -p`                                                 | List files inside the image and show each file’s identifier, or inode.                                 |
-| `INODE=… / icat`                                            | Select the observed inode and recover that file’s bytes to a separate copy.                            |
-| `sha256sum source recovered`                                | Check whether the recovered note and source note match.                                                |
-| `New-Item -ItemType Directory`                              | Create a fresh folder for the Windows exports.                                                         |
-| `wevtutil epl`                                              | Save the named Sysmon, Defender, Code Integrity, or System channel as an EVTX file.                    |
-| `Get-ChildItem / Get-FileHash / Select-Object / Export-Csv` | List the logs, calculate their SHA-256 values, and write a checksum manifest with filenames and paths. |
-| `Get-FileHash on both AD1 paths`                            | Independently verify that the external copy matches the guest AD1.                                     |
-
-**References:** [Kali Autopsy](https://www.kali.org/tools/autopsy/) · [The Sleuth Kit](https://www.kali.org/tools/sleuthkit/) · [FTK Imager export guide](https://d1kpmuwb7gvu1i.cloudfront.net/Imager/8.2/Exterro%20FTK%20Imager%208.2%20-%20User%20Guide%20.pdf#page=94) · [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final)
