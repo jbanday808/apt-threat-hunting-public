@@ -4,7 +4,11 @@
 
 A beginner reference for reviewing Linux logs, inspecting files, and examining a disk image. Use authorized systems and verified copies. This is a training recap, not a production incident report.
 
-## 1. Know where to look
+Follow Steps 1–9 in order, or use the commands as a quick reference. The figures were captured on December 19, 2026 HST. Figures 2–5 use synthetic records; Figures 1 and 6 show the Kali practice system. Local identifiers were redacted.
+
+## Step 1: Prepare your workspace and choose the right logs
+
+Work from a private lab folder with authorized copies of the logs. Save your notes and screenshots separately from the evidence. For the commands below, replace example file paths with paths to your own copies.
 
 | Location | What to look for |
 | --- | --- |
@@ -17,7 +21,7 @@ A beginner reference for reviewing Linux logs, inspecting files, and examining a
 | `/home/<user>/` | User files and any shell history. History is a lead, not proof a command ran. |
 | `/var/www/html/` | Common web document root. Review file metadata and audit records without executing files. |
 
-## 2. Identify the host and time
+## Step 2: Record the kernel release and time
 
 ```bash
 uname -r
@@ -31,13 +35,11 @@ date -u
 
 Records the current UTC time. Note the source timezone before aligning logs.
 
-```bash
-journalctl --list-boots
-```
+**Figure 1.** Kali kernel release, architecture, and capture time. The terminal shows December 20 in UTC, which was still December 19 in Hawaiʻi.
 
-Lists retained boots. Use `journalctl -b --utc` for the current boot or `journalctl -k -b --utc` for its kernel messages. `dmesg` reads the live kernel buffer; it is not a complete history.
+![Kali kernel release, architecture, and capture time. The terminal shows December 20 in UTC, which was still December 19 in Hawaiʻi.](screenshots/01_kali_kernel_utc.png)
 
-## 3. Review SSH and sessions
+## Step 3: Review SSH logins and session activity
 
 Set `AUTH` to the path of an authorized log copy. Use `last -f ./wtmp` and `lastb -f ./btmp` to read local copies of the binary records, if the installed tools support them.
 
@@ -57,6 +59,10 @@ grep -nE 'session opened|session closed' "$AUTH"
 
 Shows recorded session starts and ends; check the service name before calling them SSH sessions.
 
+**Figure 2.** A synthetic SSH log shows an accepted public-key login and matching session open and close entries.
+
+![A synthetic SSH log shows an accepted public-key login and matching session open and close entries.](screenshots/02_ssh_key_and_sessions.png)
+
 ```bash
 grep 'sshd' "$AUTH" | sed -nE 's/.*Failed password for (invalid user )?([^ ]+) from [^ ]+ port .*/\2/p' | sort | uniq -c | sort -nr
 ```
@@ -69,7 +75,11 @@ grep 'sshd' "$AUTH" | sed -nE 's/.*Failed password for (invalid user )?[^ ]+ fro
 
 Ranks the same events by source IP. Don’t count a separate `Invalid user` message as a second attempt.
 
-## 4. Correlate Linux Audit records
+**Figure 3.** A synthetic SSH log ranks failed password attempts by username and source IP.
+
+![A synthetic SSH log ranks failed password attempts by username and source IP.](screenshots/03_failed_ssh_counts.png)
+
+## Step 4: Correlate Linux Audit records
 
 ```bash
 AUDIT=./audit.log
@@ -80,6 +90,10 @@ grep -nE 'success=no.*exit=-(13|1)( |$)|type=USER_CMD.*res=(failed|no)' "$AUDIT"
 ```
 
 Finds permission-related failures to review. Check the syscall: a process can start successfully and still be denied access to a file.
+
+**Figure 4.** A synthetic audit event links a permission-denied operation to its target file.
+
+![A synthetic audit event links a permission-denied operation to its target file.](screenshots/04_audit_permission_denied.png)
 
 ```bash
 grep -nF 'whoami' "$AUDIT"
@@ -97,7 +111,23 @@ Pulls together records from the same audit event on the same host. If installed,
 - `AUID` is the original audit login identity, `UID` is the process’s real user ID, and `EUID` is the effective identity.
 - A command line naming an output file does not prove it was created. Look for a separate successful file operation and a `PATH` record such as `nametype=CREATE`; correlate host, process ID, and time.
 
-## 5. Inspect a file without running it
+**Figure 5.** A synthetic audit event shows the difference between the original login ID (AUID) and the process user ID (UID).
+
+![A synthetic audit event shows the difference between the original login ID (AUID) and the process user ID (UID).](screenshots/05_audit_auid_uid.png)
+
+## Step 5: Review boot and kernel history
+
+```bash
+journalctl --list-boots
+```
+
+Lists retained boots. Use `journalctl -b --utc` for the current boot or `journalctl -k -b --utc` for its kernel messages. `dmesg` reads the live kernel buffer; it is not a complete history.
+
+**Figure 6.** Kali’s systemd journal shows two boot sessions on December 19, 2026 (HST). Boot IDs are redacted.
+
+![Kali’s systemd journal shows two boot sessions on December 19, 2026 (HST). Boot IDs are redacted.](screenshots/06_kali_boots_2026-12-19.png)
+
+## Step 6: Inspect files without running them
 
 ```bash
 stat -- ./evidence-file
@@ -129,7 +159,7 @@ find /home -type f -perm -2000 -print
 
 Lists regular files with the SGID bit set. These are inventory checks only. Record any permission errors as coverage gaps.
 
-## 6. Capture or review authorized traffic
+## Step 7: Capture or review authorized network traffic
 
 ```bash
 ip -br link
@@ -155,7 +185,7 @@ ngrep -I lab-capture.pcap -W byline 'TRAINING_MARKER'
 
 Searches packet payloads for a harmless marker. It does not decrypt HTTPS. Keep captures private.
 
-## 7. Verify a working image and review it in Autopsy
+## Step 8: Verify a working image and review it in Autopsy
 
 Use a **known synthetic raw image** for this exercise. The example copies an image file you already have; it does not acquire a live disk. Keep originals and case output separate.
 
@@ -177,55 +207,13 @@ autopsy
 
 On Kali, the packaged legacy Autopsy browser interface can be opened at the local URL printed by the command. Create **New Case → Add Host → Add Image**, select the verified working copy, and choose **Analyze**. In newer desktop Autopsy, use **New Case → Add Data Source → Disk Image or VM File**. Review metadata and run a harmless keyword search without executing evidence. Write findings to the case folder, not the image.
 
-## Training recap
+## Step 9: Record your findings and close out
 
-Practiced distinguishing public-key SSH access from failed password attempts, ranking failures by username and IP, reading Linux Audit permission errors, and separating original login identity from process identity. Used `stat` to identify a file’s modification date, pivoted from an address in a script to an accepted SSH record, and inventoried SUID and SGID without running the files. Observed a command launch that named an output file; successful creation was not verified from that record. The Autopsy section is a reference workflow, not a claim that a new image was acquired in this exercise.
+1. Record the evidence source, host, time zone, and commands used.
+2. State what you verified and what the logs or checks did not establish. If you examined an image, record the final SHA-256 comparison.
+3. Keep originals private. Publish only sanitized screenshots and summaries.
 
-## Evidence screenshots
-
-Captured on December 19, 2026 HST. Figures 2–5 use synthetic logs; Figures 1 and 6 show the Kali practice system. Local identifiers were redacted before publishing.
-
-<details>
-<summary>Figure 1: Kali kernel release, architecture, and capture time. The terminal shows December 20 in UTC, which was still December 19 in Hawaiʻi.</summary>
-
-![Kali kernel release, architecture, and capture time. The terminal shows December 20 in UTC, which was still December 19 in Hawaiʻi.](screenshots/01_kali_kernel_utc.png)
-
-</details>
-
-<details>
-<summary>Figure 2: A synthetic SSH log shows an accepted public-key login and matching session open and close entries.</summary>
-
-![A synthetic SSH log shows an accepted public-key login and matching session open and close entries.](screenshots/02_ssh_key_and_sessions.png)
-
-</details>
-
-<details>
-<summary>Figure 3: A synthetic SSH log ranks failed password attempts by username and source IP.</summary>
-
-![A synthetic SSH log ranks failed password attempts by username and source IP.](screenshots/03_failed_ssh_counts.png)
-
-</details>
-
-<details>
-<summary>Figure 4: A synthetic audit event links a permission-denied operation to its target file.</summary>
-
-![A synthetic audit event links a permission-denied operation to its target file.](screenshots/04_audit_permission_denied.png)
-
-</details>
-
-<details>
-<summary>Figure 5: A synthetic audit event shows the difference between the original login ID (AUID) and the process user ID (UID).</summary>
-
-![A synthetic audit event shows the difference between the original login ID (AUID) and the process user ID (UID).](screenshots/05_audit_auid_uid.png)
-
-</details>
-
-<details>
-<summary>Figure 6: Kali’s systemd journal shows two boot sessions on December 19, 2026 (HST). Boot IDs are redacted.</summary>
-
-![Kali’s systemd journal shows two boot sessions on December 19, 2026 (HST). Boot IDs are redacted.](screenshots/06_kali_boots_2026-12-19.png)
-
-</details>
+**Training recap:** Practiced distinguishing public-key SSH access from failed password attempts, ranking failures by username and IP, reading Linux Audit permission errors, and separating original login identity from process identity. Used `stat` to identify a file’s modification date, pivoted from an address in a script to an accepted SSH record, and inventoried SUID and SGID without running the files. Observed a command launch that named an output file; successful creation was not verified from that record. The Autopsy section is a reference workflow, not a claim that a new image was acquired in this exercise.
 
 ## References
 
