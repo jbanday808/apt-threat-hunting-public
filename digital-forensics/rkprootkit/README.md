@@ -47,6 +47,10 @@ mkdir -- "$LAB/source" "$LAB/cases"
 printf '%s\n' 'Synthetic DFIR training note. The sample was not executed.' > "$LAB/source/static-findings.txt"
 ~~~
 
+**Figure 11.** The synthetic note records separate archive and driver checksums.
+
+![The synthetic note records separate archive and driver checksums.](screenshots/11_synthetic_note_created.png)
+
 ~~~bash
 IMAGE="$LAB/rkp-evidence.img"
 ~~~
@@ -59,6 +63,10 @@ truncate -s 16M -- "$IMAGE"
 mkfs.ext2 -F -d "$LAB/source" "$IMAGE"
 ~~~
 
+**Figure 12.** A regular-file Ext2 practice image contains the text note.
+
+![A regular-file Ext2 practice image contains the text note.](screenshots/12_synthetic_ext2_created.png)
+
 ~~~bash
 sha256sum -- "$IMAGE" "$LAB/source/static-findings.txt" > "$LAB/baseline.sha256"
 ~~~
@@ -69,23 +77,9 @@ sha256sum -c "$LAB/baseline.sha256"
 
 **Expected:** Both inputs report **OK**. Keep the image in place while Autopsy references it.
 
-
-<details>
-<summary>Evidence screenshots (3)</summary>
-
-**Figure 11.** The synthetic note records separate archive and driver checksums.
-
-![The synthetic note records separate archive and driver checksums.](screenshots/11_synthetic_note_created.png)
-
-**Figure 12.** A regular-file Ext2 practice image contains the text note.
-
-![A regular-file Ext2 practice image contains the text note.](screenshots/12_synthetic_ext2_created.png)
-
 **Figure 13.** The practice image and source note passed their starting SHA-256 checks.
 
 ![The practice image and source note passed their starting SHA-256 checks.](screenshots/13_baseline_integrity_ok.png)
-
-</details>
 
 ## Step 4: Collect Windows logs and create the AD1
 
@@ -115,11 +109,41 @@ wevtutil epl 'Microsoft-Windows-CodeIntegrity/Operational' "$Evidence\CodeIntegr
 wevtutil epl System "$Evidence\System.evtx"
 ~~~
 
+**Figure 30.** Sysmon readback succeeded and all four EVTX files were exported.
+
+![Sysmon readback succeeded and all four EVTX files were exported.](screenshots/30_windows_evtx_exports.png)
+
 ~~~powershell
 Get-ChildItem -LiteralPath $Evidence -Filter '*.evtx' -File | Get-FileHash -Algorithm SHA256 | Select-Object Hash,Path | Export-Csv -LiteralPath "$Evidence\SHA256.csv" -NoTypeInformation
 ~~~
 
-Open **FTK Imager → File → Create Disk Image → Contents of a Folder**. Select the log folder only, not the malware directory or a physical disk. Set case **RKPRootkit-DFIR**, evidence **001**, and filename **rkp-log-evidence**. Choose a separate destination, turn on **Verify images after they are created**, and save the report with the AD1. Copy the AD1 and report to offline evidence storage.
+**Figure 31.** The exported logs were recorded in a SHA-256 manifest.
+
+![The exported logs were recorded in a SHA-256 manifest.](screenshots/31_windows_log_hash_manifest.png)
+
+Open **FTK Imager → File → Create Disk Image → Contents of a Folder**. Select only the log folder. Set case **RKPRootkit-DFIR** and evidence **001**.
+
+**Figure 34.** FTK captures case and evidence-item metadata for the log-only acquisition.
+
+![FTK captures case and evidence-item metadata for the log-only acquisition.](screenshots/34_ftk_evidence_item_details.png)
+
+Use **rkp-log-evidence** as the filename and choose an output folder separate from the sources.
+
+**Figure 35.** The AD1 output is configured separately from the evidence source.
+
+![The AD1 output is configured separately from the evidence source.](screenshots/35_ftk_ad1_output_settings.png)
+
+Enable **Verify images after they are created**, then click **Start**.
+
+**Figure 36.** Image verification is enabled before FTK begins the acquisition.
+
+![Image verification is enabled before FTK begins the acquisition.](screenshots/36_ftk_verify_option_selected.png)
+
+Wait for FTK to report successful verification. Copy the AD1 and its report to offline evidence storage.
+
+**Figure 38.** FTK reports matching acquisition and verification hash results.
+
+![FTK reports matching acquisition and verification hash results.](screenshots/38_ftk_image_verification_report.png)
 
 ~~~powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\path\to\rkp-log-evidence.ad1'
@@ -131,43 +155,13 @@ Get-FileHash -Algorithm SHA256 -LiteralPath 'D:\path\to\rkp-log-evidence.ad1'
 
 Replace both example paths with the actual guest and offline paths. Matching SHA-256 values verify the copy. This is separate from FTK's built-in image verification. Do not revert an isolated guest while the only verified evidence is inside it.
 
-
-<details>
-<summary>Evidence screenshots (8)</summary>
-
-**Figure 30.** Sysmon readback succeeded and all four EVTX files were exported.
-
-![Sysmon readback succeeded and all four EVTX files were exported.](screenshots/30_windows_evtx_exports.png)
-
-**Figure 31.** The exported logs were recorded in a SHA-256 manifest.
-
-![The exported logs were recorded in a SHA-256 manifest.](screenshots/31_windows_log_hash_manifest.png)
-
-**Figure 34.** FTK captures case and evidence-item metadata for the log-only acquisition.
-
-![FTK captures case and evidence-item metadata for the log-only acquisition.](screenshots/34_ftk_evidence_item_details.png)
-
-**Figure 35.** The AD1 output is configured separately from the evidence source.
-
-![The AD1 output is configured separately from the evidence source.](screenshots/35_ftk_ad1_output_settings.png)
-
-**Figure 36.** Image verification is enabled before FTK begins the acquisition.
-
-![Image verification is enabled before FTK begins the acquisition.](screenshots/36_ftk_verify_option_selected.png)
-
 **Figure 37.** The external AD1 returned True in the SHA-256 comparison.
 
 ![The external AD1 returned True in the SHA-256 comparison.](screenshots/37_external_ad1_sha256_match.png)
 
-**Figure 38.** FTK reports matching acquisition and verification hash results.
-
-![FTK reports matching acquisition and verification hash results.](screenshots/38_ftk_image_verification_report.png)
-
 **Figure 39.** The verification report was readable from the external evidence drive.
 
 ![The verification report was readable from the external evidence drive.](screenshots/39_external_ftk_report_readback.png)
-
-</details>
 
 ## Step 5: Examine the practice image in Autopsy
 
@@ -179,25 +173,23 @@ realpath -- "$IMAGE"
 autopsy -d "$LAB/cases"
 ~~~
 
-On Kali, open **http://127.0.0.1:9999/autopsy** and leave the server terminal running. Create a case and lab host, then select **Add Image**. Use the full image path, choose **Partition** for the standalone Ext2 filesystem and **Symlink** to leave the image in place. In **Analyze → File Analysis**, open **static-findings.txt**.
-
-If the image already exists in the case, analyze the existing volume instead of deleting or importing it again. A warning on **$OrphanFiles** is separate from whether the target note is readable.
-
-
-<details>
-<summary>Evidence screenshots (9)</summary>
-
-**Figure 14.** The local Autopsy browser could not connect before the service was available.
-
-![The local Autopsy browser could not connect before the service was available.](screenshots/14_autopsy_connection_error.png)
+Leave the server terminal running. The startup banner shows the local address.
 
 **Figure 15.** Autopsy starts its local service for the training case.
 
 ![Autopsy starts its local service for the training case.](screenshots/15_autopsy_local_service.png)
 
+In Kali’s browser, open **http://127.0.0.1:9999/autopsy**. If the browser can’t connect, check whether Autopsy is listening before changing anything.
+
+**Figure 14.** The local Autopsy browser could not connect before the service was available.
+
+![The local Autopsy browser could not connect before the service was available.](screenshots/14_autopsy_connection_error.png)
+
 **Figure 16.** A listener check confirms the local Autopsy port.
 
 ![A listener check confirms the local Autopsy port.](screenshots/16_autopsy_loopback_listener.png)
+
+Once the home screen opens, select **New Case** and enter a lab case name.
 
 **Figure 17.** The Autopsy case home opens in the local browser.
 
@@ -207,6 +199,8 @@ If the image already exists in the case, analyze the existing volume instead of 
 
 ![The synthetic training case was created.](screenshots/18_autopsy_training_case.png)
 
+Add a lab host, then select **Add Image**. Use the full image path. Choose **Partition** for this standalone Ext2 filesystem and **Symlink** to leave it in place.
+
 **Figure 19.** The lab host entry was created before attaching evidence.
 
 ![The lab host entry was created before attaching evidence.](screenshots/19_autopsy_case_host.png)
@@ -214,6 +208,8 @@ If the image already exists in the case, analyze the existing volume instead of 
 **Figure 20.** The standalone Ext2 image was attached as a partition using a symbolic link.
 
 ![The standalone Ext2 image was attached as a partition using a symbolic link.](screenshots/20_autopsy_add_partition.png)
+
+Select the existing Ext2 volume and click **Analyze → File Analysis**. Open **static-findings.txt** and confirm you can read the note.
 
 **Figure 21.** The existing Ext2 volume is selected for analysis.
 
@@ -223,7 +219,7 @@ If the image already exists in the case, analyze the existing volume instead of 
 
 ![Autopsy displays the known note despite a separate orphan-files warning.](screenshots/22_autopsy_read_static_findings.png)
 
-</details>
+If the image already exists in the case, analyze the existing volume instead of deleting or importing it again. A warning on **$OrphanFiles** is separate from whether the target note is readable.
 
 ## Step 6: Independently recover and verify
 
@@ -232,6 +228,10 @@ Stop Autopsy with **Ctrl+C**. Find the note's inode, the filesystem record numbe
 ~~~bash
 fls -r -p "$IMAGE"
 ~~~
+
+**Figure 23.** Sleuth Kit finds the known note at inode 12.
+
+![Sleuth Kit finds the known note at inode 12.](screenshots/23_fls_identify_findings_inode.png)
 
 ~~~bash
 INODE=12
@@ -251,25 +251,17 @@ sha256sum -- "$LAB/source/static-findings.txt" "$LAB/recovered-static-findings.t
 sha256sum -c "$LAB/baseline.sha256"
 ~~~
 
-The note hashes should match and both original files should still show **OK**. For Windows review, reopen the external AD1 via **Add Evidence Item → Image File**, expand the log folder and use **File → Export Files** for the EVTX and manifest. Compare each exported checksum by **filename**, not the old guest path stored in the CSV.
-
-
-<details>
-<summary>Evidence screenshots (3)</summary>
-
-**Figure 23.** Sleuth Kit finds the known note at inode 12.
-
-![Sleuth Kit finds the known note at inode 12.](screenshots/23_fls_identify_findings_inode.png)
+The note hashes should match and both original files should still show **OK**.
 
 **Figure 24.** Recovered and original note hashes match; both baseline objects still pass.
 
 ![Recovered and original note hashes match; both baseline objects still pass.](screenshots/24_icat_verify_recovered_note.png)
 
+For Windows review, reopen the external AD1 via **Add Evidence Item → Image File**, expand the log folder and use **File → Export Files** for the EVTX and manifest. Compare each exported checksum by **filename**, not the old guest path stored in the CSV.
+
 **Figure 41.** The AD1 displays exported event logs and checksum manifests, not the driver.
 
 ![The AD1 displays exported event logs and checksum manifests, not the driver.](screenshots/41_ftk_log_only_ad1_contents.png)
-
-</details>
 
 ## Step 7: Report what you verified
 
@@ -277,15 +269,9 @@ The note hashes should match and both original files should still show **OK**. F
 - **Windows:** FTK Imager 8.3.1.6 verified the log-only AD1. The external evidence-drive copy reopened in FTK and matched the source AD1 SHA-256 (checksum recorded privately). The report was copied and read back. The extracted Sysmon and System EVTX files separately matched their manifest entries.
 - **Limit:** The Downloads quarantine applied to one copy. The analyst reported copying but not executing the sample. No driver load was confirmed. Three known Windows sample paths returned absent after the pre-transfer revert; that is not a full clean bill of health.
 
-
-<details>
-<summary>Evidence screenshots (1)</summary>
-
 **Figure 40.** All three known Windows sample paths were absent at the post-revert check.
 
 ![All three known Windows sample paths were absent at the post-revert check.](screenshots/40_post_revert_sample_paths.png)
-
-</details>
 
 ## Command overview
 

@@ -71,6 +71,10 @@ $Review = 'C:\path\to\verified\review\copies'
 
 **Choose the folder.** Tells PowerShell where you saved your verified copies of the Windows logs.
 
+**Figure 42.** The Sysmon review copy and its original SHA-256 manifest were exported.
+
+![The Sysmon review copy and its original SHA-256 manifest were exported.](screenshots/42_sysmon_review_exports.png)
+
 ~~~powershell
 $Start = ([datetimeoffset]'2026-12-20T17:30:00Z').LocalDateTime
 ~~~
@@ -115,16 +119,6 @@ Get-WinEvent -FilterHashtable @{Path=(Join-Path $Review 'System.evtx'); Id=7045;
 
 Count the checksum-bearing denominator, count the actual hunt-window records, and then read any exact hits. Event 7045 documents a service installation, not execution. No records within scope and a missing log file are different outcomes.
 
-
-<details>
-<summary>Evidence screenshots (1)</summary>
-
-**Figure 42.** The Sysmon review copy and its original SHA-256 manifest were exported.
-
-![The Sysmon review copy and its original SHA-256 manifest were exported.](screenshots/42_sysmon_review_exports.png)
-
-</details>
-
 ## Step 5: Confirm Defender actions and check Splunk delivery
 
 ~~~powershell
@@ -132,6 +126,14 @@ Get-WinEvent -FilterHashtable @{Path=(Join-Path $Review 'Defender.evtx'); Id=111
 ~~~
 
 For this lab, 1116/3146 was the Downloads detection and 1117/3147 recorded quarantine. Inspect the exact resource and action. The separate copy was not covered by this quarantine.
+
+**Figure 32.** Preserved Defender records pair detection and quarantine for the Downloads copy.
+
+![Preserved Defender records pair detection and quarantine for the Downloads copy.](screenshots/32_defender_detection_and_quarantine.png)
+
+**Figure 33.** Defender recorded the start and end of the targeted scan, not a second quarantine.
+
+![Defender recorded the start and end of the targeted scan, not a second quarantine.](screenshots/33_defender_targeted_scan_events.png)
 
 In Splunk, set **Last 24 hours** when recreating the delivery comparison. First inventory Defender records, then check those two exact record IDs. The live index observed in this lab was **windows**.
 
@@ -143,11 +145,19 @@ index=windows host=YOUR_LAB_HOST source="*Defender*"
 | sort 0 _time
 ~~~
 
+**Figure 43.** Splunk found 19 Defender events in the Windows index for the 24-hour check.
+
+![Splunk found 19 Defender events in the Windows index for the 24-hour check.](screenshots/43_splunk_defender_index_inventory.png)
+
 ~~~spl
 index=windows host=YOUR_LAB_HOST source="XmlWinEventLog:Microsoft-Windows-Windows Defender/Operational"
 | regex _raw="<EventRecordID>314[67]</EventRecordID>"
 | table _time _raw
 ~~~
+
+**Figure 44.** The exact detection and quarantine record IDs were not found in the indexed results.
+
+![The exact detection and quarantine record IDs were not found in the indexed results.](screenshots/44_splunk_defender_records_not_found.png)
 
 Record IDs are channel- and host-specific. A missing indexed copy does not negate the local remediation or diagnose why delivery differed.
 
@@ -161,28 +171,6 @@ index=windows host=YOUR_LAB_HOST source="*Defender*"
 ~~~
 
 Open the raw row to confirm the exact file path and action. If your Defender source is not indexed, use the saved Defender EVTX rather than assuming no detection occurred.
-
-
-<details>
-<summary>Evidence screenshots (4)</summary>
-
-**Figure 32.** Preserved Defender records pair detection and quarantine for the Downloads copy.
-
-![Preserved Defender records pair detection and quarantine for the Downloads copy.](screenshots/32_defender_detection_and_quarantine.png)
-
-**Figure 33.** Defender recorded the start and end of the targeted scan, not a second quarantine.
-
-![Defender recorded the start and end of the targeted scan, not a second quarantine.](screenshots/33_defender_targeted_scan_events.png)
-
-**Figure 43.** Splunk found 19 Defender events in the Windows index for the 24-hour check.
-
-![Splunk found 19 Defender events in the Windows index for the 24-hour check.](screenshots/43_splunk_defender_index_inventory.png)
-
-**Figure 44.** The exact detection and quarantine record IDs were not found in the indexed results.
-
-![The exact detection and quarantine record IDs were not found in the indexed results.](screenshots/44_splunk_defender_records_not_found.png)
-
-</details>
 
 ## Step 6: Write the finding and limits
 
