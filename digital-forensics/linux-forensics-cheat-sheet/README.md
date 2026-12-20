@@ -10,6 +10,16 @@ Follow Steps 1–9 in order, or use the commands as a quick reference. The figur
 
 Work from a private lab folder with authorized copies of the logs. Save your notes and screenshots separately from the evidence. For the commands below, replace example file paths with paths to your own copies.
 
+### Directory overview
+
+- **`/var/log/`**: Start here for system, authentication, boot, and login records. The entries below are files inside this directory, not directories themselves.
+
+- **`/var/log/audit/`**: Common location for detailed Linux Audit events when `auditd` is configured. What gets recorded depends on the audit rules.
+
+- **`/home/<user>/`**: A user’s personal directory. It may hold shell history, user settings, and files relevant to an investigation.
+
+- **`/var/www/html/`**: A common web server document root. Check it when investigating an unexpected upload or web file. Verify the actual location in the server configuration.
+
 | Location | What to look for |
 | --- | --- |
 | `/var/log/syslog`, `/var/log/messages` | General system events, service status changes, warnings, and errors. Availability varies by distribution. |
