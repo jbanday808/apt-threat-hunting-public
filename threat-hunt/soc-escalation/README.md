@@ -30,6 +30,8 @@ python3 threat-hunt/soc-escalation/triage.py threat-hunt/soc-escalation/fixture.
 python3 -m unittest discover -s threat-hunt/soc-escalation -v
 ```
 
+**What it does:** Runs the triage exercise against the fictional alerts, then checks the results with the included tests.
+
 The helper sorts normalized records, ignores unrelated subjects, labels visibility gaps, and measures time to start review. It never contacts services, changes a case, suppresses a notification, or authorizes containment. Matching the account is a reason to pivot, not proof of causation. The fixture intentionally leaves cloud coverage unavailable.
 
 | Action | Boundary |

@@ -21,4 +21,6 @@ git log -1 --oneline
 Get-ChildItem .\threat-hunt\APT29\queries
 ```
 
+**What it does:** Clones the repository, enters it, prints the latest commit, and lists the saved hunt queries.
+
 Open the [query desk](../queries/README.md) and choose your platform. Verify a known event and the approved UTC window before matching indicators. Save event references and findings in your restricted case system.

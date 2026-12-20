@@ -45,6 +45,8 @@
 | sort -count
 ~~~
 
+**What it does:** Counts indexed events by index and source type for the last seven days.
+
 **Read it:** **tstats** counts using indexed information; **BY** gives one row per index and sourcetype. **sort** puts the busiest rows first. The lab showed **74,119 events** across Windows, Sysmon and Linux syslog. Your counts do not need to match. [Screenshot 19](assets/defender/19_seven-day-source-inventory.png) · [Splunk tstats reference](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.6/search-commands/tstats).
 
 **If empty:** Check the time range, index names and your access. On an approved personal lab, use this troubleshooting variant to see whether Splunk is only receiving its own system logs:
@@ -53,6 +55,8 @@
 | tstats count AS events WHERE (index=* OR index=_internal) earliest=-7d latest=now BY index sourcetype
 | sort -events
 ~~~
+
+**What it does:** Repeats the seven-day inventory with Splunk’s internal data included where permitted.
 
 **Only _internal?** Splunk can see its own activity. That doesn’t verify Windows, network, or mobile data.
 
@@ -66,6 +70,8 @@ index=* earliest=-24h latest=now
 | sort -events
 ~~~
 
+**What it does:** Lists recently indexed network-related sources and their first and last recorded events.
+
 **Read it:** Asterisks match parts of names. The table shows likely sources and the earliest and latest event seen in each group. If you know a collector uses Suricata or a DNS log file, add **OR sourcetype="*suricata*" OR source="*dns.log"** inside the parentheses. To narrow the search to a known index without relying on names, use **index=YOUR_LAB_INDEX earliest=-24h** as the first line, remove the entire parenthesized name filter, and keep the summary. The 24-hour filter used in the lab returned no matching source names. A feed may have an unexpected name, so compare this check with the full inventory.
 
 ### 2C. Open up the generic Linux syslog label
@@ -74,6 +80,8 @@ index=* earliest=-24h latest=now
 | tstats count WHERE index=linux sourcetype=syslog earliest=-7d latest=now BY source
 | sort -count
 ~~~
+
+**What it does:** Counts recent Linux syslog events by source to check what is available.
 
 **Read it:** Group by the actual input or file name. The lab showed **493 events from one Linux system-log input**. A label or event count doesn’t tell you whether the records include mobile DNS. Ask the source owner or inspect an approved sample. [Screenshot 20](assets/defender/20_linux-syslog-source-check.png).
 
@@ -87,6 +95,8 @@ index=* earliest=-24h latest=now
 | convert ctime(latest_event)
 ~~~
 
+**What it does:** Counts recent Windows events and shows the latest time for each host and source.
+
 **Read it:** The first line looks in either index. The second gives a count and most recent event for each device and log source. The last line makes the timestamp readable. The lab first showed **430 Windows events**, across Application, Security and System; Sysmon was verified separately. To repeat the earlier 15-minute version, change **-10m** to **-15m**. [Screenshot 17](assets/defender/17_windows-event-ingestion.png).
 
 ### 3B. Find a fresh Sysmon process event
@@ -98,6 +108,8 @@ index=sysmon host="LAB-WINDOWS" earliest=-10m latest=now
 | table _time host source EventCode
 ~~~
 
+**What it does:** Shows recent Sysmon event rows so you can check the host and event IDs.
+
 **Read it:** The lab showed **32 Sysmon records**, including process start (1) and process termination (5). An empty **EventCode** column can be a field extraction issue; open the actual event and look for **EventID**. To narrow to the test process, add **"notepad.exe"** to the first line and add **_raw** to the table only if needed in the private lab. [Screenshot 18](assets/defender/18_sysmon-event-ingestion.png) · [Microsoft Sysmon events](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events).
 
 ### 3C. Check for late arrivals if the table is empty
@@ -107,6 +119,8 @@ index=sysmon host="LAB-WINDOWS" earliest=-10m latest=now
 | stats count AS events latest(_indextime) AS last_received BY host index source
 | convert ctime(last_received)
 ~~~
+
+**What it does:** Counts events received in the last 15 minutes using index time, even if their event timestamps are older.
 
 **Read it:** This allows old event timestamps but only counts records Splunk indexed in the last 15 minutes. To check just after a forwarder restart, use **_index_earliest=-5m**. If results appear only here, older records may have arrived late; compare with a fresh native event before declaring the feed healthy. If both checks are empty, verify native logging, the target index, collection settings, and permissions in the [runbook](troubleshooting-runbook.md#5-receiver-works-but-windowssysmon-searches-return-zero).
 
@@ -119,6 +133,8 @@ index=_internal source=*metrics.log group=tcpin_connections sourceIp=192.0.2.20 
 | convert ctime(last_report)
 ~~~
 
+**What it does:** Looks for recent receiver-side reports from the example Universal Forwarder address.
+
 ## 4. Match one known Windows DNS lookup from end to end
 
 ### 4A. Check existing DNS records
@@ -128,6 +144,8 @@ index=sysmon host="LAB-WINDOWS" EventCode=22 earliest=-24h latest=now
 | stats count AS dns_events latest(_time) AS last_seen BY host
 | convert ctime(last_seen)
 ~~~
+
+**What it does:** Counts recent Sysmon DNS events on the example host and shows when the latest one appeared.
 
 **Read it:** Sysmon Event ID 22 records a DNS query, meaning a device asked for the address of a name. A lookup alone does not show the user visited the site or that a connection succeeded. An empty table is a reason to test the feed, not a hunt conclusion.
 
@@ -147,6 +165,8 @@ Get-WinEvent -FilterHashtable @{
   Select-Object TimeCreated, Id, RecordId
 ~~~
 
+**What it does:** Makes one benign DNS query and checks the local Sysmon log for that specific test.
+
 Write down the returned time and **RecordId**. The lab recorded **Event ID 22, record 213622**; yours will differ. If nothing appears, wait briefly and try reading the log again. If still empty, check **Event Viewer → Applications and Services Logs → Microsoft → Windows → Sysmon → Operational**, make sure DNS logging is configured, and confirm you have permission to read that channel. [Screenshot 21](assets/defender/21_native-sysmon-dns-test.png).
 
 ### 4C. Match the native record in Splunk
@@ -157,6 +177,8 @@ index=sysmon host="LAB-WINDOWS" EventCode=22 earliest=-15m latest=now "example.c
 | eval indexed_at=strftime(_indextime,"%Y-%m-%d %H:%M:%S %Z")
 | table _time indexed_at host EventCode native_record_id
 ~~~
+
+**What it does:** Finds the same DNS test in Splunk and displays its native record ID and index time for comparison.
 
 **Read it:** **rex** pulls the record number out of the raw XML. The date formatting makes the arrival time readable. Match **device, channel, event ID, record ID and time** with the native event. To see the same raw evidence as the screenshot, run only the first line (the original used **-10m**), choose **Events**, and expand the row. If needed, add **source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"** only after confirming that exact source in your own lab. [Screenshot 22](assets/defender/22_splunk-sysmon-dns-match.png) · [Splunk rex reference](https://help.splunk.com/en/splunk-enterprise/spl-search-reference/10.2/search-commands/rex).
 
@@ -177,6 +199,8 @@ index=sysmon host="LAB-WINDOWS" EventCode=22 earliest=-24h latest=now
 | sort -queries
 ~~~
 
+**What it does:** Extracts DNS names from raw Sysmon records and ranks them by query count.
+
 **Read it:** Extract a domain from the lab’s XML, make letters lowercase, skip blanks, and count each name. The lab returned one **example.com** row. That verified extraction, but a single test doesn’t establish what’s normal. After a few ordinary lab sessions, change the filter to **| where isnotnull(dns_name) AND dns_name!="example.com"**. If all names are blank, inspect the format or use the existing **QueryName** field if available. Save as a private report only if useful; no alert is required.
 
 ## 6. Decide whether you can actually hunt the mobile campaign
@@ -189,6 +213,8 @@ For the historical coverage check in this lab, the research window was **October
   BY index sourcetype
 | sort -events
 ~~~
+
+**What it does:** Checks which indexed sources have data in the campaign’s fixed historical window.
 
 **Read it:** This tells you whether records are available in a window. It doesn’t compare any indicators. An early and a late record don’t prove the feed ran continuously between them. The original historical search returned no rows. To inspect the trend from the same start through today, change **latest=1793836800** to **latest=now**; you can add **| where NOT match(index,"^_")** before sorting to hide internal indexes.
 
@@ -229,6 +255,8 @@ index=mobile_lab source="galaxy_dns_test.csv" evidence_source="pcapdroid_manual"
 | table _time event_time_utc host device_label app protocol query evidence_source
 ~~~
 
+**What it does:** Lists the manually imported mobile DNS records with their original timestamp and source.
+
 **Pass:** Exactly one row. Match the displayed event time, device label and queried name to the phone record. Splunk may display the time in your account's time zone. If no rows appear, run only the index and source filters first and look under **Events**. Check whether the file went into another index, or whether Splunk parsed the header as fields. If the same row appears twice, check for duplicate uploads before importing again. [Screenshot 23: verified manual import](assets/defender/23_galaxy-dns-manual-import.png).
 
 ### 7C. Test an exact hostname match
@@ -250,6 +278,8 @@ index=mobile_lab source="galaxy_dns_test.csv" evidence_source="pcapdroid_manual"
 | sort 0 row_order
 | table test_case query normalized_query result
 ~~~
+
+**What it does:** Compares the imported DNS row with two fictional controls to verify exact-name matching.
 
 | Row | Expected result | Why |
 | --- | --- | --- |
@@ -275,6 +305,8 @@ The December 12, 2026 HST review repeated the [coverage check in Step 6](#6-deci
 | sort -events
 ~~~
 
+**What it does:** Inventories visible indexed sources and reports their earliest and latest event times.
+
 [Screenshot 25: all-time source inventory](assets/defender/25_splunk-source-retention-inventory.png).
 
 Read each row as one index and log type. First and last seen show the visible range, not continuous collection. In this lab, no separate router, DNS resolver, or mobile security records were available for the campaign window. Record **historical Android exposure not assessed**. Do not report “no AndroSnitch matches” because the required device data was unavailable.
@@ -291,6 +323,8 @@ Open **Search & Reporting**, use **SPL**, and run the search below. It creates t
 | eval result=case(sha256=target,"EXACT MATCH",sha256="","NO HASH RECORDED")
 | table row evidence sha256 result
 ~~~
+
+**What it does:** Creates a synthetic exact-match row and a missing-checksum row to demonstrate why the results are different.
 
 Line 1 creates two practice rows. Line 2 numbers them. Line 3 sets the published reference hash. Line 4 puts that hash on row 1 and labels both rows synthetic. Line 5 distinguishes an exact match from a missing hash. Line 6 shows the inputs and result.
 

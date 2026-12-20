@@ -20,11 +20,15 @@ Open PowerShell **inside** the Windows lab VM. Run one block at a time.
 py -3 --version
 ~~~
 
+**What it does:** Checks which Python 3 version the Windows launcher will use.
+
 Checks for Python. If `py` is not installed but `python --version` works, substitute `python` for `py -3` in the next command. Otherwise install a supported Python release from [Python for Windows](https://www.python.org/downloads/windows/).
 
 ~~~powershell
 py -3 -m venv "$HOME\volatility-lab"
 ~~~
+
+**What it does:** Creates an isolated Python environment for Volatility.
 
 Creates a separate environment. Wait for the prompt to return.
 
@@ -32,11 +36,15 @@ Creates a separate environment. Wait for the prompt to return.
 & "$HOME\volatility-lab\Scripts\python.exe" -m pip install volatility3
 ~~~
 
+**What it does:** Installs Volatility 3 inside that environment without changing the system Python packages.
+
 Installs Volatility from its package using that environment's Python.
 
 ~~~powershell
 & "$HOME\volatility-lab\Scripts\vol.exe" -h
 ~~~
+
+**What it does:** Displays Volatility’s help to verify the install.
 
 Expect the version and help. Stop and resolve installation errors before capture. The recorded run used Volatility 3 version 2.28.2.
 
@@ -47,6 +55,8 @@ Open a blank tab in **Notepad++** and type a harmless marker such as `Volatility
 ~~~powershell
 Get-Process -Name 'notepad++' | Select-Object Id, @{Name='StartUTC';Expression={$_.StartTime.ToUniversalTime().ToString('o')}}
 ~~~
+
+**What it does:** Records the running Notepad++ process ID and start time in UTC for later comparison.
 
 Record the PID and UTC creation time. If there is more than one instance, identify which one you intend to track. Recheck the PID if you restart it. The practice only asks whether the process was listed, not whether the text typed in it could be recovered.
 
@@ -83,17 +93,23 @@ Use **File → Capture Memory** in FTK Imager on the lab VM. Choose a private, e
 $Dump = Join-Path $HOME 'DFIR-Training\windows-lab-training.mem'
 ~~~
 
+**What it does:** Sets the path to the saved memory capture; it does not create the capture.
+
 Sets the path to the capture. Use the actual filename and folder from FTK.
 
 ~~~powershell
 Get-Item -LiteralPath $Dump | Select-Object Name, Length, LastWriteTimeUtc
 ~~~
 
+**What it does:** Shows the capture’s name, size, and last-modified time in UTC.
+
 Verify the file exists and has a nonzero size. This alone doesn't establish completeness.
 
 ~~~powershell
 Get-FileHash -LiteralPath $Dump -Algorithm SHA256
 ~~~
+
+**What it does:** Calculates the capture’s SHA-256 for the evidence record.
 
 Record the checksum, capture date and time in UTC, tool version, image size, and handling details in a private evidence log. If using a separate working copy, hash it and require a match before using it. This walkthrough reads the saved lab capture without mounting, modifying or extracting anything from it. Keep its content private.
 
@@ -108,6 +124,8 @@ Record the checksum, capture date and time in UTC, tool version, image size, and
 ~~~powershell
 & "$HOME\volatility-lab\Scripts\vol.exe" -f $Dump windows.info
 ~~~
+
+**What it does:** Reads Windows system information from the saved memory capture.
 
 Expect Windows system information if the capture is supported. The first Windows run may retrieve symbols from Microsoft. If Volatility reports a layer or symbol error, first verify the exact file, capture completion, size and permitted symbol-server connectivity. Stop rather than interpreting a parse error as no processes.
 
@@ -124,6 +142,8 @@ Replace `1234` with the live PID you recorded. If you are using a trusted extern
 ~~~powershell
 & "$HOME\volatility-lab\Scripts\vol.exe" -f $Dump windows.pslist --pid 1234
 ~~~
+
+**What it does:** Lists the process with the specified ID from the capture. Replace the example ID with the one you recorded.
 
 Check **PID, PPID, ImageFileName, and CreateTime**. Match PID, image and creation time against the baseline. PPID identifies the parent process ID recorded in the image. It is not a Sysmon ProcessGuid. A PID can be reused, so don't rely on it by itself.
 

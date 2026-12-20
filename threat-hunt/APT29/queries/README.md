@@ -87,6 +87,8 @@ Follow the [cloud pivots guide](cloud-pivots-spl.md) for scope and order. These 
    index=YOUR_ZEEK_INDEX host=TRAINING_SENSOR earliest=1767268800 latest=1767268805
    ```
 
+   **What it does:** Restricts the search to the training sensor and fixed fixture window.
+
    Keep the original search’s sourcetype filter on that same line. This window is January 1, 2026, 12:00:00 inclusive to 12:00:05 exclusive UTC. If the old events are not present or test ingestion is not approved, use the [offline Zeek commands](../zeek/commands.md) or inline KQL below.
 
 3. For the IOC search only, [generate the lookup CSV](../zeek/commands.md#1-select-the-input-and-a-single-ioc-pack) for the selected pack. Have the Splunk lookup owner make it available in the search app as `apt29_hunt_iocs.csv`. Verify the campaign and type counts before searching:
@@ -95,6 +97,8 @@ Follow the [cloud pivots guide](cloud-pivots-spl.md) for scope and order. These 
    | inputlookup apt29_hunt_iocs.csv
    | stats count BY campaign type
    ```
+
+   **What it does:** Counts rows in the Splunk indicator lookup by campaign and indicator type.
 
 ### Run the three searches
 
@@ -127,6 +131,8 @@ The bundled Zeek data is a practice example, not an internal hunt finding.
    python3 threat-hunt/APT29/lab/zeek_kql.py 13
    ```
 
+   **What it does:** Prints the generated KQL for three training checks so you can review the queries.
+
 2. Run each command separately and paste its **printed KQL** into a compatible KQL editor. Start with 11 for coverage, then 12 for matches and 13 for the connection pivot. The helper includes the fixture data and lookup inline. It does not need a connector or watchlist and cannot measure real ingestion delay.
 
 ### Run in an authorized workspace
@@ -138,6 +144,8 @@ The bundled Zeek data is a practice example, not an internal hunt finding.
    _GetWatchlist('apt29_hunt_iocs')
    | summarize Rows=count() by tostring(campaign), IocType=tostring(type)
    ```
+
+   **What it does:** Counts rows in the Sentinel watchlist by campaign and indicator type.
 
 3. Set `Start` (inclusive), `End` (exclusive) and `ScopeSensor` in each query. In 12, also set `Campaign`. Align the portal time picker. Run [11: coverage](11-zeek-coverage.kql), then [12: matches](12-zeek-ioc-matches.kql). Confirm the correct sensor and campaign before moving on.
 4. Open [13: evidence pivot](13-zeek-evidence-pivot.kql). Set only one of `WantedUid`, `WantedFuid`, or `WantedFingerprint`; clear the other two. Read the original `Event`. If a certificate was logged in an earlier rotation, expand only within the approved scope.

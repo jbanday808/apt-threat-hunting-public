@@ -65,6 +65,8 @@ Start with the first tool that did not show the expected result. Work through on
    | count
    ```
 
+   **What it does:** Counts all Defender email records in the past 24 hours to distinguish an empty data source from a filter that found nothing.
+
 4. If the table is unavailable or returns zero, ask the tenant admin to verify that Defender for Office 365 is deployed and that your assigned role includes authorized email metadata read access. Don’t grant broad or message-content access just to make this query work.
 5. If the gap persists, preserve the Explorer result, UTC window, KQL, and result for the tenant admin or Microsoft support. Keep real identifiers and raw records private.
 

@@ -215,4 +215,6 @@ ThreatIntelIndicators
 | project TimeGenerated, Pattern, ObservableValue, IsDeleted, Revoked
 ```
 
+**What it does:** Displays the newest Sentinel indicator records and shows whether each was deleted or revoked.
+
 **Verified lab result:** The expanded [Sentinel output](../assets/defender/32_sentinel-androsnitch-indicator-query.png) showed the exact SHA-256 and `IsDeleted = false`. This query does not show the saved phase and does not search device telemetry. A row verifies intelligence intake, not a block or detection. If no row appears, inspect the saved indicator and workspace before creating another entry.

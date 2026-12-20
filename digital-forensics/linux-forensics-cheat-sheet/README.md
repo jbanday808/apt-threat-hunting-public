@@ -37,11 +37,15 @@ Work from a private lab folder with authorized copies of the logs. Save your not
 uname -r
 ```
 
+**What it does:** Shows the Linux kernel release, not the distribution version.
+
 Prints the running kernel release. Use `uname -a` for a broader system summary.
 
 ```bash
 date -u
 ```
+
+**What it does:** Prints the current time in UTC for your notes.
 
 Records the current UTC time. Note the source timezone before aligning logs.
 
@@ -57,15 +61,21 @@ Set `AUTH` to the path of an authorized log copy. Use `last -f ./wtmp` and `last
 AUTH=./auth.log
 ```
 
+**What it does:** Points the next commands at your working copy of the authentication log.
+
 ```bash
 grep -nE 'sshd.*Accepted ' "$AUTH"
 ```
+
+**What it does:** Finds successful SSH authentications and shows the matching line numbers.
 
 Lists successful SSH authentication. `Accepted publickey` means the account used a key.
 
 ```bash
 grep -nE 'session opened|session closed' "$AUTH"
 ```
+
+**What it does:** Finds session-open and session-close records with line numbers.
 
 Shows recorded session starts and ends; check the service name before calling them SSH sessions.
 
@@ -77,11 +87,15 @@ Shows recorded session starts and ends; check the service name before calling th
 grep 'sshd' "$AUTH" | sed -nE 's/.*Failed password for (invalid user )?([^ ]+) from [^ ]+ port .*/\2/p' | sort | uniq -c | sort -nr
 ```
 
+**What it does:** Counts failed SSH password attempts by username and ranks the results.
+
 Ranks failed SSH password attempts by username.
 
 ```bash
 grep 'sshd' "$AUTH" | sed -nE 's/.*Failed password for (invalid user )?[^ ]+ from ([^ ]+) port .*/\2/p' | sort | uniq -c | sort -nr
 ```
+
+**What it does:** Counts failed SSH password attempts by source IP and ranks the results.
 
 Ranks the same events by source IP. Don’t count a separate `Invalid user` message as a second attempt.
 
@@ -95,9 +109,13 @@ Ranks the same events by source IP. Don’t count a separate `Invalid user` mess
 AUDIT=./audit.log
 ```
 
+**What it does:** Points the next commands at your working copy of the audit log.
+
 ```bash
 grep -nE 'success=no.*exit=-(13|1)( |$)|type=USER_CMD.*res=(failed|no)' "$AUDIT"
 ```
+
+**What it does:** Finds audit records marked as failed or showing permission errors.
 
 Finds permission-related failures to review. Check the syscall: a process can start successfully and still be denied access to a file.
 
@@ -109,11 +127,15 @@ Finds permission-related failures to review. Check the syscall: a process can st
 grep -nF 'whoami' "$AUDIT"
 ```
 
+**What it does:** Finds audit log lines mentioning `whoami`.
+
 Finds candidate records for a command. Make sure the result is the command's execution, not another command that merely mentions it.
 
 ```bash
 grep -F 'audit(REPLACE_WITH_TIMESTAMP:SERIAL)' "$AUDIT"
 ```
+
+**What it does:** Finds all records with the same audit timestamp and serial, grouping one event.
 
 Pulls together records from the same audit event on the same host. If installed, `ausearch -if "$AUDIT" -a 1234 -i` can interpret records; replace `1234` with the actual serial and corroborate decoded identities on the evidence system.
 
@@ -131,6 +153,8 @@ Pulls together records from the same audit event on the same host. If installed,
 journalctl --list-boots
 ```
 
+**What it does:** Lists the boots still available in the system journal.
+
 Lists retained boots. Use `journalctl -b --utc` for the current boot or `journalctl -k -b --utc` for its kernel messages. `dmesg` reads the live kernel buffer; it is not a complete history.
 
 **Figure 6.** Kali’s systemd journal shows two boot sessions on December 19, 2026 (HST). Boot IDs are redacted.
@@ -143,11 +167,15 @@ Lists retained boots. Use `journalctl -b --utc` for the current boot or `journal
 stat -- ./evidence-file
 ```
 
+**What it does:** Shows file metadata, including permissions, ownership, and timestamps.
+
 `Access` is last access, `Modify` is last content modification, `Change` is the last inode status change, and `Birth` is creation time if recorded.
 
 ```bash
 file -- ./evidence-file
 ```
+
+**What it does:** Identifies the file format without executing it.
 
 Identifies the likely file type.
 
@@ -155,17 +183,23 @@ Identifies the likely file type.
 strings -a -- ./evidence-file | head -n 30
 ```
 
+**What it does:** Shows the first 30 readable text fragments without executing the file.
+
 Shows printable strings for triage. A string alone does not establish behavior. Keep output private; it may contain secrets.
 
 ```bash
 find /home -type f -perm -4000 -print
 ```
 
+**What it does:** Lists regular files under `/home` with the set-user-ID bit enabled.
+
 Lists regular files with the SUID bit set.
 
 ```bash
 find /home -type f -perm -2000 -print
 ```
+
+**What it does:** Lists regular files under `/home` with the set-group-ID bit enabled.
 
 Lists regular files with the SGID bit set. These are inventory checks only. Record any permission errors as coverage gaps.
 
@@ -175,11 +209,15 @@ Lists regular files with the SGID bit set. These are inventory checks only. Reco
 ip -br link
 ```
 
+**What it does:** Lists network interface names so you can choose the authorized capture interface.
+
 Lists interfaces. Replace `LAB_IFACE` with the authorized lab interface. The address below is a documentation placeholder; substitute an authorized lab address only.
 
 ```bash
 sudo tcpdump -nn -i LAB_IFACE -c 100 -w lab-capture.pcap 'host 192.0.2.10'
 ```
+
+**What it does:** Saves up to 100 packets matching the example host filter to a capture file. Replace the interface placeholder first.
 
 Writes up to 100 matching packets; use Ctrl+C if the capture is idle. `host` matches either direction; `dst host` matches the destination only. Don’t generate traffic to an indicator just to get a capture.
 
@@ -187,11 +225,15 @@ Writes up to 100 matching packets; use Ctrl+C if the capture is idle. `host` mat
 tcpdump -nn -r lab-capture.pcap
 ```
 
+**What it does:** Displays packets from the saved capture without performing name lookups.
+
 Reads the saved capture without creating network traffic.
 
 ```bash
 ngrep -I lab-capture.pcap -W byline 'TRAINING_MARKER'
 ```
+
+**What it does:** Searches the saved capture for the training marker.
 
 Searches packet payloads for a harmless marker. It does not decrypt HTTPS. Keep captures private.
 
@@ -230,6 +272,8 @@ mkdir -p disk-fixture
 printf '%s\n' 'DFIR training evidence: review complete.' > disk-fixture/training-note.txt
 ```
 
+**What it does:** Creates a fixture folder and writes the known text note into it.
+
 **Figure 10.** Create a harmless text file to find later in Autopsy.
 
 ![Create a harmless text file to find later in Autopsy.](screenshots/10_create_training_note.png)
@@ -239,6 +283,8 @@ printf '%s\n' 'DFIR training evidence: review complete.' > disk-fixture/training
 truncate -s 16M training-source.img &&
 mkfs.ext2 -F -d disk-fixture training-source.img
 ```
+
+**What it does:** Creates a new 16 MiB image without overwriting one, then builds an Ext2 filesystem containing the note.
 
 The first command stops the sequence if the image already exists. This formats only the new practice file. Never substitute a `/dev/…` path.
 
@@ -252,6 +298,8 @@ The first command stops the sequence if the image already exists. This formats o
 dd if=training-source.img of=training-working.img bs=4M status=progress conv=excl
 ```
 
+**What it does:** Makes a working copy and fails rather than overwriting one that already exists.
+
 `if` is input and `of` is output. `conv=excl` prevents overwriting an existing output file.
 
 **Figure 12.** Use dd to copy the source image to a separate 16 MiB working file.
@@ -262,6 +310,8 @@ dd if=training-source.img of=training-working.img bs=4M status=progress conv=exc
 sha256sum -- training-source.img training-working.img
 ```
 
+**What it does:** Prints the checksums of both images so you can compare them before examination.
+
 Confirm both SHA-256 checksums match before analysis, then recheck the working copy after examination. Label raw images `.img`, not `.iso`.
 
 **Figure 13.** Matching SHA-256 values verify the source and working copy match before analysis. This screenshot does not show a post-review check.
@@ -271,6 +321,8 @@ Confirm both SHA-256 checksums match before analysis, then recheck the working c
 ```bash
 autopsy
 ```
+
+**What it does:** Starts the local Autopsy interface for reviewing the practice image.
 
 On Kali, the packaged legacy Autopsy browser interface can be opened at the local URL printed by the command. Create **New Case → Add Host → Add Image**, select the verified working copy, and choose **Analyze**. In newer desktop Autopsy, use **New Case → Add Data Source → Disk Image or VM File**. Review metadata and run a harmless keyword search without executing evidence. Write findings to the case folder, not the image.
 

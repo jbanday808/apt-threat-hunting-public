@@ -25,6 +25,8 @@ This is a defensive lab. Use clean systems, approved test events, and private ne
 Start-Process powershell.exe -Verb RunAs
 ~~~
 
+**What it does:** Opens a separate PowerShell window with administrator permissions after Windows prompts for approval.
+
    Approve the Windows prompt. In that **new** window, make the changes from the VMware console. The example below assumes NAT; replace both the gateway and DNS server with the values verified for your network. For host-only, do not add a default route merely to make the two guests talk.
 
 ~~~powershell
@@ -33,6 +35,8 @@ netsh interface ipv4 set dnsservers name="Ethernet0" source=static address=YOUR_
 Get-NetIPAddress -InterfaceAlias Ethernet0 -AddressFamily IPv4 |
   Format-Table IPAddress,PrefixLength,AddressState
 ~~~
+
+**What it does:** Assigns the verified IPv4 and DNS settings to the lab adapter and displays the resulting address.
 
 4. If the IPv4 address is initially absent, wait and recheck. **Preferred** is ready; **Tentative** means Windows is still checking; **Duplicate** means stop and select a verified unused address. Verify reachability from the actual client, not another machine. Bidirectional ping proves basic connectivity, not application access.
 
@@ -57,6 +61,8 @@ systemctl is-active nginx
 rpm -q nginx
 ~~~
 
+**What it does:** Checks which ports have listeners, tests the local Splunk endpoint, and verifies NGINX status. The local `curl -k` test does not validate trust.
+
 The loopback curl is a **diagnostic** request without credentials. The final browser test must validate the certificate normally. If Splunk responds but nothing is listening on 443, check for the existing NGINX package and configuration. Install NGINX only if missing and use the separate HTTPS virtual host in the [beginner setup](beginner-splunk-lab.md#4-optional-restore-a-private-named-https-url). Test configuration before starting or reloading it. For DNS-only Cloudflare records, use a certificate trusted directly by the Windows client. Cloudflare Origin CA is not a browser-trusted substitute. [Cloudflare guidance](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/).
 
 ### DNS-01 certificate failures
@@ -77,6 +83,8 @@ getenforce
 sudo ausearch -m AVC -ts recent -c nginx | tail -n 25
 ~~~
 
+**What it does:** Checks recent NGINX errors and SELinux audit denials before changing any settings.
+
 If the NGINX log shows 'Permission denied' to loopback port 8000 and the SELinux audit shows 'name_connect' denied for NGINX, test Red Hat's reverse-proxy setting while keeping SELinux enforcing:
 
 ~~~bash
@@ -84,6 +92,8 @@ sudo setsebool httpd_can_network_connect on
 # Only if the browser test succeeds and the setting is appropriate to this lab:
 sudo setsebool -P httpd_can_network_connect on
 ~~~
+
+**What it does:** Tests whether allowing NGINX outbound connections solves the lab proxy issue. Only make the setting permanent if approved.
 
 The boolean permits outbound connections for services in the SELinux web-server domain. It does not open port 8000 in the firewall. If the audit denial is absent, diagnose the actual error instead of changing the boolean. Verify the browser hostname from the **Windows host** without bypassing trust. [Red Hat reverse-proxy guide](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html-single/deploying_web_servers_and_reverse_proxies/deploying_web_servers_and_reverse_proxies).
 
@@ -102,6 +112,8 @@ Get-Content "$env:SystemRoot\System32\drivers\etc\hosts" |
   Select-String 'splunk\.lab\.test'
 ~~~
 
+**What it does:** Checks that the forwarder is running, shows effective receiver and TLS settings, and tests the receiver connection.
+
 - **Wrong RemoteAddress:** Fix the private DNS or the existing lab hosts-file entry. Back up the file before editing it in an administrator editor. Keep the verified hostname in 'outputs.conf' when matching a receiver certificate. Run 'ipconfig /flushdns' and re-test. Do not change other lab aliases without verifying their addresses.
 - **Correct address, ping works, TCP fails:** On Linux check 'ss -lntp "sport = :9997"'. If no Splunk listener exists, inspect the configured receiving port and protocol in Splunk before adding one. If a listener is present, check the active firewalld zone and both the runtime and permanent rules. A five-minute test rule may have expired.
 - **Listener present, firewall test required:** Add a narrowly scoped runtime rule, test from the Windows guest, then save that exact rule if appropriate. Do not open 9997 to the entire host network.
@@ -115,6 +127,8 @@ sudo firewall-cmd --zone="$ZONE" --add-rich-rule="$RULE" --timeout=5m
 sudo firewall-cmd --permanent --zone="$ZONE" --add-rich-rule="$RULE"
 ~~~
 
+**What it does:** Tests a five-minute firewall rule for the named lab forwarder only, with an optional approved permanent rule.
+
 A permanent rule does not replace a timed runtime rule. Apply the permanent rule at a controlled reload, or replace the exact temporary runtime rule with the same untimed rule without reloading the whole firewall. Verify runtime and permanent state, then re-test from the guest. [firewalld command reference](https://firewalld.org/documentation/man-pages/firewall-cmd.html).
 
 On the receiver, use the following search to distinguish a TCP test from a real forwarder connection. Use the actual guest IP and make sure you can search '_internal':
@@ -125,6 +139,8 @@ index=_internal source=*metrics.log group=tcpin_connections sourceIp=192.168.56.
 | stats count AS reports latest(_time) AS last_seen BY sourceIp fwdType
 | convert ctime(last_seen)
 ~~~
+
+**What it does:** Looks for recent receiver records from the named Universal Forwarder address.
 
 A row supports an application connection, not delivery of a particular event. No row is inconclusive. [Splunk receiver-metrics reference](https://help.splunk.com/en/splunk-enterprise/administer/inherit-a-splunk-deployment/10.4/inherited-deployment-tasks/examine-configuration-files-to-determine-your-topology).
 
@@ -143,6 +159,8 @@ openssl s_client -connect 127.0.0.1:9997 \
   -CAfile /path/to/verified-lab-root-ca.pem -verify_return_error \
   -tls1_2 -brief </dev/null
 ~~~
+
+**What it does:** Tests a local TLS handshake, then repeats it with hostname and certificate trust checks enabled.
 
 1. On Linux, use 'splunk btool inputs list --debug' to identify the active '[splunktcp-ssl:9997]' stanza, protocol settings, certificate path, and whether client certificates are required. Align the output TLS settings on Windows with the listener. A TLS receiver is not interchangeable with a plaintext receiver.
 2. On the forwarder, check the effective 'defaultGroup', any '_TCP_ROUTING' overrides in 'inputs.conf', and the exact destination group. Use 'splunk btool server list sslConfig --debug' and 'splunk btool outputs list --debug' to check CA paths and TLS settings. Verify that the configured CA file exists and is readable by the service.
@@ -178,6 +196,8 @@ Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -MaxEvents 1 |
   Select-Object TimeCreated,Id,RecordId
 ~~~
 
+**What it does:** Shows the forwarder service and configuration and checks for recent local Sysmon activity.
+
 **Upgrade status:** The Windows installer reported the in-place upgrade completed. Verify the executable reports the intended build and that the expected settings survived before claiming results. The newer build is a troubleshooting test, not a documented fix for this particular plaintext symptom. [Forwarder downloads](https://www.splunk.com/en_us/download/previous-releases-universal-forwarder.html) · [Supported forwarder and indexer combinations](https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/compatibility-between-forwarders-and-splunk-enterprise-indexers).
 
 **If troubleshooting this again:** Recheck the first payload for a TLS handshake instead of readable Splunk framing. Then run the ingestion checks below and match a fresh native event to its indexed copy. If the new build still sends plaintext, document the version and effective settings rather than changing more certificates or repeatedly restarting.
@@ -193,6 +213,8 @@ Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -MaxEvents 1 |
 | stats count AS events latest(_time) AS last_event BY host index source
 | convert ctime(last_event)
 ~~~
+
+**What it does:** Lists recent Windows events in Splunk by host and source to verify ingestion.
 
 Match one harmless native event to its indexed copy using host, timestamp, and record ID when available. If the 'start_from' setting is 'oldest', distinguish recent ingestion of old events from a new event before claiming live coverage. Check permissions, time range, and index routing if no rows are returned.
 

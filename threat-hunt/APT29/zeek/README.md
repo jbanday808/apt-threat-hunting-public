@@ -34,6 +34,8 @@ in_window() {
 }
 ```
 
+**What it does:** Checks `jq`, sets the synthetic log path and time bounds, and defines a helper that selects rows in the window.
+
 The helper only reads the fixture logs. It keeps events from **January 1, 2026, 12:00:00 inclusive to 12:00:05 exclusive UTC**. Check the count before searching:
 
 ```bash
@@ -42,6 +44,8 @@ for log in dns conn ssl http files x509; do
   in_window "$LOGS/$log.log" | wc -l
 done
 ```
+
+**What it does:** Counts records inside the training window for each log type.
 
 **Expected:** DNS 3, connection 5, TLS 1, HTTP 1, files 1, certificates 1 (**12 events**). If the count is wrong, check for path, parse or time-window errors before proceeding.
 
@@ -53,6 +57,8 @@ in_window "$LOGS/dns.log" |
          | {ts, client:."id.orig_h", uid, query, answers}'
 ```
 
+**What it does:** Finds the exact example DNS name after normalizing case and removing a trailing dot.
+
 **Expected:** `192.0.2.10` and `192.0.2.20` both asked for `portal.travel.example`. The resolver returned `203.0.113.80`. The exact match excludes `not-portal.travel.example`. This is evidence of a lookup, not a visit.
 
 ### 3. Find the web connections to that IP
@@ -62,6 +68,8 @@ in_window "$LOGS/conn.log" |
   jq -c 'select(."id.resp_h" == "203.0.113.80")
          | {ts, client:."id.orig_h", uid, port:."id.resp_p", service, conn_state}'
 ```
+
+**What it does:** Finds connections to the example IP and shows the port and connection state.
 
 **Expected:** `CTlsA01` for client `.10` and `CHttpB01` for client `.20`. Match by **client, answer IP, sensor and time** first. Then take the **web connection’s UID** to the next step. The DNS exchange UID is different.
 
@@ -73,6 +81,8 @@ in_window "$LOGS/ssl.log" |
 in_window "$LOGS/http.log" |
   jq -c 'select(.uid == "CHttpB01") | {uid, host, uri, status_code, resp_fuids}'
 ```
+
+**What it does:** Finds the example TLS and HTTP sessions by their connection identifiers.
 
 **Expected:** `.10` completed a TLS handshake naming `portal.travel.example`. `.20` requested `not-portal.travel.example` over HTTP and received status `200`. Both connected to the same IP, but only one connection shows the exact training hostname.
 
@@ -90,6 +100,8 @@ FUID=$(in_window "$LOGS/http.log" |
 in_window "$LOGS/files.log" |
   jq -c --arg f "$FUID" 'select(.fuid == $f) | {fuid, sha256, seen_bytes, missing_bytes}'
 ```
+
+**What it does:** Links the TLS record to a certificate and the HTTP record to its associated file.
 
 **Expected:** The certificate issuer is `Training CA`. The HTTP response file is `FStatus01`: **39 bytes observed**, **0 missing**. Keep the certificate fingerprint and the file SHA-256 separate. Nothing here shows that the file executed.
 

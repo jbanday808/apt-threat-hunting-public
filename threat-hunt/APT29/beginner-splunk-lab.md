@@ -28,6 +28,8 @@ ip -br -4 addr
 ip route
 ~~~
 
+**What it does:** Identifies the active connection profile, assigns the lab address to the chosen one, and displays the resulting address and routes.
+
 For a converted host-only profile, check for stale gateway and DNS settings left from its prior network. If renumbering disrupted another VM, roll back the VMware subnet and the original guest profile settings together. Do not change the hypervisor's other networks.
 
 **Checkpoint:** Verify the new address from the Linux console and confirm Windows uses the intended lab adapter. If Windows cannot reach the guest, check the VMware network assignments and host adapter before changing DNS or application settings.
@@ -40,6 +42,8 @@ On the Linux guest, start the existing Splunk instance using the service or inst
 sudo ss -lntp '( sport = :8000 or sport = :9997 )'
 curl -sS -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:8000/
 ~~~
+
+**What it does:** Checks which processes are listening on the Splunk ports and whether the local web endpoint responds.
 
 Use HTTPS instead if the existing Splunk Web listener is configured for TLS. A diagnostic request without certificate verification is acceptable only to the local lab while troubleshooting; do not enter credentials during that test. A login page or redirect from Splunk proves the process is responding. Port **8000** usually serves Splunk Web; the forwarder uses a different port. [Splunk Web documentation](https://help.splunk.com/en/splunk-enterprise/get-started/search-tutorial/10.2/part-1-getting-started/launch-splunk-web).
 
@@ -55,11 +59,15 @@ Skip this section if you already have a working, trusted Splunk Web URL. A certi
 sudo certbot certonly --manual --preferred-challenges dns -d YOUR_REAL_SPLUNK_HOSTNAME
 ~~~
 
+**What it does:** Requests a certificate for the named Splunk host using a DNS ownership check.
+
    If installed in a Python environment, use the full path to its executable (for example, /opt/certbot/bin/certbot). Keep Certbot waiting. In your DNS provider, create the TXT record with the exact name and value shown. In Cloudflare, for a hostname starting with 'splunk.', the relative TXT name is usually '_acme-challenge.splunk'. Paste the actual challenge string into **Content**, not the word 'Content' or 'New'. Verify it in another terminal:
 
 ~~~bash
 dig @1.1.1.1 +short TXT _acme-challenge.YOUR_REAL_SPLUNK_HOSTNAME
 ~~~
+
+**What it does:** Checks whether a public DNS resolver can see the certificate challenge record.
 
    Press Enter in Certbot only when the lookup shows the value from that same waiting session. **NXDOMAIN** means the name was not found; **incorrect TXT** means it was found with the wrong value. A new request can have a new value. If issuance reports CAA denial, inspect the effective issuer policy and change it only with the zone owner's approval. Never publish the certificate private key or a DNS API token. Note the actual expiration date and set a reminder; manual DNS validation does not renew unattended. [Let's Encrypt DNS-01](https://letsencrypt.org/docs/challenge-types/#dns-01-challenge) · [CAA guidance](https://letsencrypt.org/docs/caa/) · [Certbot manual mode](https://eff-certbot.readthedocs.io/en/stable/using.html#manual).
 4. **Install NGINX on RHEL and verify the certificate.** Run 'sudo dnf install nginx' if it is missing. Use the actual certificate chain and key paths that Certbot or your CA supplies. Verify the certificate hostname and expiration with 'openssl x509 -in PATH_TO_FULLCHAIN -noout -dates -ext subjectAltName'. Preserve existing NGINX files; add a separate file under '/etc/nginx/conf.d/' on standard RHEL setup. Replace all example addresses, names, and paths:
@@ -92,6 +100,8 @@ sudo firewall-cmd --zone="$ZONE" --add-rich-rule="$RULE"
 sudo firewall-cmd --permanent --zone="$ZONE" --add-rich-rule="$RULE"
 ~~~
 
+**What it does:** Allows HTTPS from the specified lab address only, then shows how to make that rule permanent after testing.
+
 **Checkpoint:** The original hostname opens the Splunk login page without a certificate warning. A **502** with working TLS means NGINX answered but cannot reach Splunk. Check '/var/log/nginx/error.log' and the loopback request from step 3. On RHEL, if 'ausearch -m AVC -ts recent -c nginx' confirms a 'name_connect' denial, consult Red Hat's guide for the approved reverse-proxy SELinux setting. Keep SELinux enforcing. Do not change DNS, open network ports broadly, or disable certificate verification to fix a 502.
 
 ## 5. Send a clean Windows test event to Splunk
@@ -107,6 +117,8 @@ $uf = "$env:ProgramFiles\SplunkUniversalForwarder"
     Select-String '^\S.*\bserver\s*='
 Test-NetConnection 192.168.56.10 -Port 9997
 ~~~
+
+**What it does:** Displays the forwarder’s effective inputs and outputs and checks whether the receiver’s port is reachable.
 
    Substitute the actual address and receiver port. If the forwarder is centrally managed, edit its deployment app, not a local override. Otherwise edit the existing stanzas in '$SPLUNK_HOME\etc\system\local\inputs.conf', after backing it up. Preserve unrelated settings and use one header per stanza, each on its own line. Create 'inputs.conf', not 'inputs.conf.txt', if it does not exist. [Splunk event log input guide](https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/9.4/get-windows-data/monitor-windows-event-log-data-with-splunk-enterprise).
 
@@ -137,6 +149,8 @@ index = sysmon
 | stats count latest(_time) AS last_event BY host index source
 | convert ctime(last_event)
 ~~~
+
+**What it does:** Counts recent Windows and Sysmon events by host and source and shows the latest event time.
 
 **Checkpoint:** Match a known native event to its Splunk copy using the Windows host, original event time and event record ID where available. An open receiver port doesn't prove indexing. If records are absent, check receiver reachability, active forwarding destination, index names, service permissions, time range, and the native source before touching the detection. Windows/Sysmon visibility does not establish mobile DNS or cloud audit coverage.
 

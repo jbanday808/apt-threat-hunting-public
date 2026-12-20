@@ -61,6 +61,8 @@ Decision needed / next UTC update:
      jq -r 'group_by(.type)[] | [.[0].type,length] | @tsv'
    ```
 
+   **What it does:** Records the repository revision, reports pipeline failures, and counts prepared indicators by type.
+
    Substitute `captivecrunch` for the other route or `training` for the lab. The helper validates values and rejects duplicates.
 
    | Pack | Domains | IPv4 | File SHA-256 | Total |
@@ -123,6 +125,8 @@ python3 "$H/iocs/prepare.py" training --format json > "$WORK/iocs.json"
 jq -r '.[].type' "$WORK/iocs.json" | sort | uniq -c
 ```
 
+**What it does:** Sets the synthetic log folder and fixed time range, then prepares and counts the training indicators.
+
 Expect one domain, one IPv4 address, and one file SHA-256. The window is **January 1, 2026, 12:00:00 inclusive to 12:00:05 exclusive UTC**. These are not campaign indicators.
 
 **2. Verify coverage before matching.**
@@ -135,6 +139,8 @@ for log in dns conn ssl http files x509; do
 done
 ```
 
+**What it does:** Counts in-window records in each synthetic Zeek log before searching for matches.
+
 Expected: DNS **3**, connection **5**, TLS **1**, HTTP **1**, file **1**, certificate **1** (**12** records). Stop and check your folder and dates if the counts differ.
 
 **3. Count matching fields.**
@@ -145,6 +151,8 @@ jq -c --slurpfile intel "$WORK/iocs.json" --arg sensor TRAINING_SENSOR \
   "$LOGS"/{dns,conn,ssl,http,files}.log > "$WORK/matches.jsonl"
 jq -rs 'group_by(.field)[] | [.[0].field,length] | @tsv' "$WORK/matches.jsonl"
 ```
+
+**What it does:** Searches the synthetic logs for prepared indicators, saves the results, and counts matches by field.
 
 Expected: `conn.responder` **2**, `dns.answer` **3**, `dns.query` **2**, `files.sha256` **1**, and `ssl.sni` **1**. That is **9 field matches**, not nine visits or incidents.
 
@@ -157,6 +165,8 @@ jq -c --arg fp "$FP" 'select(.fingerprint == $fp)' "$LOGS/x509.log"
 jq -c 'select(.uid == "CHttpB01") | {host,resp_fuids}' "$LOGS/http.log"
 jq -c 'select(.fuid == "FStatus01") | {fuid,sha256,seen_bytes,missing_bytes}' "$LOGS/files.log"
 ```
+
+**What it does:** Uses connection, certificate, and file identifiers to link related events across local Zeek logs.
 
 The first connection has the matching TLS hostname. The HTTP request went to a **different name on the same IP** and returned the benign file `FStatus01`. The certificate fingerprint and file SHA-256 identify different artifacts. None of this establishes execution, compromise, or local campaign exposure.
 

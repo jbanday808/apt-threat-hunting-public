@@ -47,6 +47,8 @@ This folder contains **two separate exercises using synthetic data**. The identi
    py -3 .\threat-hunt\APT29\lab\zeek_kql.py 11
    ```
 
+   **What it does:** Checks for Python 3 and prints the generated query for the selected lab scenario.
+
    If your Windows installation uses `python` instead of `py -3`, use `python`. In Bash, use `python3 threat-hunt/APT29/lab/zeek_kql.py 11`. The helper prints KQL; it does not run a hunt itself.
 
 3. Copy the printed text beginning with `let Zeek_CL = datatable` into a blank KQL tab. Do not paste the shell command or prompt. Run it, then repeat with `12` and `13`, using a fresh tab or replacing the query each time.
@@ -69,6 +71,8 @@ You need Python and `jq` on your PATH. From the repo root in PowerShell:
 jq --version
 py -3 .\threat-hunt\APT29\lab\test_zeek_hunt.py
 ```
+
+**What it does:** Checks that `jq` is installed, then runs the local synthetic hunt tests.
 
 In Bash or WSL, run `jq --version` and `python3 threat-hunt/APT29/lab/test_zeek_hunt.py`. Expect **Ran 3 tests** and **OK**. The tests check that campaign packs do not match training data, the expected matches point to the right records, and hostname/time normalization excludes lookalikes and the end boundary. A passing test does not validate your tenant, collector, KQL, or SPL.
 

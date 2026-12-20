@@ -49,6 +49,8 @@ DeviceInfo
 | project Timestamp, DeviceName, DeviceId, OnboardingStatus
 ```
 
+**What it does:** Shows the latest onboarding status for each recently seen Defender device, limited to 20 devices.
+
 This lists the 20 most recently seen device records in the visible scope, with one latest record per device. If your known device isn't among the 20, insert a filter for its exact approved name immediately after the time filter, then rerun. An inventory row does not prove network and file telemetry are flowing.
 
 Next, paste the following into a separate query tab. Replace the placeholder with the known device’s **Defender for Endpoint DeviceId**. This is not the Entra directory device object ID or the device name.
@@ -59,6 +61,8 @@ DeviceNetworkEvents
 | where Timestamp >= ago(7d) and DeviceId == Target
 | summarize Events=count(), Latest=max(Timestamp)
 ```
+
+**What it does:** Counts recent network events for the approved device and shows when the latest one was recorded.
 
 **What to expect:** If the device had visible network activity, `Events` should be greater than zero and `Latest` should make sense for when the device was last used. Repeat separately with `DeviceFileEvents` in place of `DeviceNetworkEvents` to check file-record coverage. If a source comes back empty, record the gap. Check the exact DeviceId, device group, expected recent activity, sensor health, and time range before interpreting any later no-match. [Device inventory schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceinfo-table)
 

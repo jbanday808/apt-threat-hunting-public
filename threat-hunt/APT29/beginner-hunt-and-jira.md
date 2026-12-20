@@ -33,6 +33,8 @@ Open **Search & Reporting** and paste the search below. It generates temporary f
 | table case_id event_utc log_source device evidence
 ~~~
 
+**What it does:** Creates fictional hunt rows so you can practice reviewing expected activity, coverage gaps, and escalation without using live data.
+
 **Expected output:** Eight rows across three case IDs. For each case, decide what the records support before reading the answers below.
 
 | Case | Expected analyst decision | What changes the decision |

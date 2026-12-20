@@ -25,6 +25,8 @@ git log -1 --oneline
 Get-ChildItem .\threat-hunt\APT29\queries
 ```
 
+**What it does:** Checks Git, downloads the repository, records the current branch and commit, and lists the query files.
+
 - If `git --version` fails, install Git using your organization’s approved software source, then reopen PowerShell.
 - If you already cloned the repo, open that folder instead. If you’re on `main` and `git status` shows no local edits, run `git pull --ff-only`.
 - **Checkpoint:** You can see the numbered `.kql` files and `device-code-signins.spl`. Write down the Git commit ID, approved data scope, UTC time window, and restricted case location. Don’t put real identifiers, logs, or exports in the repo.
@@ -60,6 +62,8 @@ az account set --subscription "$SUBSCRIPTION_ID"
 az account show --query '{tenant:tenantId,subscription:id}' -o table
 ```
 
+**What it does:** Checks the Git revision and Azure CLI, then selects and verifies the authorized tenant and subscription.
+
 **Checkpoint:** the displayed tenant and subscription match your authorization. Copy the **Workspace ID** from the workspace overview in the portal and paste it below. It isn’t a password and should not be confused with the tenant ID.
 
 ```bash
@@ -73,6 +77,8 @@ az monitor log-analytics query \
   --timespan P14D \
   --output table
 ```
+
+**What it does:** Loads the saved coverage query and runs it against the selected Log Analytics workspace for the last 14 days.
 
 Keep each backslash at the end of its line, with **no spaces after it**. `P14D` is a 14-day CLI window. The query’s own filters must also include the intended dates. To run **01, 02, 03, or 08**, set `QUERY` to the corresponding filename and repeat the command. For **04–06**, copy the query to an approved working folder **outside the repo**, replace its placeholders, and set `QUERY` to that copy’s path.
 
@@ -88,6 +94,8 @@ $Response = Invoke-AzOperationalInsightsQuery -WorkspaceId $WorkspaceId `
 $Response.Results | Format-Table
 ```
 
+**What it does:** Runs the saved 14-day coverage query through Azure PowerShell and displays its results.
+
 [Microsoft Azure PowerShell reference](https://learn.microsoft.com/en-us/powershell/module/az.operationalinsights/invoke-azoperationalinsightsquery)
 
 ## 4. Run the Splunk cross-check and record what you found
@@ -98,6 +106,8 @@ $Response.Results | Format-Table
 index=YOUR_INDEX sourcetype=YOUR_ENTRA_SOURCETYPE
 | head 10
 ```
+
+**What it does:** Shows up to ten events from the selected Splunk index and Entra source type to check that the search reaches the right data.
 
 2. Compare one known Entra **success** and one **failure** with their Splunk copies. Check the raw record ID, event time, authentication method, and result code. Inspect whether JSON fields appear at the top level or under `properties`. If you can’t find the sample records, resolve the time range, index access, and ingestion first.
 3. Open the [annotated `device-code-signins.spl`](queries/device-code-signins.spl), replace its example index and source type, and run it. The `earliest=-14d` in the search sets the event-time start. A regular successful sign-in may correctly disappear from the results because this search selects **device-code** successes only.

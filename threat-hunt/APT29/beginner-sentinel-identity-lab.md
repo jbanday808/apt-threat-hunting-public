@@ -29,6 +29,8 @@ SigninLogs
 | order by CreatedDateTime asc
 ```
 
+**What it does:** Finds the test Entra sign-in by correlation ID and compares its event and ingestion times in the chosen UTC window.
+
 **Plain-English explanation (line numbers match the query):**
 
 1. Set the start of the test window in UTC.

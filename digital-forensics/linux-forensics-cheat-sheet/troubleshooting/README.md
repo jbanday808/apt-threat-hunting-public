@@ -14,15 +14,21 @@ Use this page when a lab command fails. Check the fix before calling the result 
 ip -br link
 ```
 
+**What it does:** Shows the actual network interface names on your lab system.
+
 ```bash
 sudo tcpdump -nn -i lo -c 20 -w demo-loopback.pcap 'tcp port 8765'
 ```
+
+**What it does:** Captures up to 20 packets on loopback for the local demo port and saves them.
 
 **Verify:** The listener says `listening on lo`. After sending one local request, stop the capture with Ctrl+C if necessary and read the saved file. Packet rows with `127.0.0.1` and port `8765` verify saved traffic; the listener message alone does not.
 
 ```bash
 sudo tcpdump -nn -r demo-loopback.pcap
 ```
+
+**What it does:** Reads the saved loopback capture and displays numeric addresses and ports.
 
 See [Figure 9 and Step 7](../README.md#loopback-practice-start-the-capture).
 
@@ -37,15 +43,21 @@ pwd
 ls -l -- fixture/training-note.txt
 ```
 
+**What it does:** Shows your current folder and confirms that the example note exists.
+
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1 --directory "$PWD/fixture"
 ```
+
+**What it does:** Serves the fixture folder on loopback only, without making it reachable from other machines.
 
 **Verify:** In another terminal, run the command below. Success shows the training note, not an HTML error. Stop the server after the test.
 
 ```bash
 curl --noproxy '*' -fsS http://127.0.0.1:8765/training-note.txt
 ```
+
+**What it does:** Requests the example note from the local server without using a proxy.
 
 See [Figures 7–8](../README.md#loopback-practice-troubleshoot-an-http-404).
 
@@ -62,9 +74,13 @@ pwd
 ls -l -- training-source.img
 ```
 
+**What it does:** Shows the current folder and checks that the source image exists before copying.
+
 ```bash
 sha256sum -- training-source.img training-working.img
 ```
+
+**What it does:** Prints both image checksums so you can verify that the working copy matches.
 
 See [Figures 10–13 and Step 8](../README.md#step-8-verify-a-working-image-and-review-it-in-autopsy).
 

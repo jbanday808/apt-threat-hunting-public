@@ -43,6 +43,8 @@
    | table _time Subject Recipients Delivery Direction
    ```
 
+   **What it does:** Finds the inbound-control message in the imported Splunk data and displays the recipient, delivery action, and direction.
+
 3. Compare the subject, recipient, and time with the source CSV. If you imported a real lab export, compare them with the Defender record too. If nothing returns, check the time picker and try the lab index by itself before uploading again.
 
 **Checkpoint:** One upload of the one-row file should return one **Delivered / Inbound** event. That verifies the imported record, not a live connection to Defender. [Figure 49: Splunk evidence](screenshot-index.md#figure-49)

@@ -68,6 +68,8 @@ EmailEvents
 | project Timestamp, Subject, RecipientEmailAddress, DeliveryAction, EmailDirection
 ```
 
+**What it does:** Finds the benign inbound test email in Defender and shows its recorded delivery action.
+
 Advanced Hunting returned no rows for the control in this lab. That did not invalidate the inbox and Explorer evidence or explain the missing hunting data. Don’t increase permissions just to make the query return a result. [Microsoft’s EmailEvents reference](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table)
 
 ## Step 4: Upload the CSV to Splunk
@@ -88,6 +90,8 @@ index=m365_lab sourcetype=csv host=defender-explorer "Inbound Control Test"
 | rename "Delivery action" AS Delivery, Directionality AS Direction
 | table _time Subject Recipients Delivery Direction
 ```
+
+**What it does:** Finds the manually imported Defender test email in Splunk and displays the recorded delivery and direction.
 
 **Checkpoint:** A single upload of the one-row CSV should return one **Delivered / Inbound** row. Compare its subject, recipient, and time with the Defender export. If nothing appears, search `index=m365_lab` alone and check the time range, index, host, and source type. Don’t re-upload until you know the row is missing. [Figure 49](screenshot-index.md#figure-49)
 

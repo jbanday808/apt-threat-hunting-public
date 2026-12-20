@@ -37,6 +37,8 @@ python3 threat-hunt/APT29/iocs/prepare.py poisoned-source --format json |
   jq -r 'group_by(.type)[] | [.[0].type,length] | @tsv'
 ```
 
+**What it does:** Records the repository revision and counts prepared indicators by type without contacting any listed indicator.
+
 Expect **6 domain, 3 IPv4 and 9 SHA-256** entries. If the count differs, reconcile it with the source and snapshot. Keep the source URL, observation dates and Git revision in the approved case. Never browse, resolve or probe a destination to test an indicator.
 
 ### 3. Check coverage before searching

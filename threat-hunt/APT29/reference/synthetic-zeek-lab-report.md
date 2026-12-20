@@ -30,6 +30,8 @@ python3 "$H/iocs/prepare.py" training --format json > "$WORK/iocs.json"
 jq -r '.[].type' "$WORK/iocs.json" | sort | uniq -c
 ```
 
+**What it does:** Sets paths and the time window, then prepares and counts the synthetic indicators.
+
 **Checkpoint:** One `domain`, one `ipv4`, one `sha256`. If the pack does not load, verify you are in the repository root and that the prerequisites are installed. Do not substitute Poisoned Source or CaptiveCrunch for the training pack.
 
 ## 2. Check coverage before matching
@@ -42,6 +44,8 @@ for log in dns conn ssl http files x509; do
 done
 ```
 
+**What it does:** Counts in-window events for each Zeek log to establish what was available.
+
 **Checkpoint:** `dns 3`, `conn 5`, `ssl 1`, `http 1`, `files 1`, `x509 1`. That is **12 source records**. If a stream or time window is missing, fix coverage before interpreting a zero.
 
 ## 3. Search by indicator type
@@ -52,6 +56,8 @@ jq -c --slurpfile intel "$WORK/iocs.json" --arg sensor TRAINING_SENSOR \
   "$LOGS"/{dns,conn,ssl,http,files}.log > "$WORK/matches.jsonl"
 jq -rs 'group_by(.field)[] | [.[0].field,length] | @tsv' "$WORK/matches.jsonl"
 ```
+
+**What it does:** Runs the saved matcher against the local training logs and summarizes the results by field.
 
 | Field | Expected matches |
 | --- | ---: |
@@ -72,6 +78,8 @@ jq -rs 'group_by(.field)[] | [.[0].field,length] | @tsv' "$WORK/matches.jsonl"
 jq -c '{ts,uid,client:."id.orig_h",query,answers}' "$LOGS/dns.log"
 ```
 
+**What it does:** Displays DNS time, connection identifier, client, query, and answers for review.
+
 **Check the TLS connection and certificate:** `CTlsA01` is the web connection ID. Confirm the client, the recorded hostname, and that TLS was established. Then use the certificate fingerprint to find the certificate record.
 
 ```bash
@@ -80,6 +88,8 @@ FP=$(jq -er 'select(.uid == "CTlsA01") | .cert_chain_fps[0]' "$LOGS/ssl.log")
 jq -c --arg fp "$FP" 'select(.fingerprint == $fp)' "$LOGS/x509.log"
 ```
 
+**What it does:** Uses a connection ID and certificate fingerprint to link TLS records to certificate details.
+
 **Check the other connection and its file:** `CHttpB01` requested a different name. Read its response file ID from `resp_fuids`, then follow it to the file record.
 
 ```bash
@@ -87,6 +97,8 @@ jq -c 'select(.uid == "CHttpB01")' "$LOGS"/{conn,http}.log
 FUID=$(jq -er 'select(.uid == "CHttpB01") | .resp_fuids[0]' "$LOGS/http.log")
 jq -c --arg f "$FUID" 'select(.fuid == $f) | {fuid,sha256,seen_bytes,missing_bytes}' "$LOGS/files.log"
 ```
+
+**What it does:** Links connection and HTTP records to the matching file entry and shows its checksum and captured byte counts.
 
 **Checkpoint:** TLS names `portal.travel.example`; HTTP names `not-portal.travel.example`; both use `203.0.113.80` in the fixture. The file record is `FStatus01`, with **39 bytes seen** and **0 missing bytes**. A certificate fingerprint is not a file hash, and the file hash does not prove execution.
 

@@ -13,6 +13,8 @@ index=YOUR_IDENTITY_INDEX sourcetype IN ("entra:signin","entra:noninteractive","
 | stats count min(_time) AS first_epoch max(_time) AS last_epoch perc95(eval(_indextime-_time)) AS p95_lag_s BY sourcetype
 ```
 
+**What it does:** Counts identity events per source and reports the time range and 95th-percentile ingestion delay.
+
 Check counts, the event-time range and indexing delay. Verify a known success and failure against the native logs. For Exchange, substitute the Office index and sourcetype. Then run [device-code sign-ins](device-code-signins.spl) and copy the UTC time, native sign-in ID, Entra tenant ID and user **object** ID for your lead. A successful device-code sign-in can be legitimate.
 
 ## 2. Check for a subsequent device registration
@@ -36,6 +38,8 @@ index=YOUR_IDENTITY_INDEX sourcetype=entra:audit
 | table _time tenant actor op device audit_id
 ```
 
+**What it does:** Finds relevant successful audit activity initiated by the specified user in the selected tenant.
+
 Verify the audit ID, directory device object and enrollment ticket. Close timing is a lead, not proof of cause. Check the tenant’s operation names separately; this search does not cover app-initiated registrations or alternate action names.
 
 ## 3. Review app changes and workload sign-ins
@@ -54,6 +58,8 @@ index=YOUR_IDENTITY_INDEX sourcetype=entra:audit
 | table _time tenant op _raw
 ```
 
+**What it does:** Filters successful application-management changes for the selected tenant.
+
 **Workload sign-ins:** From the original audit record, confirm the change with its owner and copy the **affected service-principal object ID**, not the actor’s or application’s client ID. Check that principal separately.
 
 [Open the annotated SPL file](cloud/04-workload-sign-ins.spl).
@@ -65,6 +71,8 @@ index=YOUR_IDENTITY_INDEX sourcetype=entra:workload
 | where lower(tenant)=lower("REPLACE_TENANT") AND lower(principal)=lower("REPLACE_PRINCIPAL_OBJECT")
 | table _time tenant principal _raw
 ```
+
+**What it does:** Shows workload sign-in events for the selected service principal and tenant.
 
 Read the native audit/sign-in IDs, result code and resource in the original events. A workload sign-in alone does not establish resource access.
 
@@ -82,6 +90,8 @@ index=YOUR_IDENTITY_INDEX sourcetype IN ("entra:signin","entra:noninteractive")
 | table _time sourcetype tenant actor _raw
 ```
 
+**What it does:** Reviews interactive and noninteractive sign-ins for the specified user in that tenant.
+
 **Mailbox activity:** Search for the mailbox owner in the Office tenant. The acting user or app can be different from the owner.
 
 [Open the annotated SPL file](cloud/06-mailbox-access-pivot.spl).
@@ -93,5 +103,7 @@ index=YOUR_OFFICE_INDEX sourcetype=o365:management:activity
 | where lower(OrganizationId)=lower("REPLACE_OFFICE_TENANT") AND lower(MailboxOwnerUPN)=lower("REPLACE_MAILBOX_UPN")
 | table _time Id MailboxOwnerUPN UserId ClientIPAddress _raw
 ```
+
+**What it does:** Looks for Exchange mailbox-access records for the selected mailbox and tenant.
 
 Confirm native session and correlation IDs and Bind versus Sync in Purview. A shared IP or close timestamp does not link a session to mailbox activity. Missing records limit your conclusion; sign-in or synchronization does not prove disclosure. Keep original IDs and raw events in the approved case system, not GitHub.

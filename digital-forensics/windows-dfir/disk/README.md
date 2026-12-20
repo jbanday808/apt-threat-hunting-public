@@ -16,11 +16,15 @@
 command -v autopsy mkfs.ext2 sha256sum
 ~~~
 
+**What it does:** Checks whether the imaging, checksum, and Autopsy tools are installed.
+
 Expect three paths. If Autopsy or `mkfs.ext2` is missing, install the tools from Kali’s package manager and repeat the check:
 
 ~~~bash
 sudo apt install autopsy e2fsprogs
 ~~~
+
+**What it does:** Installs Autopsy and the Linux filesystem tools needed for the exercise.
 
 Create the lab folder and training note. Then build the 16 MiB Ext2 image, save its checksum, and remove regular write permission to prevent accidental edits.
 
@@ -35,6 +39,8 @@ sha256sum training.img > training.sha256
 chmod a-w training.img
 realpath training.img
 ~~~
+
+**What it does:** Creates a fresh case, writes the known note into a small Ext2 image, saves its checksum, removes write permissions, and prints its full path.
 
 **Check:** The last line prints a path ending in `/training.img`. Copy that full path for Step 2. Keep `training.sha256` with the image.
 
@@ -55,6 +61,8 @@ realpath training.img
 autopsy -d "$LAB/cases"
 ~~~
 
+**What it does:** Starts Autopsy and points it at the lab’s case folder.
+
 1. Open the address printed in the terminal, usually `http://localhost:9999/autopsy`, in the **Kali browser**. Leave the terminal running.
 2. Choose **New Case**. Name it **DFIR-Training**, then add a host such as **LAB-LINUX-01**. Set **UTC** and leave timeskew at **0**.
 3. Choose **Add Image File** and paste the full path from Step 1. Select **Partition** and **Symlink**, then click **Next**. Keep the detected **Ext2** type and leave the optional MD5 check off; you already saved SHA-256. Choose **Add → OK**.
@@ -64,6 +72,8 @@ autopsy -d "$LAB/cases"
 ~~~bash
 sha256sum -c training.sha256
 ~~~
+
+**What it does:** Checks the image against its recorded checksum after the Kali review.
 
 **Check:** Expect `training.img: OK`. If Autopsy can’t find the image, double-check the full path from Step 1. If the checksum fails, stop; do not transfer or rely on the image.
 
@@ -133,6 +143,8 @@ $Dest = Join-Path $HOME 'DFIR-Training'
 New-Item -ItemType Directory -Path $Dest -Force
 ~~~
 
+**What it does:** Sets and creates the destination folder on the Windows VM.
+
 <details>
 <summary>Optional: Copy the two files with SCP</summary>
 
@@ -144,6 +156,8 @@ ip -4 -br addr
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ~~~
 
+**What it does:** Shows Kali’s working directory, IPv4 address, and SSH host-key fingerprint for verifying the transfer.
+
 Use the lab folder shown by `pwd` and the IP of the private VM adapter, without the subnet suffix. Do not use a VPN address. If Windows asks whether to trust the server, compare its ED25519 fingerprint with the Kali result before accepting. If they don’t match, stop and use a different approved transfer method.
 
 In Windows PowerShell, replace `KALI_USER`, `KALI_IP`, and `KALI_LAB_DIR` in both lines. The Kali folder path starts with `/`.
@@ -152,6 +166,8 @@ In Windows PowerShell, replace `KALI_USER`, `KALI_IP`, and `KALI_LAB_DIR` in bot
 scp 'KALI_USER@KALI_IP:KALI_LAB_DIR/training.img' "$Dest"
 scp 'KALI_USER@KALI_IP:KALI_LAB_DIR/training.sha256' "$Dest"
 ~~~
+
+**What it does:** Copies the training image and checksum manifest from Kali to the Windows destination.
 
 </details>
 
@@ -162,6 +178,8 @@ $Expected = ((Get-Content "$Dest\training.sha256" -TotalCount 1) -split '\s+')[0
 $Actual = (Get-FileHash -Algorithm SHA256 "$Dest\training.img").Hash
 $Actual -eq $Expected
 ~~~
+
+**What it does:** Reads the expected checksum, calculates the Windows copy’s checksum, and returns `True` only if they match.
 
 **Check:** Expect `True`. If you get `False` or a file-not-found error, confirm both files came from the same Kali run and are in `$Dest`. Do not open the Windows image in FTK until the check passes.
 

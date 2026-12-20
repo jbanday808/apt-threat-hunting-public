@@ -39,6 +39,8 @@ Run **one block at a time**. A blank prompt usually means the command finished w
 bash
 ```
 
+**What it does:** Starts Bash so the examples use the expected shell.
+
 A new prompt appears. Keep working in this same terminal so Bash remembers the case folder and the extraction function.
 
 ### 1B. Create a fresh case folder
@@ -46,6 +48,8 @@ A new prompt appears. Keep working in this same terminal so Bash remembers the c
 ```bash
 case_dir=$(mktemp -d "$HOME/linux-dfir-cron.XXXXXX")
 ```
+
+**What it does:** Creates a fresh case folder and saves its path.
 
 No output is normal. Bash saves the new folder’s path in `case_dir`. An old case folder with a different name is left untouched.
 
@@ -55,6 +59,8 @@ No output is normal. Bash saves the new folder’s path in `case_dir`. An old ca
 cd "$case_dir"
 ```
 
+**What it does:** Moves into the new case folder.
+
 Your prompt may show the new folder name. If `cd` reports an error, stop before creating any files.
 
 ### 1D. Check where you are
@@ -62,6 +68,8 @@ Your prompt may show the new folder name. If `cd` reports an error, stop before 
 ```bash
 pwd
 ```
+
+**What it does:** Prints your current folder so you can confirm you’re in the right case.
 
 Expect a path under your home directory ending in `linux-dfir-cron.` plus random characters. Stop if you are not in the new case.
 
@@ -71,6 +79,8 @@ Expect a path under your home directory ending in `linux-dfir-cron.` plus random
 umask 077
 ```
 
+**What it does:** Makes new case files private by default.
+
 No output is normal. New files and folders created from this shell will be private by default.
 
 ### 1F. Use UTC for the session
@@ -78,6 +88,8 @@ No output is normal. New files and folders created from this shell will be priva
 ```bash
 export TZ=UTC
 ```
+
+**What it does:** Uses UTC for time displays in this shell.
 
 No output is normal. UTC gives you a common time reference for the case.
 
@@ -87,6 +99,8 @@ No output is normal. UTC gives you a common time reference for the case.
 mkdir -p fixture/etc/cron.d fixture/var/log/lab source evidence working extracted reports
 ```
 
+**What it does:** Creates separate folders for fixtures, evidence, working copies, extracts, and reports.
+
 `fixture` holds the sample input. `source`, `evidence`, and `working` keep the three images separate. `extracted` holds recovered copies, and `reports` holds verification notes.
 
 ### 1H. Verify the case subfolders
@@ -94,6 +108,8 @@ mkdir -p fixture/etc/cron.d fixture/var/log/lab source evidence working extracte
 ```bash
 ls -d fixture source evidence working extracted reports
 ```
+
+**What it does:** Lists the case folders so you can confirm they exist.
 
 Expect all six folder names. If a name is missing, check your working directory and Step 1G.
 
@@ -103,17 +119,23 @@ Expect all six folder names. If a name is missing, check your working directory 
 command -v mkfs.ext4 dd sha256sum fls icat
 ```
 
+**What it does:** Checks that the required imaging and recovery tools are installed.
+
 Expect five paths. If `fls`, `icat`, or `mkfs.ext4` is missing, run the two install commands below, one at a time, on your authorized Kali VM. Then rerun the check.
 
 ```bash
 sudo apt update
 ```
 
+**What it does:** Refreshes Kali’s package list.
+
 Run this only after the package list refreshes:
 
 ```bash
 sudo apt install sleuthkit e2fsprogs
 ```
+
+**What it does:** Installs The Sleuth Kit and Linux filesystem utilities.
 
 The lab commands below do not need `sudo`.
 
@@ -127,6 +149,8 @@ A **fixture** is a set of practice files with known contents. Both entries below
 printf '0 * * * * root /usr/bin/true\n' > fixture/etc/cron.d/approved-health
 ```
 
+**What it does:** Writes the approved example job into the fixture folder, not the live scheduler.
+
 No output is normal. This is the job that will match the approved ticket.
 
 ### 2B. Write the job being investigated
@@ -134,6 +158,8 @@ No output is normal. This is the job that will match the approved ticket.
 ```bash
 printf '*/5 * * * * root /usr/bin/true\n' > fixture/etc/cron.d/sync-check
 ```
+
+**What it does:** Writes the simulated job under investigation into the fixture folder, not the live scheduler.
 
 No output is normal. This file is the lead the exercise asks you to examine.
 
@@ -150,6 +176,8 @@ utc,host,event,account,job,detail
 EOF
 ```
 
+**What it does:** Creates the simulated sign-in, file-change, and process activity log.
+
 Paste the entire block through `EOF`, on a line by itself. This is one command with a multiline input, not multiple shell commands. The log records a sign-in, file change, process start, alert, and an approved comparison run.
 
 ### 2D. Write the change log
@@ -161,6 +189,8 @@ CHG-0042,linux-lab-01,approved-health,approved
 EOF
 ```
 
+**What it does:** Creates the simulated approval record for comparison with the job found.
+
 Paste through `EOF`. The only ticket in this exercise, `CHG-0042`, is for `approved-health`.
 
 ### 2E. Create an empty image file
@@ -168,6 +198,8 @@ Paste through `EOF`. The only ticket in this exercise, `CHG-0042`, is for `appro
 ```bash
 (set -o noclobber; : > source/linux-lab.ext4)
 ```
+
+**What it does:** Creates the image file without overwriting an existing file.
 
 This creates a zero-byte regular file and refuses to overwrite an existing one. If it already exists, stop; use a new case folder rather than reformatting old evidence.
 
@@ -177,6 +209,8 @@ This creates a zero-byte regular file and refuses to overwrite an existing one. 
 truncate -s 64M source/linux-lab.ext4
 ```
 
+**What it does:** Sets the new image file to 64 MiB.
+
 The file now has a logical size of 64 MiB. Use the exact relative file path shown, never a physical drive or a path under `/dev`.
 
 ### 2G. Put the fixture into the image
@@ -184,6 +218,8 @@ The file now has a logical size of 64 MiB. Use the exact relative file path show
 ```bash
 mkfs.ext4 -q -F -d fixture source/linux-lab.ext4
 ```
+
+**What it does:** Builds an Ext4 filesystem in the image file and adds the fixture files.
 
 This formats the file just created as ext4 and copies the fixture into it. It is quiet on success. The exercise image contains a single filesystem, not a complete drive with a partition table.
 
@@ -197,6 +233,8 @@ Here the source is the image file you just built. `if=` names the input; `of=` n
 dd if=source/linux-lab.ext4 of=evidence/EVID-001.ext4 bs=4M status=progress
 ```
 
+**What it does:** Copies the synthetic image to the evidence folder and displays progress.
+
 Expect a copy summary for 67,108,864 bytes. `bs=4M` is the amount `dd` reads or writes per block, not the image size.
 
 ### 3B. Hash the source and evidence copy
@@ -204,6 +242,8 @@ Expect a copy summary for 67,108,864 bytes. `bs=4M` is the amount `dd` reads or 
 ```bash
 sha256sum source/linux-lab.ext4 evidence/EVID-001.ext4 | tee reports/acquisition-hashes.txt
 ```
+
+**What it does:** Prints and saves checksums for both images so you can compare them.
 
 The two 64-character fingerprints must match. `tee` displays them and saves the same output. Stop if the hashes differ.
 
@@ -213,6 +253,8 @@ The two 64-character fingerprints must match. `tee` displays them and saves the 
 cmp -s source/linux-lab.ext4 evidence/EVID-001.ext4 && echo "Source and evidence copy match"
 ```
 
+**What it does:** Compares the source and evidence byte for byte and prints a message if they match.
+
 Expect the match message. If it does not appear, stop and check the files.
 
 ### 3D. Make a separate working copy
@@ -220,6 +262,8 @@ Expect the match message. If it does not appear, stop and check the files.
 ```bash
 cp -- evidence/EVID-001.ext4 working/EVID-001.ext4
 ```
+
+**What it does:** Makes a separate copy for examination.
 
 No output is normal. Analyze this working copy, not the evidence copy.
 
@@ -229,6 +273,8 @@ No output is normal. Analyze this working copy, not the evidence copy.
 sha256sum working/EVID-001.ext4 | tee reports/working-before.sha256
 ```
 
+**What it does:** Saves the working copy’s starting checksum.
+
 Compare the displayed fingerprint with both values in Step 3B. All three must match.
 
 ### 3F. Remove write permission from both copies
@@ -236,6 +282,8 @@ Compare the displayed fingerprint with both values in Step 3B. All three must ma
 ```bash
 chmod a-w evidence/EVID-001.ext4 working/EVID-001.ext4
 ```
+
+**What it does:** Removes write permissions from both copies to prevent accidental edits.
 
 No output is normal. This is an accidental-write safeguard, not a hardware write blocker. In a real case, also document the authorization, evidence ID, examiner, UTC time, source, destination, tools, and hashes.
 
@@ -247,6 +295,8 @@ No output is normal. This is an accidental-write safeguard, not a hardware write
 fls -u -r -p working/EVID-001.ext4 > reports/file-list.txt
 ```
 
+**What it does:** Lists allocated files and their paths from the working image without mounting it.
+
 No terminal output is normal: `>` sent the listing to a report file. `-u` lists allocated entries, `-r` includes subdirectories, and `-p` prints full paths within the image.
 
 ### 4B. Find the four paths for this case
@@ -254,6 +304,8 @@ No terminal output is normal: `>` sent the listing to a report file. `-u` lists 
 ```bash
 grep -E 'etc/cron.d/(sync-check|approved-health)$|var/log/lab/(events|changes)\.csv$' reports/file-list.txt
 ```
+
+**What it does:** Finds the two cron files and two logs in that listing.
 
 Expect two cron paths and two CSV paths. The number immediately before each colon is an **inode**, the filesystem’s identifier for a file. Don’t copy an inode number from a screenshot; your image can assign different numbers.
 
@@ -272,6 +324,8 @@ extract() {
 }
 ```
 
+**What it does:** Defines a helper that finds a file’s ID in the listing and recovers it with Sleuth Kit.
+
 Paste the complete block through the closing `}`. This only defines `extract`. Later calls look up the inode from your own listing and use `icat` to copy the contents out of the image. They do not execute the extracted files.
 
 ### 4D. Extract the investigated job
@@ -279,6 +333,8 @@ Paste the complete block through the closing `}`. This only defines `extract`. L
 ```bash
 extract etc/cron.d/sync-check sync-check
 ```
+
+**What it does:** Recovers the cron entry that triggered the lab alert.
 
 No output is normal. The second name is the filename that will appear under `extracted`.
 
@@ -288,6 +344,8 @@ No output is normal. The second name is the filename that will appear under `ext
 extract etc/cron.d/approved-health approved-health
 ```
 
+**What it does:** Recovers the separately approved cron entry for comparison.
+
 No output is normal. This is the comparison file, not another alert.
 
 ### 4F. Extract the event log
@@ -295,6 +353,8 @@ No output is normal. This is the comparison file, not another alert.
 ```bash
 extract var/log/lab/events.csv events.csv
 ```
+
+**What it does:** Recovers the simulated event timeline.
 
 No output is normal. This file contains the simulated timeline.
 
@@ -304,6 +364,8 @@ No output is normal. This file contains the simulated timeline.
 extract var/log/lab/changes.csv changes.csv
 ```
 
+**What it does:** Recovers the simulated change-ticket log.
+
 No output is normal. If the file is missing, check the exact path in Step 4B; it includes `/lab/`.
 
 ### 4H. List the four extracted files
@@ -312,6 +374,8 @@ No output is normal. If the file is missing, check the exact path in Step 4B; it
 ls -lh extracted
 ```
 
+**What it does:** Lists the recovered files and their sizes.
+
 Expect four nonempty files: `approved-health`, `changes.csv`, `events.csv`, and `sync-check`. Stop here if any file is missing or zero bytes.
 
 ### 4I. Record their hashes
@@ -319,6 +383,8 @@ Expect four nonempty files: `approved-health`, `changes.csv`, `events.csv`, and 
 ```bash
 (cd extracted && sha256sum -- approved-health changes.csv events.csv sync-check) > reports/artifact-hashes.txt
 ```
+
+**What it does:** Saves checksums for all four recovered files.
 
 No output is normal. The parentheses temporarily enter `extracted` just for this command, so your terminal stays in the case root. The report stores the hashes of the extracted copies.
 
@@ -332,6 +398,8 @@ This lab used The Sleuth Kit, not Velociraptor, FTK Imager, or KAPE. [Sleuth Kit
 (cd extracted && sha256sum -c ../reports/artifact-hashes.txt)
 ```
 
+**What it does:** Checks the recovered files against their recorded checksums.
+
 Expect four `OK` lines. This confirms the files still match the fingerprints recorded after extraction.
 
 ### 5B. Read the job definitions
@@ -339,6 +407,8 @@ Expect four `OK` lines. This confirms the files still match the fingerprints rec
 ```bash
 cat extracted/sync-check extracted/approved-health
 ```
+
+**What it does:** Displays both cron definitions side by side for review.
 
 You should see two cron definitions. A definition only shows what was configured. It does not show that a job ran.
 
@@ -348,6 +418,8 @@ You should see two cron definitions. A definition only shows what was configured
 grep -nE 'SOC-017|sync-check|session=81' extracted/events.csv
 ```
 
+**What it does:** Finds the alert, job name, and session ID in the simulated timeline.
+
 `grep` filters lines and `-n` shows their source line numbers. Find alert `SOC-017` and work backward through the process start, file write, and sign-in.
 
 ### 5D. Check the list of approved changes
@@ -356,6 +428,8 @@ grep -nE 'SOC-017|sync-check|session=81' extracted/events.csv
 cat extracted/changes.csv
 ```
 
+**What it does:** Displays the change-ticket record so you can check what was approved.
+
 Expect `CHG-0042` for `approved-health`. A missing record for `sync-check` means authorization is unverified in this dataset, not necessarily that approval never existed.
 
 ### 5E. Confirm the working image did not change
@@ -363,6 +437,8 @@ Expect `CHG-0042` for `approved-health`. A missing record for `sync-check` means
 ```bash
 sha256sum -c reports/working-before.sha256
 ```
+
+**What it does:** Verifies that examination did not change the working image.
 
 Expect `working/EVID-001.ext4: OK`. If it fails, stop and investigate the integrity mismatch before relying on the working copy.
 
@@ -395,6 +471,8 @@ Action: Ask the Linux owner to verify the change and session, and record the res
 EOF
 ```
 
+**What it does:** Writes a short handoff documenting the evidence, verdict, and follow-up.
+
 Paste the full block through `EOF`. It saves your handoff without printing anything.
 
 ### 6B. Read the saved handoff
@@ -402,6 +480,8 @@ Paste the full block through `EOF`. It saves your handoff without printing anyth
 ```bash
 cat reports/watch-handoff.txt
 ```
+
+**What it does:** Prints the saved handoff for a final review.
 
 Expect the four handoff lines. Check that the verdict separates what the logs show from what the watch still needs to verify.
 

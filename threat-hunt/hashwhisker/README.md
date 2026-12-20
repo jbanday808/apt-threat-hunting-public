@@ -76,6 +76,8 @@ index=sysmon host="YOUR_LAB_HOST" EventCode IN (1,3,22)
 | stats count BY EventCode
 ~~~
 
+**What it does:** Counts process starts, network connections, and DNS events for the lab host so you can see which sources are available.
+
 **Expected:** Event 1 is process creation, Event 3 is network connection, and Event 22 is DNS query. If a row is absent, that event type was not found with the current inputs and filters. Check a known event to confirm the index, host label, time zone, and whether the event ID field is `EventCode` or `EventID`. Event 3 is disabled by default and may be filtered. A missing row is not a negative indicator result.
 
 ### Check one known process event
@@ -86,6 +88,8 @@ Use an existing, benign process whose image name, PID and creation time you know
 index=sysmon host="YOUR_LAB_HOST" EventCode=1 Image="*notepad++.exe"
 | table _time UtcTime Image ProcessId ProcessGuid Hashes
 ~~~
+
+**What it does:** Finds the known Notepad++ control process and displays the identifiers and checksum used to validate process telemetry.
 
 **Expected:** Compare host, image, start time and PID with your baseline. If using Volatility as a separate source, compare the PID and creation time; the Sysmon ProcessGuid belongs to the Sysmon record, not the memory output. Use UTC when comparing tools. A single match verifies one delivered event, not continuous logging.
 
@@ -101,6 +105,8 @@ index=sysmon host="YOUR_LAB_HOST" EventCode=1 Image="*notepad++.exe"
 index=sysmon host="YOUR_LAB_HOST" EventCode=1 Hashes="*SHA256=*"
 | stats count AS process_starts_with_sha256
 ~~~
+
+**What it does:** Counts process-start events that have a SHA-256 field, establishing the population searched by exact checksum.
 
 Write down the count and the fixed time range. These are records, not alerts. If zero, first verify field extraction and the source policy. Do not report an exact-checksum negative without usable records.
 
@@ -120,6 +126,8 @@ index=sysmon host="YOUR_LAB_HOST" EventCode=1 Hashes="*SHA256=fd03cd69a821f19b82
 | table _time Image ParentImage ProcessGuid Hashes
 ~~~
 
+**What it does:** Looks for the exact sample checksum in recorded process starts and displays the details of any match.
+
 **Hit:** Open the original record and compare all 64 characters after `SHA256=`. Record the host, original timestamp, image, parent and ProcessGuid. An exact match in a process-start event supports that the known sample started; it does not prove data theft, persistence, or the entry path.
 
 **No hits:** Write “0 exact matches in [count] process starts with SHA-256 during [window].” That conclusion covers only one published sample and the records reviewed.
@@ -138,6 +146,8 @@ index=sysmon host="YOUR_LAB_HOST" EventCode=1 Hashes="*SHA256=fd03cd69a821f19b82
 index=sysmon host="YOUR_LAB_HOST" EventCode=3 DestinationIp=*
 | stats count AS network_events_with_destination
 ~~~
+
+**What it does:** Counts connection records that have a destination IP, checking whether the indicator search has data to use.
 
 If zero, remove `DestinationIp=*` and check Event 3 again. If records appear, inspect one raw event for the destination field. If none appear, check the local **Event Viewer → Applications and Services Logs → Microsoft → Windows → Sysmon → Operational**, filtering for Event 3 and the same time range. A missing or inaccessible source is a coverage gap, not proof of no traffic.
 
@@ -161,6 +171,8 @@ index=sysmon host="YOUR_LAB_HOST" EventCode=3 DestinationIp IN ("38.60.203.112",
 | table _time Image ProcessGuid DestinationIp DestinationPort Initiated
 ~~~
 
+**What it does:** Searches recorded connections for the two reported IPs and shows the associated process and port.
+
 A match on `38.60.203.112` at port 443 is consistent with the reported configuration. Confirm the process, direction, time and connection status independently. Treat the open-directory IP as its own lead. A connection alone does not identify the malware or prove any data transfer.
 
 <details>
@@ -179,12 +191,16 @@ index=* (sourcetype=*zeek* OR sourcetype=*bro* OR source="*conn.log*")
 | stats count BY index sourcetype source
 ~~~
 
+**What it does:** Looks for available Zeek connection data across accessible indexes and groups it by source.
+
 If you find a connection-log source, use its actual index and sourcetype and confirm the sensor covers the endpoint's path. The example uses an index named `zeek` and an extracted field called `id.resp_h`; your field names may differ.
 
 ~~~spl
 index=zeek source="*conn.log*" id.resp_h IN ("38.60.203.112","207.148.122.97")
 | table _time uid id.orig_h id.resp_h id.resp_p conn_state
 ~~~
+
+**What it does:** Searches saved Zeek connection logs for either reported destination IP without contacting either address.
 
 Verify the originating computer and connection state. A shared NAT address alone does not identify one endpoint. For a TLS pivot, match the connection's `uid` in `ssl.log` on the same sensor. Use `dns.log` only if you have a name to check; the published configuration used a direct IP. A DNS query does not prove a connection, and ordinary TLS metadata does not disclose encrypted content. If Zeek isn't available, check an existing firewall or proxy log only if it covered the path and window.
 
@@ -205,6 +221,8 @@ index=sysmon host="YOUR_LAB_HOST" ProcessGuid="PASTE_GUID" EventCode IN (1,3,22)
 | table _time EventCode Image ParentImage DestinationIp DestinationPort QueryName
 ~~~
 
+**What it does:** Builds a timeline of recorded process, network, and DNS events for the chosen process identifier.
+
 Copy the GUID from an original Sysmon event, including braces if present. Compare process creation, DNS and connections without assuming events that did not exist. No case hit means no malicious process pivot.
 
 ## Step 7. Optional: Validate the YARA rule on an approved file
@@ -215,11 +233,15 @@ Save [the rule](rules/hashwhisker_exact.yar) in a lab folder. On Kali, in that f
 yara --version
 ~~~
 
+**What it does:** Prints the installed YARA version to verify the tool is available.
+
 This verifies YARA is available before you test.
 
 ~~~bash
 yara hashwhisker_exact.yar /etc/os-release
 ~~~
+
+**What it does:** Runs the exact-file YARA rule against a harmless Linux file as a negative control.
 
 **Expected:** No match and no error on this harmless control. The rule checks file size and the SHA-256 of the whole file. Its author and version are labels, not match conditions. If you already have an authorized evidence copy, substitute its local path without executing it. Otherwise mark the real-sample check **not run**. A match identifies file presence, not execution, and cannot identify modified samples. The reported co-location with a modified Ligolo tool does not establish joint use or compromise of a Kali agent.
 
