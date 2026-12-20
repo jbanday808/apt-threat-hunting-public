@@ -4,7 +4,7 @@
 
 A beginner reference for reviewing Linux logs, inspecting files, and examining a disk image. Use authorized systems and verified copies. This is a training recap, not a production incident report.
 
-Follow Steps 1–9 in order, or use the commands as a quick reference. The figures were captured on December 19, 2026 HST. Figures 2–5 use synthetic records; Figures 1 and 6 show the Kali practice system. Local identifiers were redacted.
+Follow Steps 1–9 in order, or use the commands as a quick reference. The figures were captured on December 19, 2026 HST. Figures 2–5 use synthetic records; Figures 1 and 6–9 show the Kali practice system. Local identifiers were redacted.
 
 ## Step 1: Prepare your workspace and choose the right logs
 
@@ -194,6 +194,26 @@ ngrep -I lab-capture.pcap -W byline 'TRAINING_MARKER'
 ```
 
 Searches packet payloads for a harmless marker. It does not decrypt HTTPS. Keep captures private.
+
+### Loopback practice: Troubleshoot an HTTP 404
+
+A 404 from `127.0.0.1:8765` means the local HTTP server answered, but it did not find the requested file under its serving directory. In a second terminal, start the server **from the lab folder**, or give `--directory` the absolute path to `fixture`. Confirm that `training-note.txt` exists in that folder before retrying.
+
+**Figure 7.** The curl request reached the local server, which returned HTTP 404 for the missing training note.
+
+![The curl request reached the local server, which returned HTTP 404 for the missing training note.](screenshots/07_curl_http_404.png)
+
+**Figure 8.** The Python server log confirms that the loopback request received HTTP 404.
+
+![The Python server log confirms that the loopback request received HTTP 404.](screenshots/08_http_server_404_log.png)
+
+### Loopback practice: Start the capture
+
+Use `lo` to capture only local traffic. The screenshot confirms tcpdump began listening; it does not show a saved packet count or a successful PCAP readback. After generating the local test request, stop the capture and verify the saved file with `sudo tcpdump -nn -r demo-loopback.pcap`.
+
+**Figure 9.** tcpdump started listening on the Kali loopback interface for traffic on TCP port 8765.
+
+![tcpdump started listening on the Kali loopback interface for traffic on TCP port 8765.](screenshots/09_tcpdump_loopback_listening.png)
 
 ## Step 8: Verify a working image and review it in Autopsy
 
