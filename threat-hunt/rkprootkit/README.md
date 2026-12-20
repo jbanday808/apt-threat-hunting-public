@@ -1,0 +1,116 @@
+# RKPRootkit: proactive threat hunt
+
+[Threat Hunt index](../README.md) · [Digital forensics](../../digital-forensics/rkprootkit/README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md)
+
+**Lab role:** Threat Hunter. **Question:** Did preserved Windows records show that this exact driver loaded? **Scope:** One authorized lab endpoint, YOUR_LAB_HOST, December 20, 2026, **17:30–18:30 UTC (7:30–8:30 a.m. HST)**. Do not run malware to generate evidence. [MITRE ATT&CK T1014](https://attack.mitre.org/techniques/T1014/) is context, not an observed technique.
+
+## Step 1: State the hypothesis and verify the inputs
+
+If the exact driver loaded and Sysmon captured it with SHA-256, Event 6 should contain its full checksum. Work from the verified external AD1 and exported review copies, not the reverted VM's current logs. Match each file to the original manifest by filename. Use raw event XML time for a published UTC timeline.
+
+## Step 2: Check what Splunk collected
+
+Set an absolute time window and confirm Splunk's display time zone. Substitute the actual index, host or field names after inspecting a raw row.
+
+~~~spl
+index=sysmon host=YOUR_LAB_HOST
+| stats count by EventCode
+~~~
+
+Event 1 does not establish Event 6 coverage. Check how many driver-load events can actually be searched by checksum:
+
+~~~spl
+index=sysmon host=YOUR_LAB_HOST EventCode=6
+| stats count AS driver_loads count(eval(match(_raw,"(?i)SHA256=[0-9a-f]{64}([^0-9a-f]|$)"))) AS with_sha256
+~~~
+
+If there are no usable Event 6 rows, record a coverage gap, not a negative match.
+
+## Step 3: Search for the exact driver
+
+~~~spl
+index=sysmon host=YOUR_LAB_HOST EventCode=6
+| regex _raw="(?i)SHA256=58b7af8b7155b9adca5610fc5b6429b09e0101504d63b673cf5258c7b9631d65([^0-9a-f]|$)"
+| table _time host ImageLoaded Hashes SignatureStatus
+~~~
+
+Open any matching raw event. Record UTC, host, path, full SHA-256 and event record ID. A match documents a recorded driver load, not persistence or concealment. If the table is blank but a raw event exists, check search-time field extraction.
+
+## Step 4: Cross-check the preserved Sysmon and System logs
+
+Set the review folder to your verified exports. Set the time bounds once.
+
+~~~powershell
+$Review = 'C:\path\to\verified\review\copies'
+~~~
+
+~~~powershell
+$Start = ([datetimeoffset]'2026-12-20T17:30:00Z').LocalDateTime
+~~~
+
+~~~powershell
+$End = ([datetimeoffset]'2026-12-20T18:30:00Z').LocalDateTime
+~~~
+
+~~~powershell
+$Loads = @(Get-WinEvent -FilterHashtable @{Path=(Join-Path $Review 'Sysmon.evtx'); Id=6})
+~~~
+
+~~~powershell
+@($Loads | Where-Object { $_.Message -match '\bSHA256=[0-9a-f]{64}\b' }).Count
+~~~
+
+~~~powershell
+@($Loads | Where-Object { $_.TimeCreated -ge $Start -and $_.TimeCreated -lt $End }).Count
+~~~
+
+~~~powershell
+$Loads | Where-Object { $_.Message -match '\bSHA256=58b7af8b7155b9adca5610fc5b6429b09e0101504d63b673cf5258c7b9631d65\b' } | Format-List TimeCreated,RecordId,Message
+~~~
+
+~~~powershell
+Get-WinEvent -FilterHashtable @{Path=(Join-Path $Review 'System.evtx'); Id=7045; StartTime=$Start; EndTime=$End} | Where-Object { $_.TimeCreated -lt $End } | Format-List TimeCreated,RecordId,Message
+~~~
+
+Count the checksum-bearing denominator, count the actual hunt-window records, and then read any exact hits. Event 7045 documents a service installation, not execution. No records within scope and a missing log file are different outcomes.
+
+## Step 5: Confirm Defender actions and check Splunk delivery
+
+~~~powershell
+Get-WinEvent -FilterHashtable @{Path=(Join-Path $Review 'Defender.evtx'); Id=1116,1117} | Where-Object { $_.RecordId -in 3146,3147 } | Format-List TimeCreated,Id,RecordId,Message
+~~~
+
+For this lab, 1116/3146 was the Downloads detection and 1117/3147 recorded quarantine. Inspect the exact resource and action. The separate copy was not covered by this quarantine.
+
+In Splunk, set **Last 24 hours** when recreating the delivery comparison. First inventory Defender records, then check those two exact record IDs. The live index observed in this lab was **windows**.
+
+~~~spl
+index=windows host=YOUR_LAB_HOST source="*Defender*"
+| rex field=_raw "<EventRecordID>(?<record_id>[0-9]+)</EventRecordID>"
+| rex field=_raw "<EventID[^>]*>(?<event_id>[0-9]+)</EventID>"
+| table _time record_id event_id
+| sort 0 _time
+~~~
+
+~~~spl
+index=windows host=YOUR_LAB_HOST source="XmlWinEventLog:Microsoft-Windows-Windows Defender/Operational"
+| regex _raw="<EventRecordID>314[67]</EventRecordID>"
+| table _time _raw
+~~~
+
+Record IDs are channel- and host-specific. A missing indexed copy does not negate the local remediation or diagnose why delivery differed.
+
+## Step 6: Write the finding and limits
+
+| Check | Verified result | Limit |
+| --- | --- | --- |
+| Preserved Sysmon | Zero exact matches across 21 retained Event 6 records with SHA-256. | Zero Event 6 rows in the hunt window; coverage not established. |
+| Preserved System | Zero Event 7045 records in the hunt window. | Other installation or load paths were not ruled out. |
+| Preserved Defender | Local detection and quarantine of the Downloads copy confirmed. | That action did not cover the separate Windows copy. |
+| Splunk Defender | 19 events indexed in the 24-hour check; the two exact local records were not found. | Delivery-gap cause not established. |
+
+**Disposition:** CAT 0 training. Analyst reported copying but not executing the sample. No driver load or compromise was confirmed. Local EVTX findings are not results of the example Splunk Sysmon searches.
+
+**Next check:** Verify Event 6 and SHA-256 retention on a known-good lab system during normal approved activity. Corroborate local and Splunk records by UTC and record ID. Escalate a confirmed suspicious driver load under the approved response workflow; avoid auto-blocking based on a filename alone.
+
+**References:** [Sysmon event reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#events) · [Defender event reference](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus) · [Splunk regex reference](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.6/search-commands/regex)

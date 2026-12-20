@@ -33,6 +33,12 @@ A public-source APT29 / Midnight Blizzard hunt, with read-only SPL and KQL and a
 
 The forensic training outcomes and the HashWhisker hunt are independent. No production incident was confirmed.
 
+## RKPRootkit training case
+
+[Digital forensics](digital-forensics/rkprootkit/README.md) · [Static analysis and Windows monitoring](malware/rkprootkit/README.md) · [Proactive threat hunt](threat-hunt/rkprootkit/README.md)
+
+This lab separates file identification, a Defender quarantine, evidence preservation and driver-load coverage. No driver execution or compromise was confirmed.
+
 ## Separate lab case studies
 
 [Proactive njRAT threat hunt](malware/njrat-incident-response/README.md) documents real Kali static analysis and a read-only Splunk hunt on one Windows lab host. It is separate from APT29 and did not identify a confirmed incident.
