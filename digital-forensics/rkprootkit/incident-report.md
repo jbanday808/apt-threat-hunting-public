@@ -1,35 +1,32 @@
-# TheHive-style incident report: RKPRootkit lab exposure
+# TheHive-style incident report: RKPRootkit digital forensics
 
-[Digital forensics](README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Proactive threat hunt](../../threat-hunt/rkprootkit/README.md)
+**Category:** [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51), used as a lab label. No production incident was confirmed; no incident severity or threat-actor attribution was assigned.
 
-**Category:** CAT 0: Training and Exercises (portfolio lab label). No production system was in scope.  
-**Disposition:** Scoped investigation closed. Sample presence and quarantine of one copy were confirmed. Driver execution and compromise were not confirmed. No incident severity was assigned; **Severe** was Defender’s alert severity.
-
-**Summary:** On **December 20, 2026**, the **Senior Forensic Analyst** matched the archived Windows driver's full SHA-256 in an offline Kali review. The analyst reported copying the sample into the Windows lab without executing it. Microsoft Defender detected the Downloads copy as **Trojan:Win64/RootkitDrv!MSR** and successfully quarantined it. A second copy was hashed on Windows, but Defender did not record remediation for that path during the targeted scan. The preserved evidence was verified before the lab returned to a pre-transfer snapshot.
+**Summary:** On **December 20, 2026 HST (December 20 UTC)**, the **Senior Forensic Analyst** recovered a known text note from a synthetic Kali image and independently preserved Windows lab logs in a separate FTK logical evidence image. The recovered note matched the original SHA-256. The external AD1 matched the source checksum and reopened successfully. The case was documented as **CAT 0: Training and Exercises**.
 
 ## The 5 Ws
 
-- **Who:** The Senior Forensic Analyst handled the evidence. Defender reported the detection and action; it did not identify a process responsible for a driver load.
-- **What:** One native x86-64 Windows driver, matched by full SHA-256. Quarantine applied to the Downloads copy only.
-- **When:** The VM displayed detection at **07:56:02** and quarantine at **07:56:22** on December 20. Use the raw event XML for UTC if reconstructing the detailed event timeline.
-- **Where:** One Windows 11 training VM and a separate offline Kali environment. Original private paths and device identifiers are omitted or generalized.
-- **Why:** Validate evidence handling and determine whether the available records support a driver-load finding, without running the sample.
+- **Who:** The Senior Forensic Analyst acquired and verified the evidence. No adversary was identified.
+- **What:** A synthetic Ext2 image held a known note. A separate AD1 packaged actual Windows event-log exports and checksum manifests.
+- **When:** December 20 HST. FTK records the Windows acquisition at **18:39:05–18:39:08 UTC**.
+- **Where:** An offline Kali training VM, an authorized Windows 11 lab VM, and a dedicated external evidence drive. Private identifiers are omitted.
+- **Why:** Verify that one note could be recovered intact and that usable Windows evidence would survive lab recovery.
 
-## Timeline and evidence
+## Evidence and limits
 
-| Evidence | Verified result | Limit |
+| Check | Verified finding | What it does not establish |
 | --- | --- | --- |
-| Static identity | The archive entry matched the published SHA-256. Kali reported PE32+, native, x86-64, six sections. | No malware runtime analysis was performed. |
-| Preserved Defender | Event **1116**, record **3146**, detected the Downloads driver. Event **1117**, record **3147**, recorded successful quarantine of that copy. | Defender did not verify remediation of the second copy. A completed targeted scan did not remove it. |
-| Preserved Sysmon | **0 exact matches among 21 retained Event 6 records with SHA-256**. | **0 Event 6 records** in the **17:30–18:30 UTC** hunt window, so driver-load coverage there was unverified. |
-| Preserved System log | **0 Event 7045 records** in the same window. | No service installation observed in that log and window; not proof no driver loaded. |
-| Splunk | **19** Defender records in the 24-hour search. Local records **3146** and **3147** were not found in Splunk. | The cause of the delivery gap was not established. |
-| Evidence handling and recovery | The log-only AD1 and FTK verification report were preserved externally. The external AD1 matched SHA-256 and reopened in FTK. All three known Windows sample paths were absent at the post-revert check; Defender was active. | No full Windows disk or memory acquisition. Checks at known paths do not establish that a VM is universally clean. |
+| Synthetic note | Autopsy displayed the note. Sleuth Kit recovered inode 12 with the same SHA-256. | No acquisition of the live Kali disk, and no malware was in the practice image. |
+| Original inputs | The synthetic image and source note both passed their final SHA-256 baseline. | Integrity applies to these files, not the whole VM. |
+| Windows log package | FTK Imager 8.3.1.6 verified the log-only AD1. The external copy matched the source SHA-256; its verification report was readable on the drive. | Not a physical disk or RAM capture. No driver or ZIP is included. |
+| EVTX review copies | Sysmon and System exports individually matched the original checksum manifest. | A verified transfer does not establish historical telemetry coverage. |
 
-A separate synthetic Kali image held only a training note. Autopsy displayed it; Sleuth Kit recovered matching bytes and both original inputs passed their baseline checks. This validated the evidence-handling workflow, not behavior by the rootkit.
+**Evidence timeline:** Build and hash the synthetic image → view and recover the note → recheck original inputs → export Windows logs → verify AD1 and external copy → compare selected EVTX review copies with their manifest.
 
-**Closure decision:** Close the lab investigation only. Do not claim driver execution, persistence, attribution, or a production compromise. Do not restore quarantined files.
+**Disposition:** Evidence-handling exercise closed. **High confidence** in the checked SHA-256 matches. No production incident was investigated.
 
-**Next action:** Validate Event 6 and SHA-256 collection on an approved known-good lab endpoint. Compare expected local events to Splunk by record ID and UTC before treating a no-match as evidence of coverage.
+**Next action:** Retain the original AD1, verification report and checksum manifests privately. Use the verified review copies for follow-up, and use raw event XML as the source for event UTC times.
 
-**ATT&CK:** [T1014 Rootkit](https://attack.mitre.org/techniques/T1014/) is the hunt context, not an observed technique.
+**Handoff:** “Recovered note matched; source image unchanged. External log-only AD1 verified. No whole-disk or memory acquisition.”
+
+[DFIR walkthrough](README.md) · [Malware analysis report](../../malware/rkprootkit/incident-report.md) · [Proactive hunt report](../../threat-hunt/rkprootkit/incident-report.md)

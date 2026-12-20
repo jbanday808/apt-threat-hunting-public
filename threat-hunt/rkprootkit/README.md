@@ -1,12 +1,16 @@
 # RKPRootkit: proactive threat hunt
 
-[Threat Hunt index](../README.md) · [Digital forensics](../../digital-forensics/rkprootkit/README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md) · [Incident report](../../digital-forensics/rkprootkit/incident-report.md)
+[Threat Hunt index](../README.md) · [Digital forensics](../../digital-forensics/rkprootkit/README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md) · [Incident report](incident-report.md)
 
 **Lab role:** Threat Hunter. **Question:** Did preserved Windows records show that this exact driver loaded? **Scope:** One authorized lab endpoint, YOUR_LAB_HOST, December 20, 2026, **17:30–18:30 UTC (7:30–8:30 a.m. HST)**. Do not run malware to generate evidence. [MITRE ATT&CK T1014](https://attack.mitre.org/techniques/T1014/) is context, not an observed technique.
 
 ## Step 1: State the hypothesis and verify the inputs
 
-If the exact driver loaded and Sysmon captured it with SHA-256, Event 6 should contain its full checksum. Work from the verified external AD1 and exported review copies, not the reverted VM's current logs. Match each file to the original manifest by filename. Use raw event XML time for a published UTC timeline.
+### Hypothesis
+
+If this exact driver loaded during the hunt window and Windows recorded the load with a SHA-256 checksum, the old Sysmon log should contain the same checksum in an Event 6 record. If there are no driver-load records in the window, we cannot test that idea for the window.
+
+Work from the verified evidence copy, not the reverted VM's current logs. Match each exported file to its recorded checksum by filename. Use the original event's UTC timestamp for the timeline.
 
 ## Step 2: Check what Splunk collected
 
@@ -44,33 +48,49 @@ Set the review folder to your verified exports. Set the time bounds once.
 $Review = 'C:\path\to\verified\review\copies'
 ~~~
 
+**Choose the folder.** Tells PowerShell where you saved your verified copies of the Windows logs.
+
 ~~~powershell
 $Start = ([datetimeoffset]'2026-12-20T17:30:00Z').LocalDateTime
 ~~~
+
+**Set the starting time.** Converts 17:30 UTC to the analysis computer’s local time so the search starts at the intended moment.
 
 ~~~powershell
 $End = ([datetimeoffset]'2026-12-20T18:30:00Z').LocalDateTime
 ~~~
 
+**Set the ending time.** Converts 18:30 UTC the same way so both logs use the same one-hour window.
+
 ~~~powershell
 $Loads = @(Get-WinEvent -FilterHashtable @{Path=(Join-Path $Review 'Sysmon.evtx'); Id=6})
 ~~~
+
+**Read the historical load records.** Opens the saved Sysmon file and collects only records that Windows logged as driver loads (Event 6).
 
 ~~~powershell
 @($Loads | Where-Object { $_.Message -match '\bSHA256=[0-9a-f]{64}\b' }).Count
 ~~~
 
+**Count records with a checksum.** Shows how many of those historical records contain a full SHA-256, the value used to match the exact file.
+
 ~~~powershell
 @($Loads | Where-Object { $_.TimeCreated -ge $Start -and $_.TimeCreated -lt $End }).Count
 ~~~
+
+**Count records in the hunt window.** Shows how many driver-load records are available during the hour you’re investigating. It includes the start and excludes the end.
 
 ~~~powershell
 $Loads | Where-Object { $_.Message -match '\bSHA256=58b7af8b7155b9adca5610fc5b6429b09e0101504d63b673cf5258c7b9631d65\b' } | Format-List TimeCreated,RecordId,Message
 ~~~
 
+**Look for the exact file.** Compares the known driver checksum with each historical load record and shows the time and record number for any hit.
+
 ~~~powershell
 Get-WinEvent -FilterHashtable @{Path=(Join-Path $Review 'System.evtx'); Id=7045; StartTime=$Start; EndTime=$End} | Where-Object { $_.TimeCreated -lt $End } | Format-List TimeCreated,RecordId,Message
 ~~~
+
+**Look for service installation.** Checks the saved System log for new service records during the same hour. Installation and execution are different things.
 
 Count the checksum-bearing denominator, count the actual hunt-window records, and then read any exact hits. Event 7045 documents a service installation, not execution. No records within scope and a missing log file are different outcomes.
 
