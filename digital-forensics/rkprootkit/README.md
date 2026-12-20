@@ -4,6 +4,20 @@
 
 **Lab role:** Senior Forensic Analyst. **Goal:** Recover a note from a synthetic Kali image, then preserve the actual Windows lab event logs in a separate logical image. Neither image contains the driver or ZIP. CAT 0 training, not a production incident.
 
+## Before you start
+
+1. **Kali path:** Use your own lab VM. The guide creates a harmless practice image from scratch; no download, Windows VM or malware file is needed for Steps 3, 5 and 6.
+2. **Windows evidence path:** If you also have an authorized Windows 11 lab with Sysmon, open **Windows PowerShell as administrator** and have FTK Imager and an offline evidence drive ready. If you don't have a Windows lab or its logs, do the Kali exercise and label the Windows portion **not performed**.
+3. **Know when you’re finished:** The source and recovered note hashes match, and the final baseline reports **OK** for the original image and note. For the optional Windows portion, the AD1 must open from the external drive and match the source SHA-256.
+
+Check Kali’s required programs. Each installed tool prints a path.
+
+~~~bash
+command -v autopsy fls icat mkfs.ext2
+~~~
+
+If a command is absent, see the Kali package pages under References before proceeding.
+
 ## Step 1: Prepare
 
 Record the scope, case ID, source, collector, time basis and tools. In this case, the analyst worked with a personal lab VM and a synthetic evidence-handling exercise. Only use authorized evidence; never publish raw event logs, unreviewed screenshots, disk images or malware.

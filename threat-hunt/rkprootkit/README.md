@@ -4,6 +4,20 @@
 
 **Lab role:** Threat Hunter. **Question:** Did preserved Windows records show that this exact driver loaded? **Scope:** One authorized lab endpoint, YOUR_LAB_HOST, December 20, 2026, **17:30–18:30 UTC (7:30–8:30 a.m. HST)**. Do not run malware to generate evidence. [MITRE ATT&CK T1014](https://attack.mitre.org/techniques/T1014/) is context, not an observed technique.
 
+## Before you start: lab values used in this guide
+
+These examples use the recorded Windows 11 lab VM. Its private hostname is shown as **YOUR_LAB_HOST**. Replace that name in **every** SPL example with your VM's indexed host value. The index names below are the actual names used in the worked example, not universal defaults.
+
+| Value | Worked example | What to do in your lab |
+| --- | --- | --- |
+| Sysmon index | **sysmon** | Keep it if your Sysmon data lands there; otherwise use the inventory result. |
+| Defender Operational index | **windows** | The case returned 19 records from this index. Confirm your source and index before searching. |
+| Windows lab host | **YOUR_LAB_HOST** | Copy the value in the Splunk **host** column, which may differ from the VM display name. |
+| Primary time window | **Dec. 20, 2026, 17:30–18:30 UTC** | Set the same absolute window to reproduce the documented case or choose a fixed window for your own data. |
+| Offline review files | Sysmon.evtx, System.evtx, Defender.evtx and the SHA-256 manifest | Export working copies from your verified evidence and point the Step 4 PowerShell command at that folder. No raw evidence is included here. |
+
+**No Splunk access?** Start with the verified EVTX workflow in Step 4. **No access to the case logs?** Use your own authorized lab data. The recorded counts are examples to compare against, not expected results from a different VM.
+
 ## Step 1: State the hypothesis and verify the inputs
 
 ### Hypothesis
@@ -14,7 +28,14 @@ Work from the verified evidence copy, not the reverted VM's current logs. Match 
 
 ## Step 2: Check what Splunk collected
 
-Set an absolute time window and confirm Splunk's display time zone. Substitute the actual index, host or field names after inspecting a raw row.
+Open **Search & Reporting** in your own Splunk lab, choose **Absolute** in the time picker and confirm the display time zone. Start with this inventory to identify the VM's host value and check the example indexes.
+
+~~~spl
+index IN (sysmon, windows)
+| stats count by index host source sourcetype
+~~~
+
+On the Sysmon and Defender rows, note the host and source. Replace **YOUR_LAB_HOST** in the searches below. If a row is missing, check the time range and your accessible indexes before treating that source as unavailable. Confirm the event ID field in one raw row.
 
 ~~~spl
 index=sysmon host=YOUR_LAB_HOST
@@ -129,6 +150,17 @@ index=windows host=YOUR_LAB_HOST source="XmlWinEventLog:Microsoft-Windows-Window
 ~~~
 
 Record IDs are channel- and host-specific. A missing indexed copy does not negate the local remediation or diagnose why delivery differed.
+
+For your own lab, search the same Defender channel by action type instead of reusing this case's record numbers. Keep the absolute case window and change the host value.
+
+~~~spl
+index=windows host=YOUR_LAB_HOST source="*Defender*"
+| rex field=_raw "<EventID[^>]*>(?<event_id>[0-9]+)</EventID>"
+| search event_id IN (1116,1117,1118)
+| table _time event_id _raw
+~~~
+
+Open the raw row to confirm the exact file path and action. If your Defender source is not indexed, use the saved Defender EVTX rather than assuming no detection occurred.
 
 
 <details>
