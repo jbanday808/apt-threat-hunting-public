@@ -1,6 +1,6 @@
 # ClearFake ClickFix (Fake CAPTCHA): Proactive Threat Hunt
 
-[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Rule explanations](suricata-rules-explained.md) · [YARA IOC rule](clearfake-hostname-iocs.yar) · [Screenshot index](#screenshot-index)
+[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Rule explanations](suricata-rules-explained.md) · [YARA IOC rule](clearfake-hostname-iocs.yar) · [Tools used](#tools-used) · [Screenshot index](#screenshot-index) · [References](#references)
 
 **Lab role:** Cyber Threat Hunter. **Question:** Did one Windows client contact the reported ClearFake delivery host and follow-on infrastructure? **Scope:** One published ACR/Amatera Windows training capture. The capture window is **November 13, 2026, 22:40:54–22:47:26 UTC (12:40:54–12:47:26 p.m. HST)**. Kali was used to analyze the saved packets offline.
 
@@ -16,7 +16,21 @@
 | Reviewed sources | Zeek DNS, TLS, connection, HTTP and file metadata; Wireshark frames; Suricata EVE alerts | Use Zeek UIDs from the same run to join TLS and connection records. No raw packet capture or endpoint logs are included here. |
 | Suricata tests | **8.0.4**; SIDs **9002101** and **9002102**; GitLab TLS stream **52** | Keep each test in a new output folder. If using a different capture, select a new nonmatching control. |
 
-**Tools:** `7z`, Zeek and `zeek-cut`, Wireshark/`tshark`/`capinfos`, Suricata, and `jq`. Keep the shell variables in the same terminal. Work from the saved capture only: do not visit indicators, run captured commands, extract or execute objects from traffic, or replay packets onto a network.
+Keep the shell variables in the same terminal. Work from the saved capture only: do not visit indicators, run captured commands, extract or execute objects from traffic, or replay packets onto a network.
+
+## Tools used
+
+| Tool | What it did in this hunt |
+| --- | --- |
+| Kali Linux terminal | Ran the analysis on saved files, without replaying traffic onto a network. |
+| 7-Zip (`7z`) | Listed the archive contents and extracted the selected packet capture. |
+| Kali shell utilities | `stat` and `ls` checked files and sizes; `sha256sum` recorded the capture checksum; `mktemp` and `cd` set up working folders. `awk`, `grep`, `sort`, `uniq`, and `head` filtered, ordered, and counted records. `cat` and `printf` wrote the rules and test text or printed values. |
+| Wireshark, `capinfos`, and TShark | Wireshark inspected the HTTP redirect and TLS handshakes; `capinfos` confirmed the packet count and time window; TShark saved one GitLab TLS stream as a nonmatching control. |
+| Zeek and `zeek-cut` | Turned packets into searchable logs and selected the fields needed to connect DNS, TLS, HTTP, file, and connection records. |
+| Suricata and `jq` | Suricata tested the two alert-only rules against saved packets; `jq` filtered and counted the resulting alerts in `eve.json`. |
+| VirusTotal | Added later reputation context for two hostnames, not proof of what the sessions carried. |
+| GitHub and `curl` | GitHub hosted the versioned YARA rule; `curl` downloaded that exact revision for the Kali test. |
+| YARA | Tested a known match and a lookalike, then checked the saved Zeek `ssl.log` for listed hostnames. |
 
 ## Step 1: State the hypothesis and verify the inputs
 
@@ -506,8 +520,6 @@ yara clearfake-hostname-iocs.yar "$LOGDIR/ssl.log"
 
 *Figure 19. YARA 4.5.7 reported `ClearFake_20261113_Hostname_IOC` for the saved `ssl.log`. This confirms a hostname reference, not malware execution or a count of TLS sessions.*
 
-[YARA rule syntax](https://yara.readthedocs.io/en/stable/writingrules.html) · [YARA command-line reference](https://yara.readthedocs.io/en/stable/commandline.html)
-
 ## Mitigations
 
 | Priority | Action | How to verify |
@@ -558,8 +570,21 @@ All 19 supplied screenshots are embedded above as public-safe copies. The origin
 
 ## References
 
-- [November 13 ClearFake ClickFix capture and analyst notes](https://www.malware-traffic-analysis.net/2026/11/13/index.html)
-- [ThreatFox submission for the delivery-side hostname and follow-on leads](https://threatfox.abuse.ch/ioc/2052962/)
+### Case evidence and reputation
+
+- [Malware-Traffic-Analysis.net: November 13 ClearFake ClickFix capture and notes](https://www.malware-traffic-analysis.net/2026/11/13/index.html)
+- [ThreatFox: delivery hostname and follow-on indicators](https://threatfox.abuse.ch/ioc/2052962/)
+- VirusTotal reputation snapshots: [brunchusher case figure](screenshots/12_brunchusher_reputation.png) and [wickenfell case figure](screenshots/14_wickenfell_reputation.png). These are later lookups, not capture-time evidence.
+
+### Tool and rule documentation
+
+- [7-Zip project](https://www.7-zip.org/) · [curl command-line manual](https://curl.se/docs/manpage.html)
 - [Zeek connection states and byte counts](https://docs.zeek.org/en/lts/scripts/base/protocols/conn/main.zeek.html) · [Zeek TLS logs](https://docs.zeek.org/en/current/reference/logs/ssl.html)
-- [Wireshark HTTP fields](https://www.wireshark.org/docs/dfref/h/http.html) · [Capture metadata](https://www.wireshark.org/docs/man-pages/capinfos.html)
-- [Suricata TLS SNI rules](https://docs.suricata.io/en/suricata-8.0.5/rules/tls-keywords.html) · [Offline replay options](https://docs.suricata.io/en/suricata-8.0.8/command-line-options.html)
+- [Wireshark HTTP fields](https://www.wireshark.org/docs/dfref/h/http.html) · [capinfos manual](https://www.wireshark.org/docs/man-pages/capinfos.html) · [TShark manual](https://www.wireshark.org/docs/man-pages/tshark.html)
+- [Suricata rule structure](https://docs.suricata.io/en/suricata-8.0.4/rules/intro.html) · [TLS SNI rules](https://docs.suricata.io/en/suricata-8.0.4/rules/tls-keywords.html#tls-sni) · [Payload match keywords](https://docs.suricata.io/en/suricata-8.0.4/rules/payload-keywords.html) · [Rule metadata](https://docs.suricata.io/en/suricata-8.0.4/rules/meta.html) · [Offline replay options](https://docs.suricata.io/en/suricata-8.0.8/command-line-options.html)
+- [jq manual](https://jqlang.org/manual/) · [YARA rule syntax](https://yara.readthedocs.io/en/stable/writingrules.html) · [YARA command-line reference](https://yara.readthedocs.io/en/stable/commandline.html) · [Exact YARA revision tested on Kali](https://github.com/jbanday808/apt-threat-hunting-public/blob/d9c99e7c11f904d2b27679ed22f3d816bd8f4515/threat-hunt/clearfake-amatera/clearfake-hostname-iocs.yar)
+
+### Reporting and technique mapping
+
+- [CJCSM 6510.01B: incident categories](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) and [category disposition guidance](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=53)
+- MITRE ATT&CK: [T1204.004](https://attack.mitre.org/techniques/T1204/004/) · [T1059.001](https://attack.mitre.org/techniques/T1059/001/) · [T1102.001](https://attack.mitre.org/techniques/T1102/001/) · [T1105](https://attack.mitre.org/techniques/T1105/) · [T1071.001](https://attack.mitre.org/techniques/T1071/001/) · [T1041](https://attack.mitre.org/techniques/T1041/). See the [case mapping](mitre-attack.md) for what was reported, observed, or not established.
