@@ -1,10 +1,14 @@
 # ClearFake ClickFix (Fake CAPTCHA): Proactive Threat Hunt
 
-[Threat Hunt index](../README.md) · [Incident report](reports/incident-report.md) · [MITRE ATT&CK mapping](reports/mitre-attack.md) · [Suricata rules](rules/clearfake-hunt.rules) · [Rule explanations](rules/suricata-rules-explained.md) · [YARA IOC rule](rules/clearfake-hostname-iocs.yar) · [Tools used](#tools-used) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
+[Threat Hunt index](../README.md) · [Incident report](reports/incident-report.md) · [MITRE ATT&CK mapping](reports/mitre-attack.md) · [Suricata rules](rules/clearfake-hunt.rules) · [Rule explanations](rules/suricata-rules-explained.md) · [YARA IOC rule](rules/clearfake-hostname-iocs.yar) · [Hunt overview](#proactive-threat-hunt-overview) · [Tools used](#tools-used) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
 
 **Lab role:** Cyber Threat Hunter. **Question:** Did one Windows client contact the reported ClearFake delivery host and follow-on infrastructure? **Scope:** One published ACR/Amatera Windows training capture. The capture window is **November 13, 2026, 22:40:54–22:47:26 UTC (12:40:54–12:47:26 p.m. HST)**. Kali was used to analyze the saved packets offline.
 
 **Result:** The same client contacted the reported delivery hostname and **all five** follow-on hostnames in **six established TLS sessions**. Two case-specific Suricata rules produced **seven alerts** in the training capture and **zero** in a nonmatching GitLab TLS control. Endpoint execution, payload identity, and credential theft were not established. This is **CAT 0: Training and Exercises**, used as a lab label, not a live incident or a finding about the analyst’s browser.
+
+## Proactive threat hunt overview
+
+A proactive threat hunt starts with a testable question and searches existing evidence without waiting for an alert. In this lab, the analyst used Zeek and Wireshark to check whether one Windows client contacted the reported ClearFake hostnames, then tested Suricata and YARA detections offline. Network contact does not prove malware ran or credentials were stolen.
 
 ## Before you start: lab values used in this guide
 
