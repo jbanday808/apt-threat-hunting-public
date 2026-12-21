@@ -486,7 +486,13 @@ yara clearfake-hostname-iocs.yar "$YRWORK/negative.txt"
 
 **What it does:** Scans the negative file. Expect no match output if the command exits successfully.
 
-**Rule validation:** YARA 4.5.4 compiled the rule and passed 13 synthetic tests: eight matches (including all six names) and five nonmatches (including hostname lookalikes). Those tests used text fixtures, not malware samples or live traffic. The saved Zeek log scan below is a separate analyst step.
+**Rule validation:** YARA 4.5.4 compiled the rule and passed 13 synthetic tests: eight matches (including all six names) and five nonmatches (including hostname lookalikes). Those tests used text fixtures, not malware samples or live traffic.
+
+On Kali with YARA **4.5.7**, the uppercase `SOCKET.HOLLOWICK.CC.` fixture matched, and the longer lookalike `socket.hollowick.cc.example.org` returned no match. The screenshot shows the specific fixtures used in that run.
+
+![YARA positive and lookalike controls on Kali](screenshots/18_yara_control_results.png)
+
+*Figure 18. YARA matched `positive.txt` and did not report a match for `negative.txt`. Local paths and prompt details are redacted.*
 
 ### Scan your preserved Zeek TLS log
 
@@ -495,6 +501,10 @@ yara clearfake-hostname-iocs.yar "$LOGDIR/ssl.log"
 ~~~
 
 **What it does:** Scans the saved TLS text log for references without displaying matching text. A match is a file-level triage lead; go back to Zeek for the host, time, and number of sessions. Do not treat one YARA match as one connection.
+
+![YARA match in the saved Zeek TLS log](screenshots/19_yara_zeek_tls_log_match.png)
+
+*Figure 19. YARA 4.5.7 reported `ClearFake_20261113_Hostname_IOC` for the saved `ssl.log`. This confirms a hostname reference, not malware execution or a count of TLS sessions.*
 
 [YARA rule syntax](https://yara.readthedocs.io/en/stable/writingrules.html) · [YARA command-line reference](https://yara.readthedocs.io/en/stable/commandline.html)
 
@@ -523,7 +533,7 @@ yara clearfake-hostname-iocs.yar "$LOGDIR/ssl.log"
 
 ## Screenshot index
 
-All 17 supplied screenshots are embedded above as public-safe copies. The original screenshots, packet capture, and any unredacted material are not included. The negative-control result above is documented from the terminal output; no negative-control screenshot was supplied.
+All 19 supplied screenshots are embedded above as public-safe copies. The original screenshots, packet capture, and any unredacted material are not included. The Suricata negative-control result is documented from terminal output; no screenshot was supplied for that check.
 
 - [01_archive_extraction.png](screenshots/01_archive_extraction.png) — 7-Zip read the published capture archive and extracted the packet capture.
 - [02_capture_checksum_time_window.png](screenshots/02_capture_checksum_time_window.png) — Capture SHA-256 and UTC time range recorded before analysis.
@@ -542,6 +552,9 @@ All 17 supplied screenshots are embedded above as public-safe copies. The origin
 - [15_suricata_rule_creation.png](screenshots/15_suricata_rule_creation.png) — Two alert-only TLS hostname rules were created for the training case.
 - [16_suricata_offline_replay.png](screenshots/16_suricata_offline_replay.png) — A clean Suricata replay processed 51,294 packets.
 - [17_suricata_positive_alert_counts.png](screenshots/17_suricata_positive_alert_counts.png) — Positive test: one delivery hostname alert and six follow-on hostname alerts.
+
+- [18_yara_control_results.png](screenshots/18_yara_control_results.png) — Kali positive and lookalike controls.
+- [19_yara_zeek_tls_log_match.png](screenshots/19_yara_zeek_tls_log_match.png) — File-level YARA match on the preserved Zeek TLS log.
 
 ## References
 
