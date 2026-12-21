@@ -30,11 +30,15 @@ Use the **39.4 MB infection PCAP ZIP** on the [publisher’s case page](https://
 ZIP="$HOME/Downloads/2026-11-13-CleaFake-pushes-ACR-Amatera-Stealer-on-Windows.pcap.zip"
 ~~~
 
-This saves the archive’s location for later commands. Adjust it if your download folder differs.
+**What it does:** `ZIP=…` stores the full archive path so later commands can refer to it as `$ZIP`.
+
+Adjust it if your download folder differs.
 
 ~~~bash
 stat -c '%s bytes  %n' -- "$ZIP"
 ~~~
+
+**What it does:** `stat -c` prints the ZIP’s exact byte count (`%s`) and filename (`%n`).
 
 The published ZIP size is **39,411,031 bytes**. A size match is not a checksum verification.
 
@@ -42,43 +46,55 @@ The published ZIP size is **39,411,031 bytes**. A size match is not a checksum v
 7z l "$ZIP"
 ~~~
 
-Lists the member names without unpacking files. Verify the capture filename before continuing.
+**What it does:** `7z l` lists ZIP entries without extracting them.
+
+Verify the capture filename before continuing.
 
 ~~~bash
 WORK=$(mktemp -d "$HOME/clearfake-amatera.XXXXXX")
 ~~~
 
-Creates a new case folder. Keep running the commands in the same terminal because the variables apply to this shell.
+**What it does:** `mktemp -d` creates a new case folder and saves its path in `WORK`.
+
+Keep running the commands in the same terminal because the variables apply to this shell.
 
 ~~~bash
 7z x -o"$WORK" "$ZIP" '2026-11-13-CleaFake-pushes-ACR-Amatera-Stealer-on-Windows.pcap'
 ~~~
 
-Extracts only the capture. If prompted, enter the password interactively. Do not continue if extraction reports an error.
+**What it does:** `7z x` extracts only the named capture; `-o` sets the destination folder.
+
+If prompted, enter the password interactively. Do not continue if extraction reports an error.
 
 ~~~bash
 PCAP="$WORK/2026-11-13-CleaFake-pushes-ACR-Amatera-Stealer-on-Windows.pcap"
 ~~~
 
-Stores the full path to the extracted PCAP. The ZIP and PCAP are separate evidence objects.
+**What it does:** `PCAP=…` stores the extracted capture’s path, not the ZIP’s path.
+
+The ZIP and PCAP are separate evidence objects.
 
 ~~~bash
 ls -lh -- "$PCAP"
 ~~~
 
-Confirms the extracted file is present and gives its human-readable size.
+**What it does:** `ls -lh` lists the capture and shows its size in readable units.
 
 ~~~bash
 sha256sum -- "$PCAP"
 ~~~
 
-Records the SHA-256 of the extracted file. The analyst recorded `0afce482ca8fbea1d2862541aeceeec53f0bfb0b8ceaecb0ed51c14d16f9ecba`. This is a local evidence checksum, not a publisher-signed authenticity check.
+**What it does:** `sha256sum` calculates the extracted PCAP’s SHA-256 checksum.
+
+The analyst recorded `0afce482ca8fbea1d2862541aeceeec53f0bfb0b8ceaecb0ed51c14d16f9ecba`. This is a local evidence checksum, not a publisher-signed authenticity check.
 
 ~~~bash
 TZ=UTC capinfos -a -e -c "$PCAP"
 ~~~
 
-Shows the earliest and latest packet times in UTC and the packet count. The capture covered **2026-11-13 22:40:54.349587–22:47:26.160508 UTC** and contained **51,294 packets**, independently reported by Suricata and Wireshark. Use packet times, not archive or file modification times.
+**What it does:** `capinfos` shows the earliest packet (`-a`), latest packet (`-e`), and packet count (`-c`); `TZ=UTC` sets the displayed time zone.
+
+The capture covered **2026-11-13 22:40:54.349587–22:47:26.160508 UTC** and contained **51,294 packets**, independently reported by Suricata and Wireshark. Use packet times, not archive or file modification times.
 
 **Figure 01.** 7-Zip read the published capture archive and extracted the packet capture.
 
@@ -94,23 +110,25 @@ Shows the earliest and latest packet times in UTC and the packet count. The capt
 LOGDIR=$(mktemp -d "$WORK/zeek.XXXXXX")
 ~~~
 
-Creates a fresh directory so Zeek does not overwrite earlier results.
+**What it does:** `mktemp -d` creates a fresh Zeek output folder and saves it as `LOGDIR`.
 
 ~~~bash
 cd "$LOGDIR"
 ~~~
 
-Makes the new directory the destination for Zeek’s output.
+**What it does:** `cd` switches to the folder where Zeek will write its logs.
 
 ~~~bash
 zeek -r "$PCAP"
 ~~~
 
-Reads the capture and writes logs locally without sending packets.
+**What it does:** `zeek -r` analyzes the saved capture and writes metadata logs without sending packets.
 
 ~~~bash
 ls -lh -- *.log
 ~~~
+
+**What it does:** `ls -lh` lists the generated `.log` files and their sizes.
 
 This run produced `conn.log`, `dns.log`, `files.log`, `http.log`, `packet_filter.log`, `ssl.log`, and `x509.log`. The commands below use Zeek’s default tab-separated format.
 
@@ -118,13 +136,17 @@ This run produced `conn.log`, `dns.log`, `files.log`, `http.log`, `packet_filter
 zeek-cut id.orig_h < conn.log | sort | uniq -c | sort -nr | head
 ~~~
 
-Counts connections by source. **10.11.13.128** originated **133 of 134** rows, so use it as the candidate client. Volume alone does not prove which system was infected.
+**What it does:** `zeek-cut` selects source IPs. `sort` groups identical IPs, `uniq -c` counts them, and `sort -nr | head` shows the highest counts first.
+
+**10.11.13.128** originated **133 of 134** rows, so use it as the candidate client. Volume alone does not prove which system was infected.
 
 ~~~bash
 zeek-cut -u ts uid id.orig_h id.resp_h id.resp_p method host status_code request_body_len response_body_len < http.log
 ~~~
 
-Shows ports, HTTP outcomes, and sizes without printing bodies. One plaintext GET from the candidate client to `gitlab.com` returned **301** at **22:43:04 UTC**. The body was **167 bytes**.
+**What it does:** `zeek-cut -u` prints UTC timestamps and selected HTTP fields, including method, status, and body sizes, without printing the bodies.
+
+One plaintext GET from the candidate client to `gitlab.com` returned **301** at **22:43:04 UTC**. The body was **167 bytes**.
 
 **Figure 03.** Zeek produced seven logs from the saved capture.
 
@@ -140,23 +162,29 @@ Shows ports, HTTP outcomes, and sizes without printing bodies. One plaintext GET
 zeek-cut -u ts uid host status_code response_body_len resp_fuids < http.log
 ~~~
 
-Shows the file identifier attached to the response.
+**What it does:** `zeek-cut` displays the response file IDs (`resp_fuids`) along with the HTTP status and size.
 
 ~~~bash
 zeek-cut -u ts fuid conn_uids mime_type seen_bytes total_bytes < files.log
 ~~~
 
-Lists file metadata without extracting anything. The same file ID, `FtUFtz4kana1qTpJla`, appears in both records and ties the **167-byte HTML** to the **301 response**, not to a downloaded stealer.
+**What it does:** `zeek-cut` displays Zeek’s file identifiers, types, and byte counts without extracting a file.
+
+The same file ID, `FtUFtz4kana1qTpJla`, appears in both records and ties the **167-byte HTML** to the **301 response**, not to a downloaded stealer.
 
 ~~~bash
 wireshark -n -r "$PCAP"
 ~~~
 
-Opens the saved capture with name resolution disabled. In the display filter bar, enter:
+**What it does:** `wireshark -r` opens the saved capture; `-n` prevents name lookups.
+
+In the display filter bar, enter:
 
 ~~~text
 ip.src == 172.65.251.78 && ip.dst == 10.11.13.128 && http.response.code == 301
 ~~~
+
+**What it does:** The display filter shows only HTTP 301 replies from the recorded server to the training client.
 
 Inspect **frame 217** and expand **Hypertext Transfer Protocol → Location**. At **22:43:05.046246 UTC**, the reply redirected the same GitLab raw-file path from HTTP to HTTPS. The paired request advertised a Windows PowerShell 5.1 User-Agent. That header supports a scripted-request hypothesis, but is not proof of which process ran. Do not open the raw-file URL. A GitLab domain match by itself is not a malicious indicator.
 
@@ -188,7 +216,9 @@ awk -F '\t' '$2=="10.11.13.128" && tolower($3) ~ /(^|\.)(gitlab\.com|palegrove\.
 sort -k1,1
 ~~~
 
-Shows the client’s DNS answers for the relevant names. At **22:43:25 UTC**, one answer for the full reported delivery hostname was **172.67.190.65**. DNS resolution alone does not show a connection.
+**What it does:** `zeek-cut` selects DNS fields, `awk` keeps lookups by the client for the two domain suffixes, and `sort` orders the rows by UTC time.
+
+At **22:43:25 UTC**, one answer for the full reported delivery hostname was **172.67.190.65**. DNS resolution alone does not show a connection.
 
 ~~~bash
 zeek-cut -u ts uid id.orig_h id.resp_h id.resp_p server_name established < ssl.log |
@@ -196,20 +226,26 @@ awk -F '\t' '$3=="10.11.13.128" && tolower($6) ~ /(^|\.)(gitlab\.com|palegrove\.
 sort -k1,1
 ~~~
 
-Shows the hostnames supplied in TLS Server Name Indication (SNI) and whether Zeek saw established TLS. The client established TLS to GitLab at **22:43:06 UTC** and to the exact reported Palegrove hostname at **22:43:27 UTC**, using an IP in the DNS answer. Match DNS and TLS using client, time, and answer IP. Use the same Zeek UID to correlate TLS and connection logs.
+**What it does:** `zeek-cut` selects TLS fields, `awk` keeps the client’s two hostname suffixes, and `sort` puts the results in UTC order.
+
+The client established TLS to GitLab at **22:43:06 UTC** and to the exact reported Palegrove hostname at **22:43:27 UTC**, using an IP in the DNS answer. Match DNS and TLS using client, time, and answer IP. Use the same Zeek UID to correlate TLS and connection logs.
 
 ~~~bash
 zeek-cut -u ts uid id.orig_h id.resp_h id.resp_p duration orig_bytes resp_bytes conn_state < conn.log |
 awk -F '\t' '$2=="CqclU22nWe3HAQhHU2" || $2=="CbVwwXyDmvHNmwzV7"'
 ~~~
 
-Measures duration and byte direction for the two sessions. GitLab sent **232,319** bytes towards the client; the reported delivery host sent **6,559,210** bytes towards it. Both used TCP 443. The delivery-side connection began about **21 seconds after** the GitLab connection began, but the two sessions overlapped about **103 seconds**. Do not infer that one download completed and launched the next stage. Zeek reports TCP payload estimates; encrypted byte counts do not identify a specific file.
+**What it does:** `zeek-cut` shows connection duration, byte direction, and state; `awk` keeps only the two previously identified connection UIDs.
+
+GitLab sent **232,319** bytes towards the client; the reported delivery host sent **6,559,210** bytes towards it. Both used TCP 443. The delivery-side connection began about **21 seconds after** the GitLab connection began, but the two sessions overlapped about **103 seconds**. Do not infer that one download completed and launched the next stage. Zeek reports TCP payload estimates; encrypted byte counts do not identify a specific file.
 
 In Wireshark you can confirm the delivery-side Client Hello using this display filter:
 
 ~~~text
 ip.src == 10.11.13.128 && tls.handshake.extensions_server_name == "d8815f-0edc4e94-b0180ec9a046a1e0b.palegrove.cc"
 ~~~
+
+**What it does:** The display filter shows TLS handshake packets from the client that advertise the exact reported delivery hostname.
 
 The exact hostname is an indicator for an authorized search, not a URL to visit. [ThreatFox submission referencing this case](https://threatfox.abuse.ch/ioc/2052962/) identifies the hostname as payload-delivery infrastructure. This capture independently corroborates the hostname contact; the encrypted path and file identity are externally reported, not verified here.
 
@@ -225,7 +261,9 @@ awk -F '\t' '$3=="10.11.13.128" && $1 >= "2026-11-13T22:43:26" && tolower($5) ~ 
 sort -k1,1
 ~~~
 
-Matches the five exact reported hostnames for the candidate client after delivery-side activity began. Expect six established TLS rows, since one hostname appears twice. The addresses in the destination column are not equivalent to unique hostnames on shared infrastructure.
+**What it does:** `zeek-cut` selects TLS records. `awk` matches the client, start time, and five exact hostnames, then `sort` puts the rows in UTC order.
+
+Expect six established TLS rows, since one hostname appears twice. The addresses in the destination column are not equivalent to unique hostnames on shared infrastructure.
 
 | First TLS timestamp (UTC) | Follow-on hostname | Established sessions |
 | --- | --- | ---: |
@@ -241,7 +279,9 @@ awk -F '\t' '$2 ~ /^(CH0f3bw966KuNjLG|C4YayT3wN9FpDSKQ4|CneSkDrM8UgaXdT1l|CzXr57
 sort -k1,1
 ~~~
 
-Retrieves directional byte counts for those six UIDs from this Zeek run. If your own run assigns different UIDs, replace these with the six UIDs your TLS search returned. These sessions accounted for **27,127 client-to-server bytes** and **12,073,172 server-to-client bytes**. Five client-initiated resets (`RSTO`) were observed; the remaining session was established without a termination observed (`S1`). Neither state proves a security block. The observed traffic was predominantly inbound, and the content is encrypted; these counts do not prove credential theft.
+**What it does:** `zeek-cut` selects connection fields. `awk` keeps the six TLS UIDs, and `sort` orders the results by time.
+
+If your own run assigns different UIDs, replace these with the six UIDs your TLS search returned. These sessions accounted for **27,127 client-to-server bytes** and **12,073,172 server-to-client bytes**. Five client-initiated resets (`RSTO`) were observed; the remaining session was established without a termination observed (`S1`). Neither state proves a security block. The observed traffic was predominantly inbound, and the content is encrypted; these counts do not prove credential theft.
 
 The later VirusTotal snapshots showed **11/92** flags for `brunchusher[.]global` and **7/92** for `edge.wickenfell[.]cc`. They are reputation context, not capture-time packet evidence. Prefer the exact SNI value to a shared destination IP when matching this case.
 
@@ -272,7 +312,9 @@ alert tls any any -> any any (msg:"LAB ClearFake reported follow-on hostname"; t
 EOF
 ~~~
 
-This writes two rule lines to the named file. It replaces a file with the same name, so do this in the fresh case directory.
+**What it does:** `cat` writes the two rule lines to `clearfake-hunt.rules`. `EOF` ends the pasted block; `>` replaces an existing file.
+
+Use the fresh case directory so you don’t replace an existing rules file you want to keep.
 
 The first uses an exact TLS hostname for the reported delivery session; the second uses an anchored list of five exact follow-on hostnames. These are **alert-only** detections for this case, not family-wide Amatera coverage.
 
@@ -280,19 +322,23 @@ The first uses an exact TLS hostname for the reported delivery session; the seco
 wc -l -- clearfake-hunt.rules
 ~~~
 
-Checks that the file contains two rule lines.
+**What it does:** `wc -l` counts the rule file’s lines; this file should have two.
 
 ~~~bash
 TESTOUT=$(mktemp -d "$WORK/suricata-test.XXXXXX")
 ~~~
 
-Creates a writable directory for validation. This avoids changing permissions on the system log directory.
+**What it does:** `mktemp -d` gives the configuration test its own writable output folder.
+
+This avoids changing permissions on the system log directory.
 
 ~~~bash
 suricata -T -l "$TESTOUT" -c /etc/suricata/suricata.yaml -S "$PWD/clearfake-hunt.rules"
 ~~~
 
-Checks the configuration and syntax. Adjust the configuration path for your system. Do not start the replay if validation fails.
+**What it does:** `suricata -T` validates the configuration (`-c`) and selected rules (`-S`) without running a capture. `-l` sets the log directory.
+
+Adjust the configuration path for your system. Do not start the replay if validation fails.
 
 **Figure 15.** Two alert-only TLS hostname rules were created for the training case.
 
@@ -302,19 +348,23 @@ Checks the configuration and syntax. Adjust the configuration path for your syst
 FINALOUT=$(mktemp -d "$WORK/suricata-positive.XXXXXX")
 ~~~
 
-Keeps this measured run separate from earlier attempts.
+**What it does:** `mktemp -d` gives the positive replay a fresh folder so older alert rows won’t affect the count.
 
 ~~~bash
 suricata -r "$PCAP" -l "$FINALOUT" -c /etc/suricata/suricata.yaml -S "$PWD/clearfake-hunt.rules"
 ~~~
 
-Reads the PCAP offline with only the two case rules. The tested version was Suricata **8.0.4**. Verify the run processes **51,294 packets** and produces an EVE log; packets read alone do not prove alerts fired.
+**What it does:** `suricata -r` reads the saved PCAP offline, `-S` loads only the case rules, and `-l` writes results to the new folder.
+
+The tested version was Suricata **8.0.4**. Verify the run processes **51,294 packets** and produces an EVE log; packets read alone do not prove alerts fired.
 
 ~~~bash
 jq -r 'select(.event_type=="alert" and (.alert.signature_id==9002101 or .alert.signature_id==9002102)) | .alert.signature_id' "$FINALOUT/eve.json" | sort | uniq -c
 ~~~
 
-Counts only the two test rules. The verified result was **1 alert for 9002101** and **6 for 9002102**, agreeing with the counts from Zeek.
+**What it does:** `jq` keeps only alerts for the two rule IDs; `sort | uniq -c` counts how often each ID appears.
+
+The verified result was **1 alert for 9002101** and **6 for 9002102**, agreeing with the counts from Zeek.
 
 **Figure 16.** A clean Suricata replay processed 51,294 packets.
 
@@ -332,35 +382,45 @@ The comparison is a nonmatching GitLab TLS stream from the same PCAP. It is not 
 STREAM=$(tshark -n -r "$PCAP" -Y 'tls.handshake.type == 1 && tls.handshake.extensions_server_name == "gitlab.com"' -T fields -e tcp.stream | awk 'NF && !seen++ {print}')
 ~~~
 
-Finds the first GitLab Client Hello’s TCP stream. This case returned stream **52**.
+**What it does:** `tshark` filters the saved packets for a GitLab Client Hello and reads its TCP stream number. `awk` keeps the first nonblank number.
+
+This case returned stream **52**.
 
 ~~~bash
 printf 'GitLab TCP stream: %s\n' "$STREAM"
 ~~~
 
-Checks the stream number. If blank, stop rather than exporting an empty control.
+**What it does:** `printf` prints the selected stream number so you can confirm it before exporting.
+
+If blank, stop rather than exporting an empty control.
 
 ~~~bash
 NEGOUT=$(mktemp -d "$WORK/suricata-negative.XXXXXX")
 ~~~
 
-Creates another fresh folder for the control capture and EVE results.
+**What it does:** `mktemp -d` creates a separate folder for the negative-control capture and logs.
 
 ~~~bash
 tshark -n -r "$PCAP" -Y "tcp.stream == $STREAM" -w "$NEGOUT/gitlab-control.pcap"
 ~~~
 
-Writes only packets from that TCP conversation to a new local PCAP. It does not replay traffic.
+**What it does:** `tshark -Y` selects the identified TCP stream, and `-w` saves just that traffic to a new PCAP.
+
+It does not replay traffic.
 
 ~~~bash
 suricata -r "$NEGOUT/gitlab-control.pcap" -l "$NEGOUT" -c /etc/suricata/suricata.yaml -S "$PWD/clearfake-hunt.rules"
 ~~~
 
-Uses the same rule file and configuration. The verified run processed **262 packets**. An empty capture is not a valid control.
+**What it does:** `suricata -r` processes the saved control using the same rule file and writes the output separately.
+
+The verified run processed **262 packets**. An empty capture is not a valid control.
 
 ~~~bash
 jq -s '[.[] | select(.event_type=="alert" and (.alert.signature_id==9002101 or .alert.signature_id==9002102))] | length' "$NEGOUT/eve.json"
 ~~~
+
+**What it does:** `jq -s` reads the EVE events together, selects the two rule IDs, and returns the number of matching alerts.
 
 The verified result was **0 alerts** for these two rules. This establishes that the rules matched the expected hostnames in one capture and did not match this one nonmatching TLS stream. It does not establish a false-positive rate or coverage of every Amatera variant.
 
