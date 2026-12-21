@@ -2,7 +2,7 @@
 
 **Category:** [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51), used as a lab label. No production incident was opened. No incident severity, affected production assets, or threat-actor attribution were assigned.
 
-**Summary:** For this **CAT 0: Training and Exercises** case, the **Cyber Threat Hunter** reviewed the November 13 Windows PCAP offline on **December 20, 2026 HST (December 21 UTC)**. One client contacted the reported ClearFake delivery host and established **six TLS sessions to all five reported follow-on hostnames**. Suricata logged **one delivery and six follow-on alerts**, with **zero** on the nonmatching GitLab TLS control. The capture confirms network contact, not file identity, endpoint execution, or credential theft.
+**Summary:** On **December 20, 2026 HST (December 21 UTC)**, the **Cyber Threat Hunter** verified that one client in the November 13 Windows training capture contacted the reported ClearFake delivery hostname and established **six TLS sessions to five reported follow-on hostnames**. Suricata recorded **one delivery alert and six follow-on alerts**, with **zero alerts** on the nonmatching GitLab TLS control. Endpoint execution and credential theft were not confirmed. The hunt was documented as **CAT 0: Training and Exercises**.
 
 ## The 5 Ws
 
