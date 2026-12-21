@@ -1,6 +1,6 @@
 # ClearFake ClickFix (Fake CAPTCHA): Proactive Threat Hunt
 
-[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Screenshot index](#screenshot-index)
+[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Rule explanations](suricata-rules-explained.md) · [Screenshot index](#screenshot-index)
 
 **Lab role:** Cyber Threat Hunter. **Question:** Did one Windows client contact the reported ClearFake delivery host and follow-on infrastructure? **Scope:** One published ACR/Amatera Windows training capture. The capture window is **November 13, 2026, 22:40:54–22:47:26 UTC (12:40:54–12:47:26 p.m. HST)**. Kali was used to analyze the saved packets offline.
 
@@ -302,6 +302,8 @@ The later VirusTotal snapshots showed **11/92** flags for `brunchusher[.]global`
 ![Later VirusTotal context for another hostname; not evidence of execution.](screenshots/14_wickenfell_reputation.png)
 
 ## Step 6: Validate the Suricata rules on the full capture
+
+New to Suricata? Read the [line-by-line explanation of both rules](suricata-rules-explained.md), then use the tested rule file below.
 
 Create `clearfake-hunt.rules` in the current Zeek output folder. Copy and paste the whole block, including the last `EOF` on its own line. The same [rule file](clearfake-hunt.rules) is also available separately.
 
