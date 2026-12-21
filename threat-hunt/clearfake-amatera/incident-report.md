@@ -1,6 +1,6 @@
 # TheHive-style hunt report: ClearFake ClickFix / ACR-Amatera
 
-**Category:** [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51), used as a lab label. No production incident was opened. No incident severity, affected production assets, or threat-actor attribution were assigned.
+**Category:** [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52), used as a lab label for this offline review of a published infection capture. **Investigative finding:** Network contact with reported ClearFake infrastructure was corroborated; host installation and production impact were not established. [CAT 7: Malicious Logic](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=53) requires evidence of installation; the packet evidence did not establish that threshold. No incident severity or threat-actor attribution was assigned.
 
 **Summary:** On **December 20, 2026 HST (December 21 UTC)**, the **Cyber Threat Hunter** verified that client `10.11.13.128` in the November 13 Windows training capture contacted the reported ClearFake delivery host `d8815f-0edc4e94-b0180ec9a046a1e0b.palegrove[.]cc` and established **six TLS sessions to five reported follow-on hostnames**. Suricata recorded **one delivery alert and six follow-on alerts**, with **zero alerts** on the nonmatching GitLab TLS control. Endpoint execution and credential theft were not confirmed. The hunt was documented as **CAT 0: Training and Exercises**.
 
