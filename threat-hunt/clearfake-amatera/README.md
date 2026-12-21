@@ -1,6 +1,6 @@
 # ClearFake ClickFix (Fake CAPTCHA): Proactive Threat Hunt
 
-[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Rule explanations](suricata-rules-explained.md) · [Screenshot index](#screenshot-index)
+[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Rule explanations](suricata-rules-explained.md) · [YARA IOC rule](clearfake-hostname-iocs.yar) · [Screenshot index](#screenshot-index)
 
 **Lab role:** Cyber Threat Hunter. **Question:** Did one Windows client contact the reported ClearFake delivery host and follow-on infrastructure? **Scope:** One published ACR/Amatera Windows training capture. The capture window is **November 13, 2026, 22:40:54–22:47:26 UTC (12:40:54–12:47:26 p.m. HST)**. Kali was used to analyze the saved packets offline.
 
@@ -307,7 +307,7 @@ A separate later VirusTotal snapshot showed **7/92** flags for `edge.wickenfell[
 
 New to Suricata? Read the [line-by-line explanation of both rules](suricata-rules-explained.md), then use the tested rule file below.
 
-Create `clearfake-hunt.rules` in the current Zeek output folder. Copy and paste the whole block, including the last `EOF` on its own line. The same [rule file](clearfake-hunt.rules) is also available separately.
+Create `clearfake-hunt.rules` in the current Zeek output folder. Copy and paste the whole block, including the last `EOF` on its own line. The [repository rule file](clearfake-hunt.rules) includes line-by-line comments; its two active rules match the copy-ready block below.
 
 ~~~bash
 cat > clearfake-hunt.rules <<'EOF'
@@ -327,10 +327,10 @@ The first uses an exact TLS hostname for the reported delivery session; the seco
 ![Two alert-only TLS hostname rules were created for the training case.](screenshots/15_suricata_rule_creation.png)
 
 ~~~bash
-wc -l -- clearfake-hunt.rules
+grep -c '^alert ' clearfake-hunt.rules
 ~~~
 
-**What it does:** `wc -l` counts the rule file’s lines; this file should have two.
+**What it does:** `grep -c` counts only the active lines beginning with `alert`, ignoring the explanatory comments. Expect `2`.
 
 ~~~bash
 TESTOUT=$(mktemp -d "$WORK/suricata-test.XXXXXX")
@@ -440,6 +440,63 @@ The verified result was **0 alerts** for these two rules. This establishes that 
 **Verdict:** The hypothesis is supported for **network contact and relative ordering**. It is not proven that a particular script ran or that one session caused the next. This was a training exercise; no conclusion about a live endpoint follows from this capture.
 
 **Handoff:** “One training client contacted the reported delivery hostname and five follow-on hostnames. Zeek showed six established follow-on TLS sessions. Suricata returned seven alerts on the training capture and zero on one nonmatching TLS control. This evidence does not identify the encrypted payload or confirm execution or credential theft.” See the [incident report](incident-report.md) for the full timeline, confidence, and evidence limits.
+
+## Step 9: Optional YARA triage of saved text evidence
+
+Use the [ClearFake YARA rule](clearfake-hostname-iocs.yar) for a **local copy of a text artifact**, such as a Zeek export or a sanitized transcript. Save the `.yar` file in the current working directory before running the commands. Suricata inspects the TLS hostname in packets; YARA looks for hostname text in a file. This rule does not parse the PCAP, decrypt TLS, fetch a URL, identify an Amatera binary, or prove execution.
+
+| Rule part | What it does |
+| --- | --- |
+| `meta` | Records the case reference, scope, and version without affecting a match. |
+| `$delivery` | Looks for the reported delivery hostname. |
+| `$follow_on` | Looks for any of the five reported follow-on hostnames. |
+| `ascii nocase` | Looks for ordinary ASCII hostname text and ignores capitalization. |
+| Boundary checks | Reject a hostname embedded in a longer hostname; an optional trailing dot permits DNS fully qualified notation. The pattern is still a text match, not a URL parser. |
+| `any of them` | Flags the file if either pattern appears. A threat report or the analyst’s own notes can also match. |
+
+### Run harmless controls
+
+~~~bash
+YRWORK=$(mktemp -d "$WORK/yara.XXXXXX")
+~~~
+
+**What it does:** Creates a fresh folder for the synthetic controls.
+
+~~~bash
+printf '%s\n' 'TLS SNI: REG.DATANODE.IN.NET' > "$YRWORK/positive.txt"
+~~~
+
+**What it does:** Writes one observed hostname in uppercase to a test file. It sends no network requests.
+
+~~~bash
+printf '%s\n' 'TLS SNI: gitlab.com' 'Lookalike: xreg.datanode.in.net' 'Lookalike: reg.datanode.in.net.example' > "$YRWORK/negative.txt"
+~~~
+
+**What it does:** Writes one nonmatching hostname and two lookalikes to a test file.
+
+~~~bash
+yara -s clearfake-hostname-iocs.yar "$YRWORK/positive.txt"
+~~~
+
+**What it does:** Scans the positive file and shows the matching rule and string. Expect `ClearFake_20261113_Hostname_IOC` and `$follow_on`.
+
+~~~bash
+yara clearfake-hostname-iocs.yar "$YRWORK/negative.txt"
+~~~
+
+**What it does:** Scans the negative file. Expect no match output if the command exits successfully.
+
+**Rule validation:** YARA 4.5.4 compiled the rule and passed 13 synthetic tests: eight matches (including all six names) and five nonmatches (including hostname lookalikes). Those tests used text fixtures, not malware samples or live traffic. The saved Zeek log scan below is a separate analyst step.
+
+### Scan your preserved Zeek TLS log
+
+~~~bash
+yara clearfake-hostname-iocs.yar "$LOGDIR/ssl.log"
+~~~
+
+**What it does:** Scans the saved TLS text log for references without displaying matching text. A match is a file-level triage lead; go back to Zeek for the host, time, and number of sessions. Do not treat one YARA match as one connection.
+
+[YARA rule syntax](https://yara.readthedocs.io/en/stable/writingrules.html) · [YARA command-line reference](https://yara.readthedocs.io/en/stable/commandline.html)
 
 ## Mitigations
 

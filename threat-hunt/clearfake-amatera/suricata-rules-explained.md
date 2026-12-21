@@ -2,7 +2,7 @@
 
 [Hunt walkthrough](README.md#step-6-validate-the-suricata-rules-on-the-full-capture) · [Tested rule file](clearfake-hunt.rules) · [Incident report](incident-report.md)
 
-Each physical line in the rule file is one complete rule. The parts before the parentheses set **what traffic to inspect**. The semicolon-separated options inside them set **what has to match** and **what the alert says**. Both rules are **alert-only** and were tested with Suricata 8.0.4.
+Each active line beginning with `alert` is one complete rule. The `#` lines in the rule file are comments and do not affect matching. The parts before the parentheses set **what traffic to inspect**. The semicolon-separated options inside them set **what has to match** and **what the alert says**. Both rules are **alert-only** and were tested with Suricata 8.0.4.
 
 ## Line 1: Reported delivery hostname (SID 9002101)
 

@@ -1,2 +1,27 @@
+# ClearFake/ACR-Amatera: case-specific TLS hostname detections.
+# Each active rule is one line. Lines beginning with # are comments.
+# Full explanation: suricata-rules-explained.md (same directory).
+# An alert shows an advertised hostname, not execution or credential theft.
+
+# Rule 1: reported delivery hostname (SID 9002101).
+# alert = log a match, not block or reset a connection.
+# tls = inspect traffic recognized as TLS; no fixed port is required here.
+# any any -> any any = any source IP/port to any destination IP/port.
+# msg = readable alert text; it does not affect matching.
+# tls.sni = select the hostname supplied in the client's TLS handshake.
+# content = look for the literal delivery hostname in that field.
+# nocase = ignore capitalization in the literal hostname.
+# startswith + endswith = require the entire SNI field to match.
+# sid:9002101 = this rule's identifier; rev:1 = first revision.
 alert tls any any -> any any (msg:"LAB ClearFake reported delivery hostname"; tls.sni; content:"d8815f-0edc4e94-b0180ec9a046a1e0b.palegrove.cc"; nocase; startswith; endswith; sid:9002101; rev:1;)
+
+# Rule 2: five reported follow-on hostnames (SID 9002102).
+# alert tls any any -> any any = same alert-only TLS traffic scope.
+# msg = label the alert as follow-on traffic.
+# tls.sni = search only the hostname supplied in the client's TLS handshake.
+# pcre = match a regular expression in the selected hostname field.
+# ^ and $ = require the match to span the hostname.
+# Parentheses group the alternatives; | means "or".
+# \. means a literal dot; the final i makes the pattern case-insensitive.
+# sid:9002102 identifies this separate rule; rev:1 = first revision.
 alert tls any any -> any any (msg:"LAB ClearFake reported follow-on hostname"; tls.sni; pcre:"/^(brunchusher\.global|socket\.hollowick\.cc|edge\.wickenfell\.cc|we\.datanode\.in\.net|reg\.datanode\.in\.net)$/i"; sid:9002102; rev:1;)
