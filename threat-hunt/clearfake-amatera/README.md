@@ -1,6 +1,6 @@
 # ClearFake ClickFix (Fake CAPTCHA): Proactive Threat Hunt
 
-[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Rule explanations](suricata-rules-explained.md) · [YARA IOC rule](clearfake-hostname-iocs.yar) · [Tools used](#tools-used) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
+[Threat Hunt index](../README.md) · [Incident report](reports/incident-report.md) · [MITRE ATT&CK mapping](reports/mitre-attack.md) · [Suricata rules](rules/clearfake-hunt.rules) · [Rule explanations](rules/suricata-rules-explained.md) · [YARA IOC rule](rules/clearfake-hostname-iocs.yar) · [Tools used](#tools-used) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
 
 **Lab role:** Cyber Threat Hunter. **Question:** Did one Windows client contact the reported ClearFake delivery host and follow-on infrastructure? **Scope:** One published ACR/Amatera Windows training capture. The capture window is **November 13, 2026, 22:40:54–22:47:26 UTC (12:40:54–12:47:26 p.m. HST)**. Kali was used to analyze the saved packets offline.
 
@@ -319,9 +319,9 @@ A separate later VirusTotal snapshot showed **7/92** flags for `edge.wickenfell[
 
 ## Step 6: Validate the Suricata rules on the full capture
 
-New to Suricata? Read the [line-by-line explanation of both rules](suricata-rules-explained.md), then use the tested rule file below.
+New to Suricata? Read the [line-by-line explanation of both rules](rules/suricata-rules-explained.md), then use the tested rule file below.
 
-Create `clearfake-hunt.rules` in the current Zeek output folder. Copy and paste the whole block, including the last `EOF` on its own line. The [repository rule file](clearfake-hunt.rules) includes line-by-line comments; its two active rules match the copy-ready block below.
+Create `clearfake-hunt.rules` in the current Zeek output folder. Copy and paste the whole block, including the last `EOF` on its own line. The [repository rule file](rules/clearfake-hunt.rules) includes line-by-line comments; its two active rules match the copy-ready block below.
 
 ~~~bash
 cat > clearfake-hunt.rules <<'EOF'
@@ -453,11 +453,11 @@ The verified result was **0 alerts** for these two rules. This establishes that 
 
 **Verdict:** The hypothesis is supported for **network contact and relative ordering**. It is not proven that a particular script ran or that one session caused the next. This was a training exercise; no conclusion about a live endpoint follows from this capture.
 
-**Handoff:** “One training client contacted the reported delivery hostname and five follow-on hostnames. Zeek showed six established follow-on TLS sessions. Suricata returned seven alerts on the training capture and zero on one nonmatching TLS control. This evidence does not identify the encrypted payload or confirm execution or credential theft.” See the [incident report](incident-report.md) for the full timeline, confidence, and evidence limits.
+**Handoff:** “One training client contacted the reported delivery hostname and five follow-on hostnames. Zeek showed six established follow-on TLS sessions. Suricata returned seven alerts on the training capture and zero on one nonmatching TLS control. This evidence does not identify the encrypted payload or confirm execution or credential theft.” See the [incident report](reports/incident-report.md) for the full timeline, confidence, and evidence limits.
 
 ## Step 9: Optional YARA triage of saved text evidence
 
-Use the [ClearFake YARA rule](clearfake-hostname-iocs.yar) for a **local copy of a text artifact**, such as a Zeek export or a sanitized transcript. Save the `.yar` file in the current working directory before running the commands. Suricata inspects the TLS hostname in packets; YARA looks for hostname text in a file. This rule does not parse the PCAP, decrypt TLS, fetch a URL, identify an Amatera binary, or prove execution.
+Use the [ClearFake YARA rule](rules/clearfake-hostname-iocs.yar) for a **local copy of a text artifact**, such as a Zeek export or a sanitized transcript. Save the `.yar` file in the current working directory before running the commands. Suricata inspects the TLS hostname in packets; YARA looks for hostname text in a file. This rule does not parse the PCAP, decrypt TLS, fetch a URL, identify an Amatera binary, or prove execution.
 
 | Rule part | What it does |
 | --- | --- |
@@ -530,7 +530,7 @@ yara clearfake-hostname-iocs.yar "$LOGDIR/ssl.log"
 
 ## MITRE ATT&CK mapping
 
-[Read the separate evidence-to-technique mapping](mitre-attack.md). It distinguishes packet observations, behaviors reported by the publisher or submitter, and endpoint behaviors the PCAP could not establish.
+[Read the separate evidence-to-technique mapping](reports/mitre-attack.md). It distinguishes packet observations, behaviors reported by the publisher or submitter, and endpoint behaviors the PCAP could not establish.
 
 ## Troubleshooting and fixes
 
@@ -555,4 +555,4 @@ yara clearfake-hostname-iocs.yar "$LOGDIR/ssl.log"
 ### Reporting and technique mapping
 
 - [CJCSM 6510.01B: incident categories](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) and [category disposition guidance](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=53)
-- MITRE ATT&CK: [T1204.004](https://attack.mitre.org/techniques/T1204/004/) · [T1059.001](https://attack.mitre.org/techniques/T1059/001/) · [T1102.001](https://attack.mitre.org/techniques/T1102/001/) · [T1105](https://attack.mitre.org/techniques/T1105/) · [T1071.001](https://attack.mitre.org/techniques/T1071/001/) · [T1041](https://attack.mitre.org/techniques/T1041/). See the [case mapping](mitre-attack.md) for what was reported, observed, or not established.
+- MITRE ATT&CK: [T1204.004](https://attack.mitre.org/techniques/T1204/004/) · [T1059.001](https://attack.mitre.org/techniques/T1059/001/) · [T1102.001](https://attack.mitre.org/techniques/T1102/001/) · [T1105](https://attack.mitre.org/techniques/T1105/) · [T1071.001](https://attack.mitre.org/techniques/T1071/001/) · [T1041](https://attack.mitre.org/techniques/T1041/). See the [case mapping](reports/mitre-attack.md) for what was reported, observed, or not established.

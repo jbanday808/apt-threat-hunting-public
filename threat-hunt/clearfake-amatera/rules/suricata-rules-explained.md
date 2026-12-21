@@ -1,6 +1,6 @@
 # ClearFake Suricata rules: line-by-line explanation
 
-[Hunt walkthrough](README.md#step-6-validate-the-suricata-rules-on-the-full-capture) · [Tested rule file](clearfake-hunt.rules) · [Incident report](incident-report.md)
+[Hunt walkthrough](../README.md#step-6-validate-the-suricata-rules-on-the-full-capture) · [Tested rule file](clearfake-hunt.rules) · [Incident report](../reports/incident-report.md)
 
 Each active line beginning with `alert` is one complete rule. The `#` lines in the rule file are comments and do not affect matching. The parts before the parentheses set **what traffic to inspect**. The semicolon-separated options inside them set **what has to match** and **what the alert says**. Both rules are **alert-only** and were tested with Suricata 8.0.4.
 

@@ -1,6 +1,6 @@
 # MITRE ATT&CK mapping: ClearFake ClickFix / ACR-Amatera
 
-[Hunt walkthrough](README.md) · [Incident report](incident-report.md) · [Suricata rules](clearfake-hunt.rules)
+[Hunt walkthrough](../README.md) · [Incident report](incident-report.md) · [Suricata rules](../rules/clearfake-hunt.rules)
 
 This table describes what the **November 13, 2026 published Windows PCAP** can support. A campaign label is not an attribution. **Observed** means visible in this capture; **reported** is external context; **not established** means the available evidence does not show the behavior. None of the endpoint or exfiltration techniques below was confirmed by this review.
 

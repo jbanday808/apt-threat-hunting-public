@@ -14,7 +14,7 @@
 
 ## Evidence and limits
 
-**See the figures at the investigation steps:** [Redirect and file ID](README.md#step-3-verify-the-gitlab-redirect-in-zeek-and-wireshark) · [Delivery-side connection](README.md#step-4-corroborate-delivery-side-contact) · [Follow-on sessions](README.md#step-5-hunt-the-five-reported-follow-on-hostnames) · [Suricata validation](README.md#step-6-validate-the-suricata-rules-on-the-full-capture)
+**See the figures at the investigation steps:** [Redirect and file ID](../README.md#step-3-verify-the-gitlab-redirect-in-zeek-and-wireshark) · [Delivery-side connection](../README.md#step-4-corroborate-delivery-side-contact) · [Follow-on sessions](../README.md#step-5-hunt-the-five-reported-follow-on-hostnames) · [Suricata validation](../README.md#step-6-validate-the-suricata-rules-on-the-full-capture)
 
 | Check | Verified finding | What it does not establish |
 | --- | --- | --- |
@@ -36,4 +36,4 @@
 
 **Handoff:** “One training client contacted the reported delivery hostname and five follow-on hostnames. The clean replay returned seven alerts; the nonmatching control returned zero. The PCAP corroborates contact, not execution or credential theft.”
 
-[Hunt walkthrough](README.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules)
+[Hunt walkthrough](../README.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](../rules/clearfake-hunt.rules)
