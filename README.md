@@ -41,6 +41,8 @@ This lab separates file identification, a Defender quarantine, evidence preserva
 
 ## Separate lab case studies
 
+[ClearFake ClickFix proactive threat hunt](threat-hunt/clearfake-amatera/README.md) uses Zeek, Wireshark, and Suricata on a published Windows training capture. Includes an evidence timeline and positive and negative detection tests.
+
 [Proactive njRAT threat hunt](malware/njrat-incident-response/README.md) documents real Kali static analysis and a read-only Splunk hunt on one Windows lab host. It is separate from APT29 and did not identify a confirmed incident.
 
 [Linux forensic imaging and cron investigation](digital-forensics/linux-dfir-cron/README.md) walks beginners through acquiring a synthetic ext4 image, verifying hashes, extracting artifacts with The Sleuth Kit, and documenting a SOC handoff.

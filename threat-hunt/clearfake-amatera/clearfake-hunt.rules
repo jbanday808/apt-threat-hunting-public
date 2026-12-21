@@ -1,0 +1,2 @@
+alert tls any any -> any any (msg:"LAB ClearFake reported delivery hostname"; tls.sni; content:"d8815f-0edc4e94-b0180ec9a046a1e0b.palegrove.cc"; nocase; startswith; endswith; sid:9002101; rev:1;)
+alert tls any any -> any any (msg:"LAB ClearFake reported follow-on hostname"; tls.sni; pcre:"/^(brunchusher\.global|socket\.hollowick\.cc|edge\.wickenfell\.cc|we\.datanode\.in\.net|reg\.datanode\.in\.net)$/i"; sid:9002102; rev:1;)

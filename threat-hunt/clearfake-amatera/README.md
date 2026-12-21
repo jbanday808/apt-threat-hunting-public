@@ -1,0 +1,407 @@
+# ClearFake ClickFix (Fake CAPTCHA): Offline Proactive Threat Hunt
+
+**Case:** November 13, 2026 Windows ACR/Amatera training capture.  
+**Approach:** Hypothesis-driven hunt using public campaign indicators, then independent verification with Zeek, Wireshark, and Suricata.  
+**Scope:** One third-party Windows packet capture, analyzed offline on Kali. The fake CAPTCHA is the reported lure; the PCAP does not show the prompt itself. This is a training exercise, not a production incident investigation.
+
+**Hypothesis:** If the same Windows client contacted the reported delivery infrastructure and then initiated follow-on connections, the retained capture should contain a DNS lookup and established TLS session for the reported delivery hostname, followed by TLS sessions to reported follow-on hostnames. Match client, hostname, destination, and timestamps. If the necessary logs are missing, report that part as **not assessed**, not “no activity.”
+
+**Safety:** Work from the saved capture only. Do not browse the listed domains, follow captured links, run scripts, extract or execute files carried inside the traffic, or replay traffic onto a live network. Use the publisher’s documented archive-access instructions and download only the infection PCAP archive from its case page. Keep original captures and unsanitized evidence out of public repositories.
+
+**Before you start:** On Kali, confirm `7z`, `capinfos`, `zeek`, `zeek-cut`, `wireshark`, `tshark`, `suricata`, and `jq` are installed. Stay in one terminal so `WORK`, `PCAP`, and the output paths are available. Open Wireshark as your regular user.
+
+## Step 1: Identify and preserve the capture
+
+Use the **39.4 MB infection PCAP ZIP** on the [publisher’s case page](https://www.malware-traffic-analysis.net/2026/11/13/index.html). The notes ZIP and the separate HTTPS set are different inputs. In a Kali shell, set the archive path (the publisher’s filename is spelled `CleaFake`):
+
+~~~bash
+ZIP="$HOME/Downloads/2026-11-13-CleaFake-pushes-ACR-Amatera-Stealer-on-Windows.pcap.zip"
+~~~
+
+This saves the archive’s location for later commands. Adjust it if your download folder differs.
+
+~~~bash
+stat -c '%s bytes  %n' -- "$ZIP"
+~~~
+
+The published ZIP size is **39,411,031 bytes**. A size match is not a checksum verification.
+
+~~~bash
+7z l "$ZIP"
+~~~
+
+Lists the member names without unpacking files. Verify the capture filename before continuing.
+
+~~~bash
+WORK=$(mktemp -d "$HOME/clearfake-amatera.XXXXXX")
+~~~
+
+Creates a new case folder. Keep running the commands in the same terminal because the variables apply to this shell.
+
+~~~bash
+7z x -o"$WORK" "$ZIP" '2026-11-13-CleaFake-pushes-ACR-Amatera-Stealer-on-Windows.pcap'
+~~~
+
+Extracts only the capture. If prompted, enter the password interactively. Do not continue if extraction reports an error.
+
+~~~bash
+PCAP="$WORK/2026-11-13-CleaFake-pushes-ACR-Amatera-Stealer-on-Windows.pcap"
+~~~
+
+Stores the full path to the extracted PCAP. The ZIP and PCAP are separate evidence objects.
+
+~~~bash
+ls -lh -- "$PCAP"
+~~~
+
+Confirms the extracted file is present and gives its human-readable size.
+
+~~~bash
+sha256sum -- "$PCAP"
+~~~
+
+Records the SHA-256 of the extracted file. The analyst recorded `0afce482ca8fbea1d2862541aeceeec53f0bfb0b8ceaecb0ed51c14d16f9ecba`. This is a local evidence checksum, not a publisher-signed authenticity check.
+
+~~~bash
+TZ=UTC capinfos -a -e -c "$PCAP"
+~~~
+
+Shows the earliest and latest packet times in UTC and the packet count. The capture covered **2026-11-13 22:40:54.349587–22:47:26.160508 UTC** and contained **51,294 packets**, independently reported by Suricata and Wireshark. Use packet times, not archive or file modification times.
+
+**Figure 01.** 7-Zip read the published capture archive and extracted the packet capture.
+
+![7-Zip read the published capture archive and extracted the packet capture.](screenshots/01_archive_extraction.png)
+
+**Figure 02.** Capture SHA-256 and UTC time range recorded before analysis.
+
+![Capture SHA-256 and UTC time range recorded before analysis.](screenshots/02_capture_checksum_time_window.png)
+
+## Step 2: Generate Zeek logs and find the client
+
+~~~bash
+LOGDIR=$(mktemp -d "$WORK/zeek.XXXXXX")
+~~~
+
+Creates a fresh directory so Zeek does not overwrite earlier results.
+
+~~~bash
+cd "$LOGDIR"
+~~~
+
+Makes the new directory the destination for Zeek’s output.
+
+~~~bash
+zeek -r "$PCAP"
+~~~
+
+Reads the capture and writes logs locally without sending packets.
+
+~~~bash
+ls -lh -- *.log
+~~~
+
+This run produced `conn.log`, `dns.log`, `files.log`, `http.log`, `packet_filter.log`, `ssl.log`, and `x509.log`. The commands below use Zeek’s default tab-separated format.
+
+~~~bash
+zeek-cut id.orig_h < conn.log | sort | uniq -c | sort -nr | head
+~~~
+
+Counts connections by source. **10.11.13.128** originated **133 of 134** rows, so use it as the candidate client. Volume alone does not prove which system was infected.
+
+~~~bash
+zeek-cut -u ts uid id.orig_h id.resp_h id.resp_p method host status_code request_body_len response_body_len < http.log
+~~~
+
+Shows ports, HTTP outcomes, and sizes without printing bodies. One plaintext GET from the candidate client to `gitlab.com` returned **301** at **22:43:04 UTC**. The body was **167 bytes**.
+
+**Figure 03.** Zeek produced seven logs from the saved capture.
+
+![Zeek produced seven logs from the saved capture.](screenshots/03_zeek_log_inventory.png)
+
+**Figure 04.** One client originated 133 of 134 Zeek connection records.
+
+![One client originated 133 of 134 Zeek connection records.](screenshots/04_primary_client_counts.png)
+
+## Step 3: Verify the redirect in Zeek and Wireshark
+
+~~~bash
+zeek-cut -u ts uid host status_code response_body_len resp_fuids < http.log
+~~~
+
+Shows the file identifier attached to the response.
+
+~~~bash
+zeek-cut -u ts fuid conn_uids mime_type seen_bytes total_bytes < files.log
+~~~
+
+Lists file metadata without extracting anything. The same file ID, `FtUFtz4kana1qTpJla`, appears in both records and ties the **167-byte HTML** to the **301 response**, not to a downloaded stealer.
+
+~~~bash
+wireshark -n -r "$PCAP"
+~~~
+
+Opens the saved capture with name resolution disabled. In the display filter bar, enter:
+
+~~~text
+ip.src == 172.65.251.78 && ip.dst == 10.11.13.128 && http.response.code == 301
+~~~
+
+Inspect **frame 217** and expand **Hypertext Transfer Protocol → Location**. At **22:43:05.046246 UTC**, the reply redirected the same GitLab raw-file path from HTTP to HTTPS. The paired request advertised a Windows PowerShell 5.1 User-Agent. That header supports a scripted-request hypothesis, but is not proof of which process ran. Do not open the raw-file URL. A GitLab domain match by itself is not a malicious indicator.
+
+**Figure 05.** Zeek logged the GitLab GET and HTTP 301 response.
+
+![Zeek logged the GitLab GET and HTTP 301 response.](screenshots/05_plaintext_http_redirect.png)
+
+**Figure 06.** Zeek recorded a 167-byte HTML file; this is not a malware sample.
+
+![Zeek recorded a 167-byte HTML file; this is not a malware sample.](screenshots/06_zeek_file_record.png)
+
+**Figure 07.** The HTTP response file ID matches the 167-byte HTML record.
+
+![The HTTP response file ID matches the 167-byte HTML record.](screenshots/07_redirect_file_id_match.png)
+
+**Figure 08.** Wireshark located the HTTP 301 reply at frame 217.
+
+![Wireshark located the HTTP 301 reply at frame 217.](screenshots/08_wireshark_frame_217.png)
+
+**Figure 09.** TCP stream 51 shows the PowerShell User-Agent and HTTPS redirect to the same GitLab path. The path is redacted.
+
+![TCP stream 51 shows the PowerShell User-Agent and HTTPS redirect to the same GitLab path. The path is redacted.](screenshots/09_wireshark_redirect_headers.png)
+
+## Step 4: Correlate DNS, TLS, and connection bytes
+
+~~~bash
+zeek-cut -u ts id.orig_h query rcode_name answers < dns.log |
+awk -F '\t' '$2=="10.11.13.128" && tolower($3) ~ /(^|\.)(gitlab\.com|palegrove\.cc)\.?$/' |
+sort -k1,1
+~~~
+
+Shows the client’s DNS answers for the relevant names. At **22:43:25 UTC**, one answer for the full reported delivery hostname was **172.67.190.65**. DNS resolution alone does not show a connection.
+
+~~~bash
+zeek-cut -u ts uid id.orig_h id.resp_h id.resp_p server_name established < ssl.log |
+awk -F '\t' '$3=="10.11.13.128" && tolower($6) ~ /(^|\.)(gitlab\.com|palegrove\.cc)\.?$/' |
+sort -k1,1
+~~~
+
+Shows the hostnames supplied in TLS Server Name Indication (SNI) and whether Zeek saw established TLS. The client established TLS to GitLab at **22:43:06 UTC** and to the exact reported Palegrove hostname at **22:43:27 UTC**, using an IP in the DNS answer. Match DNS and TLS using client, time, and answer IP. Use the same Zeek UID to correlate TLS and connection logs.
+
+~~~bash
+zeek-cut -u ts uid id.orig_h id.resp_h id.resp_p duration orig_bytes resp_bytes conn_state < conn.log |
+awk -F '\t' '$2=="CqclU22nWe3HAQhHU2" || $2=="CbVwwXyDmvHNmwzV7"'
+~~~
+
+Measures duration and byte direction for the two sessions. GitLab sent **232,319** bytes towards the client; the reported delivery host sent **6,559,210** bytes towards it. Both used TCP 443. The delivery-side connection began about **21 seconds after** the GitLab connection began, but the two sessions overlapped about **103 seconds**. Do not infer that one download completed and launched the next stage. Zeek reports TCP payload estimates; encrypted byte counts do not identify a specific file.
+
+In Wireshark you can confirm the delivery-side Client Hello using this display filter:
+
+~~~text
+ip.src == 10.11.13.128 && tls.handshake.extensions_server_name == "d8815f-0edc4e94-b0180ec9a046a1e0b.palegrove.cc"
+~~~
+
+The exact hostname is an indicator for an authorized search, not a URL to visit. [ThreatFox submission referencing this case](https://threatfox.abuse.ch/ioc/2052962/) identifies the hostname as payload-delivery infrastructure. This capture independently corroborates the hostname contact; the encrypted path and file identity are externally reported, not verified here.
+
+**Figure 10.** Zeek shows 6,559,210 responder bytes on the Palegrove TLS connection.
+
+![Zeek shows 6,559,210 responder bytes on the Palegrove TLS connection.](screenshots/10_tls_delivery_byte_counts.png)
+
+## Step 5: Check the five reported follow-on hostnames
+
+~~~bash
+zeek-cut -u ts uid id.orig_h id.resp_h server_name established < ssl.log |
+awk -F '\t' '$3=="10.11.13.128" && $1 >= "2026-11-13T22:43:26" && tolower($5) ~ /^(brunchusher\.global|socket\.hollowick\.cc|edge\.wickenfell\.cc|we\.datanode\.in\.net|reg\.datanode\.in\.net)\.?$/' |
+sort -k1,1
+~~~
+
+Matches the five exact reported hostnames for the candidate client after delivery-side activity began. Expect six established TLS rows, since one hostname appears twice. The addresses in the destination column are not equivalent to unique hostnames on shared infrastructure.
+
+| First TLS timestamp (UTC) | Follow-on hostname | Established sessions |
+| --- | --- | ---: |
+| 22:44:50 | `socket.hollowick[.]cc` | 1 |
+| 22:45:13 | `we.datanode.in[.]net` | 1 |
+| 22:45:13 | `edge.wickenfell[.]cc` | 1 |
+| 22:45:17 | `reg.datanode.in[.]net` | 2 |
+| 22:45:27 | `brunchusher[.]global` | 1 |
+
+~~~bash
+zeek-cut -u ts uid id.orig_h id.resp_h id.resp_p duration orig_bytes resp_bytes conn_state < conn.log |
+awk -F '\t' '$2 ~ /^(CH0f3bw966KuNjLG|C4YayT3wN9FpDSKQ4|CneSkDrM8UgaXdT1l|CzXr571yBTUCWzDZEd|Cztlg64ZM4HKzxiHzg|CPO3mS26TfB9M8dc9j)$/' |
+sort -k1,1
+~~~
+
+Retrieves directional byte counts for those six UIDs from this Zeek run. If your own run assigns different UIDs, replace these with the six UIDs your TLS search returned. These sessions accounted for **27,127 client-to-server bytes** and **12,073,172 server-to-client bytes**. Five client-initiated resets (`RSTO`) were observed; the remaining session was established without a termination observed (`S1`). Neither state proves a security block. The observed traffic was predominantly inbound, and the content is encrypted; these counts do not prove credential theft.
+
+The reputation lookups are later snapshot context, not proof of what happened at capture time. Prefer the exact SNI value to a shared destination IP when matching this case.
+
+**Figure 11.** Zeek shows six established TLS sessions to five reported hostnames.
+
+![Zeek shows six established TLS sessions to five reported hostnames.](screenshots/11_follow_on_tls_matches.png)
+
+**Figure 12.** Later VirusTotal context for one hostname; not evidence of packet contents.
+
+![Later VirusTotal context for one hostname; not evidence of packet contents.](screenshots/12_brunchusher_reputation.png)
+
+**Figure 13.** Connection records show direction and byte counts for the six sessions.
+
+![Connection records show direction and byte counts for the six sessions.](screenshots/13_follow_on_connection_bytes.png)
+
+**Figure 14.** Later VirusTotal context for another hostname; not evidence of execution.
+
+![Later VirusTotal context for another hostname; not evidence of execution.](screenshots/14_wickenfell_reputation.png)
+
+## Step 6: Reproduce the positive Suricata test
+
+Create `clearfake-hunt.rules` in the current Zeek output folder. Copy and paste the whole block, including the last `EOF` on its own line. The same [rule file](clearfake-hunt.rules) is also available separately.
+
+~~~bash
+cat > clearfake-hunt.rules <<'EOF'
+alert tls any any -> any any (msg:"LAB ClearFake reported delivery hostname"; tls.sni; content:"d8815f-0edc4e94-b0180ec9a046a1e0b.palegrove.cc"; nocase; startswith; endswith; sid:9002101; rev:1;)
+alert tls any any -> any any (msg:"LAB ClearFake reported follow-on hostname"; tls.sni; pcre:"/^(brunchusher\.global|socket\.hollowick\.cc|edge\.wickenfell\.cc|we\.datanode\.in\.net|reg\.datanode\.in\.net)$/i"; sid:9002102; rev:1;)
+EOF
+~~~
+
+This writes two rule lines to the named file. It replaces a file with the same name, so do this in the fresh case directory.
+
+The first uses an exact TLS hostname for the reported delivery session; the second uses an anchored list of five exact follow-on hostnames. These are **alert-only** detections for this case, not family-wide Amatera coverage.
+
+~~~bash
+wc -l -- clearfake-hunt.rules
+~~~
+
+Checks that the file contains two rule lines.
+
+~~~bash
+TESTOUT=$(mktemp -d "$WORK/suricata-test.XXXXXX")
+~~~
+
+Creates a writable directory for validation. This avoids changing permissions on the system log directory.
+
+~~~bash
+suricata -T -l "$TESTOUT" -c /etc/suricata/suricata.yaml -S "$PWD/clearfake-hunt.rules"
+~~~
+
+Checks the configuration and syntax. Adjust the configuration path for your system. Do not start the replay if validation fails.
+
+**Figure 15.** Two alert-only TLS hostname rules were created for the training case.
+
+![Two alert-only TLS hostname rules were created for the training case.](screenshots/15_suricata_rule_creation.png)
+
+~~~bash
+FINALOUT=$(mktemp -d "$WORK/suricata-positive.XXXXXX")
+~~~
+
+Keeps this measured run separate from earlier attempts.
+
+~~~bash
+suricata -r "$PCAP" -l "$FINALOUT" -c /etc/suricata/suricata.yaml -S "$PWD/clearfake-hunt.rules"
+~~~
+
+Reads the PCAP offline with only the two case rules. The tested version was Suricata **8.0.4**. Verify the run processes **51,294 packets** and produces an EVE log; packets read alone do not prove alerts fired.
+
+~~~bash
+jq -r 'select(.event_type=="alert" and (.alert.signature_id==9002101 or .alert.signature_id==9002102)) | .alert.signature_id' "$FINALOUT/eve.json" | sort | uniq -c
+~~~
+
+Counts only the two test rules. The verified result was **1 alert for 9002101** and **6 for 9002102**, agreeing with the counts from Zeek.
+
+## Step 7: Reproduce the negative control
+
+The comparison is a nonmatching GitLab TLS stream from the same PCAP. It is not a declaration that all activity on that stream was benign.
+
+~~~bash
+STREAM=$(tshark -n -r "$PCAP" -Y 'tls.handshake.type == 1 && tls.handshake.extensions_server_name == "gitlab.com"' -T fields -e tcp.stream | awk 'NF && !seen++ {print}')
+~~~
+
+Finds the first GitLab Client Hello’s TCP stream. This case returned stream **52**.
+
+~~~bash
+printf 'GitLab TCP stream: %s\n' "$STREAM"
+~~~
+
+Checks the stream number. If blank, stop rather than exporting an empty control.
+
+~~~bash
+NEGOUT=$(mktemp -d "$WORK/suricata-negative.XXXXXX")
+~~~
+
+Creates another fresh folder for the control capture and EVE results.
+
+~~~bash
+tshark -n -r "$PCAP" -Y "tcp.stream == $STREAM" -w "$NEGOUT/gitlab-control.pcap"
+~~~
+
+Writes only packets from that TCP conversation to a new local PCAP. It does not replay traffic.
+
+~~~bash
+suricata -r "$NEGOUT/gitlab-control.pcap" -l "$NEGOUT" -c /etc/suricata/suricata.yaml -S "$PWD/clearfake-hunt.rules"
+~~~
+
+Uses the same rule file and configuration. The verified run processed **262 packets**. An empty capture is not a valid control.
+
+~~~bash
+jq -s '[.[] | select(.event_type=="alert" and (.alert.signature_id==9002101 or .alert.signature_id==9002102))] | length' "$NEGOUT/eve.json"
+~~~
+
+The verified result was **0 alerts** for these two rules. This establishes that the rules matched the expected hostnames in one capture and did not match this one nonmatching TLS stream. It does not establish a false-positive rate or coverage of every Amatera variant.
+
+**Figure 16.** A clean Suricata replay processed 51,294 packets.
+
+![A clean Suricata replay processed 51,294 packets.](screenshots/16_suricata_offline_replay.png)
+
+**Figure 17.** Positive test: one delivery hostname alert and six follow-on hostname alerts.
+
+![Positive test: one delivery hostname alert and six follow-on hostname alerts.](screenshots/17_suricata_positive_alert_counts.png)
+
+## Step 8: Record the outcome and next defensive action
+
+| Evidence | What it supports |
+| --- | --- |
+| Frame 217, HTTP 301, matching Zeek file ID | Same GitLab path redirected to HTTPS. The 167-byte body was redirect HTML. |
+| Matching DNS answer, TLS hostname, and Zeek connection UID | The client reached the reported delivery hostname and received substantial encrypted traffic. |
+| Five reported names, six TLS sessions, seven matching Suricata alerts across both rules | The capture corroborates contact with the reported infrastructure and validates two exact-hostname detections on this input. |
+| Missing endpoint evidence and encrypted content | Process execution, payload identity, persistence, credential collection, and exfiltration are **not established** by this analysis. |
+
+**Verdict:** The hypothesis is supported for **network contact and relative ordering**. It is not proven that a particular script ran or that one session caused the next. This was a training exercise; no conclusion about a live endpoint follows from this capture.
+
+**Mitigations:** On an authorized network, start with alert-only monitoring for the exact reported hostnames. Check DNS/TLS visibility and endpoint process telemetry before making a host-impact determination. Use browser and OS protections, train users to reject verification prompts that ask them to run a command, and follow the organization’s incident response process if independently corroborated endpoint activity is found. Do not broadly block GitLab or shared hosting IPs based on this training capture.
+
+## Troubleshooting and fixes
+
+| Symptom | Fix |
+| --- | --- |
+| Archive not found, or only a small notes ZIP exists | Use the publisher’s 39.4 MB infection PCAP archive and confirm its filename and location. |
+| Suricata says the PCAP filename is empty | Set `PCAP` again in this shell and confirm it with `ls -lh -- "$PCAP"`. |
+| Suricata cannot write to the system log directory | Specify a writable per-run path using `-l`. Do not loosen permissions on system logs. |
+| Multiple replays used one output folder | Repeat once in a fresh folder before counting alerts, so older rows do not inflate the result. |
+| Zeek has no hostname for a flow | Check sensor/capture coverage, then DNS and packet metadata. Encrypted or unavailable SNI is a visibility limit, not proof of no contact. |
+| Exact UIDs differ on a new Zeek run | Use the UIDs from that run’s `ssl.log`, not the case examples, when looking up `conn.log`. |
+
+## Screenshot index
+
+All 17 supplied screenshots are embedded above as public-safe copies. The original screenshots, packet capture, and any unredacted material are not included. The negative-control result above is documented from the terminal output; no negative-control screenshot was supplied.
+
+- [01_archive_extraction.png](screenshots/01_archive_extraction.png) — 7-Zip read the published capture archive and extracted the packet capture.
+- [02_capture_checksum_time_window.png](screenshots/02_capture_checksum_time_window.png) — Capture SHA-256 and UTC time range recorded before analysis.
+- [03_zeek_log_inventory.png](screenshots/03_zeek_log_inventory.png) — Zeek produced seven logs from the saved capture.
+- [04_primary_client_counts.png](screenshots/04_primary_client_counts.png) — One client originated 133 of 134 Zeek connection records.
+- [05_plaintext_http_redirect.png](screenshots/05_plaintext_http_redirect.png) — Zeek logged the GitLab GET and HTTP 301 response.
+- [06_zeek_file_record.png](screenshots/06_zeek_file_record.png) — Zeek recorded a 167-byte HTML file; this is not a malware sample.
+- [07_redirect_file_id_match.png](screenshots/07_redirect_file_id_match.png) — The HTTP response file ID matches the 167-byte HTML record.
+- [08_wireshark_frame_217.png](screenshots/08_wireshark_frame_217.png) — Wireshark located the HTTP 301 reply at frame 217.
+- [09_wireshark_redirect_headers.png](screenshots/09_wireshark_redirect_headers.png) — TCP stream 51 shows the PowerShell User-Agent and HTTPS redirect to the same GitLab path. The path is redacted.
+- [10_tls_delivery_byte_counts.png](screenshots/10_tls_delivery_byte_counts.png) — Zeek shows 6,559,210 responder bytes on the Palegrove TLS connection.
+- [11_follow_on_tls_matches.png](screenshots/11_follow_on_tls_matches.png) — Zeek shows six established TLS sessions to five reported hostnames.
+- [12_brunchusher_reputation.png](screenshots/12_brunchusher_reputation.png) — Later VirusTotal context for one hostname; not evidence of packet contents.
+- [13_follow_on_connection_bytes.png](screenshots/13_follow_on_connection_bytes.png) — Connection records show direction and byte counts for the six sessions.
+- [14_wickenfell_reputation.png](screenshots/14_wickenfell_reputation.png) — Later VirusTotal context for another hostname; not evidence of execution.
+- [15_suricata_rule_creation.png](screenshots/15_suricata_rule_creation.png) — Two alert-only TLS hostname rules were created for the training case.
+- [16_suricata_offline_replay.png](screenshots/16_suricata_offline_replay.png) — A clean Suricata replay processed 51,294 packets.
+- [17_suricata_positive_alert_counts.png](screenshots/17_suricata_positive_alert_counts.png) — Positive test: one delivery hostname alert and six follow-on hostname alerts.
+
+## References
+
+- [November 13 ClearFake ClickFix capture and analyst notes](https://www.malware-traffic-analysis.net/2026/11/13/index.html)
+- [ThreatFox submission for the delivery-side hostname and follow-on leads](https://threatfox.abuse.ch/ioc/2052962/)
+- [Zeek connection states and byte counts](https://docs.zeek.org/en/lts/scripts/base/protocols/conn/main.zeek.html) · [Zeek TLS logs](https://docs.zeek.org/en/current/reference/logs/ssl.html)
+- [Wireshark HTTP fields](https://www.wireshark.org/docs/dfref/h/http.html) · [Capture metadata](https://www.wireshark.org/docs/man-pages/capinfos.html)
+- [Suricata TLS SNI rules](https://docs.suricata.io/en/suricata-8.0.5/rules/tls-keywords.html) · [Offline replay options](https://docs.suricata.io/en/suricata-8.0.8/command-line-options.html)
