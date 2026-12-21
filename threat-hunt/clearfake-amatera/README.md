@@ -1,6 +1,6 @@
 # ClearFake ClickFix (Fake CAPTCHA): Proactive Threat Hunt
 
-[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Rule explanations](suricata-rules-explained.md) · [YARA IOC rule](clearfake-hostname-iocs.yar) · [Tools used](#tools-used) · [Screenshot index](#screenshot-index) · [References](#references)
+[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Rule explanations](suricata-rules-explained.md) · [YARA IOC rule](clearfake-hostname-iocs.yar) · [Tools used](#tools-used) · [Screenshot index](#screenshot-index) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
 
 **Lab role:** Cyber Threat Hunter. **Question:** Did one Windows client contact the reported ClearFake delivery host and follow-on infrastructure? **Scope:** One published ACR/Amatera Windows training capture. The capture window is **November 13, 2026, 22:40:54–22:47:26 UTC (12:40:54–12:47:26 p.m. HST)**. Kali was used to analyze the saved packets offline.
 
@@ -534,14 +534,7 @@ yara clearfake-hostname-iocs.yar "$LOGDIR/ssl.log"
 
 ## Troubleshooting and fixes
 
-| Symptom | Fix |
-| --- | --- |
-| Archive not found, or only a small notes ZIP exists | Use the publisher’s 39.4 MB infection PCAP archive and confirm its filename and location. |
-| Suricata says the PCAP filename is empty | Set `PCAP` again in this shell and confirm it with `ls -lh -- "$PCAP"`. |
-| Suricata cannot write to the system log directory | Specify a writable per-run path using `-l`. Do not loosen permissions on system logs. |
-| Multiple replays used one output folder | Repeat once in a fresh folder before counting alerts, so older rows do not inflate the result. |
-| Zeek has no hostname for a flow | Check sensor/capture coverage, then DNS and packet metadata. Encrypted or unavailable SNI is a visibility limit, not proof of no contact. |
-| Exact UIDs differ on a new Zeek run | Use the UIDs from that run’s `ssl.log`, not the case examples, when looking up `conn.log`. |
+[Open the troubleshooting guide](troubleshooting/README.md) for capture, Zeek, Suricata, and YARA errors and fixes.
 
 ## Screenshot index
 
