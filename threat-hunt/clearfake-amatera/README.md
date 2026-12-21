@@ -1,6 +1,6 @@
 # ClearFake ClickFix (Fake CAPTCHA): Proactive Threat Hunt
 
-[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Rule explanations](suricata-rules-explained.md) · [YARA IOC rule](clearfake-hostname-iocs.yar) · [Tools used](#tools-used) · [Screenshot index](#screenshot-index) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
+[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Rule explanations](suricata-rules-explained.md) · [YARA IOC rule](clearfake-hostname-iocs.yar) · [Tools used](#tools-used) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
 
 **Lab role:** Cyber Threat Hunter. **Question:** Did one Windows client contact the reported ClearFake delivery host and follow-on infrastructure? **Scope:** One published ACR/Amatera Windows training capture. The capture window is **November 13, 2026, 22:40:54–22:47:26 UTC (12:40:54–12:47:26 p.m. HST)**. Kali was used to analyze the saved packets offline.
 
@@ -535,31 +535,6 @@ yara clearfake-hostname-iocs.yar "$LOGDIR/ssl.log"
 ## Troubleshooting and fixes
 
 [Open the troubleshooting guide](troubleshooting/README.md) for capture, Zeek, Suricata, and YARA errors and fixes.
-
-## Screenshot index
-
-All 19 supplied screenshots are embedded above as public-safe copies. The original screenshots, packet capture, and any unredacted material are not included. The Suricata negative-control result is documented from terminal output; no screenshot was supplied for that check.
-
-- [01_archive_extraction.png](screenshots/01_archive_extraction.png) — 7-Zip read the published capture archive and extracted the packet capture.
-- [02_capture_checksum_time_window.png](screenshots/02_capture_checksum_time_window.png) — Capture SHA-256 and UTC time range recorded before analysis.
-- [03_zeek_log_inventory.png](screenshots/03_zeek_log_inventory.png) — Zeek produced seven logs from the saved capture.
-- [04_primary_client_counts.png](screenshots/04_primary_client_counts.png) — One client originated 133 of 134 Zeek connection records.
-- [05_plaintext_http_redirect.png](screenshots/05_plaintext_http_redirect.png) — Zeek logged the GitLab GET and HTTP 301 response.
-- [06_zeek_file_record.png](screenshots/06_zeek_file_record.png) — Zeek recorded a 167-byte HTML file; this is not a malware sample.
-- [07_redirect_file_id_match.png](screenshots/07_redirect_file_id_match.png) — The HTTP response file ID matches the 167-byte HTML record.
-- [08_wireshark_frame_217.png](screenshots/08_wireshark_frame_217.png) — Wireshark located the HTTP 301 reply at frame 217.
-- [09_wireshark_redirect_headers.png](screenshots/09_wireshark_redirect_headers.png) — TCP stream 51 shows the PowerShell User-Agent and HTTPS redirect to the same GitLab path. The path is redacted.
-- [10_tls_delivery_byte_counts.png](screenshots/10_tls_delivery_byte_counts.png) — Zeek shows 6,559,210 responder bytes on the Palegrove TLS connection.
-- [11_follow_on_tls_matches.png](screenshots/11_follow_on_tls_matches.png) — Zeek shows six established TLS sessions to five reported hostnames.
-- [12_brunchusher_reputation.png](screenshots/12_brunchusher_reputation.png) — Later VirusTotal context for one hostname; not evidence of packet contents.
-- [13_follow_on_connection_bytes.png](screenshots/13_follow_on_connection_bytes.png) — Connection records show direction and byte counts for the six sessions.
-- [14_wickenfell_reputation.png](screenshots/14_wickenfell_reputation.png) — Later VirusTotal context for another hostname; not evidence of execution.
-- [15_suricata_rule_creation.png](screenshots/15_suricata_rule_creation.png) — Two alert-only TLS hostname rules were created for the training case.
-- [16_suricata_offline_replay.png](screenshots/16_suricata_offline_replay.png) — A clean Suricata replay processed 51,294 packets.
-- [17_suricata_positive_alert_counts.png](screenshots/17_suricata_positive_alert_counts.png) — Positive test: one delivery hostname alert and six follow-on hostname alerts.
-
-- [18_yara_control_results.png](screenshots/18_yara_control_results.png) — Kali positive and lookalike controls.
-- [19_yara_zeek_tls_log_match.png](screenshots/19_yara_zeek_tls_log_match.png) — File-level YARA match on the preserved Zeek TLS log.
 
 ## References
 
