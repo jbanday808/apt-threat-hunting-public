@@ -1,16 +1,28 @@
-# ClearFake ClickFix (Fake CAPTCHA): Offline Proactive Threat Hunt
+# ClearFake ClickFix (Fake CAPTCHA): Proactive Threat Hunt
 
-**Case:** November 13, 2026 Windows ACR/Amatera training capture.  
-**Approach:** Hypothesis-driven hunt using public campaign indicators, then independent verification with Zeek, Wireshark, and Suricata.  
-**Scope:** One third-party Windows packet capture, analyzed offline on Kali. The fake CAPTCHA is the reported lure; the PCAP does not show the prompt itself. This is a training exercise, not a production incident investigation.
+[Threat Hunt index](../README.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md) · [Suricata rules](clearfake-hunt.rules) · [Screenshot index](#screenshot-index)
 
-**Hypothesis:** If the same Windows client contacted the reported delivery infrastructure and then initiated follow-on connections, the retained capture should contain a DNS lookup and established TLS session for the reported delivery hostname, followed by TLS sessions to reported follow-on hostnames. Match client, hostname, destination, and timestamps. If the necessary logs are missing, report that part as **not assessed**, not “no activity.”
+**Lab role:** Cyber Threat Hunter. **Question:** Did one Windows client contact the reported ClearFake delivery host and follow-on infrastructure? **Scope:** One published ACR/Amatera Windows training capture. The capture window is **November 13, 2026, 22:40:54–22:47:26 UTC (12:40:54–12:47:26 p.m. HST)**. Kali was used to analyze the saved packets offline.
 
-**Safety:** Work from the saved capture only. Do not browse the listed domains, follow captured links, run scripts, extract or execute files carried inside the traffic, or replay traffic onto a live network. Use the publisher’s documented archive-access instructions and download only the infection PCAP archive from its case page. Keep original captures and unsanitized evidence out of public repositories.
+**Result:** The same client contacted the reported delivery hostname and **all five** follow-on hostnames in **six established TLS sessions**. Two case-specific Suricata rules produced **seven alerts** in the training capture and **zero** in a nonmatching GitLab TLS control. Endpoint execution, payload identity, and credential theft were not established. This is **CAT 0: Training and Exercises**, used as a lab label, not a live incident or a finding about the analyst’s browser.
 
-**Before you start:** On Kali, confirm `7z`, `capinfos`, `zeek`, `zeek-cut`, `wireshark`, `tshark`, `suricata`, and `jq` are installed. Stay in one terminal so `WORK`, `PCAP`, and the output paths are available. Open Wireshark as your regular user.
+## Before you start: lab values used in this guide
 
-## Step 1: Identify and preserve the capture
+| Value | Worked example | What to do in your lab |
+| --- | --- | --- |
+| Evidence source | [Published ClearFake ACR/Amatera infection PCAP](https://www.malware-traffic-analysis.net/2026/11/13/index.html) | Use the **39.4 MB infection capture**, not the notes archive or the separate HTTPS capture. |
+| Case client | `10.11.13.128` | This address belongs to the published capture. Pick the client from your own log inventory when using different authorized data. |
+| Time and packet scope | **22:40:54.349587–22:47:26.160508 UTC; 51,294 packets** | Use the capture’s own timestamps and packet count, not file modification dates. |
+| Reviewed sources | Zeek DNS, TLS, connection, HTTP and file metadata; Wireshark frames; Suricata EVE alerts | Use Zeek UIDs from the same run to join TLS and connection records. No raw packet capture or endpoint logs are included here. |
+| Suricata tests | **8.0.4**; SIDs **9002101** and **9002102**; GitLab TLS stream **52** | Keep each test in a new output folder. If using a different capture, select a new nonmatching control. |
+
+**Tools:** `7z`, Zeek and `zeek-cut`, Wireshark/`tshark`/`capinfos`, Suricata, and `jq`. Keep the shell variables in the same terminal. Work from the saved capture only: do not visit indicators, run captured commands, extract or execute objects from traffic, or replay packets onto a network.
+
+## Step 1: State the hypothesis and verify the inputs
+
+### Hypothesis
+
+If the same Windows client contacted the reported delivery infrastructure and then began follow-on communications, the capture should show a DNS lookup and established TLS session for the delivery hostname, plus later established TLS sessions to the reported follow-on hostnames. Match the client, hostname, destination and time. Look for overlap before inferring sequence; a missing data source is a coverage gap, not evidence that nothing happened.
 
 Use the **39.4 MB infection PCAP ZIP** on the [publisher’s case page](https://www.malware-traffic-analysis.net/2026/11/13/index.html). The notes ZIP and the separate HTTPS set are different inputs. In a Kali shell, set the archive path (the publisher’s filename is spelled `CleaFake`):
 
@@ -76,7 +88,7 @@ Shows the earliest and latest packet times in UTC and the packet count. The capt
 
 ![Capture SHA-256 and UTC time range recorded before analysis.](screenshots/02_capture_checksum_time_window.png)
 
-## Step 2: Generate Zeek logs and find the client
+## Step 2: Build the Zeek inventory and identify the client
 
 ~~~bash
 LOGDIR=$(mktemp -d "$WORK/zeek.XXXXXX")
@@ -122,7 +134,7 @@ Shows ports, HTTP outcomes, and sizes without printing bodies. One plaintext GET
 
 ![One client originated 133 of 134 Zeek connection records.](screenshots/04_primary_client_counts.png)
 
-## Step 3: Verify the redirect in Zeek and Wireshark
+## Step 3: Verify the GitLab redirect in Zeek and Wireshark
 
 ~~~bash
 zeek-cut -u ts uid host status_code response_body_len resp_fuids < http.log
@@ -168,7 +180,7 @@ Inspect **frame 217** and expand **Hypertext Transfer Protocol → Location**. A
 
 ![TCP stream 51 shows the PowerShell User-Agent and HTTPS redirect to the same GitLab path. The path is redacted.](screenshots/09_wireshark_redirect_headers.png)
 
-## Step 4: Correlate DNS, TLS, and connection bytes
+## Step 4: Corroborate delivery-side contact
 
 ~~~bash
 zeek-cut -u ts id.orig_h query rcode_name answers < dns.log |
@@ -205,7 +217,7 @@ The exact hostname is an indicator for an authorized search, not a URL to visit.
 
 ![Zeek shows 6,559,210 responder bytes on the Palegrove TLS connection.](screenshots/10_tls_delivery_byte_counts.png)
 
-## Step 5: Check the five reported follow-on hostnames
+## Step 5: Hunt the five reported follow-on hostnames
 
 ~~~bash
 zeek-cut -u ts uid id.orig_h id.resp_h server_name established < ssl.log |
@@ -231,7 +243,7 @@ sort -k1,1
 
 Retrieves directional byte counts for those six UIDs from this Zeek run. If your own run assigns different UIDs, replace these with the six UIDs your TLS search returned. These sessions accounted for **27,127 client-to-server bytes** and **12,073,172 server-to-client bytes**. Five client-initiated resets (`RSTO`) were observed; the remaining session was established without a termination observed (`S1`). Neither state proves a security block. The observed traffic was predominantly inbound, and the content is encrypted; these counts do not prove credential theft.
 
-The reputation lookups are later snapshot context, not proof of what happened at capture time. Prefer the exact SNI value to a shared destination IP when matching this case.
+The later VirusTotal snapshots showed **11/92** flags for `brunchusher[.]global` and **7/92** for `edge.wickenfell[.]cc`. They are reputation context, not capture-time packet evidence. Prefer the exact SNI value to a shared destination IP when matching this case.
 
 **Figure 11.** Zeek shows six established TLS sessions to five reported hostnames.
 
@@ -249,7 +261,7 @@ The reputation lookups are later snapshot context, not proof of what happened at
 
 ![Later VirusTotal context for another hostname; not evidence of execution.](screenshots/14_wickenfell_reputation.png)
 
-## Step 6: Reproduce the positive Suricata test
+## Step 6: Validate the Suricata rules on the full capture
 
 Create `clearfake-hunt.rules` in the current Zeek output folder. Copy and paste the whole block, including the last `EOF` on its own line. The same [rule file](clearfake-hunt.rules) is also available separately.
 
@@ -304,7 +316,15 @@ jq -r 'select(.event_type=="alert" and (.alert.signature_id==9002101 or .alert.s
 
 Counts only the two test rules. The verified result was **1 alert for 9002101** and **6 for 9002102**, agreeing with the counts from Zeek.
 
-## Step 7: Reproduce the negative control
+**Figure 16.** A clean Suricata replay processed 51,294 packets.
+
+![A clean Suricata replay processed 51,294 packets.](screenshots/16_suricata_offline_replay.png)
+
+**Figure 17.** Positive test: one delivery hostname alert and six follow-on hostname alerts.
+
+![Positive test: one delivery hostname alert and six follow-on hostname alerts.](screenshots/17_suricata_positive_alert_counts.png)
+
+## Step 7: Validate the rules on a nonmatching TLS stream
 
 The comparison is a nonmatching GitLab TLS stream from the same PCAP. It is not a declaration that all activity on that stream was benign.
 
@@ -344,15 +364,7 @@ jq -s '[.[] | select(.event_type=="alert" and (.alert.signature_id==9002101 or .
 
 The verified result was **0 alerts** for these two rules. This establishes that the rules matched the expected hostnames in one capture and did not match this one nonmatching TLS stream. It does not establish a false-positive rate or coverage of every Amatera variant.
 
-**Figure 16.** A clean Suricata replay processed 51,294 packets.
-
-![A clean Suricata replay processed 51,294 packets.](screenshots/16_suricata_offline_replay.png)
-
-**Figure 17.** Positive test: one delivery hostname alert and six follow-on hostname alerts.
-
-![Positive test: one delivery hostname alert and six follow-on hostname alerts.](screenshots/17_suricata_positive_alert_counts.png)
-
-## Step 8: Record the outcome and next defensive action
+## Step 8: Document the finding and handoff
 
 | Evidence | What it supports |
 | --- | --- |
@@ -363,7 +375,19 @@ The verified result was **0 alerts** for these two rules. This establishes that 
 
 **Verdict:** The hypothesis is supported for **network contact and relative ordering**. It is not proven that a particular script ran or that one session caused the next. This was a training exercise; no conclusion about a live endpoint follows from this capture.
 
-**Mitigations:** On an authorized network, start with alert-only monitoring for the exact reported hostnames. Check DNS/TLS visibility and endpoint process telemetry before making a host-impact determination. Use browser and OS protections, train users to reject verification prompts that ask them to run a command, and follow the organization’s incident response process if independently corroborated endpoint activity is found. Do not broadly block GitLab or shared hosting IPs based on this training capture.
+**Handoff:** “One training client contacted the reported delivery hostname and five follow-on hostnames. Zeek showed six established follow-on TLS sessions. Suricata returned seven alerts on the training capture and zero on one nonmatching TLS control. This evidence does not identify the encrypted payload or confirm execution or credential theft.” See the [incident report](incident-report.md) for the full timeline, confidence, and evidence limits.
+
+## Mitigations
+
+| Priority | Action | How to verify |
+| --- | --- | --- |
+| Prevent the lure from leading to execution | Teach users that a verification page should never ask them to paste and run a shell command; preserve the prompt or URL and report it through the approved channel. | In a harmless awareness exercise, confirm users know the reporting route. Do not reproduce the malicious workflow. |
+| Corroborate endpoint activity | For an authorized investigation, align browser or proxy history with DNS/TLS, EDR process records, and available PowerShell logging. | Match the same endpoint and UTC window; collect the process record before labeling execution or file delivery confirmed. |
+| Enforce targeted controls | Start with alert-only monitoring for the exact reported hostnames. Escalate a corroborated endpoint finding through the approved response process. | Validate expected alerts on approved traffic and review impact before blocking; do not block the whole GitLab service or a shared CDN address solely from this capture. |
+
+## MITRE ATT&CK mapping
+
+[Read the separate evidence-to-technique mapping](mitre-attack.md). It distinguishes packet observations, behaviors reported by the publisher or submitter, and endpoint behaviors the PCAP could not establish.
 
 ## Troubleshooting and fixes
 
