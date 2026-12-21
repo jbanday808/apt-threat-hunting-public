@@ -2,13 +2,15 @@
 
 [Repository home](../README.md)
 
-| Case | Start here |
-| --- | --- |
-| APT29 / Midnight Blizzard | [Hunt workflow](APT29/README.md) · [Public-source report](APT29/public-threat-hunt-2026-12-06.md) |
-| HashWhisker | [Threat intelligence and hunt walkthrough](hashwhisker/README.md) · [Hunt report](hashwhisker/incident-report.md) |
-| Defender email investigation | [Email lab](defender-email-awareness/README.md) · [Proactive hunt](defender-email-awareness/proactive-threat-hunt.md) |
-| ClearFake ClickFix / ACR-Amatera | [Hunt walkthrough](clearfake-amatera/README.md) · [Incident report](clearfake-amatera/reports/incident-report.md) · [MITRE ATT&CK mapping](clearfake-amatera/reports/mitre-attack.md) |
-| RKPRootkit | [Read-only driver-load hunt and SPL](rkprootkit/README.md) |
-| Synthetic SOC escalation | [Offline investigation and handoff](soc-escalation/README.md) |
+**Start with the synthetic SOC walkthrough** if you have no SIEM or packet-capture tools. Use the table to choose a guide that fits the evidence you already have.
 
-Search authorized logs only. Treat public indicators as leads, not proof of local activity.
+| Case | What you'll use |
+| --- | --- |
+| [Synthetic SOC escalation](soc-escalation/README.md) | Offline example records and a written handoff. |
+| [ClearFake ClickFix / ACR-Amatera](clearfake-amatera/README.md) | Saved packets, Zeek, Wireshark, and offline Suricata and YARA checks. [Report](clearfake-amatera/reports/incident-report.md) · [ATT&CK mapping](clearfake-amatera/reports/mitre-attack.md) |
+| [APT29 / Midnight Blizzard](APT29/README.md) | Public reporting and approved SIEM data. [Beginner Splunk walkthrough](APT29/beginner-spl-walkthrough.md) · [Public-source report](APT29/public-threat-hunt-2026-12-06.md) |
+| [HashWhisker](hashwhisker/README.md) | Existing Windows process and network logs, where available. [Report](hashwhisker/incident-report.md) |
+| [RKPRootkit](rkprootkit/README.md) | Preserved Windows event logs and optional Splunk comparisons. |
+| [Defender email investigation](defender-email-awareness/README.md) | A harmless lab email or a sample CSV. [Proactive hunt](defender-email-awareness/proactive-threat-hunt.md) |
+
+Search approved evidence only. Check coverage before interpreting an empty search, and corroborate any match before claiming compromise.

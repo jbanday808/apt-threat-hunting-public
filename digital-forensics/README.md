@@ -2,10 +2,13 @@
 
 [Repository home](../README.md)
 
-- [Windows disk and memory lab](windows-dfir/README.md): verify a synthetic disk image in Autopsy and FTK Imager, then find a known process in a separate RAM capture with Volatility.
-- [Linux cron forensic lab](linux-dfir-cron/README.md): verify a practice image, extract artifacts with The Sleuth Kit, and build an evidence timeline.
-- [Linux forensics cheat sheet](linux-forensics-cheat-sheet/README.md): review Linux logs, correlate audit events, check file metadata and permissions, and verify a working image before opening it in Autopsy.
+**New to forensics?** Start with the Linux cron lab. It creates synthetic evidence, so you do not need a real incident or a disk image from another computer.
 
-- [RKPRootkit evidence-handling lab](rkprootkit/README.md): recover a synthetic note in Autopsy and The Sleuth Kit, then independently verify the Windows log-only FTK image.
+| Guide | What you'll do |
+| --- | --- |
+| [Linux cron forensic lab](linux-dfir-cron/README.md) | Verify a practice image, recover files with The Sleuth Kit, and build a timeline. |
+| [Linux forensics cheat sheet](linux-forensics-cheat-sheet/README.md) | Check Linux logs and file metadata, then verify a working image before opening it in Autopsy. |
+| [Windows disk and memory lab](windows-dfir/README.md) | Compare Autopsy and FTK Imager on a practice disk image, then find a known process in a separate RAM capture with Volatility. |
+| [RKPRootkit evidence handling](rkprootkit/README.md) | Recover a synthetic note on Kali. Optionally verify an FTK image containing only Windows event logs. |
 
-Each lab keeps its instructions, screenshots, and incident reports together.
+Use verified working copies. Keep original captures and private logs out of GitHub.

@@ -1,5 +1,13 @@
 # Senior SOC walkthrough: review, respond, hand off
 
+## Case overview
+
+- **Goal:** Decide whether a synthetic sign-in and mailbox-rule alert warrant human escalation.
+- **Setup:** Offline example records; no SIEM required. Python is optional for the [read-only check](#read-only-automation).
+- **What you did:** [Read the timeline](#scenario-and-decision), decide what to escalate, then compare your handoff with the example.
+- **What you found:** The sample decision escalates the mailbox change without claiming compromise or data loss. [Sample handoff](#sample-case-record-and-handoff)
+- **What you’d do differently:** Look for a shared session or request identifier and verify rule approval before attributing both events to one actor.
+
 **Synthetic tabletop.** No employer data, live integration, or production incident result. This exercise is separate from the repository’s public APT29 research.
 
 ## Scenario and decision

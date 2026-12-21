@@ -1,5 +1,13 @@
 # Proactive threat hunt: HashWhisker
 
+## Case overview
+
+- **Goal:** Check whether existing telemetry shows the exact reported HashWhisker file or contact with reported infrastructure.
+- **Setup:** Authorized Windows lab records in Splunk; published research; Zeek or other connection records if available.
+- **What you did:** [Start with Step 1](#step-1-define-what-you-expect-to-see). Check coverage, search for the checksum, then look for relevant network evidence.
+- **What you found:** No exact match in 1,844 SHA-256-bearing process starts. Network activity was not assessed. [Hunt report](incident-report.md)
+- **What you’d do differently:** Verify usable network telemetry for the same endpoint and time window before drawing a network conclusion.
+
 ## Evidence screenshots
 
 Every screenshot is placed beside the check it documents. [Open the complete figure index](screenshots/README.md).

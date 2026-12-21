@@ -2,6 +2,14 @@
 
 [DFIR overview](../README.md) · [Completed incident report](incident-report.md) · [Figure index](screenshots/README.md) · [Next: Memory forensics](../memory/README.md)
 
+## Case overview
+
+- **Goal:** Verify a synthetic disk image and confirm that two tools display the same training note.
+- **Setup:** Kali and Windows lab VMs, classic Autopsy, FTK Imager, PowerShell, and a practice Ext2 image.
+- **What you did:** [Create the image in Step 1](#step-1-create-the-image-on-kali), then verify it before opening it in the second tool.
+- **What you found:** Both tools showed the same note. The Windows copy matched before FTK review. [Incident report](incident-report.md)
+- **What you’d do differently:** Record a post-review Windows checksum as well; it was not recorded in the worked example.
+
 **Goal:** Create a practice disk image, verify it with SHA-256, and read the same note in Autopsy and FTK Imager. SHA-256 gives you a checksum to compare. A match tells you the file’s bytes did not change.
 
 **Before you start:** Use authorized Kali and Windows lab VMs. You need classic Autopsy and Ext2 tools on Kali, FTK Imager and PowerShell on Windows, and an approved way to transfer files. The [official FTK Imager download form](https://go.exterro.com/l/43312/2023-05-03/fc4b78) asks for a **business email**; a personal address was not accepted in this lab. Use a business address you’re authorized to use.

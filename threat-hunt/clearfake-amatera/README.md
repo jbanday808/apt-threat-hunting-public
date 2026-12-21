@@ -2,6 +2,16 @@
 
 [Threat Hunt index](../README.md) · [Incident report](reports/incident-report.md) · [MITRE ATT&CK mapping](reports/mitre-attack.md) · [Suricata rules](rules/clearfake-hunt.rules) · [Rule explanations](rules/suricata-rules-explained.md) · [YARA IOC rule](rules/clearfake-hostname-iocs.yar) · [Hunt overview](#proactive-threat-hunt-overview) · [Tools used](#tools-used) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
 
+## Case overview
+
+- **Goal:** Determine whether one Windows client contacted the reported ClearFake delivery and follow-on hostnames.
+- **Setup:** Kali lab; published Windows packet capture; Zeek, Wireshark, Suricata, and optional YARA.
+- **What you did:** [Start with Step 1](#step-1-state-the-hypothesis-and-verify-the-inputs). Verify the capture, compare DNS and TLS, and test the rules offline.
+- **What you found:** Six established follow-on TLS sessions reached five reported hostnames. Suricata produced seven alerts in the full capture and none in one control. [Validation screenshot](screenshots/17_suricata_positive_alert_counts.png)
+- **What you’d do differently:** Use endpoint logs from the same host and time before claiming execution or credential theft.
+
+**Lab flow:** Saved packet capture → Zeek logs and Wireshark packet review → Suricata packet checks and optional YARA log scan → incident report.
+
 **Lab role:** Cyber Threat Hunter. **Question:** Did one Windows client contact the reported ClearFake delivery host and follow-on infrastructure? **Scope:** One published ACR/Amatera Windows training capture. The capture window is **November 13, 2026, 22:40:54–22:47:26 UTC (12:40:54–12:47:26 p.m. HST)**. Kali was used to analyze the saved packets offline.
 
 **Result:** The same client contacted the reported delivery hostname and **all five** follow-on hostnames in **six established TLS sessions**. Two case-specific Suricata rules produced **seven alerts** in the training capture and **zero** in a nonmatching GitLab TLS control. Endpoint execution, payload identity, and credential theft were not established. This is **CAT 0: Training and Exercises**, used as a lab label, not a live incident or a finding about the analyst’s browser.

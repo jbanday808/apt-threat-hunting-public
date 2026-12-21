@@ -1,5 +1,13 @@
 # Linux Forensic Imaging and Cron Investigation
 
+## Case overview
+
+- **Goal:** Recover files from a verified practice image and determine whether a scheduled job ran and was authorized.
+- **Setup:** Kali, The Sleuth Kit, a synthetic ext4 image, and simulated authentication, job, and change records.
+- **What you did:** [Build the evidence in Step 1](#step-1-prepare-a-fresh-workspace), verify the working copy, and reconstruct the timeline.
+- **What you found:** The image verified. Records show `sync-check` ran, but the change record only approved `approved-health`. [Incident report](incident-report.md)
+- **What you’d do differently:** Look for an owner or approval record for the exact job before deciding whether the activity was unauthorized.
+
 This beginner lab shows how to make and verify a forensic working copy, extract four files with The Sleuth Kit, and trace an alert back to a recorded sign-in and file change. It records a completed Kali workflow on **synthetic evidence**. It is separate from the APT29 hunt and is not a production incident.
 
 **Question:** Did the unfamiliar scheduled job only exist on disk, or did it also run? What can the available records prove about its authorization?

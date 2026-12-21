@@ -2,6 +2,14 @@
 
 [Digital Forensics index](../README.md) · [Synthetic Linux disk lab](../linux-dfir-cron/README.md) · [Troubleshooting: Errors and Fixes](troubleshooting/README.md)
 
+## Case overview
+
+- **Goal:** Practice reading Linux security records and verifying a working forensic image.
+- **Setup:** Kali practice VM, synthetic logs, common shell tools, and Autopsy for the disk exercise.
+- **What you did:** [Follow Steps 1–9](#step-1-prepare-your-workspace-and-choose-the-right-logs), or open the step for the evidence you have.
+- **What you found:** The inline figures show how to read login and audit records and verify a practice image. This is not a production incident.
+- **What you’d do differently:** Check which log sources were enabled before treating missing entries as evidence of no activity.
+
 A beginner reference for reviewing Linux logs, inspecting files, and examining a disk image. Use authorized systems and verified copies. This is a training recap, not a production incident report.
 
 Follow Steps 1–9 in order, or use the commands as a quick reference. The figures were captured on December 19, 2026 HST. Figures 2–5 use synthetic records; Figures 1 and 6–13 show the Kali practice system and synthetic disk exercise. Local identifiers were redacted.

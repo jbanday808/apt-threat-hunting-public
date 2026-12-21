@@ -1,5 +1,13 @@
 # Investigation 2: Find a known process in a Windows memory capture
 
+## Case overview
+
+- **Goal:** Find a known Notepad++ process in an authorized Windows RAM capture.
+- **Setup:** Clean Windows lab VM, PowerShell, FTK Imager, Volatility 3, and private storage for the capture.
+- **What you did:** [Start with Step 1](#step-1-install-volatility-3-in-its-own-environment), record the process, then compare it with the memory results.
+- **What you found:** Volatility found PID 9952 with the matching start time. [Worked result](#step-5-find-the-known-process)
+- **What you’d do differently:** Document acquisition integrity separately and never publish the raw memory dump.
+
 ## Evidence screenshots
 
 The screenshots sit beside the capture and verification steps. [Open the complete figure index](screenshots/README.md).
