@@ -4,6 +4,8 @@
 
 **Goal:** Determine whether an authorized device only looked up or contacted a fake meeting or news site, or also shows signs that a backdoor ran. Iru assesses an Iranian state link with **moderate confidence**; it does not name a confirmed APT group. This is a hunt guide, not a report of results.
 
+**Looking for the offline PCAP screenshots?** See the [MacFinger / DownTheDRAIN lab](../macfinger-down-the-drain/README.md) and its [screenshots folder](../macfinger-down-the-drain/screenshots/). That capture is a separate practice case, not evidence for RandApp.
+
 ## Step 1: Set up and confirm you have logs
 
 **Hypothesis:** If a user followed the fake verification instructions, the same device may show a campaign-domain hit followed by a suspicious file, process, or automatic-start entry.
