@@ -2,7 +2,7 @@
 
 [Threat Hunt index](../README.md) · [Publisher’s December 10, 2026 case page](https://www.malware-traffic-analysis.net/2026/12/10/index.html)
 
-**Goal:** Trace the reported macOS ClickFix activity in a saved packet capture. This is a separate case from [RandApp / DotNetAgent](../randapp/README.md). Only capture preparation has been documented so far; network findings are pending.
+**Goal:** Trace the reported macOS ClickFix activity in a saved packet capture. This is a separate case from [RandApp / DotNetAgent](../randapp/README.md). Capture preparation and Zeek log generation are documented below. Network findings are pending.
 
 **Setup:** Kali Linux, 7-Zip, Wireshark or Zeek, and the publisher’s **22.1 MB PCAP ZIP**. Skip the separate malware archive. Read saved packets offline; do not replay packets, open the reported domains, or run files recovered from the capture.
 
@@ -64,6 +64,10 @@ TZ=UTC capinfos -a -e -c "$PCAP"
 ~~~
 Shows the first and last packet times in UTC, plus the packet count. Use this window for the investigation.
 
+**Figure 04.** The capture contains about 45,000 packets from `2026-12-10 01:12:38.728129` through `02:36:09.887907` UTC. The screenshot records the SHA-256 checksum above the packet summary.
+
+![Capture checksum and UTC packet time window](screenshots/04_pcap_checksum_and_utc_window.png)
+
 ~~~bash
 LOGDIR=$(mktemp -d "$HOME/macfinger-zeek.XXXXXX")
 ~~~
@@ -83,3 +87,22 @@ Uses Zeek to read the capture offline and create logs.
 ls -lh -- *.log
 ~~~
 Lists the logs that were actually generated. Record any expected log that is missing before drawing conclusions.
+
+
+**Figure 05.** Zeek produced 11 logs, including conn.log, dns.log, http.log, ssl.log, files.log, and websocket.log. A log’s presence is not evidence that a reported indicator is in it.
+
+![Zeek command and the eleven generated logs](screenshots/05_zeek_log_inventory.png)
+
+## Step 3: Identify the client and trace the reported traffic
+
+~~~bash
+zeek-cut id.orig_h < conn.log | sort | uniq -c | sort -nr | head -10
+~~~
+Counts connections started by each IP. The busiest client is a starting point, not proof of compromise.
+
+~~~bash
+zeek-cut -u ts uid id.orig_h id.resp_h id.resp_p method uri status_code < http.log |
+  awk -F '\t' '$4=="2.56.127.220" || ($4=="83.141.88.113" && $5==8133)' |
+  sort -k1,1
+~~~
+Reads saved HTTP metadata for the two servers reported by the publisher. Compare the client IP and UTC times to see whether the same client contacted both. Check the status codes and keep the Zeek connection IDs for later verification. Document metadata only; do not publish request bodies, cookies, credentials, or file contents. A matching request or response does not independently show execution or credential theft.
