@@ -9,6 +9,7 @@
 | [Synthetic SOC escalation](soc-escalation/README.md) | Offline example records and a written handoff. |
 | [ClearFake ClickFix / ACR-Amatera](clearfake-amatera/README.md) | Saved packets, Zeek, Wireshark, and offline Suricata and YARA checks. [Report](clearfake-amatera/reports/incident-report.md) · [ATT&CK mapping](clearfake-amatera/reports/mitre-attack.md) |
 | [APT29 / Midnight Blizzard](APT29/README.md) | Public reporting and approved SIEM data. [Beginner Splunk walkthrough](APT29/beginner-spl-walkthrough.md) · [Public-source report](APT29/public-threat-hunt-2026-12-06.md) |
+| [MacFinger ClickFix / DownTheDRAIN](macfinger-down-the-drain/README.md) | Saved macOS packet capture, extraction evidence, and Zeek setup. |
 | [RandApp / DotNetAgent](randapp/README.md) | Existing Zeek and Sysmon logs in Splunk, plus separate Windows and macOS endpoint checks. |
 | [HashWhisker](hashwhisker/README.md) | Existing Windows process and network logs, where available. [Report](hashwhisker/incident-report.md) |
 | [RKPRootkit](rkprootkit/README.md) | Preserved Windows event logs and optional Splunk comparisons. |
