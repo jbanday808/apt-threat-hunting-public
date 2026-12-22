@@ -2,7 +2,7 @@
 
 [Threat Hunt index](../README.md) · [Publisher’s December 10, 2026 case page](https://www.malware-traffic-analysis.net/2026/12/10/index.html)
 
-**Goal:** Trace the reported macOS ClickFix activity in a saved packet capture. This is a separate case from [RandApp / DotNetAgent](../randapp/README.md). Capture preparation and Zeek log generation are documented below. Network findings are pending.
+**Goal:** Trace the reported macOS ClickFix activity in a saved packet capture. This is a separate case from [RandApp / DotNetAgent](../randapp/README.md). The figures below document the offline workflow. Local identifiers and session headers are not included in the public write-up.
 
 **Setup:** Kali Linux, 7-Zip, Wireshark or Zeek, and the publisher’s **22.1 MB PCAP ZIP**. Skip the separate malware archive. Read saved packets offline; do not replay packets, open the reported domains, or run files recovered from the capture.
 
@@ -111,3 +111,36 @@ Reads saved HTTP metadata for the two servers reported by the publisher. Compare
 **Figure 06.** Example of comparing HTTP response metadata with a Zeek connection record. Local identifiers are redacted.
 
 ![Zeek HTTP and connection metadata with local identifiers redacted](screenshots/06_http_downloads_and_websocket.png)
+
+
+**Figure 07.** VirusTotal reputation snapshot for the follow-on IP. Vendor ratings are supporting context, not packet evidence.
+
+![VirusTotal reputation snapshot for the follow-on IP](screenshots/07_virustotal_follow_on_ip.png)
+
+## Step 4: Cross-check the downloads and protocol upgrade
+
+Match the HTTP response file IDs against `files.log`. Review the reported file type and missing-byte count. Then match the HTTP upgrade’s connection ID against `websocket.log`. A file record does not prove execution, and a WebSocket upgrade does not prove remote control.
+
+**Figure 08.** Zeek file metadata and the matching WebSocket record. No payloads are shown.
+
+![Zeek file and WebSocket metadata with the local client address removed](screenshots/08_file_and_websocket_metadata.png)
+
+**Figure 09.** The packet reference and UTC timestamp in Wireshark. The address and packet-byte panes are excluded.
+
+![Wireshark frame 36727 and its UTC arrival time](screenshots/09_wireshark_frame_36727.png)
+
+**Figure 10.** The server’s protocol-switch response. Only the status line and upgrade headers are shown.
+
+![HTTP 101 Switching Protocols and Upgrade websocket](screenshots/10_websocket_upgrade_response.png)
+
+## Step 5: Check the reported lure hostname
+
+Look for an exact hostname match in Zeek’s DNS query field and TLS server-name field. A DNS lookup is not a page visit. In the TLS log, `T` means the session was established, not that a user followed the prompt.
+
+**Figure 11.** DNS lookup for the reported lure hostname.
+
+![Zeek DNS lookup results for the reported lure hostname](screenshots/11_zeek_lure_dns.png)
+
+**Figure 12.** Zeek TLS results for the same hostname.
+
+![Zeek TLS handshake results for the reported lure hostname](screenshots/12_zeek_lure_tls.png)
