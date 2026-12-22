@@ -4,7 +4,9 @@
 
 **Goal:** Trace the reported macOS ClickFix activity in a saved packet capture. This is a separate case from [RandApp / DotNetAgent](../randapp/README.md). The figures below document the offline workflow. Local identifiers and session headers are not included in the public write-up.
 
-**Setup:** Kali Linux, 7-Zip, Wireshark or Zeek, and the publisher’s **22.1 MB PCAP ZIP**. Skip the separate malware archive. Read saved packets offline; do not replay packets, open the reported domains, or run files recovered from the capture.
+**Setup:** Kali Linux, 7-Zip, Zeek, and Wireshark, and the publisher’s **22.1 MB PCAP ZIP**. Skip the separate malware archive. Read saved packets offline; do not replay packets, open the reported domains, or run files recovered from the capture.
+
+**Hypothesis:** If the reported MacFinger activity is in this capture, the same client should appear in the lure-site traffic, the downloads, and the follow-on connections. Check each link rather than treating one match as proof of infection.
 
 ## Step 1: Prepare the capture
 
@@ -98,7 +100,7 @@ Lists the logs that were actually generated. Record any expected log that is mis
 ~~~bash
 zeek-cut id.orig_h < conn.log | sort | uniq -c | sort -nr | head -10
 ~~~
-Counts connections started by each IP. The busiest client is a starting point, not proof of compromise.
+Counts the connections each client started and lists the busiest first. One client initiated 265 connection records in this capture. Use its source IP to follow the same computer across the logs. A high count alone does not show an infection.
 
 ~~~bash
 zeek-cut -u ts uid id.orig_h id.resp_h id.resp_p method uri status_code < http.log |
@@ -119,7 +121,24 @@ Reads saved HTTP metadata for the two servers reported by the publisher. Compare
 
 ## Step 4: Cross-check the downloads and protocol upgrade
 
-Match the HTTP response file IDs against `files.log`. Review the reported file type and missing-byte count. Then match the HTTP upgrade’s connection ID against `websocket.log`. A file record does not prove execution, and a WebSocket upgrade does not prove remote control.
+Start with the HTTP records from Step 3. HTTP 200 means the server returned a successful response; inspect the response metadata to see what Zeek recorded.
+
+~~~bash
+zeek-cut -u ts uid uri status_code response_body_len resp_fuids < http.log |
+  awk -F '\t' '$3=="/7b5b0547a6391d" || $3=="/4de0614531e839"'
+~~~
+Shows the two reported downloads, their HTTP status, response sizes, and Zeek file IDs. Confirm the connection IDs match the records from Step 3.
+
+~~~bash
+zeek-cut -u ts fuid mime_type seen_bytes total_bytes missing_bytes < files.log
+~~~
+Match the **file IDs** from the HTTP results with the **fuid** column here. Zeek recorded a 4,697-byte shell script and a 35,236,672-byte Mach-O executable, with zero missing bytes in both records. Matching sizes and file types do not verify a published checksum or prove execution.
+
+~~~bash
+zeek-cut -u ts uid id.orig_h id.resp_h id.resp_p method uri status_code < http.log |
+  awk -F '\t' '$5==8133 && $8==101'
+~~~
+Finds the HTTP 101 response and shows its **connection ID (uid)**. Match that ID against the entry in **websocket.log**. Then open the PCAP with **wireshark -n -r "$PCAP"** and use **tcp.port == 8133 && http.response.code == 101** in the display filter. This case shows the request in frame 36723 and the response in frame 36727. The response confirms the protocol switched to WebSocket; it does not show whether anyone remotely controlled the device.
 
 **Figure 08.** Zeek file metadata and the matching WebSocket record. No payloads are shown.
 
@@ -135,7 +154,17 @@ Match the HTTP response file IDs against `files.log`. Review the reported file t
 
 ## Step 5: Check the reported lure hostname
 
-Look for an exact hostname match in Zeek’s DNS query field and TLS server-name field. A DNS lookup is not a page visit. In the TLS log, `T` means the session was established, not that a user followed the prompt.
+~~~bash
+zeek-cut -u ts id.orig_h query rcode_name answers < dns.log |
+  awk -F '\t' 'tolower($3) ~ /^fern-moss-fiofkayn\.pro\.?$/'
+~~~
+Finds exact DNS lookups of the reported hostname. A lookup means the computer asked for the address, not that it visited the page.
+
+~~~bash
+zeek-cut -u ts uid id.orig_h id.resp_h server_name established < ssl.log |
+  awk -F '\t' 'tolower($5) ~ /^fern-moss-fiofkayn\.pro\.?$/'
+~~~
+Finds the exact name in the TLS handshake. Check the same source client as Step 3. In the **established** column, **T** means the encrypted session was established. It does not reveal the page contents. Two sessions matched in this capture, the first about 92 seconds before the first download request.
 
 **Figure 11.** DNS lookup for the reported lure hostname.
 
@@ -144,3 +173,18 @@ Look for an exact hostname match in Zeek’s DNS query field and TLS server-name
 **Figure 12.** Zeek TLS results for the same hostname.
 
 ![Zeek TLS handshake results for the reported lure hostname](screenshots/12_zeek_lure_tls.png)
+
+## Step 6: Write the findings and close
+
+| UTC on December 10, 2026 | What the capture showed |
+| --- | --- |
+| 01:12:39 | The client looked up the reported lure hostname and established a TLS session to it. |
+| 01:14:11–12 | The same client received the shell script and Mach-O file. The first observed follow-on POST was logged at 01:14:12. |
+| 01:19:24 | The server returned HTTP 101 and accepted the WebSocket upgrade. Zeek and Wireshark corroborated it. |
+| After the first download request | Repeated HTTP POSTs were recorded on the follow-on server. The reviewed HTTP rows included 43 POSTs to the telemetry path and 64 to the credentials-named path. Those counts are log rows, not distinct sessions or stolen credentials. |
+
+**Conclusion:** The capture corroborates the reported network activity. It does not establish what the user clicked or pasted, whether the downloads executed, whether credentials were stolen, or whether anyone controlled the Mac. No endpoint logs were examined.
+
+**Context:** VirusTotal ratings and registration data can help prioritize a lead, but are not packet evidence. A later certificate naming a different host was not used to attribute the December 10 traffic.
+
+**Handoff:** Record the PCAP checksum, UTC window, relevant Zeek IDs, and Wireshark frame references. Share only redacted figures; keep the capture, raw headers, tokens, and payloads out of the public repository. This is a training case, separate from RandApp.
