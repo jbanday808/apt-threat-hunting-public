@@ -1,0 +1,83 @@
+# RandApp / DotNetAgent: Proactive Threat Hunt
+
+[Threat Hunt index](../README.md) · [Iru campaign report, December 17, 2026](https://www.iru.com/blog/randapp-iranian-espionage-campaign)
+
+**Goal:** Determine whether an authorized device only looked up or contacted a fake meeting or news site, or also shows signs that a backdoor ran. Iru assesses an Iranian state link with **moderate confidence**; it does not name a confirmed APT group. This is a hunt guide, not a report of results.
+
+## Step 1: Set up and confirm you have logs
+
+**Hypothesis:** If a user followed the fake verification instructions, the same device may show a campaign-domain hit followed by a suspicious file, process, or automatic-start entry.
+
+Use Splunk **Search & Reporting** with your approved lab data. Set the time picker to **December 1, 2026 through the time of the hunt** as a starting point, and write down the UTC bounds. If you have older records, extend back to July 5, the first delivery date reported by Iru.
+
+~~~spl
+| tstats count min(_time) AS first_event max(_time) AS last_event
+  WHERE (index=zeek OR index=sysmon OR index=windows)
+  BY index sourcetype
+| convert ctime(first_event) ctime(last_event)
+~~~
+
+**What it does:** Counts events by log type and shows the first and last events returned in your Splunk display timezone. These timestamps do not prove uninterrupted collection. Open a known-safe event to confirm each source and check its field names. These are the indexes used in earlier lab guides; an earlier check returned **zero Zeek events in its window**, so recheck coverage. If Zeek is empty, try the Sysmon DNS search below. If you have no macOS logs, record **Mac not assessed**. Never open the reported sites or run a sample to validate the hunt.
+
+## Step 2: Search for exact domain matches
+
+The Atlantic Council and CBS News lookalikes are reported lure sites. The two other domain names in the search are reported command-and-control servers. The names are written normally inside SPL for searching saved logs only. See Iru's Network indicator table for additional fallback domains to include in a broader pass.
+
+~~~spl
+(index=zeek (query=* OR server_name=*))
+OR (index=sysmon EventCode=22 QueryName=*)
+| eval domain=replace(lower(coalesce(query,server_name,QueryName)), "[.]$", "")
+| where domain IN ("atlanticcouncil.co","meet.atlanticcouncil.co","meet.atlanticcouncil.live","cbsnews.date","politicsurvey.com","politicrand.org")
+| table _time index source host uid domain id.orig_h id.resp_h rcode_name established Image ProcessGuid
+| sort 0 _time
+~~~
+
+**What it does:** Checks Zeek DNS/TLS and Windows Sysmon DNS, removes a trailing dot, and keeps exact hostname matches. If expected fields are blank, inspect the raw event and adjust field names before interpreting zero hits. In Zeek, use the source IP and the same sensor's TLS and connection records; Splunk's Zeek *host* may be the sensor, not the client. In Sysmon, use the host and process GUID. A DNS query is not an allowed connection, and a TLS handshake is not proof that anything ran. If you have a proxy log, check the action to see whether it allowed or blocked the request.
+
+## Step 3: Check the device for signs of execution
+
+Start with the same device and **30 minutes before and after** the first hit. Expand if needed. Also search the full approved window for the distinctive files below, even if the network search is empty.
+
+**Windows:** Replace LAB-HOST with the host value from your logs. Searches use existing data only.
+
+~~~spl
+index=sysmon host="LAB-HOST"
+((EventCode=1 Image="*DataExchangeHost.exe") OR
+ (EventCode=11 TargetFilename="*umpdc.dll") OR
+ (EventCode=7 ImageLoaded="*umpdc.dll"))
+| table _time EventCode host Image ImageLoaded TargetFilename ProcessGuid
+| sort 0 _time
+~~~
+
+**What it does:** Shows the process start (1), file creation (11), and DLL load (7), if collected. A copy of the legitimate executable in ProgramData beside the reported DLL is more useful than the filename alone. Check whether the **Check System Updates** task points to that copy using your Task Scheduler logs or approved task inventory. If Event 7 is available, use the same host and ProcessGuid to verify that the process loaded the DLL. Iru reported a five-minute task interval but did **not** confirm DLL sideloading. [Microsoft Sysmon reference](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon#events)
+
+**macOS:** In approved endpoint logs or file inventory, look for the two paths below. Check whether the file was present, whether the LaunchAgent was registered, and whether a related process ran. Record each separately.
+
+~~~text
+~/Library/LaunchAgents/com.updatechecker.myrandapp.plist
+~/Library/Application Support/updatecheckerApp/myrandapp
+~~~
+
+Search the file SHA-256 field, if collected, for the reported December Apple silicon slice:
+
+~~~text
+8a21ce8b7448f7fae8e1a4122b581d1c0f91952f32c3c83a313fe9123b139930
+~~~
+
+**What it proves:** An exact match identifies that specific file content, not execution. The whole universal file has a different checksum. The reported 300-second LaunchAgent interval and 60–120-second polling delay are different behaviors; timing alone isn't a match.
+
+## Step 4: Record what you found
+
+| Evidence | Write down |
+| --- | --- |
+| DNS only | Name queried; contact and execution not verified. |
+| Proxy or TLS evidence | Connection allowed, blocked, or outcome unknown; execution not verified. |
+| File present | Record the path/checksum; check for a process start or verified DLL load. |
+| Corroborated execution or persistence | Escalate as suspected compromise and preserve evidence. |
+| No hits | No matches in the reviewed records. List gaps in dates, devices, or log types separately. |
+
+Save the UTC time, device, log source, event reference, finding, and next action. A VirusTotal score such as 13/92 is reputation context only; record the exact domain and lookup date if known.
+
+## Step 5: Hand off or close
+
+Send corroborated findings to incident response for evidence preservation and containment under the approved process. Do not infer data theft or actor identity from a hostname match. Close the hunt when each hit has a disposition and any coverage gap has an owner.
