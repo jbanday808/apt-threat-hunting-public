@@ -34,6 +34,30 @@ OR (index=sysmon EventCode=22 QueryName=*)
 
 **What it does:** Checks Zeek DNS/TLS and Windows Sysmon DNS, removes a trailing dot, and keeps exact hostname matches. If expected fields are blank, inspect the raw event and adjust field names before interpreting zero hits. In Zeek, use the source IP and the same sensor's TLS and connection records; Splunk's Zeek *host* may be the sensor, not the client. In Sysmon, use the host and process GUID. A DNS query is not an allowed connection, and a TLS handshake is not proof that anything ran. If you have a proxy log, check the action to see whether it allowed or blocked the request.
 
+### VirusTotal reference screenshots
+
+These snapshots were supplied on December 21, 2026 HST. Vendor counts and DNS records can change. These are reputation references, not logs from the lab or evidence of a compromise. Browser and account details were cropped out.
+
+**Figure 01. Atlantic Council lookalike:** `atlanticcouncil[.]co` had **8/92** vendor flags.
+
+![VirusTotal domain report showing eight of 92 vendor flags](screenshots/01_virustotal_atlanticcouncil_domain.png)
+
+**Figure 02. Meeting subdomain:** `meet.atlanticcouncil[.]co` had **13/92** vendor flags. VirusTotal listed `77.239.120[.]155` in its DNS records.
+
+![VirusTotal meeting subdomain report showing 13 of 92 vendor flags and a DNS record](screenshots/02_virustotal_meeting_subdomain.png)
+
+**Figure 03. Related IP address:** `77.239.120[.]155` had **7/92** vendor flags. An IP match alone is a lead; confirm the hostname and time in your own logs.
+
+![VirusTotal IP report showing seven of 92 vendor flags](screenshots/03_virustotal_meeting_ip.png)
+
+**Figure 04. CBS News lookalike:** `cbsnews[.]date` had **13/92** vendor flags.
+
+![VirusTotal CBS News lookalike report showing 13 of 92 vendor flags](screenshots/04_virustotal_cbsnews_domain.png)
+
+**Figure 05. Reported July control domain:** `politicrand[.]org` had **11/92** vendor flags.
+
+![VirusTotal report for the July control domain showing 11 of 92 vendor flags](screenshots/05_virustotal_politicrand_domain.png)
+
 ## Step 3: Check the device for signs of execution
 
 Start with the same device and **30 minutes before and after** the first hit. Expand if needed. Also search the full approved window for the distinctive files below, even if the network search is empty.
@@ -66,6 +90,10 @@ Search the file SHA-256 field, if collected, for the reported December Apple sil
 
 **What it proves:** An exact match identifies that specific file content, not execution. The whole universal file has a different checksum. The reported 300-second LaunchAgent interval and 60–120-second polling delay are different behaviors; timing alone isn't a match.
 
+**Figure 06. RandApp Apple silicon file:** VirusTotal showed **28/63** vendor flags for the exact checksum above and identified it as a 64-bit ARM Mach-O file.
+
+![VirusTotal RandApp file report showing 28 of 63 vendor flags and macOS ARM file details](screenshots/06_virustotal_randapp_arm64.png)
+
 ## Step 4: Record what you found
 
 | Evidence | Write down |
@@ -76,7 +104,7 @@ Search the file SHA-256 field, if collected, for the reported December Apple sil
 | Corroborated execution or persistence | Escalate as suspected compromise and preserve evidence. |
 | No hits | No matches in the reviewed records. List gaps in dates, devices, or log types separately. |
 
-Save the UTC time, device, log source, event reference, finding, and next action. A VirusTotal score such as 13/92 is reputation context only; record the exact domain and lookup date if known.
+Save the UTC time, device, log source, event reference, finding, and next action. If you use a VirusTotal score, record which indicator it applies to and when you checked it.
 
 ## Step 5: Hand off or close
 
