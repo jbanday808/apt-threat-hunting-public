@@ -106,3 +106,8 @@ zeek-cut -u ts uid id.orig_h id.resp_h id.resp_p method uri status_code < http.l
   sort -k1,1
 ~~~
 Reads saved HTTP metadata for the two servers reported by the publisher. Compare the client IP and UTC times to see whether the same client contacted both. Check the status codes and keep the Zeek connection IDs for later verification. Document metadata only; do not publish request bodies, cookies, credentials, or file contents. A matching request or response does not independently show execution or credential theft.
+
+
+**Figure 06.** Example of comparing HTTP response metadata with a Zeek connection record. Local identifiers are redacted.
+
+![Zeek HTTP and connection metadata with local identifiers redacted](screenshots/06_http_downloads_and_websocket.png)
