@@ -3,3 +3,8 @@ SigninLogs
 | summarize count() by UserPrincipalName
 
 // Explanation: Lists accounts with available sign-in records to help verify the correct account.
+
+// Line-by-line explanation:
+// Line 1: Opens the user sign-in log table.
+// Line 2: Keeps records from the last 14 days.
+// Line 3: Lists each account and its number of sign-in records.

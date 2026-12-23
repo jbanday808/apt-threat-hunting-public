@@ -7,3 +7,12 @@ AuditLogs
 | project TimeGenerated, ActivityDisplayName, Actor, Result
 
 // Explanation: Identifies the user or application responsible for each account change.
+
+// Line-by-line explanation:
+// Line 1: Opens the directory change log.
+// Line 2: Keeps records from the last 14 days.
+// Line 3: Searches affected resources for the selected account.
+// Line 4: Creates an Actor field using the first available identity.
+// Line 5: Checks the name of the user who initiated the change.
+// Line 6: Uses the application name if the user name is unavailable.
+// Line 7: Displays the time, activity, actor and result.

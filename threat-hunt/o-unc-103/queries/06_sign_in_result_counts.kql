@@ -4,3 +4,9 @@ SigninLogs
 | summarize Count=count() by IPAddress, ResultType
 
 // Explanation: Counts logins by IP address and result to help compare successful and unsuccessful activity.
+
+// Line-by-line explanation:
+// Line 1: Opens the user sign-in log table.
+// Line 2: Keeps records from the last 14 days.
+// Line 3: Filters to the chosen account, ignoring upper/lowercase.
+// Line 4: Counts sign-in records for each IP address and outcome.

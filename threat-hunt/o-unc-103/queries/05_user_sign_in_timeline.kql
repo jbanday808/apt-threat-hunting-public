@@ -5,3 +5,10 @@ SigninLogs
 | order by CreatedDateTime desc
 
 // Explanation: Creates a timeline of the selected account’s sign-ins to show when, where and which application was used.
+
+// Line-by-line explanation:
+// Line 1: Opens the user sign-in log table.
+// Line 2: Keeps records from the last 14 days.
+// Line 3: Filters to the chosen account, ignoring upper/lowercase.
+// Line 4: Displays the event time, source IP, application and result.
+// Line 5: Sorts the newest events first.

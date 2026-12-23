@@ -4,3 +4,9 @@ AADNonInteractiveUserSignInLogs
 | summarize Count=count() by IPAddress, ResultType
 
 // Explanation: Counts background logins by network source and outcome to spot unexpected activity.
+
+// Line-by-line explanation:
+// Line 1: Opens background sign-in logs for user accounts.
+// Line 2: Keeps records from the last 14 days.
+// Line 3: Filters to the chosen account, ignoring upper/lowercase.
+// Line 4: Counts background sign-in records by IP address and outcome.

@@ -3,3 +3,8 @@ AADServicePrincipalSignInLogs
 | summarize count() by ServicePrincipalName, IPAddress, ResultType
 
 // Explanation: Shows application sign-ins, their network source and whether authentication succeeded.
+
+// Line-by-line explanation:
+// Line 1: Opens sign-in logs for applications (rather than people).
+// Line 2: Keeps records from the last 7 days.
+// Line 3: Counts sign-in records by application, IP and outcome.

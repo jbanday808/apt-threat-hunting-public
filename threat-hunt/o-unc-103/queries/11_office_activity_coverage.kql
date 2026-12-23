@@ -3,3 +3,8 @@ OfficeActivity
 | summarize count()
 
 // Explanation: Checks whether Microsoft 365 audit records are available; zero means no records returned.
+
+// Line-by-line explanation:
+// Line 1: Opens the Microsoft 365 activity log.
+// Line 2: Keeps records from the last 14 days.
+// Line 3: Counts all available activity records.

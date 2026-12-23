@@ -4,3 +4,9 @@ OfficeActivity
 | project TimeGenerated, Operation, ClientIP, ResultStatus
 
 // Explanation: Shows Microsoft 365 activities related to the selected account, such as email or file access.
+
+// Line-by-line explanation:
+// Line 1: Opens the Microsoft 365 activity log.
+// Line 2: Keeps records from the last 14 days.
+// Line 3: Filters to the chosen account, ignoring upper/lowercase.
+// Line 4: Displays the time, action, source IP and outcome.

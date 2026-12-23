@@ -3,3 +3,8 @@ SigninLogs
 | take 10
 
 // Explanation: Checks that recent sign-in logs are available before the investigation.
+
+// Line-by-line explanation:
+// Line 1: Opens the user sign-in log table.
+// Line 2: Keeps records from the last 7 days.
+// Line 3: Displays up to 10 sample records.

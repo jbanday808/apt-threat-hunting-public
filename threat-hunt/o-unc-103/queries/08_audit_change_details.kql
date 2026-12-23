@@ -4,3 +4,9 @@ AuditLogs
 | project TimeGenerated, ActivityDisplayName, InitiatedBy, TargetResources
 
 // Explanation: Shows who made account changes and what was affected.
+
+// Line-by-line explanation:
+// Line 1: Opens the directory change log.
+// Line 2: Keeps records from the last 14 days.
+// Line 3: Searches affected resources for the selected account.
+// Line 4: Displays the time, change, initiating identity and affected resources.

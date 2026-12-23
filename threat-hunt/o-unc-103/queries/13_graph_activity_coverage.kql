@@ -3,3 +3,8 @@ MicrosoftGraphActivityLogs
 | summarize count()
 
 // Explanation: Checks whether Microsoft cloud API activity records are available; zero means no records returned.
+
+// Line-by-line explanation:
+// Line 1: Opens logs of requests to Microsoft Graph cloud services.
+// Line 2: Keeps records from the last 14 days.
+// Line 3: Counts all available request records.

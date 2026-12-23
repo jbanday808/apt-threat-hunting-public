@@ -4,3 +4,9 @@ SigninLogs
 | summarize count() by UserPrincipalName, IPAddress, ResultType
 
 // Explanation: Counts unsuccessful logins to identify unusual patterns, not necessarily an attack.
+
+// Line-by-line explanation:
+// Line 1: Opens the user sign-in log table.
+// Line 2: Keeps records from the last 7 days.
+// Line 3: Keeps non-successful or interrupted sign-ins.
+// Line 4: Counts records by account, IP address and result code.

@@ -4,3 +4,9 @@ SigninLogs
 | project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName
 
 // Explanation: Shows successful logins to help spot access from unfamiliar networks or applications.
+
+// Line-by-line explanation:
+// Line 1: Opens the user sign-in log table.
+// Line 2: Keeps records from the last 7 days.
+// Line 3: Keeps successful sign-ins; result code 0 means success.
+// Line 4: Displays the time, account, source IP and application.
