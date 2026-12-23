@@ -1,6 +1,6 @@
 # KQL query reference
 
-Each file is a read-only Microsoft Sentinel KQL example. Replace the fictitious account with a verified identity in your authorized tenant. Set the intended time range and verify coverage. See the [walkthrough](../README.md) for placements and observed results.
+Each file is a read-only Microsoft Sentinel KQL example. The hunt used a real authorized account; its address is withheld in this public repository. Replace `REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN` with an authorized account in your own tenant. Set the intended time range and verify coverage. See the [walkthrough](../README.md) for placements and observed results.
 
 | Query | Plain-language explanation |
 | --- | --- |

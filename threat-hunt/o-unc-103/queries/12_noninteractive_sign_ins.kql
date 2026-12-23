@@ -1,6 +1,6 @@
 AADNonInteractiveUserSignInLogs
 | where TimeGenerated >= ago(14d)
-| where UserPrincipalName =~ "analyst@example.invalid"
+| where UserPrincipalName =~ "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | summarize Count=count() by IPAddress, ResultType
 
 // Explanation: Counts background logins by network source and outcome to spot unexpected activity.

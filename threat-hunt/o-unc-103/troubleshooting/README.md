@@ -23,7 +23,7 @@ Then replace the example address with the exact account you are authorized to in
 ```kusto
 SigninLogs
 | where TimeGenerated >= ago(14d)
-| where UserPrincipalName =~ "analyst@example.invalid"
+| where UserPrincipalName =~ "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | project CreatedDateTime, IPAddress, AppDisplayName, ResultType
 ```
 
@@ -93,7 +93,7 @@ MicrosoftGraphActivityLogs
 ```kusto
 AuditLogs
 | where TimeGenerated >= ago(14d)
-| where tostring(TargetResources) contains "analyst@example.invalid"
+| where tostring(TargetResources) contains "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName),
                           tostring(InitiatedBy.app.displayName))
 | project TimeGenerated, ActivityDisplayName, Actor, Result

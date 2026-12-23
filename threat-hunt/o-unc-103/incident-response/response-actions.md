@@ -45,7 +45,7 @@ Escalate through the approved SOC/CSIRT and incident reporting process. Do not t
 
 ### Fine-tuned KQL queries for a confirmed or suspected incident
 
-The following are **additional read-only response templates**, not results from the completed lab. Use only authorized systems. Substitute an approved account, application ID and actual UTC containment time. Set the appropriate time range in Advanced Hunting and verify data coverage before interpreting results.
+The following are **additional read-only response templates**, not results from the completed lab. Use only authorized systems. Replace the account and application placeholders with authorized values and enter the actual UTC containment time. Set the appropriate time range in Advanced Hunting and verify data coverage before interpreting results.
 
 #### Query 01 – MFA interruptions
 
@@ -67,7 +67,7 @@ SigninLogs
 ```kusto
 SigninLogs
 | where TimeGenerated >= ago(14d)
-| where UserPrincipalName =~ "analyst@example.invalid"
+| where UserPrincipalName =~ "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | project CreatedDateTime, IPAddress, AppDisplayName, ResultType, CorrelationId
 | order by CreatedDateTime asc
 ```
@@ -81,7 +81,7 @@ SigninLogs
 ```kusto
 AuditLogs
 | where TimeGenerated >= ago(14d)
-| where tostring(TargetResources) contains "analyst@example.invalid"
+| where tostring(TargetResources) contains "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | where ActivityDisplayName has_any ("credential", "password", "role", "consent", "authentication", "user")
 | project TimeGenerated, ActivityDisplayName, InitiatedBy, TargetResources, Result
 ```
@@ -109,7 +109,7 @@ MicrosoftGraphActivityLogs
 ```kusto
 SigninLogs
 | where CreatedDateTime >= datetime(2026-12-22T00:00:00Z)
-| where UserPrincipalName =~ "analyst@example.invalid"
+| where UserPrincipalName =~ "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | summarize Count=count() by IPAddress, ResultType
 ```
 

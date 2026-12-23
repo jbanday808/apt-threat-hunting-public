@@ -1,6 +1,6 @@
 AuditLogs
 | where TimeGenerated >= ago(14d)
-| where tostring(TargetResources) contains "analyst@example.invalid"
+| where tostring(TargetResources) contains "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | project TimeGenerated, ActivityDisplayName, InitiatedBy, TargetResources
 
 // Explanation: Shows who made account changes and what was affected.

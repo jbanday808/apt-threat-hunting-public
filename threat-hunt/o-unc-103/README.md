@@ -4,7 +4,7 @@
 
 [Threat-hunt index](../README.md) · [TheHive-style hunt report](incident-response/incident-report.md) · [MITRE ATT&CK mapping](mitre-attack/README.md) · [Mitigations](mitigations/README.md) · [Incident response actions](incident-response/response-actions.md) · [Seven-step incident response](incident-response/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md) · [All KQL files](queries/README.md) · [Sanitized screenshots](screenshots/README.md)
 
-> **Scope:** Defensive, read-only training in an authorized Microsoft tenant. No production incident or attribution was confirmed. Private accounts, addresses, IDs, workspace names, and detailed timestamps are masked in screenshots; example queries use a fictitious account.
+> **Scope:** Defensive, read-only threat hunting using a real, authorized Microsoft Entra ID account and actual security logs. No production incident or attribution was confirmed. Account identifiers, network addresses, IDs, workspace names and detailed timestamps are masked in public evidence; the real account address is omitted from the published query templates.
 
 ## Proactive threat hunt overview
 
@@ -29,7 +29,7 @@ Okta identifies O-UNC-103 as an active, likely PRC-aligned cluster that uses AI-
 
 Use an existing authorized Sentinel workspace with Entra logs already connected to Defender. In Defender, go to **Investigation & response → Hunting → Advanced hunting**, select the connected workspace, paste one query and select **Run query**. Microsoft's [transition guide](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender) describes the move to Defender by March 31, 2027; [advanced hunting with Sentinel data](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-microsoft-defender) explains workspace access. If a workspace or table is missing, contact the owner; do not create paid resources or change production settings during this lab.
 
-Replace `analyst@example.invalid` with an approved account you are investigating. Use **Set in query** or an equal/broader UI time filter. The portal checks used a seven-day lookback; KQL used a rolling 14-day period during the December 22 HST session. For reproducibility in a real case, record fixed UTC start and end timestamps and log coverage. No exact fixed query window was exported for this walkthrough.
+Replace `REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN` with an approved account you are investigating. Use **Set in query** or an equal/broader UI time filter. The portal checks used a seven-day lookback; KQL used a rolling 14-day period during the December 22 HST session. For reproducibility in a real case, record fixed UTC start and end timestamps and log coverage. No exact fixed query window was exported for this walkthrough.
 
 **KQL basics:** `|` passes records to the next instruction, `where` filters records, `project` selects columns, `summarize` counts or groups records, and `order by` sorts the results.
 
@@ -128,7 +128,7 @@ In Advanced hunting, first filter the approved account to review its timeline. T
 ```kusto
 SigninLogs
 | where TimeGenerated >= ago(14d)
-| where UserPrincipalName =~ "analyst@example.invalid"
+| where UserPrincipalName =~ "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | project CreatedDateTime, IPAddress, AppDisplayName, ResultType
 | order by CreatedDateTime desc
 ```
@@ -144,7 +144,7 @@ SigninLogs
 ```kusto
 SigninLogs
 | where TimeGenerated >= ago(14d)
-| where UserPrincipalName =~ "analyst@example.invalid"
+| where UserPrincipalName =~ "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | summarize Count=count() by IPAddress, ResultType
 ```
 
@@ -187,7 +187,7 @@ Search the directory audit logs, then inspect the administrator or application r
 ```kusto
 AuditLogs
 | where TimeGenerated >= ago(14d)
-| where tostring(TargetResources) contains "analyst@example.invalid"
+| where tostring(TargetResources) contains "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | project TimeGenerated, ActivityDisplayName, Result
 ```
 
@@ -204,7 +204,7 @@ For a closer review of an individual update, use the optional details query.
 ```kusto
 AuditLogs
 | where TimeGenerated >= ago(14d)
-| where tostring(TargetResources) contains "analyst@example.invalid"
+| where tostring(TargetResources) contains "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | project TimeGenerated, ActivityDisplayName, InitiatedBy, TargetResources
 ```
 
@@ -215,7 +215,7 @@ AuditLogs
 ```kusto
 AuditLogs
 | where TimeGenerated >= ago(14d)
-| where tostring(TargetResources) contains "analyst@example.invalid"
+| where tostring(TargetResources) contains "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | extend Actor = coalesce(
     tostring(InitiatedBy.user.userPrincipalName),
     tostring(InitiatedBy.app.displayName))
@@ -239,7 +239,7 @@ Search the account's activity; then count all records to distinguish a negative 
 ```kusto
 OfficeActivity
 | where TimeGenerated >= ago(14d)
-| where UserId =~ "analyst@example.invalid"
+| where UserId =~ "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | project TimeGenerated, Operation, ClientIP, ResultStatus
 ```
 
@@ -279,7 +279,7 @@ Before reviewing background authentication, the analyst checked the second IP ad
 ```kusto
 AADNonInteractiveUserSignInLogs
 | where TimeGenerated >= ago(14d)
-| where UserPrincipalName =~ "analyst@example.invalid"
+| where UserPrincipalName =~ "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | summarize Count=count() by IPAddress, ResultType
 ```
 
