@@ -14,6 +14,6 @@
 | [HashWhisker](hashwhisker/README.md) | Existing Windows process and network logs, where available. [Report](hashwhisker/incident-report.md) |
 | [RKPRootkit](rkprootkit/README.md) | Preserved Windows event logs and optional Splunk comparisons. |
 | [Defender email investigation](defender-email-awareness/README.md) | A harmless lab email or a sample CSV. [Proactive hunt](defender-email-awareness/proactive-threat-hunt.md) |
-| [O-UNC-103 / ARTEX identity hunt](o-unc-103/README.md) | Microsoft Entra and Defender Advanced Hunting KQL with sanitized lab screenshots. [Report](o-unc-103/incident-response/incident-report.md) · [ATT&CK](o-unc-103/mitre-attack/README.md) · [Mitigations](o-unc-103/mitigations/README.md) · [Incident response](o-unc-103/incident-response/response-actions.md) |
+| [O-UNC-103 / ARTEX identity hunt](o-unc-103/README.md) | Microsoft Entra and Defender Advanced Hunting KQL with sanitized lab screenshots. [Report](o-unc-103/incident-response/incident-report.md) · [ATT&CK](o-unc-103/mitre-attack/README.md) · [Mitigations](o-unc-103/mitigations/README.md) · [Incident response](o-unc-103/incident-response/incident-response.md) |
 
 Search approved evidence only. Check coverage before interpreting an empty search, and corroborate any match before claiming compromise.

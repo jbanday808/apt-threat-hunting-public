@@ -1,6 +1,6 @@
 # Fine-tuned incident response KQL
 
-[Incident response actions](../response-actions.md#if-the-hypothesis-is-true) · [Seven-step process](../README.md) · [Original proactive hunt KQL](../../queries/README.md)
+[Incident response actions](../incident-response.md#if-the-hypothesis-is-true) · [Seven-step process](../README.md) · [Original proactive hunt KQL](../../queries/README.md)
 
 These six read-only templates are for an authorized investigation or response. They were prepared after the lab; the original hunt did not confirm compromise and the response searches were not executed. Replace account and application placeholders and enter the actual UTC containment time before use. Verify table coverage and do not turn a draft threshold into a production alert without approval.
 

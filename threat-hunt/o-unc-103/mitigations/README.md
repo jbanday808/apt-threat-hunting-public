@@ -2,7 +2,7 @@
 
 **Author:** James Banday
 
-[Proactive threat hunt](../README.md) · [MITRE ATT&CK mapping](../mitre-attack/README.md) · [Incident response actions](../incident-response/response-actions.md)
+[Proactive threat hunt](../README.md) · [MITRE ATT&CK mapping](../mitre-attack/README.md) · [Incident response actions](../incident-response/incident-response.md)
 
 **Goal:** Reduce the risk of compromised identities accessing Microsoft resources before an incident occurs.
 
