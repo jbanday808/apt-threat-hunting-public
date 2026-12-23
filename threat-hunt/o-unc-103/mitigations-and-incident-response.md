@@ -1,6 +1,6 @@
 # Mitigations and incident response
 
-[Hunt walkthrough](README.md) · [TheHive-style report](incident-report.md) · [ATT&CK mapping](mitre-attack/README.md)
+[Hunt walkthrough](README.md) · [TheHive-style report](incident-report.md) · [ATT&CK mapping](mitre-attack/README.md) · [Seven-step incident response](incident-response/README.md)
 
 ## Preventive mitigations
 
@@ -19,13 +19,15 @@ Make changes only through the authorized tenant owner and applicable change proc
 
 **Meaning:** Verified evidence confirms unauthorized access or another security incident, not merely a suspicious login.
 
-1. **Prepare:** Assign the incident lead, technical responders and evidence owner.
-2. **Identify:** Determine which accounts, applications and systems were affected; preserve the evidence.
-3. **Analyze:** Determine the extent, likely cause and whether sensitive information was accessed.
-4. **Contain:** Work with authorized system owners to stop further unauthorized access without unnecessary disruption.
-5. **Eradicate:** Remove unauthorized access and persistence; rotate compromised credentials, address existing sessions/tokens and fix the weakness.
-6. **Recover:** Restore approved services, verify normal operation and monitor for recurrence.
-7. **Lessons learned:** Document impact, decisions and improvements; track each action to completion.
+1. **Preparation:** Prepare policies, playbooks, evidence collection, contact procedures and recovery resources.
+2. **Detection and reporting:** Identify suspicious activity, open a case, preserve evidence and notify stakeholders.
+3. **Triage and analysis:** Validate scope, severity, initial access, lateral movement and reporting requirements.
+4. **Containment:** Stop continuing unauthorized access while preserving evidence and limiting disruption.
+5. **Eradication and remediation:** Remove persistence, correct weaknesses, revoke excess privileges and rotate compromised credentials.
+6. **Recovery and validation:** Restore approved services, verify integrity and monitor for recurrence.
+7. **Post-incident lessons learned:** Document the timeline, root cause and improvements; track follow-up actions.
+
+See the [dedicated seven-step incident response guide](incident-response/README.md) for the full process and plain-language explanations.
 
 Escalate through the approved SOC/CSIRT and incident reporting process. Do not take production action without authorization. See [CISA's federal incident response playbook](https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf), where applicable.
 
