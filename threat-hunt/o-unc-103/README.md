@@ -357,6 +357,12 @@ Use this checklist so a second analyst can repeat the hunt without assistance:
 
 Keep raw evidence in the approved private case repository; redact identifiers in public copies. Classify the original walkthrough as **CAT 0: Training and Exercises**. See the [TheHive-style incident report](incident-response/incident-report.md), [MITRE ATT&CK mapping](mitre-attack/README.md) and [evidence index](screenshots/README.md).
 
+### Actual incident report summary
+
+**Summary:** On **December 22, 2026 HST (December 23 UTC)**, the **Cyber Threat Hunter** used Microsoft Defender Advanced Hunting to analyze Entra ID and Sentinel records, including repeated sign-ins and an incomplete MFA challenge. Two reviewed IPv4 sources had expected network explanations and zero VirusTotal vendor detections. No unauthorized access or O-UNC-103 activity was confirmed in the available records. The hunt was documented as **CAT 0: Training and Exercises**.
+
+[Complete incident report, including evidence and limitations](incident-response/incident-report.md).
+
 **Interview explanation:** “I used Microsoft Entra ID and Defender Advanced Hunting to investigate sign-ins, validate network activity and review account changes. I found no confirmed compromise in the available evidence and documented missing cloud audit records and unresolved findings for follow-up.”
 
 ## Technical references
