@@ -6,6 +6,10 @@
 
 > **Scope:** Defensive, read-only training in an authorized Microsoft tenant. No production incident or attribution was confirmed. Private accounts, addresses, IDs, workspace names, and detailed timestamps are masked in screenshots; example queries use a fictitious account.
 
+## Proactive threat hunt overview
+
+A proactive threat hunt is a planned investigation to find suspicious activity before waiting for a security alert. Analysts develop a hypothesis using threat intelligence, search available security logs, validate the evidence, and document findings and recommended actions.
+
 ## Threat overview and hypothesis
 
 Okta identifies O-UNC-103 as an active, likely PRC-aligned cluster that uses AI-assisted tools such as ARTEX. Its targeting included US federal regulators, semiconductor organizations and media. Microsoft 365 was among the applications accessed in observed intrusions. The cluster is not conclusively attributed to an established APT group. See [Okta's December 17 report](https://www.okta.com/en-in/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/) and [December 21 advisory](https://sec.okta.com/articles/state-aligned-artex-operator-targets-chipmakers-media/).
