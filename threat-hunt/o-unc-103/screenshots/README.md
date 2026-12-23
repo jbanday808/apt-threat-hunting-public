@@ -19,4 +19,4 @@ Original screenshots were captured during the authorized training walkthrough on
 | 13 | [noninteractive sign ins](13_noninteractive_sign_ins.png) | 9 |
 | 14 | [graph activity coverage](14_graph_activity_coverage.png) | 10 |
 
-[Walkthrough](../README.md) · [Hunt report](../incident-report.md)
+[Walkthrough](../README.md) · [Hunt report](../incident-response/incident-report.md)

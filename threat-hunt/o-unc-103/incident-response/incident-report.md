@@ -16,24 +16,24 @@
 
 | Check | Verified finding | What it does not establish |
 | --- | --- | --- |
-| [Interactive sign-ins](screenshots/06_sign_in_result_counts.png) | Six groups: 44 successful records, four nonzero-result records (50074 and 50140). | Actual authorization for every event or account compromise. |
-| [Failed sign-ins](screenshots/03_failed_sign_ins.png) | A detailed failure record showed password accepted, MFA not completed, Conditional Access failure and error 50074. | Successful access or malicious intent for that event. |
-| [Network reputation](screenshots/07_ip_reputation_check_a.png) / [second check](screenshots/12_ip_reputation_check_b.png) | Two IPv4 reputation checks displayed 0/92 detections. The analyst recognized the home network and explained the other as authorized remote desktop activity. | Reputation or network ownership alone does not prove authorization. Additional IPv6 records were not independently validated. |
-| [IP entity context](screenshots/05_sign_in_timeline_ip_context.png) | One active medium-severity alert in one case was visible. | Its details, cause and disposition were not reviewed; it is not proof of compromise. |
-| [Service principal view](screenshots/04_service_principal_no_results.png) | No rows returned in the seven-day portal view. | Absence of application or token abuse. |
-| [Directory audit](screenshots/08_audit_activity.png) / [initiators](screenshots/09_audit_initiating_actor.png) | 16 matching records; examples show user/licensing changes initiated by Microsoft authentication and licensing services. | Every changed property or authorization was not independently verified. |
-| [Noninteractive sign-ins](screenshots/13_noninteractive_sign_ins.png) | 12 grouped rows: 1,500 records with result 0 and 25 with other result codes. | Proof that every session, token or source IP was legitimate. |
-| [Microsoft 365 coverage](screenshots/11_office_activity_coverage.png) | 0 audit records in the queried period. | Mailbox/file activity could not be determined from this table. |
-| [Microsoft Graph coverage](screenshots/14_graph_activity_coverage.png) | 0 Graph activity records in the queried period. | API resource access could not be determined from this table. |
+| [Interactive sign-ins](../screenshots/06_sign_in_result_counts.png) | Six groups: 44 successful records, four nonzero-result records (50074 and 50140). | Actual authorization for every event or account compromise. |
+| [Failed sign-ins](../screenshots/03_failed_sign_ins.png) | A detailed failure record showed password accepted, MFA not completed, Conditional Access failure and error 50074. | Successful access or malicious intent for that event. |
+| [Network reputation](../screenshots/07_ip_reputation_check_a.png) / [second check](../screenshots/12_ip_reputation_check_b.png) | Two IPv4 reputation checks displayed 0/92 detections. The analyst recognized the home network and explained the other as authorized remote desktop activity. | Reputation or network ownership alone does not prove authorization. Additional IPv6 records were not independently validated. |
+| [IP entity context](../screenshots/05_sign_in_timeline_ip_context.png) | One active medium-severity alert in one case was visible. | Its details, cause and disposition were not reviewed; it is not proof of compromise. |
+| [Service principal view](../screenshots/04_service_principal_no_results.png) | No rows returned in the seven-day portal view. | Absence of application or token abuse. |
+| [Directory audit](../screenshots/08_audit_activity.png) / [initiators](../screenshots/09_audit_initiating_actor.png) | 16 matching records; examples show user/licensing changes initiated by Microsoft authentication and licensing services. | Every changed property or authorization was not independently verified. |
+| [Noninteractive sign-ins](../screenshots/13_noninteractive_sign_ins.png) | 12 grouped rows: 1,500 records with result 0 and 25 with other result codes. | Proof that every session, token or source IP was legitimate. |
+| [Microsoft 365 coverage](../screenshots/11_office_activity_coverage.png) | 0 audit records in the queried period. | Mailbox/file activity could not be determined from this table. |
+| [Microsoft Graph coverage](../screenshots/14_graph_activity_coverage.png) | 0 Graph activity records in the queried period. | API resource access could not be determined from this table. |
 
 **Evidence timeline:** Verify sign-in coverage → review success/failure and service principal view → group one account's activity → validate network context → review directory changes → check M365 coverage → review noninteractive activity → check Graph coverage.
 
 ## Disposition
 
-**Scoped training walkthrough complete. Hypothesis not supported by available evidence; overall impact assessment remains inconclusive.** No confirmed compromise or O-UNC-103 attribution. High confidence in the specific displayed counts; incomplete confidence in coverage and unauthorized-access assessment. No containment or remediation was performed. [ATT&CK mapping](mitre-attack/README.md) describes techniques considered, not confirmed.
+**Scoped training walkthrough complete. Hypothesis not supported by available evidence; overall impact assessment remains inconclusive.** No confirmed compromise or O-UNC-103 attribution. High confidence in the specific displayed counts; incomplete confidence in coverage and unauthorized-access assessment. No containment or remediation was performed. [ATT&CK mapping](../mitre-attack/README.md) describes techniques considered, not confirmed.
 
 **Next action:** Authorized owner should review the medium alert, validate IPv6/session context and modified properties, and verify cloud audit collection and retention. Escalate any corroborated unauthorized activity through the approved response process.
 
 **Handoff:** “No confirmed unauthorized access in the reviewed sample; incomplete MFA and account changes were reviewed, two network sources had expected explanations, and Microsoft 365/Graph audit coverage was missing. One alert and additional source addresses require follow-up.”
 
-[Hunt walkthrough](README.md) · [Mitigations and incident response](mitigations-and-incident-response.md) · [ATT&CK mapping](mitre-attack/README.md)
+[Hunt walkthrough](../README.md) · [Mitigations and incident response](mitigations-and-incident-response.md) · [ATT&CK mapping](../mitre-attack/README.md)

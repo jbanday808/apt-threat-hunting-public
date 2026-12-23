@@ -2,7 +2,7 @@
 
 **Author:** James Banday
 
-[Proactive Threat Hunt](../README.md) · [Mitigations and incident response](../mitigations-and-incident-response.md) · [TheHive-style report](../incident-report.md)
+[Proactive Threat Hunt](../README.md) · [Mitigations and incident response](mitigations-and-incident-response.md) · [TheHive-style report](incident-report.md)
 
 **When to use:** If the hunt confirms unauthorized activity, activate the authorized incident response process. For a credible suspected incident, escalate without waiting for complete attribution.
 

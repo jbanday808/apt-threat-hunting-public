@@ -1,6 +1,6 @@
 # Troubleshooting, errors and fixes
 
-[Back to the proactive threat hunt](../README.md) · [Incident report](../incident-report.md) · [KQL query reference](../queries/README.md)
+[Back to the proactive threat hunt](../README.md) · [Incident report](../incident-response/incident-report.md) · [KQL query reference](../queries/README.md)
 
 Use this checklist when the hunt does not return the expected results. All example searches are read-only. Never treat an empty result as proof of no compromise.
 

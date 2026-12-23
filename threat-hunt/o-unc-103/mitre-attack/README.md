@@ -1,6 +1,6 @@
 # MITRE ATT&CK mapping: O-UNC-103 identity hunt
 
-[Back to hunt walkthrough](../README.md) · [Hunt report](../incident-report.md)
+[Back to hunt walkthrough](../README.md) · [Hunt report](../incident-response/incident-report.md)
 
 **Purpose:** Map relevant behaviors to MITRE ATT&CK for defensive hunting. Campaign reporting informs the hypothesis; a technique under consideration is not a confirmed attack in the reviewed tenant.
 

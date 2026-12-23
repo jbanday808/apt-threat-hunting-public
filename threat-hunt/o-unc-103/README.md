@@ -2,7 +2,7 @@
 
 **Author:** James Banday | **Hunt date:** December 22, 2026 HST (December 23 UTC) | **Case:** PH-20261222-01
 
-[Threat-hunt index](../README.md) · [TheHive-style hunt report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack/README.md) · [Mitigations and incident response](mitigations-and-incident-response.md) · [Seven-step incident response](incident-response/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md) · [All KQL files](queries/README.md) · [Sanitized screenshots](screenshots/README.md)
+[Threat-hunt index](../README.md) · [TheHive-style hunt report](incident-response/incident-report.md) · [MITRE ATT&CK mapping](mitre-attack/README.md) · [Mitigations and incident response](incident-response/mitigations-and-incident-response.md) · [Seven-step incident response](incident-response/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md) · [All KQL files](queries/README.md) · [Sanitized screenshots](screenshots/README.md)
 
 > **Scope:** Defensive, read-only training in an authorized Microsoft tenant. No production incident or attribution was confirmed. Private accounts, addresses, IDs, workspace names, and detailed timestamps are masked in screenshots; example queries use a fictitious account.
 
@@ -313,13 +313,13 @@ MicrosoftGraphActivityLogs
 | **FALSE / Not supported in scope** | Document legitimate explanations and the covered sources; maintain monitoring, improve detections and schedule a re-hunt. |
 | **INCONCLUSIVE** | Document missing or conflicting evidence, keep suspicious items open, request additional evidence and repeat the hunt. Escalate credible risk without waiting for attribution. |
 
-See the [mitigations and incident-response guide](mitigations-and-incident-response.md) for preventive controls and actions for each verdict. If supported, use the seven-stage response process: **preparation → detection and reporting → triage and analysis → containment → eradication and remediation → recovery and validation → post-incident lessons learned** ([full seven-step process](incident-response/README.md)). Follow the tenant owner's incident plan and [CISA federal response playbook](https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf) where applicable. Do not change credentials, disable accounts or remove apps without authority.
+See the [mitigations and incident-response guide](incident-response/mitigations-and-incident-response.md) for preventive controls and actions for each verdict. If supported, use the seven-stage response process: **preparation → detection and reporting → triage and analysis → containment → eradication and remediation → recovery and validation → post-incident lessons learned** ([full seven-step process](incident-response/README.md)). Follow the tenant owner's incident plan and [CISA federal response playbook](https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf) where applicable. Do not change credentials, disable accounts or remove apps without authority.
 
 **Lab disposition:** No confirmed unauthorized access or O-UNC-103 activity in the reviewed records. Hypothesis not supported by the available evidence; broader assessment **inconclusive** because resource audit coverage was missing and unresolved alert/IPv6 items were not investigated.
 
 ## Step 12 – Document and hand off
 
-Record the hypothesis, time range, logs searched, queries, evidence, observed outcome, confidence, limitations and follow-up owners. See the [TheHive-style report](incident-report.md), [MITRE ATT&CK techniques considered](mitre-attack/README.md), and [evidence index](screenshots/README.md).
+Record the hypothesis, time range, logs searched, queries, evidence, observed outcome, confidence, limitations and follow-up owners. See the [TheHive-style report](incident-response/incident-report.md), [MITRE ATT&CK techniques considered](mitre-attack/README.md), and [evidence index](screenshots/README.md).
 
 **Interview explanation:** “I used Entra ID and Defender Advanced Hunting to investigate authentication patterns, validate IP context and review administrative changes. I distinguished unsuccessful MFA attempts from successful access and documented missing cloud audit coverage. No compromise was confirmed; I kept unresolved findings open instead of issuing an all-clear.”
 

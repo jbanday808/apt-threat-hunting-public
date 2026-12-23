@@ -1,6 +1,6 @@
 # Mitigations and incident response
 
-[Hunt walkthrough](README.md) · [TheHive-style report](incident-report.md) · [ATT&CK mapping](mitre-attack/README.md) · [Seven-step incident response](incident-response/README.md)
+[Hunt walkthrough](../README.md) · [TheHive-style report](incident-report.md) · [ATT&CK mapping](../mitre-attack/README.md) · [Seven-step incident response](README.md)
 
 ## Preventive mitigations
 
@@ -27,7 +27,7 @@ Make changes only through the authorized tenant owner and applicable change proc
 6. **Recovery and validation:** Restore approved services, verify integrity and monitor for recurrence.
 7. **Post-incident lessons learned:** Document the timeline, root cause and improvements; track follow-up actions.
 
-See the [dedicated seven-step incident response guide](incident-response/README.md) for the full process and plain-language explanations.
+See the [dedicated seven-step incident response guide](README.md) for the full process and plain-language explanations.
 
 Escalate through the approved SOC/CSIRT and incident reporting process. Do not take production action without authorization. See [CISA's federal incident response playbook](https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf), where applicable.
 
@@ -51,4 +51,4 @@ No evidence in the reviewed records does not mean the whole organization is free
 
 **Actual lab outcome:** No confirmed compromise. The Microsoft 365 and Graph coverage gaps plus unresolved alert/IPv6 findings prevent a full all-clear. No response actions were taken.
 
-![Decision diagram: supported, not supported and inconclusive](diagrams/proactive-threat-hunt-decision.png)
+![Decision diagram: supported, not supported and inconclusive](../diagrams/proactive-threat-hunt-decision.png)
