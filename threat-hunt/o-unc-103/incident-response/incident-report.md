@@ -36,4 +36,4 @@
 
 **Handoff:** “No confirmed unauthorized access in the reviewed sample; incomplete MFA and account changes were reviewed, two network sources had expected explanations, and Microsoft 365/Graph audit coverage was missing. One alert and additional source addresses require follow-up.”
 
-[Hunt walkthrough](../README.md) · [Mitigations and incident response](mitigations-and-incident-response.md) · [ATT&CK mapping](../mitre-attack/README.md)
+[Hunt walkthrough](../README.md) · [Preventive mitigations](../mitigations/README.md) · [Incident response actions](response-actions.md) · [ATT&CK mapping](../mitre-attack/README.md)

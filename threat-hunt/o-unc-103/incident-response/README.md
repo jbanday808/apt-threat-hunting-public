@@ -2,7 +2,7 @@
 
 **Author:** James Banday
 
-[Proactive Threat Hunt](../README.md) · [Mitigations and incident response](mitigations-and-incident-response.md) · [TheHive-style report](incident-report.md)
+[Proactive Threat Hunt](../README.md) · [Preventive mitigations](../mitigations/README.md) · [Incident response actions](response-actions.md) · [TheHive-style report](incident-report.md)
 
 **When to use:** If the hunt confirms unauthorized activity, activate the authorized incident response process. For a credible suspected incident, escalate without waiting for complete attribution.
 
@@ -50,7 +50,7 @@ Run a blameless review, document the timeline and root cause, and update detecti
 
 ## Tools and KQL for each response stage
 
-See the [tool and query mapping](mitigations-and-incident-response.md#if-the-hypothesis-is-true) and [fine-tuned response KQL templates](queries/README.md). The original [hunt queries](../queries/README.md) are separate.
+See the [tool and query mapping](response-actions.md#if-the-hypothesis-is-true) and [fine-tuned response KQL templates](queries/README.md). The original [hunt queries](../queries/README.md) are separate.
 
 ## Hypothesis decision
 

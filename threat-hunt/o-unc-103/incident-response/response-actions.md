@@ -1,19 +1,8 @@
-# Mitigations and incident response
+# Incident response actions: true, false or inconclusive
 
-[Hunt walkthrough](../README.md) · [TheHive-style report](incident-report.md) · [ATT&CK mapping](../mitre-attack/README.md) · [Seven-step incident response](README.md)
+**Author:** James Banday
 
-## Preventive mitigations
-
-| Control | Plain-language purpose |
-| --- | --- |
-| Phishing-resistant MFA for privileged users | Require strong verification so a password alone is not enough. |
-| Conditional Access | Restrict access using approved identities, devices and appropriate conditions. |
-| Least privilege | Give people and applications only the access required for legitimate duties. |
-| Secure application credentials | Use owner-approved managed identities or certificates where suitable; rotate exposed secrets and keep credentials out of code. |
-| Logging and alert review | Verify authentication, audit and resource logs are collected; investigate unexplained activity and alerts. |
-| Regular threat hunts | Recheck new intelligence and review changing identity behavior. |
-
-Make changes only through the authorized tenant owner and applicable change process. [Microsoft compromised application investigation guidance](https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-compromised-malicious-app).
+[Hunt walkthrough](../README.md) · [TheHive-style report](incident-report.md) · [Preventive mitigations](../mitigations/README.md) · [Seven-step incident response](README.md) · [Fine-tuned response KQL](queries/README.md)
 
 ## If the hypothesis is TRUE
 
