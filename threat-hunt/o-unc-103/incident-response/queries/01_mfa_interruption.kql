@@ -1,0 +1,4 @@
+SigninLogs
+| where TimeGenerated >= ago(24h)
+| where ResultType == "50074"
+| project CreatedDateTime, UserPrincipalName, IPAddress, AppDisplayName, ResultDescription

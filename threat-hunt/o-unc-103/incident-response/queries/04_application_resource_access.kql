@@ -1,0 +1,5 @@
+MicrosoftGraphActivityLogs
+| where TimeGenerated >= ago(14d)
+| where AppId == "REPLACE-WITH-AUTHORIZED-APP-ID"
+| where ResponseStatusCode between (200 .. 299)
+| project TimeGenerated, AppId, IPAddress, RequestMethod, RequestUri, ResponseStatusCode

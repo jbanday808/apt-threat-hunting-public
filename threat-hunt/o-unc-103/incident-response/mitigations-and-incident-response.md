@@ -31,6 +31,117 @@ See the [dedicated seven-step incident response guide](README.md) for the full p
 
 Escalate through the approved SOC/CSIRT and incident reporting process. Do not take production action without authorization. See [CISA's federal incident response playbook](https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf), where applicable.
 
+### Tools used and how the tools support the response
+
+| Tool or software | Response purpose |
+| --- | --- |
+| Microsoft Azure Portal / Microsoft Entra ID | Review authentication, MFA, Conditional Access and application identities; authorized identity owners manage access. |
+| Microsoft Sentinel / Log Analytics workspace | Collect and search security records in one place. |
+| Microsoft Defender Advanced Hunting | Run KQL, investigate alerts and correlate account and application activity. |
+| VirusTotal | Review permitted IP reputation as supporting context, not proof of compromise. |
+| TheHive-style incident report | Document the evidence, decisions, timeline and action owners. The lab used a written report rather than a confirmed live TheHive deployment. |
+| KQL | Filter, group, correlate and validate the available security records. |
+
+### Which searches support each incident-response step?
+
+| Stage | Tools and searches |
+| --- | --- |
+| Preparation | Entra ID, Sentinel and Defender: verify [sign-in coverage](../queries/01_verify_sign_in_logs.kql), [Microsoft 365 coverage](../queries/11_office_activity_coverage.kql) and [Graph coverage](../queries/13_graph_activity_coverage.kql). |
+| Detection and reporting | Defender Advanced Hunting: review [failed sign-ins](../queries/03_failed_sign_ins.kql), [result counts](../queries/06_sign_in_result_counts.kql) and open a case through the approved process. |
+| Triage and analysis | Entra, Defender, VirusTotal: review [account timeline](../queries/05_user_sign_in_timeline.kql), [background sign-ins](../queries/12_noninteractive_sign_ins.kql), [application sign-ins](../queries/04_service_principal_sign_ins.kql), [audit actors](../queries/09_audit_initiating_actor.kql) and [mailbox activity](../queries/10_office_activity.kql). |
+| Containment | Authorized identity and incident leads use Entra/Defender to stop unauthorized access. KQL is read-only and does not contain an incident. |
+| Eradication and remediation | Authorized owners use Entra and relevant security tools to remove unauthorized access. Verify [audit change details](../queries/08_audit_change_details.kql). |
+| Recovery and validation | Defender Advanced Hunting: check whether unexpected sign-ins or access continue after approved containment and recovery. |
+| Post-incident lessons learned | TheHive-style report and authorized SOC workflows: record findings, tune detections and track remediation. |
+
+### Fine-tuned KQL queries for a confirmed or suspected incident
+
+The following are **additional read-only response templates**, not results from the completed lab. Use only authorized systems. Substitute an approved account, application ID and actual UTC containment time. Set the appropriate time range in Advanced Hunting and verify data coverage before interpreting results.
+
+#### Query 01 – MFA interruptions
+
+[`01_mfa_interruption.kql`](queries/01_mfa_interruption.kql)
+
+```kusto
+SigninLogs
+| where TimeGenerated >= ago(24h)
+| where ResultType == "50074"
+| project CreatedDateTime, UserPrincipalName, IPAddress, AppDisplayName, ResultDescription
+```
+
+**What the query does:** Shows sign-ins where the required additional verification was not completed. Investigate unfamiliar activity rather than treating every interruption as compromise.
+
+#### Query 02 – Affected identity timeline
+
+[`02_affected_identity_timeline.kql`](queries/02_affected_identity_timeline.kql)
+
+```kusto
+SigninLogs
+| where TimeGenerated >= ago(14d)
+| where UserPrincipalName =~ "analyst@example.invalid"
+| project CreatedDateTime, IPAddress, AppDisplayName, ResultType, CorrelationId
+| order by CreatedDateTime asc
+```
+
+**What the query does:** Shows the affected account's authentication history in time order. Match events with other records to establish scope.
+
+#### Query 03 – Credential and role changes
+
+[`03_credential_and_role_changes.kql`](queries/03_credential_and_role_changes.kql)
+
+```kusto
+AuditLogs
+| where TimeGenerated >= ago(14d)
+| where tostring(TargetResources) contains "analyst@example.invalid"
+| where ActivityDisplayName has_any ("credential", "password", "role", "consent", "authentication", "user")
+| project TimeGenerated, ActivityDisplayName, InitiatedBy, TargetResources, Result
+```
+
+**What the query does:** Narrows the audit review to potential credential, permission or account changes. Verify the actual modified properties and authorization.
+
+#### Query 04 – Application resource access
+
+[`04_application_resource_access.kql`](queries/04_application_resource_access.kql)
+
+```kusto
+MicrosoftGraphActivityLogs
+| where TimeGenerated >= ago(14d)
+| where AppId == "REPLACE-WITH-AUTHORIZED-APP-ID"
+| where ResponseStatusCode between (200 .. 299)
+| project TimeGenerated, AppId, IPAddress, RequestMethod, RequestUri, ResponseStatusCode
+```
+
+**What the query does:** Shows successful cloud API requests by the application. Inspect what was accessed; a successful response alone does not prove data theft.
+
+#### Query 05 – Sign-ins after containment
+
+[`05_post_containment_sign_ins.kql`](queries/05_post_containment_sign_ins.kql)
+
+```kusto
+SigninLogs
+| where CreatedDateTime >= datetime(2026-12-22T00:00:00Z)
+| where UserPrincipalName =~ "analyst@example.invalid"
+| summarize Count=count() by IPAddress, ResultType
+```
+
+**What the query does:** Compares sign-in outcomes after the actual containment timestamp. Investigate any unexpected successful activity; also check noninteractive sessions and resource logs.
+
+#### Query 06 – Repeated MFA interruptions
+
+[`06_repeated_mfa_interruptions.kql`](queries/06_repeated_mfa_interruptions.kql)
+
+```kusto
+SigninLogs
+| where TimeGenerated >= ago(24h)
+| where ResultType == "50074"
+| summarize Attempts=count() by UserPrincipalName, IPAddress
+| where Attempts >= 3
+```
+
+**What the query does:** Finds multiple MFA interruptions from the same source within the chosen period. Three is an example threshold; tune it using normal activity before considering a detection rule.
+
+See the [full response query folder](queries/README.md) and the [14 original hunt queries](../queries/README.md). No production containment, eradication or recovery was carried out in the training case.
+
 ## If the hypothesis is FALSE / not supported
 
 **Meaning:** No supporting evidence was found within adequate, verified coverage, or observed activity was explained as authorized.

@@ -1,0 +1,5 @@
+SigninLogs
+| where TimeGenerated >= ago(24h)
+| where ResultType == "50074"
+| summarize Attempts=count() by UserPrincipalName, IPAddress
+| where Attempts >= 3

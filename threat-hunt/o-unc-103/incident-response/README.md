@@ -48,6 +48,10 @@ Run a blameless review, document the timeline and root cause, and update detecti
 
 **In plain language:** Learn from the incident, improve defenses and track follow-up actions.
 
+## Tools and KQL for each response stage
+
+See the [tool and query mapping](mitigations-and-incident-response.md#if-the-hypothesis-is-true) and [fine-tuned response KQL templates](queries/README.md). The original [hunt queries](../queries/README.md) are separate.
+
 ## Hypothesis decision
 
 ![True, false and inconclusive response paths](../diagrams/proactive-threat-hunt-decision.png)
