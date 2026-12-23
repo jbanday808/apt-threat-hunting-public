@@ -2,7 +2,7 @@
 
 **Author:** James Banday | **Hunt date:** December 22, 2026 HST (December 23 UTC) | **Case:** PH-20261222-01
 
-[Threat-hunt index](../README.md) · [TheHive-style hunt report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack/README.md) · [Mitigations and incident response](mitigations-and-incident-response.md) · [All KQL files](queries/README.md) · [Sanitized screenshots](screenshots/README.md)
+[Threat-hunt index](../README.md) · [TheHive-style hunt report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack/README.md) · [Mitigations and incident response](mitigations-and-incident-response.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md) · [All KQL files](queries/README.md) · [Sanitized screenshots](screenshots/README.md)
 
 > **Scope:** Defensive, read-only training in an authorized Microsoft tenant. No production incident or attribution was confirmed. Private accounts, addresses, IDs, workspace names, and detailed timestamps are masked in screenshots; example queries use a fictitious account.
 
