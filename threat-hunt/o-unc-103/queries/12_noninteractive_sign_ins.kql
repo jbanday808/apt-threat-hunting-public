@@ -2,3 +2,7 @@ AADNonInteractiveUserSignInLogs
 | where TimeGenerated >= ago(14d)
 | where UserPrincipalName =~ "analyst@example.invalid"
 | summarize Count=count() by IPAddress, ResultType
+
+// Explanation (non-technical):
+// Counts background sign-ins by the chosen account's IP address and outcome over 14 days.
+// Replace the example account. Background sign-ins can be normal; investigate unfamiliar sources or patterns.

@@ -1,3 +1,7 @@
 SigninLogs
 | where TimeGenerated >= ago(7d)
 | take 10
+
+// Explanation (non-technical):
+// Shows up to 10 sign-in records from the past seven days.
+// Confirms that sign-in records are available for the hunt; an empty result may indicate a logging gap.

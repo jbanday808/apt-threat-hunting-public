@@ -2,3 +2,7 @@ SigninLogs
 | where TimeGenerated >= ago(7d)
 | where ResultType == "0"
 | project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName
+
+// Explanation (non-technical):
+// Shows successful sign-ins from the past seven days, including the account, IP address, time and application.
+// Helps identify unexpected access; a successful sign-in is not automatically an attack.

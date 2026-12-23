@@ -2,3 +2,7 @@ SigninLogs
 | where TimeGenerated >= ago(14d)
 | where UserPrincipalName =~ "analyst@example.invalid"
 | summarize Count=count() by IPAddress, ResultType
+
+// Explanation (non-technical):
+// Counts sign-ins for the chosen account by IP address and result code over 14 days.
+// Replace the example account. Code 0 means success; other codes need interpretation. Counts are log records, not people or attackers.
