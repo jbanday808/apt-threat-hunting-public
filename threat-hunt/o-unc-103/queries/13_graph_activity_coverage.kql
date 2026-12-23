@@ -2,6 +2,4 @@ MicrosoftGraphActivityLogs
 | where TimeGenerated >= ago(14d)
 | summarize count()
 
-// Explanation (non-technical):
-// Counts available Microsoft Graph activity records from the past 14 days.
-// Microsoft Graph is a way for applications to access Microsoft services. A zero count means the activity could not be assessed from this table.
+// Explanation: Checks whether Microsoft cloud API activity records are available; zero means no records returned.

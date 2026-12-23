@@ -3,6 +3,4 @@ AuditLogs
 | where tostring(TargetResources) contains "analyst@example.invalid"
 | project TimeGenerated, ActivityDisplayName, Result
 
-// Explanation (non-technical):
-// Shows changes made to the chosen account over the past 14 days and whether the changes succeeded.
-// Replace the example account. Review unfamiliar changes with the authorized account or system owner.
+// Explanation: Shows changes to the selected account, including whether the changes succeeded.

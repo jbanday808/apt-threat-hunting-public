@@ -2,6 +2,4 @@ SigninLogs
 | where TimeGenerated >= ago(14d)
 | summarize count() by UserPrincipalName
 
-// Explanation (non-technical):
-// Lists accounts with available sign-in records over 14 days and counts the records for each.
-// Useful if an account-specific search returns no results. Verify the account name, time range and log coverage.
+// Explanation: Lists accounts with available sign-in records to help verify the correct account.

@@ -2,6 +2,4 @@ OfficeActivity
 | where TimeGenerated >= ago(14d)
 | summarize count()
 
-// Explanation (non-technical):
-// Counts all available Microsoft 365 audit records from the past 14 days.
-// A count of zero means no matching records are available; it does not prove that no Microsoft 365 activity occurred.
+// Explanation: Checks whether Microsoft 365 audit records are available; zero means no records returned.

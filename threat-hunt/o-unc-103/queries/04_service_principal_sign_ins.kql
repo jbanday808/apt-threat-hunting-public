@@ -2,6 +2,4 @@ AADServicePrincipalSignInLogs
 | where TimeGenerated >= ago(7d)
 | summarize count() by ServicePrincipalName, IPAddress, ResultType
 
-// Explanation (non-technical):
-// Counts application sign-ins by application name, IP address and outcome over seven days.
-// A service principal is an identity used by an application. Unexpected activity warrants further review.
+// Explanation: Shows application sign-ins, their network source and whether authentication succeeded.

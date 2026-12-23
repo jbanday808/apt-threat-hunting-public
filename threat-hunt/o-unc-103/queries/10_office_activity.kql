@@ -3,6 +3,4 @@ OfficeActivity
 | where UserId =~ "analyst@example.invalid"
 | project TimeGenerated, Operation, ClientIP, ResultStatus
 
-// Explanation (non-technical):
-// Shows Microsoft 365 activity connected to the chosen account over the past 14 days.
-// Replace the example account. Review unusual mailbox or file activity where logs are available.
+// Explanation: Shows Microsoft 365 activities related to the selected account, such as email or file access.

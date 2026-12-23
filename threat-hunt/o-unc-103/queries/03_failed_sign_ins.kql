@@ -3,6 +3,4 @@ SigninLogs
 | where ResultType != "0"
 | summarize count() by UserPrincipalName, IPAddress, ResultType
 
-// Explanation (non-technical):
-// Counts failed or interrupted sign-ins by account, IP address and result code over seven days.
-// Helps identify unusual login patterns. Check the failure reason before assuming malicious activity.
+// Explanation: Counts unsuccessful logins to identify unusual patterns, not necessarily an attack.

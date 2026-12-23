@@ -6,6 +6,4 @@ AuditLogs
     tostring(InitiatedBy.app.displayName))
 | project TimeGenerated, ActivityDisplayName, Actor, Result
 
-// Explanation (non-technical):
-// Shows whether a user or an application initiated each change to the chosen account over 14 days.
-// Replace the example account. This helps distinguish expected administrative actions from unexplained changes.
+// Explanation: Identifies the user or application responsible for each account change.

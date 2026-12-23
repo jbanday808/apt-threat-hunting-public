@@ -3,6 +3,4 @@ AuditLogs
 | where tostring(TargetResources) contains "analyst@example.invalid"
 | project TimeGenerated, ActivityDisplayName, InitiatedBy, TargetResources
 
-// Explanation (non-technical):
-// Shows detailed account changes, including who initiated the change and which resources were affected.
-// Replace the example account. Review modified properties in private; confirm changes were authorized before escalating.
+// Explanation: Shows who made account changes and what was affected.

@@ -4,6 +4,4 @@ SigninLogs
 | project CreatedDateTime, IPAddress, AppDisplayName, ResultType
 | order by CreatedDateTime desc
 
-// Explanation (non-technical):
-// Shows the chosen account's sign-in history for the past 14 days, newest first.
-// Replace the example account. Review when and where access occurred, the application used and whether access succeeded.
+// Explanation: Creates a timeline of the selected account’s sign-ins to show when, where and which application was used.
