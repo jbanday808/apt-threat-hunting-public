@@ -28,6 +28,20 @@
 
 **Evidence timeline:** Verify sign-in coverage → review success/failure and service principal view → group one account's activity → validate network context → review directory changes → check M365 coverage → review noninteractive activity → check Graph coverage.
 
+## MITRE ATT&CK mapping
+
+The following techniques were used to guide the hunt based on [O-UNC-103 campaign reporting](https://sec.okta.com/articles/state-aligned-artex-operator-targets-chipmakers-media/) and potential follow-on behavior.
+
+| Tactic | Technique | Plain-language meaning | Hunt status |
+| --- | --- | --- | --- |
+| Initial access | [T1078.004 – Valid Accounts: Cloud Accounts](https://attack.mitre.org/techniques/T1078/004/) | Uses compromised cloud credentials. | Campaign-reported behavior; not confirmed in the reviewed tenant. |
+| Defense evasion / lateral movement | [T1550.001 – Application Access Token](https://attack.mitre.org/techniques/T1550/001/) | Uses compromised application tokens to access resources. | Campaign-reported token abuse; not confirmed in the reviewed tenant. |
+| Persistence / privilege escalation | [T1098.001 – Additional Cloud Credentials](https://attack.mitre.org/techniques/T1098/001/) | Adds unauthorized credentials to maintain access. | Potential technique; not confirmed. |
+| Persistence / privilege escalation | [T1098.003 – Additional Cloud Roles](https://attack.mitre.org/techniques/T1098/003/) | Adds unauthorized permissions to expand access. | Potential technique; not confirmed. |
+| Collection | [T1114.002 – Remote Email Collection](https://attack.mitre.org/techniques/T1114/002/) | Collects email without authorization. | Potential technique; not assessed because mailbox audit records were unavailable. |
+
+**Confirmed techniques in this hunt: None.** See the [full MITRE ATT&CK mapping](../mitre-attack/README.md) for evidence references and limitations.
+
 ## Disposition
 
 **Scoped training walkthrough complete. Hypothesis not supported by available evidence; overall impact assessment remains inconclusive.** No confirmed compromise or O-UNC-103 attribution. High confidence in the specific displayed counts; incomplete confidence in coverage and unauthorized-access assessment. No containment or remediation was performed. [ATT&CK mapping](../mitre-attack/README.md) describes techniques considered, not confirmed.
