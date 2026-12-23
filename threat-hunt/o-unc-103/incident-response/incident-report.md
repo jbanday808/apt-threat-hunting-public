@@ -2,7 +2,7 @@
 
 **Category:** [CAT 0: Training and Exercises](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51), used as a training label only. No production incident was confirmed; no incident severity or threat-actor attribution was assigned.
 
-**Summary:** On **December 22, 2026 HST (December 23 UTC)**, the **Cyber Threat Hunter** reviewed Microsoft Entra and Sentinel data through Microsoft Defender Advanced Hunting. Repeated sign-in activity was investigated, including an incomplete MFA event. Two reviewed IPv4 network sources had plausible, analyst-confirmed operational explanations and neither received a vendor detection in the captured VirusTotal checks. The hunt produced no confirmed evidence of unauthorized access or O-UNC-103 activity. Additional IPv6 activity and a visible medium alert remain unreviewed; Microsoft 365 and Graph audit records were unavailable in the queried period.
+**Summary:** On **December 22, 2026 HST (December 23 UTC)**, the **Cyber Threat Hunter** reviewed Microsoft Entra and Sentinel data through Microsoft Defender Advanced Hunting. Repeated sign-in activity was investigated, including an incomplete MFA event. Two reviewed IPv4 network sources had plausible, analyst-confirmed operational explanations and neither received a vendor detection in the captured VirusTotal checks. The hunt produced no confirmed evidence of unauthorized access or O-UNC-103 activity. Additional IPv6 activity and a visible medium alert remain unreviewed; Microsoft 365 and Graph audit records were unavailable in the queried period. The hunt was documented as **CAT 0: Training and Exercises**; no production incident was confirmed.
 
 ## The 5 Ws
 
