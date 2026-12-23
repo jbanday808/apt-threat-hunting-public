@@ -6,11 +6,21 @@
 
 **When to use:** If the hunt confirms unauthorized activity, activate the authorized incident response process. For a credible suspected incident, escalate without waiting for complete attribution.
 
+## Before you begin
+
+- Confirm the authorized SOC/CSIRT lead, case owner and affected service owners.
+- Open an approved case, preserve existing evidence and record UTC times.
+- Use Entra ID, Defender Advanced Hunting and the connected Sentinel workspace for read-only analysis. Only authorized administrators may make containment or recovery changes.
+
+This is a response workflow, not a record of actions performed in the O-UNC-103 practice hunt.
+
 ## Step 1 – Preparation
 
 Build policies, playbooks, contact trees, logging pipelines, and immutable backups before an incident hits.
 
 **In plain language:** Prepare people, procedures and reliable recovery resources before an attack.
+
+**Record and verify:** Response plan, contacts, working log sources and recovery plan.
 
 ## Step 2 – Detection and reporting
 
@@ -18,11 +28,15 @@ Spot suspicious telemetry (SIEM, EDR/XDR, identity alerts), open a case, preserv
 
 **In plain language:** Recognize suspicious activity, record the evidence and alert the right people.
 
+**Record and verify:** Case ID, UTC alert time, affected identity/system and evidence location.
+
 ## Step 3 – Triage and analysis
 
 Validate severity, scope affected hosts/identities, reconstruct initial access and lateral movement, and flag legal/reporting triggers.
 
 **In plain language:** Determine what happened, how serious it is, which systems are affected and which notifications are required.
+
+**Record and verify:** Timeline, affected assets, known facts, uncertainties and escalation decision.
 
 ## Step 4 – Containment
 
@@ -30,11 +44,15 @@ Stop the spread with short-term isolation (hosts, tokens, sessions) and longer-t
 
 **In plain language:** Stop the threat from spreading while protecting evidence and minimizing service disruption.
 
+**Record and verify:** Owner-approved action, time, affected scope and whether unauthorized activity stopped.
+
 ## Step 5 – Eradication and remediation
 
 Remove malware, web shells, and persistence; patch root vulnerabilities; revoke excess privileges; and rotate credentials.
 
 **In plain language:** Remove malicious access and fix the weakness that allowed the incident.
+
+**Record and verify:** Removed access or persistence, corrected weakness and verification evidence.
 
 ## Step 6 – Recovery and validation
 
@@ -42,15 +60,27 @@ Restore from clean backups or rebuild affected assets, verify integrity, and mon
 
 **In plain language:** Safely restore services and verify normal operation without signs of the threat returning.
 
+**Record and verify:** Service owner acceptance, validation results and monitoring plan.
+
 ## Step 7 – Post-incident lessons learned
 
 Run a blameless review, document the timeline and root cause, and update detections, runbooks, and reporting workflows.
 
 **In plain language:** Learn from the incident, improve defenses and track follow-up actions.
 
+**Record and verify:** Lessons learned, detection changes, owners and due dates.
+
 ## Tools and KQL for each response stage
 
 See the [tool and query mapping](incident-response.md#if-the-hypothesis-is-true) and [fine-tuned response KQL templates](queries/README.md). The original [hunt queries](../queries/README.md) are separate.
+
+## Handoff checklist
+
+- [ ] Case ID, UTC time range and affected identities or services
+- [ ] Evidence and scope; confirmed facts separated from potential findings
+- [ ] Severity and notifications according to organizational policy
+- [ ] Response actions, authorization and verification results
+- [ ] Outstanding risks, monitoring plan, owners and due dates
 
 ## Hypothesis decision
 

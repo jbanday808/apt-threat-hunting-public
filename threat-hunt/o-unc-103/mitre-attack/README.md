@@ -4,6 +4,12 @@
 
 **Scope:** Only techniques supported by the campaign reporting or relevant potential techniques specifically considered during this hunt are listed. Public reporting is not proof that the technique occurred in the reviewed tenant.
 
+## How to use the mapping
+
+1. Read the [campaign intelligence](https://sec.okta.com/articles/state-aligned-artex-operator-targets-chipmakers-media/) and identify relevant observed behavior.
+2. Open the linked [hunt queries](../queries/README.md) and evidence screenshots; compare the actual behavior with the technique definition.
+3. Record each technique as campaign-reported, potential, confirmed in your own evidence, or not assessed. Missing logs or a suspicious event alone do not confirm a technique.
+
 ## MITRE ATT&CK mapping
 
 The following techniques were used to guide the hunt based on [O-UNC-103 campaign reporting](https://sec.okta.com/articles/state-aligned-artex-operator-targets-chipmakers-media/) and potential follow-on behavior.
@@ -28,5 +34,9 @@ The following techniques were used to guide the hunt based on [O-UNC-103 campaig
 - **T1098.001:** [Directory audit records](../screenshots/09_audit_initiating_actor.png) showed ordinary-looking updates; modified properties still require validation.
 - **T1098.003:** Account changes were reviewed; no unauthorized cloud role assignment was established.
 - **T1114.002:** [Microsoft 365 audit coverage](../screenshots/11_office_activity_coverage.png) returned zero records, so email collection could not be assessed.
+
+## Handoff
+
+Use the table and the evidence references to record the technique ID, investigation status and any unresolved data gaps in your incident report. Do not assign adversary attribution without corroboration.
 
 The ATT&CK IDs are analyst mappings informed by [Okta's primary report](https://www.okta.com/en-in/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/), not vendor-confirmed technique attribution. No adversary techniques were confirmed in the reviewed tenant.

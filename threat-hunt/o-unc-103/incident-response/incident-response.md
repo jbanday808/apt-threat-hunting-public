@@ -4,6 +4,15 @@
 
 [Hunt walkthrough](../README.md) · [TheHive-style report](incident-report.md) · [Preventive mitigations](../mitigations/README.md) · [Seven-step incident response](README.md) · [Fine-tuned response KQL](queries/README.md)
 
+## Before you use these response procedures
+
+1. Review the [hunt evidence](incident-report.md), hypothesis and current coverage.
+2. Confirm the incident lead and authorized identity/service owners. Preserve the original records in the approved case.
+3. In Defender **Investigation & response → Hunting → Advanced hunting**, select the connected Sentinel workspace.
+4. Use the appropriate read-only query below; replace account/application placeholders and actual UTC timestamps. Record the results before recommending changes.
+
+![Decision diagram: supported, not supported and inconclusive](../diagrams/proactive-threat-hunt-decision.png)
+
 ## If the hypothesis is TRUE
 
 **Meaning:** Verified evidence confirms unauthorized access or another security incident, not merely a suspicious login.
@@ -31,7 +40,7 @@ Escalate through the approved SOC/CSIRT and incident reporting process. Do not t
 | TheHive-style incident report | Document the evidence, decisions, timeline and action owners. The lab used a written report rather than a confirmed live TheHive deployment. |
 | KQL | Filter, group, correlate and validate the available security records. |
 
-### Which searches support each incident-response step?
+### Step-by-step tool and query guide
 
 | Stage | Tools and searches |
 | --- | --- |
@@ -58,7 +67,7 @@ SigninLogs
 | project CreatedDateTime, UserPrincipalName, IPAddress, AppDisplayName, ResultDescription
 ```
 
-**What the query does:** Shows sign-ins where the required additional verification was not completed. Investigate unfamiliar activity rather than treating every interruption as compromise.
+**What the query does:** Shows sign-ins where required MFA was not completed. **Check:** Validate unfamiliar activity with the account owner and compare later successful sign-ins.
 
 #### Query 02 – Affected identity timeline
 
@@ -72,7 +81,7 @@ SigninLogs
 | order by CreatedDateTime asc
 ```
 
-**What the query does:** Shows the affected account's authentication history in time order. Match events with other records to establish scope.
+**What the query does:** Builds an authentication timeline. **Check:** Compare time, IP, application and tracking ID with related evidence.
 
 #### Query 03 – Credential and role changes
 
@@ -86,7 +95,7 @@ AuditLogs
 | project TimeGenerated, ActivityDisplayName, InitiatedBy, TargetResources, Result
 ```
 
-**What the query does:** Narrows the audit review to potential credential, permission or account changes. Verify the actual modified properties and authorization.
+**What the query does:** Finds relevant credential, permission or account changes. **Check:** Expand the changed properties and verify the actor and approved change.
 
 #### Query 04 – Application resource access
 
@@ -100,7 +109,7 @@ MicrosoftGraphActivityLogs
 | project TimeGenerated, AppId, IPAddress, RequestMethod, RequestUri, ResponseStatusCode
 ```
 
-**What the query does:** Shows successful cloud API requests by the application. Inspect what was accessed; a successful response alone does not prove data theft.
+**What the query does:** Shows successful cloud API requests by the selected application. **Check:** Review the resource, action and authorization. If Graph logs are unavailable, document the gap; success alone is not proof of data theft.
 
 #### Query 05 – Sign-ins after containment
 
@@ -113,7 +122,7 @@ SigninLogs
 | summarize Count=count() by IPAddress, ResultType
 ```
 
-**What the query does:** Compares sign-in outcomes after the actual containment timestamp. Investigate any unexpected successful activity; also check noninteractive sessions and resource logs.
+**What the query does:** Compares sign-in outcomes after containment. **Check:** Replace the example UTC timestamp with the actual action time, verify expected service activity and review noninteractive/session and resource logs for recurrence.
 
 #### Query 06 – Repeated MFA interruptions
 
@@ -127,7 +136,7 @@ SigninLogs
 | where Attempts >= 3
 ```
 
-**What the query does:** Finds multiple MFA interruptions from the same source within the chosen period. Three is an example threshold; tune it using normal activity before considering a detection rule.
+**What the query does:** Finds repeated MFA interruptions from the same account and source. **Check:** Three is an example threshold; compare with normal behavior before proposing an approved detection rule.
 
 See the [full response query folder](queries/README.md) and the [14 original hunt queries](../queries/README.md). No production containment, eradication or recovery was carried out in the training case.
 
@@ -151,4 +160,7 @@ No evidence in the reviewed records does not mean the whole organization is free
 
 **Actual lab outcome:** No confirmed compromise. The Microsoft 365 and Graph coverage gaps plus unresolved alert/IPv6 findings prevent a full all-clear. No response actions were taken.
 
-![Decision diagram: supported, not supported and inconclusive](../diagrams/proactive-threat-hunt-decision.png)
+
+## Final response handoff
+
+Record the case ID, confirmed facts, unresolved findings, log coverage, approved response actions, validation results, and next owners/due dates. Use the [TheHive-style report](incident-report.md) and [seven-step process](README.md) as templates.

@@ -39,6 +39,13 @@ Okta reported that O-UNC-103 is an active, likely China-aligned threat cluster u
 
 **KQL basics:** `|` passes records to the next instruction; `where` filters; `project` selects columns; `summarize` counts or groups; `order by` sorts. Each [KQL file](queries/README.md) includes numbered line-by-line explanations.
 
+## How to use the supporting sections
+
+1. Follow Steps 1–10 below; use the [KQL reference](queries/README.md) and [troubleshooting guide](troubleshooting/README.md) as needed.
+2. Compare your results with the [redacted evidence index](screenshots/README.md) and [MITRE ATT&CK mapping](mitre-attack/README.md).
+3. At Step 11, use [mitigations](mitigations/README.md) or the [incident response workflow](incident-response/README.md) as appropriate.
+4. At Step 12, use the [TheHive-style report](incident-response/incident-report.md) as the handoff example.
+
 ## Hypothesis decision diagram
 
 ![Proactive threat hunt decision flow](diagrams/proactive-threat-hunt-decision.png)

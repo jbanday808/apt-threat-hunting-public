@@ -2,7 +2,9 @@
 
 [Back to the proactive threat hunt](../README.md) · [Incident report](../incident-response/incident-report.md) · [KQL query reference](../queries/README.md)
 
-Use this checklist when the hunt does not return the expected results. All example searches are read-only. Never treat an empty result as proof of no compromise.
+Use this checklist when the hunt does not return expected results. All searches are read-only. Before troubleshooting, confirm the authorized tenant, selected workspace, account and UTC time range. Never interpret an empty result as proof of no compromise.
+
+**Start here:** Find the matching symptom below, follow the fix, rerun the query and record what changed. If the table remains missing or the result is unexplained, document the limitation and contact the authorized owner.
 
 ## 1. No results after filtering for an account
 
@@ -18,7 +20,7 @@ SigninLogs
 | summarize count() by UserPrincipalName
 ```
 
-Then replace the example address with the exact account you are authorized to investigate:
+Then replace `REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN` with the exact account you are authorized to investigate:
 
 ```kusto
 SigninLogs
@@ -27,7 +29,7 @@ SigninLogs
 | project CreatedDateTime, IPAddress, AppDisplayName, ResultType
 ```
 
-**Verification:** The corrected account query returned sign-in records. See [timeline evidence](../screenshots/05_sign_in_timeline_ip_context.png).
+**Verify:** The selected account should appear if its records were collected. The corrected query returned sign-in records in the original hunt. See [timeline evidence](../screenshots/05_sign_in_timeline_ip_context.png).
 
 ## 2. Where to run KQL: Azure or Defender?
 
@@ -40,7 +42,7 @@ SigninLogs
 | take 10
 ```
 
-**Verification:** Sample sign-in records were returned in the lab. See [Microsoft's transition guidance](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender). If a table is unresolved, confirm the workspace and schema; contact the owner instead of bypassing permissions.
+**Verify:** Look for up to ten sample sign-in records. The original lab returned records. See [Microsoft's transition guidance](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender). If a table is unresolved, confirm the workspace and schema; contact the owner instead of bypassing permissions.
 
 ## 3. Sign-in error 50074: strong authentication required
 
@@ -48,7 +50,7 @@ SigninLogs
 
 **Meaning:** Authentication did not complete. This is not a KQL error and does not prove the account was compromised.
 
-**Fix / analyst action:** Verify the account, IP, device and timestamp with known activity; review related successful events; escalate an unrecognized attempt through the authorized security process. Review other nonzero result codes using the [Microsoft error code reference](https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes) rather than assuming every interruption is malicious.
+**Fix / analyst action:** 1. Verify the account, IP, device and timestamp with known activity. 2. Review related successful events. 3. Escalate an unrecognized attempt through the authorized security process. Review other nonzero result codes using the [Microsoft error code reference](https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes) rather than assuming every interruption is malicious.
 
 ## 4. Service principal sign-ins: no results
 
@@ -62,7 +64,7 @@ AADServicePrincipalSignInLogs
 | summarize count()
 ```
 
-**Disposition:** [Portal evidence](../screenshots/04_service_principal_no_results.png) confirms an empty view only. Application activity remains unassessed if logs are unavailable.
+**Verify and record:** Check whether the coverage query returns records. [Portal evidence](../screenshots/04_service_principal_no_results.png) confirms an empty view only. Application activity remains unassessed if logs are unavailable.
 
 ## 5. OfficeActivity and Graph activity return zero
 
@@ -82,7 +84,7 @@ MicrosoftGraphActivityLogs
 
 **Fix:** Confirm the selected workspace and time range, and ask the tenant owner to verify Microsoft 365 audit and Graph log connections, licensing, retention and data arrival. Ingestion may incur costs; do not enable additional collection without approval.
 
-**Disposition:** [OfficeActivity evidence](../screenshots/11_office_activity_coverage.png) · [Graph evidence](../screenshots/14_graph_activity_coverage.png). Neither source can establish whether resources were accessed in this period; record a coverage gap.
+**Verify and record:** Re-run both counts after the owner verifies collection. [OfficeActivity evidence](../screenshots/11_office_activity_coverage.png) · [Graph evidence](../screenshots/14_graph_activity_coverage.png). Neither source can establish whether resources were accessed in this period; record a coverage gap.
 
 ## 6. Audit record does not clearly identify the actor
 
@@ -99,7 +101,7 @@ AuditLogs
 | project TimeGenerated, ActivityDisplayName, Actor, Result
 ```
 
-**Verification:** [Actor results](../screenshots/09_audit_initiating_actor.png) showed examples of built-in Microsoft services. Confirm modified properties and authorized administrative activity before closing a finding.
+**Verify:** Look for the initiating user or application. [Actor results](../screenshots/09_audit_initiating_actor.png) showed examples of built-in Microsoft services. Confirm modified properties and authorized administrative activity before closing a finding.
 
 ## 7. IP reputation is clean but a Defender alert exists
 
@@ -109,4 +111,11 @@ AuditLogs
 
 **Disposition:** Alert contents and additional IPv6 validation remain follow-up tasks, not confirmed compromise.
 
-**Rule of thumb:** Verify data availability first; then evaluate behavior and corroborate findings. Record unresolved alerts and missing data instead of issuing an all-clear.
+## Final troubleshooting checklist
+
+- Verify the intended workspace, account and time filter.
+- Confirm the required log table exists and contains records.
+- Re-run the corrected query and document the result.
+- Preserve evidence privately and record remaining gaps or unresolved alerts in the [incident report](../incident-response/incident-report.md).
+
+**Rule of thumb:** Verify coverage first, then corroborate suspicious activity. An unresolved result is not an all-clear.

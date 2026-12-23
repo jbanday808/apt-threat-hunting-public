@@ -4,6 +4,8 @@
 
 **Summary:** On **December 22, 2026 HST (December 23 UTC)**, the **Cyber Threat Hunter** used Microsoft Defender Advanced Hunting to analyze Entra ID and Sentinel records, including repeated sign-ins and an incomplete MFA challenge. Two reviewed IPv4 sources had expected network explanations and zero VirusTotal vendor detections. No unauthorized access or O-UNC-103 activity was confirmed in the available records. The hunt was documented as **CAT 0: Training and Exercises**.
 
+**Hunt ID:** PH-20261222-01
+
 ## The 5 Ws
 
 - **Who:** The Cyber Threat Hunter (James Banday) reviewed an authorized account and its available records. No adversary was identified.
@@ -11,6 +13,13 @@
 - **When:** December 22 HST / December 23 UTC. The Entra portal used a seven-day rolling filter. The KQL searches used a 14-day rolling lookback during the session. Exact fixed UTC start/end times were not exported; the review is not a claim of continuous coverage.
 - **Where:** An authorized Microsoft tenant using Entra, Defender Advanced Hunting with an existing Sentinel workspace, and permitted IP reputation checks. Private identifiers and network ownership details are omitted.
 - **Why:** Determine whether available evidence supported the hypothesis that compromised credentials were used to access sensitive Microsoft resources.
+
+## How to reproduce the report
+
+1. Follow the [12-step hunt guide](../README.md) in an authorized Microsoft environment using the [14 KQL files](../queries/README.md).
+2. Record the selected account, workspace, actual UTC time range and data-source coverage in the private case.
+3. Export relevant search results and validate each candidate against trusted records or an authorized owner.
+4. Separate confirmed facts, legitimate explanations, unresolved leads and missing evidence. Publish only redacted evidence.
 
 ## Evidence and limits
 
@@ -31,6 +40,8 @@
 ## Disposition
 
 **Scoped training walkthrough complete. Hypothesis not supported by available evidence; overall impact assessment remains inconclusive.** No confirmed compromise or O-UNC-103 attribution. High confidence in the specific displayed counts; incomplete confidence in coverage and unauthorized-access assessment. No containment or remediation was performed. [ATT&CK mapping](../mitre-attack/README.md) describes techniques considered, not confirmed.
+
+## Follow-up and handoff
 
 **Next action:** Authorized owner should review the medium alert, validate IPv6/session context and modified properties, and verify cloud audit collection and retention. Escalate any corroborated unauthorized activity through the approved response process.
 
