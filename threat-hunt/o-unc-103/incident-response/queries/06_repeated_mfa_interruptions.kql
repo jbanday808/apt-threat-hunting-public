@@ -3,3 +3,12 @@ SigninLogs
 | where ResultType == "50074"
 | summarize Attempts=count() by UserPrincipalName, IPAddress
 | where Attempts >= 3
+
+// Explanation: Finds repeated incomplete MFA challenges that warrant investigation.
+
+// Line-by-line explanation:
+// Line 1: Opens the user sign-in log table.
+// Line 2: Keeps records from the last 24 hours.
+// Line 3: Finds sign-ins interrupted by a required MFA challenge.
+// Line 4: Counts attempts for each account and source IP.
+// Line 5: Shows groups with at least three attempts; adjust the example threshold.

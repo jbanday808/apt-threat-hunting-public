@@ -3,3 +3,12 @@ MicrosoftGraphActivityLogs
 | where AppId == "REPLACE-WITH-AUTHORIZED-APP-ID"
 | where ResponseStatusCode between (200 .. 299)
 | project TimeGenerated, AppId, IPAddress, RequestMethod, RequestUri, ResponseStatusCode
+
+// Explanation: Shows successful Microsoft Graph requests from a selected application.
+
+// Line-by-line explanation:
+// Line 1: Opens Microsoft Graph activity logs.
+// Line 2: Keeps records from the last 14 days.
+// Line 3: Filters to the authorized application's unique ID.
+// Line 4: Keeps requests with successful response codes (200–299).
+// Line 5: Displays the time, application, IP, request type, resource and response.

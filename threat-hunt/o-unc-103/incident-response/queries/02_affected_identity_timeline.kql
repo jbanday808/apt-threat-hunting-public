@@ -3,3 +3,12 @@ SigninLogs
 | where UserPrincipalName =~ "REPLACE_WITH_AUTHORIZED_ACCOUNT_UPN"
 | project CreatedDateTime, IPAddress, AppDisplayName, ResultType, CorrelationId
 | order by CreatedDateTime asc
+
+// Explanation: Builds a timeline of an affected account's sign-in activity.
+
+// Line-by-line explanation:
+// Line 1: Opens the user sign-in log table.
+// Line 2: Keeps records from the last 14 days.
+// Line 3: Filters to the authorized account, ignoring capitalization.
+// Line 4: Displays the event time, IP, application, outcome and tracking ID.
+// Line 5: Sorts events from oldest to newest.

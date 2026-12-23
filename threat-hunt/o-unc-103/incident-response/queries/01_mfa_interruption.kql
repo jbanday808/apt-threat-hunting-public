@@ -2,3 +2,11 @@ SigninLogs
 | where TimeGenerated >= ago(24h)
 | where ResultType == "50074"
 | project CreatedDateTime, UserPrincipalName, IPAddress, AppDisplayName, ResultDescription
+
+// Explanation: Finds logins where the required extra verification was not completed.
+
+// Line-by-line explanation:
+// Line 1: Opens the user sign-in log table.
+// Line 2: Keeps records from the last 24 hours.
+// Line 3: Finds sign-ins interrupted by the required MFA challenge.
+// Line 4: Displays the time, account, source IP, application and reason.
