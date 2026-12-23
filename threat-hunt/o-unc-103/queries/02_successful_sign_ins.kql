@@ -1,0 +1,4 @@
+SigninLogs
+| where TimeGenerated >= ago(7d)
+| where ResultType == "0"
+| project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName

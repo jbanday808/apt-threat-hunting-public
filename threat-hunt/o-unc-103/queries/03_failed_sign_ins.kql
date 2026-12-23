@@ -1,0 +1,4 @@
+SigninLogs
+| where TimeGenerated >= ago(7d)
+| where ResultType != "0"
+| summarize count() by UserPrincipalName, IPAddress, ResultType

@@ -1,0 +1,3 @@
+MicrosoftGraphActivityLogs
+| where TimeGenerated >= ago(14d)
+| summarize count()

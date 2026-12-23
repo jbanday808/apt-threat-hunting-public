@@ -1,0 +1,4 @@
+AADNonInteractiveUserSignInLogs
+| where TimeGenerated >= ago(14d)
+| where UserPrincipalName =~ "analyst@example.invalid"
+| summarize Count=count() by IPAddress, ResultType

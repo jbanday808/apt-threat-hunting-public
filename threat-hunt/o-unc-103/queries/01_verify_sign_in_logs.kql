@@ -1,0 +1,3 @@
+SigninLogs
+| where TimeGenerated >= ago(7d)
+| take 10

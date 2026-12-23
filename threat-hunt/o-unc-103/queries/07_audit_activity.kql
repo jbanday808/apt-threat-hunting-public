@@ -1,0 +1,4 @@
+AuditLogs
+| where TimeGenerated >= ago(14d)
+| where tostring(TargetResources) contains "analyst@example.invalid"
+| project TimeGenerated, ActivityDisplayName, Result
