@@ -40,4 +40,4 @@
 | 34 | [legacy key vault coverage](34_legacy_key_vault_coverage.png) |
 | 35 | [key vault inventory](35_key_vault_inventory.png) |
 
-[Walkthrough](../README.md) · [Errors and fixes](../errors-and-fixes/README.md)
+[Walkthrough](../README.md) · [Troubleshooting, errors and fixes](../troubleshooting/README.md)

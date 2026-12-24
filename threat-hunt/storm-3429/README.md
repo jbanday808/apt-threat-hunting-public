@@ -92,7 +92,7 @@ In [Entra admin center](https://entra.microsoft.com), open **Enterprise applicat
 
 ![Figure 16: graph ioc results](screenshots/16_graph_ioc_results.png)
 
-The initial IOC variable error was corrected; see [errors and fixes](errors-and-fixes/README.md) for figures 14–15.
+The initial IOC variable error was corrected; see [troubleshooting: IOC variable error](troubleshooting/README.md#ioc-variable-not-recognized) for figures 14–15.
 
 ## 6. Review application and credential changes
 
@@ -186,6 +186,6 @@ See [seven-step incident response](incident-response/incident-response.md), [MIT
 - Report what was confirmed, what was not assessed and the recommended next action.
 - Classification: [CAT 0: Training and Exercises](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) is a training label, not a confirmed production incident.
 
-[Incident report](incident-response/incident-report.md) · [All KQL queries](queries/README.md) · [All 35 screenshots](screenshots/README.md) · [Troubleshooting](troubleshooting/README.md) · [Errors and fixes](errors-and-fixes/README.md)
+[Incident report](incident-response/incident-report.md) · [All KQL queries](queries/README.md) · [All 35 screenshots](screenshots/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md)
 
 Public figures are numbered, privacy-redacted copies of original screenshots. Original evidence remains private.
