@@ -1,0 +1,8 @@
+GraphAPIAuditEvents
+| where Timestamp >= datetime(2026-12-17)
+| summarize Records=count(), First=min(Timestamp), Last=max(Timestamp)
+
+// Line-by-line explanation
+// Line 1: Opens defender graph records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Counts records and shows the earliest and latest event.

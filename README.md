@@ -20,6 +20,8 @@ Work through one guide at a time. Use only authorized data, compare your output 
 
 ## Proactive Threat Hunting and Digital Forensics
 
+- [Storm-3429 / Ivanti ITSM cloud identity hunt](threat-hunt/storm-3429/README.md) — Defender and Sentinel KQL, 35 sanitized evidence figures, Azure resource review and incident response. Completed scoped hunt; no compromise confirmed, overall inconclusive.
+
 - [APT29 / Midnight Blizzard](threat-hunt/APT29/README.md): Public-source research with SPL, KQL, and separate lab validation. Local exposure was not assessed. [Findings](threat-hunt/APT29/public-threat-hunt-2026-12-06.md)
 - [HashWhisker](threat-hunt/hashwhisker/README.md): Search existing Windows telemetry for one exact checksum and check whether network coverage is available.
 - [Windows disk and memory forensics](digital-forensics/windows-dfir/README.md): Verify a practice image, then find a known process in a separate RAM capture.

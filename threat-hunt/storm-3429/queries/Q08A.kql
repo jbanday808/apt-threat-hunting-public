@@ -1,0 +1,10 @@
+AuditLogs
+| where TimeGenerated >= datetime(2026-12-17)
+| summarize Records=count() by OperationName, Result
+| order by Records desc
+
+// Line-by-line explanation
+// Line 1: Opens audit records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Counts each type of operation and result.
+// Line 4: Shows the most common changes first.

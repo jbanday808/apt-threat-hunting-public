@@ -1,0 +1,12 @@
+AuditLogs
+| where TimeGenerated >= datetime(2026-12-17)
+| where OperationName contains "service principal" or OperationName contains "application"
+| extend Actor=coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+| project TimeGenerated, OperationName, Result, Actor, Target=tostring(TargetResources[0].displayName)
+
+// Line-by-line explanation
+// Line 1: Opens audit records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps app identity changes.
+// Line 4: Displays the initiating user or app.
+// Line 5: Shows the timestamp, change, outcome, actor and first target.

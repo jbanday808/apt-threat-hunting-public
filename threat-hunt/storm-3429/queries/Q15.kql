@@ -1,0 +1,10 @@
+AZKVAuditLogs
+| where TimeGenerated >= datetime(2026-12-17)
+| where OperationName in~ ("SecretList","KeyList","CertificateList","SecretGet","KeyGet","CertificateGet")
+| project TimeGenerated, OperationName, CallerIpAddress, Identity, HttpStatusCode
+
+// Line-by-line explanation
+// Line 1: Opens Key Vault audit records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps selected listing and retrieval operations.
+// Line 4: Displays date, operation, caller IP, identity and outcome.

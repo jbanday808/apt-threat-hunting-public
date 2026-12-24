@@ -1,0 +1,10 @@
+EntraIdSpnSignInEvents
+| where Timestamp >= datetime(2026-12-17)
+| where Application contains "Ivanti" or ServicePrincipalName contains "Ivanti"
+| summarize Records=count() by Application, ServicePrincipalName, ApplicationId, ErrorCode
+
+// Line-by-line explanation
+// Line 1: Opens application sign-ins.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps application names containing Ivanti.
+// Line 4: Counts events by application and result.

@@ -1,0 +1,10 @@
+AuditLogs
+| where TimeGenerated >= datetime(2026-12-17)
+| where OperationName has_any ("credential","credentials","secret","certificate","consent","role","owner","permission")
+| project TimeGenerated, OperationName, Result, InitiatedBy, TargetResources
+
+// Line-by-line explanation
+// Line 1: Opens directory audit records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Searches operation names for credential and access words.
+// Line 4: Shows event, outcome, actor and target.

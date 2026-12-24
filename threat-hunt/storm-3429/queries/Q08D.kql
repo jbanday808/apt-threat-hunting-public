@@ -1,0 +1,14 @@
+AuditLogs
+| where TimeGenerated >= datetime(2026-12-17)
+| where OperationName contains "service principal"
+| mv-expand Target=TargetResources
+| mv-expand Property=Target.modifiedProperties
+| project TimeGenerated, OperationName, TargetName=tostring(Target.displayName), ChangedProperty=tostring(Property.displayName)
+
+// Line-by-line explanation
+// Line 1: Opens audit records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps service principal changes.
+// Line 4: Expands each affected object.
+// Line 5: Expands the changed fields.
+// Line 6: Shows each change and its affected property.

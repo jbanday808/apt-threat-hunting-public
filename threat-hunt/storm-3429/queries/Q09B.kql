@@ -1,0 +1,10 @@
+union EntraIdSignInEvents, EntraIdSpnSignInEvents
+| where Timestamp >= datetime(2026-12-17)
+| where ApplicationId == "60ca1954-583c-4d1f-86de-39d835f3e452"
+| summarize Records=count() by Application, ErrorCode
+
+// Line-by-line explanation
+// Line 1: Combines user and application sign-in sources.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps the reviewed public Microsoft app ID; replace with authorized ID when investigating another app.
+// Line 4: Counts by name and result.

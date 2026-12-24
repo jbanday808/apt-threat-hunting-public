@@ -1,0 +1,12 @@
+GraphAPIAuditEvents
+| where Timestamp >= datetime(2026-12-17)
+| where RequestUri has_any ("users","groups","applications","servicePrincipals","directoryRoles","managedDevices")
+| summarize Records=count() by ApplicationId, TargetWorkload, ResponseStatusCode
+| order by Records desc
+
+// Line-by-line explanation
+// Line 1: Opens Graph records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps common directory discovery requests.
+// Line 4: Counts requests by application, workload and result.
+// Line 5: Shows the highest counts first.

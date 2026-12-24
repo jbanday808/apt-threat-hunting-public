@@ -1,0 +1,12 @@
+GraphAPIAuditEvents
+| where Timestamp >= datetime(2026-12-17)
+| where RequestUri contains "/messages" or RequestUri contains "/mailFolders"
+| summarize Records=count() by ApplicationId, RequestMethod, ResponseStatusCode
+| order by Records desc
+
+// Line-by-line explanation
+// Line 1: Opens Graph records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps requests involving messages or folders.
+// Line 4: Counts by app, method and response.
+// Line 5: Shows highest counts first.

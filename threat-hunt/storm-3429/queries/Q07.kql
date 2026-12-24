@@ -1,0 +1,12 @@
+EntraIdSpnSignInEvents
+| where Timestamp >= datetime(2026-12-17)
+| where ErrorCode != 0 and isnotempty(IPAddress)
+| summarize Failures=count(), Apps=dcount(ApplicationId) by IPAddress
+| where Apps >= 3
+
+// Line-by-line explanation
+// Line 1: Opens application sign-ins.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps failed sign-ins with a populated IP.
+// Line 4: Counts errors and distinct applications per IP.
+// Line 5: Shows IPs associated with at least three apps.

@@ -1,0 +1,10 @@
+union (EntraIdSpnSignInEvents | project Timestamp, Source="Sign-ins", Token=UniqueTokenId),
+      (GraphAPIAuditEvents | project Timestamp, Source="Graph", Token=UniqueTokenIdentifier)
+| where Timestamp >= datetime(2026-12-17)
+| summarize Total=count(), WithToken=countif(isnotempty(Token)) by Source
+
+// Line-by-line explanation
+// Line 1: Selects the token field from application sign-ins.
+// Line 2: Adds Graph records with a common token column.
+// Line 3: Limits records to the campaign start (UTC).
+// Line 4: Counts rows and populated tokens for each source.

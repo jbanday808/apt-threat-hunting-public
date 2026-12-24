@@ -1,0 +1,10 @@
+AzureActivity
+| where TimeGenerated >= datetime(2026-12-17)
+| where OperationNameValue contains "listKeys" or OperationNameValue contains "listClusterAdminCredential" or OperationNameValue contains "runCommand" or OperationNameValue contains "virtualMachines/start" or OperationNameValue contains "roleAssignments"
+| project TimeGenerated, OperationNameValue, ActivityStatusValue, Caller, ResourceId
+
+// Line-by-line explanation
+// Line 1: Opens Azure control-plane activity.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps sensitive changes or operations where recorded.
+// Line 4: Shows when, what, status, caller and resource.

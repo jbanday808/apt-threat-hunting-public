@@ -1,0 +1,10 @@
+GraphAPIAuditEvents
+| where Timestamp >= datetime(2026-12-17)
+| where RequestUri contains "/messages" or RequestUri contains "/mailFolders"
+| summarize Records=count() by ApplicationId, HasDelegatedScopes=isnotempty(Scopes), ResponseStatusCode
+
+// Line-by-line explanation
+// Line 1: Opens Graph records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps mailbox-related requests.
+// Line 4: Counts requests and checks whether delegated scopes are populated.

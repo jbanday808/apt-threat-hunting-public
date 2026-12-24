@@ -1,0 +1,10 @@
+EntraIdSpnSignInEvents
+| where Timestamp >= datetime(2026-12-17)
+| summarize Records=count() by Application, IPAddress, ErrorCode
+| order by Records desc
+
+// Line-by-line explanation
+// Line 1: Opens app sign-ins.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Groups counts by app, IP and outcome.
+// Line 4: Shows the highest counts first.

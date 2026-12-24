@@ -1,0 +1,8 @@
+GraphAPIAuditEvents
+| where Timestamp >= datetime(2026-12-17)
+| summarize Total=count(), WithIP=countif(isnotempty(IpAddress)), MissingIP=countif(isempty(IpAddress))
+
+// Line-by-line explanation
+// Line 1: Opens the relevant activity records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Counts total rows and rows with or without an IP address.

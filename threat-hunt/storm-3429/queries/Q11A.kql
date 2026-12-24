@@ -1,0 +1,16 @@
+let SignInTokens = EntraIdSpnSignInEvents
+| where Timestamp >= datetime(2026-12-17)
+| where ErrorCode == 0 and isnotempty(UniqueTokenId)
+| distinct UniqueTokenId;
+GraphAPIAuditEvents
+| where Timestamp >= datetime(2026-12-17)
+| summarize Total=count(), Matched=countif(UniqueTokenIdentifier in (SignInTokens))
+
+// Line-by-line explanation
+// Line 1: Starts a list of sign-in tokens.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps successful sign-ins with a token ID.
+// Line 4: Makes a unique token list and closes the statement.
+// Line 5: Opens Graph records.
+// Line 6: Limits records to the campaign start (UTC).
+// Line 7: Counts all records and matching token IDs.

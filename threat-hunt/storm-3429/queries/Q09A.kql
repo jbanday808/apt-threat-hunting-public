@@ -1,0 +1,14 @@
+GraphAPIAuditEvents
+| where Timestamp >= datetime(2026-12-17)
+| where RequestUri has_any ("users","groups","applications","servicePrincipals","directoryRoles","managedDevices")
+| where isempty(Scopes)
+| summarize Records=count() by ApplicationId, ResponseStatusCode
+| order by Records desc
+
+// Line-by-line explanation
+// Line 1: Opens Graph records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps directory requests.
+// Line 4: Keeps rows without a scope value; not proof of abuse.
+// Line 5: Counts rows by app and result.
+// Line 6: Shows highest counts first.

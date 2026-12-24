@@ -1,0 +1,10 @@
+AzureDiagnostics
+| where TimeGenerated >= datetime(2026-12-17)
+| where ResourceProvider =~ "MICROSOFT.KEYVAULT"
+| summarize Records=count(), First=min(TimeGenerated), Last=max(TimeGenerated)
+
+// Line-by-line explanation
+// Line 1: Opens legacy Azure diagnostic records.
+// Line 2: Limits records to the campaign start (UTC).
+// Line 3: Keeps Key Vault diagnostics.
+// Line 4: Counts records and their date range.
