@@ -4,17 +4,29 @@
 
 On December 24, 2026 HST, the Cyber Threat Hunter investigated Storm-3429 and the Ivanti IT Service Management (ITSM) security incident using Microsoft Entra ID, Defender Advanced Hunting, Sentinel, Azure Portal and KQL. No matches were found for 26 published IP indicators across 17,023 Microsoft Graph records. No unauthorized application access was confirmed; missing application sign-in IP data limited the assessment. The hunt was documented as **CAT 0: Training and Exercises**.
 
-## 1. Understand the threat and set a hypothesis
+## 1. Understanding the Threat
 
 Storm-3429 is the cluster Microsoft reported abusing credentials shared with Ivanti IT Service Management (ITSM) integrations. The actor used application identities rather than ordinary user sign-ins; an application credential is a secret allowing software to authenticate without a person entering a password. The available reports concern credential exposure, not a confirmed zero-day. The hunt tests whether published IP indicators or suspicious application activity appear in an authorized Microsoft environment.
-
-**Hypothesis:** A compromised application credential may have enabled unauthorized access, directory discovery, credential changes, Azure resource access or email collection.
 
 [Microsoft campaign report](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) · [Ivanti advisory](https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US) · [Attack chain and timeline](diagrams/README.md)
 
 ![Attack chain](diagrams/attack-chain.png)
 
-## 2. Prepare the tools and scope
+## 2. Proactive Threat Hunt Hypothesis and Decision Criteria
+
+**Hypothesis:** A compromised application credential may have enabled unauthorized access, directory discovery, credential changes, Azure resource access or email collection.
+
+![Proactive Threat Hunt Hypothesis: TRUE, FALSE and INCONCLUSIVE](diagrams/hypothesis.png)
+
+*Proactive Threat Hunt Hypothesis and decision criteria.*
+
+Before running queries, understand the three possible outcomes:
+
+- **TRUE:** Corroborated evidence confirms unauthorized access. Escalate and follow the approved incident response process.
+- **FALSE:** Adequate log coverage and validated evidence do not support the hypothesis within the reviewed scope. Document and continue monitoring.
+- **INCONCLUSIVE:** Evidence or log coverage is insufficient to determine the outcome. Investigate the gaps and reassess.
+
+### Prepare the tools and scope
 
 | Tool | Purpose |
 |---|---|
@@ -235,11 +247,13 @@ The initial IOC variable error was corrected; see [troubleshooting: IOC variable
 
 ## 10. Determine the hypothesis outcome
 
-![Decision diagram](diagrams/hypothesis.png)
+Compare the verified results from Steps 3–9 with the decision criteria in [Step 2](#2-proactive-threat-hunt-hypothesis-and-decision-criteria).
 
-- **TRUE:** Corroborated evidence establishes unauthorized access. Escalate, preserve evidence and follow the approved response process.
-- **FALSE:** Sufficient, relevant coverage and validated evidence do not support the scoped hypothesis. Document the negative result and continue monitoring.
-- **INCONCLUSIVE (actual outcome):** No compromise was confirmed, but missing application IPs and cloud audit visibility prevent rejection of the full hypothesis. Resolve gaps and reassess.
+- **Published IP indicators:** Zero exact matches against 26 indicators in 17,023 Microsoft Graph records.
+- **Application identities:** No Ivanti-named integration or unauthorized application credential addition was confirmed.
+- **Evidence gaps:** All 150 application sign-in records lacked IP addresses; Azure and Key Vault audit coverage was limited.
+
+**Final determination: INCONCLUSIVE.** No unauthorized access or Storm-3429 activity was confirmed in the reviewed records. Missing telemetry prevents ruling out the full hypothesis. Document the limitations, investigate coverage gaps and continue monitoring.
 
 ## 11. Apply the appropriate response
 
