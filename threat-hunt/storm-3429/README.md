@@ -32,7 +32,9 @@ Storm-3429 is the cluster Microsoft reported abusing credentials shared with Iva
 4. Copy one query at a time from the [query library](queries/README.md), select the entire query and press **Run query**.
 5. Save the result, count and time window. Do not change production resources; use approved read-only access.
 
-![Figure 1: defender setup](screenshots/01_defender_setup.png)
+![Figure 01: Microsoft Defender Advanced Hunting setup](screenshots/01_defender_setup.png)
+
+*Figure 01: Microsoft Defender Advanced Hunting setup.*
 
 ## 3. Verify logging coverage
 
@@ -50,15 +52,25 @@ Storm-3429 is the cluster Microsoft reported abusing credentials shared with Iva
 
 Counts increased as fresh events arrived. Zero rows do not prove the absence of malicious activity.
 
-![Figure 2: sentinel application signin coverage](screenshots/02_sentinel_application_signin_coverage.png)
+![Figure 02: Sentinel application sign-in coverage](screenshots/02_sentinel_application_signin_coverage.png)
 
-![Figure 3: defender application signin coverage](screenshots/03_defender_application_signin_coverage.png)
+*Figure 02: Sentinel application sign-in coverage.*
 
-![Figure 4: entra audit coverage](screenshots/04_entra_audit_coverage.png)
+![Figure 03: Defender application sign-in coverage](screenshots/03_defender_application_signin_coverage.png)
 
-![Figure 5: sentinel graph coverage](screenshots/05_sentinel_graph_coverage.png)
+*Figure 03: Defender application sign-in coverage.*
 
-![Figure 6: defender graph coverage](screenshots/06_defender_graph_coverage.png)
+![Figure 04: Microsoft Entra audit log coverage](screenshots/04_entra_audit_coverage.png)
+
+*Figure 04: Microsoft Entra audit log coverage.*
+
+![Figure 05: Sentinel Microsoft Graph activity coverage](screenshots/05_sentinel_graph_coverage.png)
+
+*Figure 05: Sentinel Microsoft Graph activity coverage.*
+
+![Figure 06: Defender Microsoft Graph API audit coverage](screenshots/06_defender_graph_coverage.png)
+
+*Figure 06: Defender Microsoft Graph API audit coverage.*
 
 ## 4. Identify Ivanti integrations
 
@@ -68,11 +80,17 @@ In [Entra admin center](https://entra.microsoft.com), open **Enterprise applicat
 
 **Finding:** No Ivanti-named sign-ins, enterprise applications or registrations were returned. Ask the application owner about renamed, historical or deleted integrations before excluding exposure.
 
-![Figure 7: ivanti signin name search](screenshots/07_ivanti_signin_name_search.png)
+![Figure 07: Ivanti application sign-in name search](screenshots/07_ivanti_signin_name_search.png)
 
-![Figure 8: enterprise apps ivanti search](screenshots/08_enterprise_apps_ivanti_search.png)
+*Figure 07: Ivanti application sign-in name search.*
 
-![Figure 9: app registrations ivanti search](screenshots/09_app_registrations_ivanti_search.png)
+![Figure 08: Enterprise applications: Ivanti search](screenshots/08_enterprise_apps_ivanti_search.png)
+
+*Figure 08: Enterprise applications: Ivanti search.*
+
+![Figure 09: App registrations: Ivanti search](screenshots/09_app_registrations_ivanti_search.png)
+
+*Figure 09: App registrations: Ivanti search.*
 
 ## 5. Check published indicators and application sign-ins
 
@@ -82,17 +100,27 @@ In [Entra admin center](https://entra.microsoft.com), open **Enterprise applicat
 
 **Finding:** 150 application sign-ins; 148 error 1000901 and 2 success records, associated with two recognized applications. No IP addresses populated. The Graph check returned 16,904 populated IPs at the coverage check; a later exact IOC search found **0 matches in 17,023 records**. Recognition of an application is not proof each request was authorized.
 
-![Figure 10: application ioc query](screenshots/10_application_ioc_query.png)
+![Figure 10: Application sign-in IOC query](screenshots/10_application_ioc_query.png)
 
-![Figure 11: application signin outcomes](screenshots/11_application_signin_outcomes.png)
+*Figure 10: Application sign-in IOC query.*
 
-![Figure 12: application ip coverage](screenshots/12_application_ip_coverage.png)
+![Figure 11: Application sign-in outcomes](screenshots/11_application_signin_outcomes.png)
 
-![Figure 13: graph ip coverage](screenshots/13_graph_ip_coverage.png)
+*Figure 11: Application sign-in outcomes.*
 
-![Figure 16: graph ioc results](screenshots/16_graph_ioc_results.png)
+![Figure 12: Application sign-in IP address coverage](screenshots/12_application_ip_coverage.png)
 
-The initial IOC variable error was corrected; see [troubleshooting: IOC variable error](troubleshooting/README.md#ioc-variable-not-recognized) for figures 14–15.
+*Figure 12: Application sign-in IP address coverage.*
+
+![Figure 13: Microsoft Graph IP address coverage](screenshots/13_graph_ip_coverage.png)
+
+*Figure 13: Microsoft Graph IP address coverage.*
+
+![Figure 16: Microsoft Graph IOC comparison results](screenshots/16_graph_ioc_results.png)
+
+*Figure 16: Microsoft Graph IOC comparison results.*
+
+The initial IOC variable error was corrected; see [troubleshooting: IOC variable error](troubleshooting/README.md#ioc-variable-not-recognized) for Figures 14–15.
 
 ## 6. Review application and credential changes
 
@@ -102,15 +130,25 @@ The initial IOC variable error was corrected; see [troubleshooting: IOC variable
 
 **Finding:** The keyword search returned no rows. Broadening the audit search found 12 application-related operations; a later property view showed 10 property entries on application/service-principal operations. Work IQ creation was consistent with Microsoft JIT provisioning; Microsoft first-party app context was reviewed. No unauthorized credential addition was confirmed. The broader review does not prove every operation was legitimate.
 
-![Figure 17: audit keyword search](screenshots/17_audit_keyword_search.png)
+![Figure 17: Audit keyword search](screenshots/17_audit_keyword_search.png)
 
-![Figure 18: audit actor target detail](screenshots/18_audit_actor_target_detail.png)
+*Figure 17: Audit keyword search.*
 
-![Figure 19: audit application operations](screenshots/19_audit_application_operations.png)
+![Figure 18: Audit initiating actor and target details](screenshots/18_audit_actor_target_detail.png)
 
-![Figure 20: audit modified properties](screenshots/20_audit_modified_properties.png)
+*Figure 18: Audit initiating actor and target details.*
 
-![Figure 21: work iq verification](screenshots/21_work_iq_verification.png)
+![Figure 19: Application-related audit operations](screenshots/19_audit_application_operations.png)
+
+*Figure 19: Application-related audit operations.*
+
+![Figure 20: Modified application properties](screenshots/20_audit_modified_properties.png)
+
+*Figure 20: Modified application properties.*
+
+![Figure 21: Microsoft Work IQ application verification](screenshots/21_work_iq_verification.png)
+
+*Figure 21: Microsoft Work IQ application verification.*
 
 ## 7. Review directory discovery and application activity
 
@@ -120,17 +158,29 @@ The initial IOC variable error was corrected; see [troubleshooting: IOC variable
 
 **Finding:** 80 grouped directory request rows; 53 groups with blank scope. One selected application ID was identified in [Microsoft's official Defender documentation](https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption#disable-user-considerations) as Microsoft Defender for Identity-related. It made 2,661 GET requests to Microsoft.DirectoryServices (2,656 HTTP 200; five HTTP 404). No corresponding sign-in was returned; the other groups and request authorization were not fully verified.
 
-![Figure 22: graph directory requests](screenshots/22_graph_directory_requests.png)
+![Figure 22: Microsoft Graph directory requests](screenshots/22_graph_directory_requests.png)
 
-![Figure 23: graph scope filtered requests](screenshots/23_graph_scope_filtered_requests.png)
+*Figure 22: Microsoft Graph directory requests.*
 
-![Figure 24: defender identity enterprise lookup](screenshots/24_defender_identity_enterprise_lookup.png)
+![Figure 23: Directory requests with missing scope values](screenshots/23_graph_scope_filtered_requests.png)
 
-![Figure 25: defender identity registration lookup](screenshots/25_defender_identity_registration_lookup.png)
+*Figure 23: Directory requests with missing scope values.*
 
-![Figure 26: defender identity signin lookup](screenshots/26_defender_identity_signin_lookup.png)
+![Figure 24: Defender for Identity enterprise application lookup](screenshots/24_defender_identity_enterprise_lookup.png)
 
-![Figure 27: defender identity graph requests](screenshots/27_defender_identity_graph_requests.png)
+*Figure 24: Defender for Identity enterprise application lookup.*
+
+![Figure 25: Defender for Identity app registration lookup](screenshots/25_defender_identity_registration_lookup.png)
+
+*Figure 25: Defender for Identity app registration lookup.*
+
+![Figure 26: Selected Microsoft application sign-in lookup](screenshots/26_defender_identity_signin_lookup.png)
+
+*Figure 26: Selected Microsoft application sign-in lookup.*
+
+![Figure 27: Selected Microsoft application Graph requests](screenshots/27_defender_identity_graph_requests.png)
+
+*Figure 27: Selected Microsoft application Graph requests.*
 
 ## 8. Review mailbox requests and correlate tokens
 
@@ -140,13 +190,21 @@ The initial IOC variable error was corrected; see [troubleshooting: IOC variable
 
 **Finding:** Three application IDs produced 17 successful mailbox-related GETs (10, 4, 3); delegated scope was present in each group. Token identifiers were populated on 150 sign-ins and 17,621 Graph records at one check. A later scoped comparison found zero matching successful sign-in token IDs among 17,626 Graph records. No direct token link was established; mailbox authorization and the actual contents accessed were not verified.
 
-![Figure 28: graph mailbox requests](screenshots/28_graph_mailbox_requests.png)
+![Figure 28: Microsoft Graph mailbox requests](screenshots/28_graph_mailbox_requests.png)
 
-![Figure 29: graph mailbox delegated scopes](screenshots/29_graph_mailbox_delegated_scopes.png)
+*Figure 28: Microsoft Graph mailbox requests.*
 
-![Figure 30: token coverage](screenshots/30_token_coverage.png)
+![Figure 29: Mailbox requests: delegated scope review](screenshots/29_graph_mailbox_delegated_scopes.png)
 
-![Figure 31: token correlation](screenshots/31_token_correlation.png)
+*Figure 29: Mailbox requests: delegated scope review.*
+
+![Figure 30: Token identifier coverage](screenshots/30_token_coverage.png)
+
+*Figure 30: Token identifier coverage.*
+
+![Figure 31: Sign-in and Microsoft Graph token correlation](screenshots/31_token_correlation.png)
+
+*Figure 31: Sign-in and Microsoft Graph token correlation.*
 
 ## 9. Check Azure Resource Manager and Key Vault
 
@@ -159,13 +217,21 @@ The initial IOC variable error was corrected; see [troubleshooting: IOC variable
 
 **Finding:** AzureActivity and both Key Vault audit queries returned zero; Activity Log portal showed two older rows outside the campaign window; no active vault was visible in the selected subscription. Historical inventory and resource-specific activity were not assessed.
 
-![Figure 32: azure activity coverage](screenshots/32_azure_activity_coverage.png)
+![Figure 32: Azure Activity log coverage](screenshots/32_azure_activity_coverage.png)
 
-![Figure 33: key vault audit coverage](screenshots/33_key_vault_audit_coverage.png)
+*Figure 32: Azure Activity log coverage.*
 
-![Figure 34: legacy key vault coverage](screenshots/34_legacy_key_vault_coverage.png)
+![Figure 33: Azure Key Vault audit coverage](screenshots/33_key_vault_audit_coverage.png)
 
-![Figure 35: key vault inventory](screenshots/35_key_vault_inventory.png)
+*Figure 33: Azure Key Vault audit coverage.*
+
+![Figure 34: Legacy Key Vault diagnostic coverage](screenshots/34_legacy_key_vault_coverage.png)
+
+*Figure 34: Legacy Key Vault diagnostic coverage.*
+
+![Figure 35: Azure Key Vault inventory](screenshots/35_key_vault_inventory.png)
+
+*Figure 35: Azure Key Vault inventory.*
 
 ## 10. Determine the hypothesis outcome
 

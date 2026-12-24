@@ -21,11 +21,17 @@ Never create resources solely to manufacture evidence. A zero result or unavaila
 3. Click Run query.
 4. Confirm the results: 17,023 total and 0 matches in the completed hunt.
 
-![Error](../screenshots/14_ioc_variable_error.png)
+![Figure 14: IOC variable error](../screenshots/14_ioc_variable_error.png)
 
-![Error detail](../screenshots/15_ioc_error_details.png)
+*Figure 14: IOC variable error.*
 
-![Corrected query results](../screenshots/16_graph_ioc_results.png)
+![Figure 15: IOC query error details](../screenshots/15_ioc_error_details.png)
+
+*Figure 15: IOC query error details.*
+
+![Figure 16: Microsoft Graph IOC comparison results](../screenshots/16_graph_ioc_results.png)
+
+*Figure 16: Microsoft Graph IOC comparison results.*
 
 ## Zero records
 
