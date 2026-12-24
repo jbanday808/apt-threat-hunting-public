@@ -2,8 +2,6 @@
 
 **Author:** James Banday · **Date:** December 24, 2026 HST · **Status:** Completed scoped training hunt; inconclusive overall.
 
-On December 24, 2026 HST, the Cyber Threat Hunter investigated Storm-3429 and the Ivanti IT Service Management (ITSM) security incident using Microsoft Entra ID, Defender Advanced Hunting, Sentinel, Azure Portal and KQL. No matches were found for 26 published IP indicators across 17,023 Microsoft Graph records. No unauthorized application access was confirmed; missing application sign-in IP data limited the assessment. The hunt was documented as **CAT 0: Training and Exercises**.
-
 ## 1. Understanding the Threat
 
 Storm-3429 is the cluster Microsoft reported abusing credentials shared with Ivanti IT Service Management (ITSM) integrations. The actor used application identities rather than ordinary user sign-ins; an application credential is a secret allowing software to authenticate without a person entering a password. The available reports concern credential exposure, not a confirmed zero-day. The hunt tests whether published IP indicators or suspicious application activity appear in an authorized Microsoft environment.
@@ -269,3 +267,7 @@ See [seven-step incident response](incident-response/incident-response.md), [MIT
 [Incident report](incident-response/incident-report.md) · [All KQL queries](queries/README.md) · [All 35 screenshots](screenshots/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md)
 
 Public figures are numbered, privacy-redacted copies of original screenshots. Original evidence remains private.
+
+## Incident Report Summary
+
+On December 24, 2026 HST, the Cyber Threat Hunter investigated Storm-3429 and the Ivanti IT Service Management (ITSM) security incident using Microsoft Entra ID, Defender Advanced Hunting, Sentinel, Azure Portal and KQL. No matches were found for 26 published IP indicators across 17,023 Microsoft Graph records. No unauthorized application access was confirmed; missing application sign-in IP data limited the assessment. The hunt was documented as **CAT 0: Training and Exercises**.
