@@ -10,6 +10,7 @@ Proactive threat hunting is a planned search for hidden security threats before 
 
 | Tool or software | What it does |
 |---|---|
+| Ivanti IT Service Management (ITSM) / Security Advisory | Manages IT services and vendor integrations; the advisory supplied campaign context, published indicators and defensive recommendations. No live Ivanti ITSM platform was accessed. |
 | Microsoft Defender XDR / Advanced Hunting | Searches security records to investigate application sign-ins and cloud activity. |
 | Microsoft Sentinel | Centralizes security logs for monitoring and investigation. |
 | Azure Log Analytics | Stores and searches records sent to the connected Sentinel workspace. |
