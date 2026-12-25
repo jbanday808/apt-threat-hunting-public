@@ -1,5 +1,7 @@
 # Incident report: [title]
 
+**What is an incident report?** An incident report is a written record of a cybersecurity investigation. For example, if a suspicious file is found on a computer, an analyst records what happened, what evidence supports the findings and what actions are recommended. A threat hunt report documents the search for suspicious activity; an incident report documents an event requiring a confirmed or authorized response.
+
 Copy the [blank template](#blank-template) into your approved case system. Use it to write either a hunt report or an incident report. A public-source lead or unverified match is **not** a confirmed incident; leave incident severity **not assigned** unless the incident lead assigns it.
 
 [Jump to the completed APT29 public-source example](#complete-example-apt29-informed-incident-report) · [December 12 handset lab follow-up](#december-12-follow-up-handset-dns-lab-validation) · [AndroSnitch Splunk follow-up](#december-12-follow-up-androsnitch-splunk-coverage) · [TheHive-style summary](#current-thehive-style-ir-summary-december-2026)
@@ -8,14 +10,16 @@ Copy the [blank template](#blank-template) into your approved case system. Use i
 
 | Step | What to enter | Check before moving on |
 | --- | --- | --- |
-| **1. Set the record type and status** | Case ID, hunt or incident, owner, report time (UTC), current disposition, next update. For an incident, include the incident lead and assigned severity. | Do not create an incident ID, severity, or containment status for a public-source review. |
-| **2. Write a short executive summary** | State the trigger, the strongest verified fact, what remains unknown, and one decision you need. | Can a reader tell a published claim from a finding in your own records? |
-| **3. Build the UTC timeline** | Record one observation per row. Include the event time, source, native record ID and what the evidence does or does not prove. | Separate event time from ingestion time. A log and its SIEM copy are not independent sources. |
-| **4. State scope and impact** | List the UTC window, devices/accounts/services searched, sources or query versions, and coverage gaps. Say what was verified about access, execution, service impact or disclosure. | Keep unassessed and inconclusive results separate from verified negatives. An indicator match does not prove compromise or attribution. |
-| **5. Document decisions and actions** | Record who approved each action, what actually changed, when, and how you verified it. Note service impact and the rollback trigger. | Mark each action as proposed, approved, performed, or verified. Service restored does not automatically mean safe to remove restrictions. |
-| **6. Assign follow-up and close only what is complete** | Give each open item an owner, UTC deadline, acceptance check and escalation trigger. State what the next analyst should do first and what sign-off is required. | Do not close an internal hunt because the public review is complete. For an incident, verify recovery with the service owner and follow approved closure procedures. |
+| **1. Identify the case** | Record the type of investigation, assigned owner, report time (UTC), current status and next update. For a confirmed incident, include the authorized case ID, incident lead and assigned severity. | Do not assign an incident ID or severity to a public-source review. |
+| **2. Summarize the investigation** | Explain why the investigation started, the strongest verified finding, what remains unknown and the next decision needed. | Separate published threat reporting from your own findings. |
+| **3. Build the timeline** | Record when each event happened, where the evidence came from, its original record ID and what it showed. | Use UTC; distinguish when an event happened from when its log arrived. A copied log is not a second independent event. |
+| **4. Explain scope and impact** | List the dates, computers, accounts, services and logs reviewed. Identify missing records and any confirmed effect on systems or information. | A suspicious match is a lead, not automatic proof of compromise or attacker identity. |
+| **5. Record response actions** | List what action was suggested, approved or completed, who authorized it, and how it was verified. Note any business disruption and when an action should be reversed. | Do not describe a recommendation as completed. Restored service alone does not prove that all risk is removed. |
+| **6. Assign follow-up and handoff** | Record the next action, responsible person, deadline (UTC), how to verify completion and when to escalate. | Close only verified completed work. For incidents, confirm recovery with the service owner and follow approved closure procedures. |
 
 ### Choose the disposition
+
+**What is disposition?** Disposition is the current result or status of an investigation. For example, if a search found no matching records but important logs were missing, the correct disposition is inconclusive rather than no compromise.
 
 | If the evidence shows… | Write… |
 | --- | --- |
@@ -43,18 +47,34 @@ Copy from **Record details** through **Corrective actions and handoff**. Replace
 
 ## Executive summary
 
+**What is an executive summary?** An executive summary is a short explanation of the investigation's most important facts. For example, a summary may state that a suspicious file was identified, a launch was unsuccessful, and no compromise was confirmed. It helps a manager understand the result without reading every technical detail.
+
 - **Trigger:** [What prompted the review.]
 - **Verified:** [What the best evidence supports.]
 - **Unknown:** [What the evidence does not establish.]
 - **Decision requested:** [One approval, escalation, or next step.]
 
+## The 5 Ws
+
+**What are the 5 Ws?** The 5 Ws are five basic questions that help explain an event. For example, they tell a reader who investigated an alert, what was found, when and where it occurred, and why the review was necessary.
+
+- **Who:** [Analyst / affected people or accounts, if confirmed.]
+- **What:** [Observed activity or verified findings.]
+- **When:** [Investigation window and event times in UTC.]
+- **Where:** [Approved environment, devices or services reviewed.]
+- **Why:** [Purpose of the hunt or investigation.]
+
 ## Evidence and timeline
+
+**What is an evidence timeline?** An evidence timeline lists verified events in the order they occurred. For example, it may show when a suspicious file appeared and when a security alert was recorded. A timeline helps analysts compare events without assuming that one caused another.
 
 | Event time (UTC) | Source / native record ID | What was observed | Limit or alternative explanation |
 | --- | --- | --- | --- |
 | [Time or date as documented] | [Source and restricted reference] | [Direct observation] | [Missing context, confidence, or competing explanation] |
 
 ## Scope and impact
+
+**What is scope and impact?** Scope describes what the analyst actually examined; impact describes the confirmed effect of the event. For example, reviewing records from one computer does not establish what happened on every computer. State the verified limits and any confirmed disruption or unauthorized activity.
 
 | Item | Entry |
 | --- | --- |
@@ -64,7 +84,21 @@ Copy from **Record details** through **Corrective actions and handoff**. Replace
 | Confirmed impact | [Verified affected assets, access, execution, disclosure or disruption, or not assessed] |
 | Attribution | [Evidence and confidence, if assessed; keep vendor attribution separate] |
 
+## Root Cause Analysis (RCA)
+
+**What is root cause analysis?** RCA is the process of determining why an event occurred. For example, when a suspicious file appears on a computer, an analyst examines the available records to identify how it arrived and why it was allowed. If the evidence is incomplete, document the cause as unknown rather than guessing.
+
+| Area | Finding |
+| --- | --- |
+| Initial exposure | [How the event began, if verified.] |
+| Root cause / possible explanation | [Confirmed cause or clearly labeled possible explanation.] |
+| Contributing factors and limitations | [Relevant control weaknesses or missing evidence.] |
+| Confirmed impact | [Verified consequences, or not assessed.] |
+| Recommended corrective action | [Action supported by the findings.] |
+
 ## Response and recovery
+
+**What is incident response?** Incident response is the process of investigating and addressing a confirmed security incident. For example, an approved response may include isolating an affected computer and restoring verified clean files. Recommendations are not completed actions until they are performed and verified.
 
 | UTC time | Decision or action | Owner / approver | Status and verification | Rollback or next check |
 | --- | --- | --- | --- | --- |
@@ -73,6 +107,8 @@ Copy from **Record details** through **Corrective actions and handoff**. Replace
 If no changes were made, state that explicitly. For incident recovery, record which normal service tasks passed, what monitoring is in place, and who approved staged restoration or closure.
 
 ## Corrective actions and handoff
+
+**What is an incident handoff?** An incident handoff is a clear summary passed to the next responsible analyst or team. For example, it identifies what has been verified, which records are missing, and what must be checked next. This helps the investigation continue without repeating work.
 
 | Owner | Due (UTC) | Next action | Done when / escalate if |
 | --- | --- | --- | --- |
