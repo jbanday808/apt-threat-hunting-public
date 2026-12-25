@@ -4,6 +4,8 @@
 
 ## Case overview
 
+**What is digital forensics?** Digital forensics is the process of collecting, protecting and examining evidence from computers to understand what happened. For example, an analyst can examine a saved log or a copy of a disk to identify relevant activity without changing the original.
+
 - **Goal:** Practice reading Linux security records and verifying a working forensic image.
 - **Setup:** Kali practice VM, synthetic logs, common shell tools, and Autopsy for the disk exercise.
 - **What you did:** [Follow Steps 1–9](#step-1-prepare-your-workspace-and-choose-the-right-logs), or open the step for the evidence you have.
@@ -14,7 +16,20 @@ A beginner reference for reviewing Linux logs, inspecting files, and examining a
 
 Follow Steps 1–9 in order, or use the commands as a quick reference. The figures were captured on December 19, 2026 HST. Figures 2–5 use synthetic records; Figures 1 and 6–13 show the Kali practice system and synthetic disk exercise. Local identifiers were redacted.
 
+## Tools and software used
+
+| Tool | What it does | How it was used in the investigation |
+|---|---|---|
+| Kali Linux / Bash | Provide a Linux practice environment. | Reviewed logs and worked with synthetic evidence. |
+| journalctl / dmesg / uname | Display Linux system and startup information. | Reviewed retained boots, kernel messages and system details. |
+| grep / last / lastb | Search text and review recorded login activity. | Checked sign-in and audit records. |
+| file / stat / sha256sum | Identify a file, inspect its metadata and verify its fingerprint. | Documented file characteristics and checked the practice image. |
+| tcpdump / curl | Capture packets and send an authorized test request. | Practiced local network evidence collection. |
+| Autopsy / Ext2 tools / dd | Create, copy and examine storage images. | Worked with the synthetic disk and verified a working copy. |
+
 ## Step 1: Prepare your workspace and choose the right logs
+
+**What are log files?** Log files are records a computer saves about activity. For example, an authentication log can show successful or failed sign-in attempts. Each log covers different activity, so check which logs were available.
 
 Work from a private lab folder with authorized copies of the logs. Save your notes and screenshots separately from the evidence. For the commands below, replace example file paths with paths to your own copies.
 
@@ -41,6 +56,8 @@ Work from a private lab folder with authorized copies of the logs. Save your not
 
 ## Step 2: Record the kernel release and time
 
+**What is the Linux kernel?** The kernel is the central part of Linux that manages the computer's hardware and running programs. For example, it helps an application use memory or access a file. Recording its version helps identify which system was examined.
+
 ```bash
 uname -r
 ```
@@ -62,6 +79,8 @@ Records the current UTC time. Note the source timezone before aligning logs.
 ![Kali kernel release, architecture, and capture time. The terminal shows December 20 in UTC, which was still December 19 in Hawaiʻi.](screenshots/01_kali_kernel_utc.png)
 
 ## Step 3: Review SSH logins and session activity
+
+**What is SSH?** SSH (Secure Shell) is a method of connecting to another computer remotely through an encrypted connection. For example, an authorized administrator may use SSH to manage a Linux server. A failed login is a sign-in attempt, not proof of unauthorized access.
 
 Set `AUTH` to the path of an authorized log copy. Use `last -f ./wtmp` and `lastb -f ./btmp` to read local copies of the binary records, if the installed tools support them.
 
@@ -113,6 +132,8 @@ Ranks the same events by source IP. Don’t count a separate `Invalid user` mess
 
 ## Step 4: Correlate Linux Audit records
 
+**What is Linux Audit?** Linux Audit records selected security-related activity on a Linux system. For example, an audit record may show that a program was denied permission to access a file. The recorded events depend on the logging configuration.
+
 ```bash
 AUDIT=./audit.log
 ```
@@ -157,6 +178,8 @@ Pulls together records from the same audit event on the same host. If installed,
 
 ## Step 5: Review boot and kernel history
 
+**What is boot history?** Boot history records when a computer started and related system events. For example, an analyst can review retained boot records to understand whether a restart coincided with an alert.
+
 ```bash
 journalctl --list-boots
 ```
@@ -170,6 +193,8 @@ Lists retained boots. Use `journalctl -b --utc` for the current boot or `journal
 ![Kali’s systemd journal shows two boot sessions on December 19, 2026 (HST). Boot IDs are redacted.](screenshots/06_kali_boots_2026-12-19.png)
 
 ## Step 6: Inspect files without running them
+
+**What is file metadata?** File metadata is information about a file, such as its size, permissions and recorded dates. For example, an analyst can examine when a file was modified without running it. Dates alone do not prove malicious activity.
 
 ```bash
 stat -- ./evidence-file
@@ -212,6 +237,8 @@ find /home -type f -perm -2000 -print
 Lists regular files with the SGID bit set. These are inventory checks only. Record any permission errors as coverage gaps.
 
 ## Step 7: Capture or review authorized network traffic
+
+**What is a PCAP?** A PCAP (packet capture) is a saved record of network communications. For example, a local training capture can show a request to a harmless local web server. Only the recorded traffic can be assessed.
 
 ```bash
 ip -br link
@@ -268,6 +295,12 @@ Use `lo` to capture only local traffic. The screenshot confirms tcpdump began li
 Continue to [Step 8 for the disk image and checksum screenshots](#step-8-verify-a-working-image-and-review-it-in-autopsy).
 
 ## Step 8: Verify a working image and review it in Autopsy
+
+**What is a forensic image?** A forensic image is a file representing the contents and organization of a storage device or volume. For example, an analyst can examine a copy of a USB drive instead of repeatedly accessing the original device. The practice image in this guide was deliberately created for training.
+
+**What is SHA-256?** SHA-256 (Secure Hash Algorithm, 256-bit) creates a digital fingerprint of a file. For example, an analyst can compare a file's fingerprint before and after examining it. Matching fingerprints provide strong evidence that its contents have not changed.
+
+**What is Autopsy?** Autopsy is a forensic tool that helps an analyst view files and their information inside a storage image. For example, it can display a saved document and its recorded file details without opening the original drive directly.
 
 Use a **known synthetic raw image** for this exercise. This does not acquire a live disk. Keep originals and case output separate.
 
@@ -335,6 +368,8 @@ autopsy
 On Kali, the packaged legacy Autopsy browser interface can be opened at the local URL printed by the command. Create **New Case → Add Host → Add Image**, select the verified working copy, and choose **Analyze**. In newer desktop Autopsy, use **New Case → Add Data Source → Disk Image or VM File**. Review metadata and run a harmless keyword search without executing evidence. Write findings to the case folder, not the image.
 
 ## Step 9: Record your findings and close out
+
+**How to read the results:** What was found describes the available evidence. What it means explains what that evidence supports and what remains uncertain.
 
 1. Record the evidence source, host, time zone, and commands used.
 2. State what you verified and what the logs or checks did not establish. If you examined an image, record the final SHA-256 comparison.

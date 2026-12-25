@@ -18,6 +18,8 @@ This beginner lab shows how to make and verify a forensic working copy, extract 
 
 ## The digital forensics process
 
+**What is digital forensics?** Digital forensics is the process of collecting, protecting and examining evidence from computers to understand what happened. For example, an analyst can examine a saved log or a copy of a disk to identify relevant activity without changing the original.
+
 Use the seven steps below as a checklist for a real investigation. [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final) groups the core work into collection, examination, analysis, and reporting. The seven-step version separates the decisions about authority, evidence sources, and preservation that come before examination. The Kali walkthrough below uses a practice image and simulated records, not a live system.
 
 1. **Preparation: Get authority and set the scope.** Confirm written authorization under the applicable policy, legal process, or warrant before accessing a system. Agree on which systems, accounts, and dates are in scope, who can authorize response actions, and where evidence will be stored. Prepare validated imaging tools, write blockers where appropriate, and secure storage.
@@ -29,6 +31,16 @@ Use the seven steps below as a checklist for a real investigation. [NIST SP 800-
 7. **Reporting and presentation: Explain the findings and gaps.** Record the evidence IDs, tools, commands, timeline, limitations, and next action so another examiner can repeat the work. Use plain language for leadership and, where applicable, legal teams or courts. The lab ends with a watch handoff that separates the alert, evidence, verdict, and action.
 
 **Further reading:** [SWGDE: Best practices for forensic acquisition](https://www.swgde.org/documents/published-complete-listing/17-f-002-2-1/) · [The Open University: The digital forensic process](https://www.open.edu/openlearn/science-maths-technology/digital-forensics/content-section-4.1) · [Champlain College: Digital forensics overview](https://www.champlain.edu/blog/stories/what-is-digital-forensics/).
+
+## Tools and software used
+
+| Tool | What it does | How it was used in the investigation |
+|---|---|---|
+| Kali Linux / Bash | Provide the Linux command-line environment. | Prepared and examined the synthetic evidence. |
+| Ext4 filesystem tools / dd | Create or copy a storage image. | Constructed the training image and acquired a copy. |
+| SHA-256 / cmp | Verify fingerprints and compare file contents. | Confirmed the image and working evidence matched. |
+| The Sleuth Kit (fls, icat) | Locate and extract files inside an image. | Recovered four investigation artifacts. |
+| grep / cat | Search and display text records. | Reviewed the simulated login, scheduled job and change approval records. |
 
 ## Before you start
 
@@ -149,6 +161,8 @@ The lab commands below do not need `sudo`.
 
 ## Step 2: Build the practice evidence
 
+**What is cron?** Cron is a Linux feature that runs scheduled tasks automatically. For example, a system may use it to perform a regular health check. A scheduled task appearing in an alert does not automatically mean it was unauthorized. The jobs below exist only as practice records.
+
 A **fixture** is a set of practice files with known contents. Both entries below go into `fixture/etc/cron.d`, a folder inside the case. They never go into Kali’s real `/etc/cron.d` and are not run.
 
 ### 2A. Write the approved comparison job
@@ -233,6 +247,10 @@ This formats the file just created as ext4 and copies the fixture into it. It is
 
 ## Step 3: Acquire and verify the image
 
+**What is a forensic image?** A forensic image is a file representing the contents and organization of a storage device or volume. For example, an analyst can examine a copy of a USB drive instead of repeatedly accessing the original device. The practice image in this guide was deliberately created for training.
+
+**What is SHA-256?** SHA-256 (Secure Hash Algorithm, 256-bit) creates a digital fingerprint of a file. For example, an analyst can compare a file's fingerprint before and after examining it. Matching fingerprints provide strong evidence that its contents have not changed.
+
 Here the source is the image file you just built. `if=` names the input; `of=` names the output. **Read both paths before pressing Enter.** `dd` can overwrite its output. Use a fresh case and never point it at a live device for this lab.
 
 ### 3A. Acquire a copy
@@ -296,6 +314,10 @@ chmod a-w evidence/EVID-001.ext4 working/EVID-001.ext4
 No output is normal. This is an accidental-write safeguard, not a hardware write blocker. In a real case, also document the authorization, evidence ID, examiner, UTC time, source, destination, tools, and hashes.
 
 ## Step 4: Find and extract artifacts without mounting the image
+
+**What is The Sleuth Kit?** The Sleuth Kit is a collection of forensic tools used to examine storage images. For example, an analyst can list files inside an image and extract a copy of a specific file for review. It helps verify findings without modifying the original image.
+
+**What is an artifact?** An artifact is a piece of information that may help explain an event, such as a saved log or a job configuration file. In this lab, the artifacts are the four selected training files.
 
 ### 4A. List the files in the image
 
@@ -400,6 +422,8 @@ This lab used The Sleuth Kit, not Velociraptor, FTK Imager, or KAPE. [Sleuth Kit
 
 ## Step 5: Verify the evidence and reconstruct the timeline
 
+**What is an evidence timeline?** A timeline places evidence in the order events occurred. For example, it can help compare a sign-in, a file change and a later alert. Events close together in time do not automatically prove one caused the other.
+
 ### 5A. Check the extracted-file hashes (optional checkpoint)
 
 ```bash
@@ -498,6 +522,17 @@ The workflow follows [NIST’s forensic sequence](https://csrc.nist.gov/pubs/sp/
 ## Step 7: Close out the lab
 
 Make sure `extracted` has **four nonempty files**, the image verification reports **`OK`**, and your notes separate the approved control from the **unverified** `sync-check` job. Save the timeline and handoff in `reports/`. The best next investigative step is to check the change system and ask the Linux owner whether session 81 and the job were expected. Don't treat a missing ticket in a limited export as proof a change was unauthorized.
+
+## Summary of findings
+
+| Check | What was found | What it means |
+|---|---|---|
+| Image integrity | Source and working-copy checks matched. | The practice image remained unchanged. |
+| File recovery | Four selected files extracted. | The analyst could retrieve the intended evidence. |
+| Simulated activity | Session 81 linked a sign-in to a job file change; the separate log recorded a job run. | The supplied training records support the timeline. |
+| Authorization | Ticket covered a different job. | Approval of the investigated job remained unverified. |
+
+**Conclusion:** The simulated job ran, but authorization remained unresolved. No real intrusion or compromise was established.
 
 ## MITRE ATT&CK mapping
 

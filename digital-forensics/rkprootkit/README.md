@@ -4,6 +4,8 @@
 
 ## Case overview
 
+**What is digital forensics?** Digital forensics is the process of collecting, protecting and examining evidence from computers to understand what happened. For example, an analyst can examine a saved log or a copy of a disk to identify relevant activity without changing the original.
+
 - **Goal:** Verify a recovered practice note and independently preserve Windows lab logs without including the driver.
 - **Setup:** Kali, Autopsy, and The Sleuth Kit for the practice image. Optional Windows 11 lab, PowerShell, FTK Imager, and an evidence drive for log preservation.
 - **What you did:** [Start with preparation](#step-1-prepare), then follow the Kali path or add the separate Windows evidence step.
@@ -11,6 +13,16 @@
 - **What you’d do differently:** Keep the two evidence sets separate. If Windows evidence is unavailable, document that portion as not performed.
 
 **Lab role:** Senior Forensic Analyst. **Goal:** Recover a note from a synthetic Kali image, then preserve the actual Windows lab event logs in a separate logical image. Neither image contains the driver or ZIP. CAT 0 training, not a production incident.
+
+## Tools and software used
+
+| Tool | What it does | How it was used in the investigation |
+|---|---|---|
+| Kali Linux / Ext2 tools | Provide a practice environment and create a filesystem image. | Created the synthetic image containing one known text note. |
+| Autopsy / The Sleuth Kit | Examine image contents and recover selected files. | Viewed and independently recovered the note. |
+| SHA-256 | Provides digital fingerprints for files. | Verified the source, recovered note, external AD1 and selected logs. |
+| PowerShell / Windows event logs | Review and export recorded system activity. | Preserved authorized Windows lab event-log exports. |
+| FTK Imager | Packages and examines selected forensic evidence. | Verified the separate Windows log-only AD1 evidence container. |
 
 ## Before you start
 
@@ -34,10 +46,18 @@ Record the scope, case ID, source, collector, time basis and tools. In this case
 
 ## Step 2: Identify the two evidence sets
 
+**What is an Ext2 image?** An Ext2 image is a storage file organized using a Linux filesystem. For example, a practice image can contain one known text document for recovery testing.
+
+**What is an AD1 file?** An AD1 is a logical forensic evidence container that stores selected files. For example, FTK Imager can package exported Windows logs into an AD1. It is not necessarily a copy of an entire disk or its memory.
+
 - **Synthetic Ext2 image:** one known text note, used to check Autopsy and Sleuth Kit recovery.
 - **Windows AD1:** Sysmon, Defender, Code Integrity and System EVTX exports with SHA-256 manifests. Keep the original and post-scan Defender logs separate. An AD1 with these files is not a full disk acquisition.
 
 ## Step 3: Preserve and build the practice image on Kali
+
+**What is a forensic image?** A forensic image is a file representing the contents and organization of a storage device or volume. For example, an analyst can examine a copy of a USB drive instead of repeatedly accessing the original device. The practice image in this guide was deliberately created for training.
+
+**What is SHA-256?** SHA-256 (Secure Hash Algorithm, 256-bit) creates a digital fingerprint of a file. For example, an analyst can compare a file's fingerprint before and after examining it. Matching fingerprints provide strong evidence that its contents have not changed.
 
 Run each command separately in one Kali terminal. The format command targets a new **regular file**, never a live disk or /dev path.
 
@@ -110,6 +130,10 @@ sha256sum -c "$LAB/baseline.sha256"
 ![The practice image and source note passed their starting SHA-256 checks.](screenshots/13_baseline_integrity_ok.png)
 
 ## Step 4: Collect Windows logs and create the AD1
+
+**What is FTK Imager?** FTK Imager is a forensic tool used to collect and examine digital evidence. For example, an analyst can open a verified disk image and read a document inside it. The tool also supports evidence capture; only the type of acquisition performed in this lab is claimed.
+
+**What are EVTX files?** EVTX files store Windows event records. For example, a Sysmon EVTX file can contain recorded program starts. Exporting the file preserves the available records, not a complete history of every event on the computer.
 
 Keep the guest isolated if an unremediated sample is present. Open an authorized administrator PowerShell session. If export is denied, verify elevation; never weaken log permissions. If a destination file exists, preserve it and use a fresh folder rather than overwriting evidence.
 
@@ -211,6 +235,8 @@ Replace both example paths with the actual guest and offline paths. Matching SHA
 
 ## Step 5: Examine the practice image in Autopsy
 
+**What is Autopsy?** Autopsy is a forensic tool that helps an analyst view files and their information inside a storage image. For example, it can display a saved document and its recorded file details without opening the original drive directly.
+
 ~~~bash
 realpath -- "$IMAGE"
 ~~~
@@ -284,6 +310,10 @@ If the image already exists in the case, analyze the existing volume instead of 
 
 ## Step 6: Independently recover and verify
 
+**What is The Sleuth Kit?** The Sleuth Kit is a collection of forensic tools used to examine storage images. For example, an analyst can list files inside an image and extract a copy of a specific file for review. It helps verify findings without modifying the original image.
+
+**What is an inode?** An inode is a numbered record Linux uses to identify a file. For example, the training note appeared at inode 12 in this image. Another image may assign a different number.
+
 Stop Autopsy with **Ctrl+C**. Use [The Sleuth Kit](https://www.kali.org/tools/sleuthkit/) to find the note's inode, the filesystem record number.
 
 ~~~bash
@@ -335,6 +365,8 @@ For Windows review, reopen the external AD1 via **Add Evidence Item → Image Fi
 ![The AD1 displays exported event logs and checksum manifests, not the driver.](screenshots/41_ftk_log_only_ad1_contents.png)
 
 ## Step 7: Report what you verified
+
+**How to read the results:** What was found describes the available evidence. What it means explains what that evidence supports and what remains uncertain.
 
 - **Kali:** Autopsy displayed the text note. Sleuth Kit recovered inode 12, the note hashes matched, and the image and original note passed the final integrity check.
 - **Windows:** FTK Imager 8.3.1.6 verified the log-only AD1. The external evidence-drive copy reopened in FTK and matched the source AD1 SHA-256 (checksum recorded privately). The report was copied and read back. The extracted Sysmon and System EVTX files separately matched their manifest entries.

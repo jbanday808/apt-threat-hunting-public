@@ -2,6 +2,8 @@
 
 ## Case overview
 
+**What is memory forensics?** Memory forensics is the examination of information captured from a computer's temporary working memory (RAM). For example, an analyst may find a text editor that was running when the memory was captured. A process appearing in memory does not prove it was malicious.
+
 - **Goal:** Find a known Notepad++ process in an authorized Windows RAM capture.
 - **Setup:** Clean Windows lab VM, PowerShell, FTK Imager, Volatility 3, and private storage for the capture.
 - **What you did:** [Start with Step 1](#step-1-install-volatility-3-in-its-own-environment), record the process, then compare it with the memory results.
@@ -20,7 +22,19 @@ The screenshots sit beside the capture and verification steps. [Open the complet
 
 **Privacy:** A live RAM image can include credentials, tokens, and file content. Use a clean lab with no sensitive accounts or documents loaded. Do not submit the RAM dump to GitHub, a public scanner, or chat. Do not disable endpoint security for a capture. If you can't use a clean VM, use a trusted training image and label the live-PID comparison **not performed**.
 
+## Tools and software used
+
+| Tool | What it does | How it was used in the investigation |
+|---|---|---|
+| Windows / Notepad++ | Provide a controlled, harmless test program. | Started a known process for comparison. |
+| PowerShell | Runs Windows commands and checks files. | Recorded the process ID and start time before acquisition. |
+| FTK Imager | Captures memory for authorized forensic review. | Collected a RAM image from the training VM. |
+| Python / Volatility 3 | Run memory examination tools. | Identified Windows information and found the known Notepad++ process. |
+| Sysmon / Splunk | Record and search selected system activity. | Corroborated one process-start event in the separate Splunk review. |
+
 ## Step 1. Install Volatility 3 in its own environment
+
+**What is Volatility 3?** Volatility 3 is a forensic tool used to examine saved memory captures. For example, an analyst can use it to look for a known program that was running at the time of capture. The raw memory image remains private.
 
 Open PowerShell **inside** the Windows lab VM. Run one block at a time.
 
@@ -58,6 +72,8 @@ Expect the version and help. Stop and resolve installation errors before capture
 
 ## Step 2. Start the known process and record its baseline
 
+**What is a process ID (PID)?** A PID is a number Windows assigns to an instance of a running program. For example, two separate instances of an application may have different numbers. Matching a PID with the program name and start time helps identify the specific process in the records.
+
 Open a blank tab in **Notepad++** and type a harmless marker such as `Volatility training control`. Leave that same process open. A saved document is not needed. If you prefer Windows Notepad, substitute its process name in the check below.
 
 ~~~powershell
@@ -75,6 +91,10 @@ Record the PID and UTC creation time. If there is more than one instance, identi
 [![Figure 34: notepad process baseline](screenshots/34_notepad_process_baseline.png)](screenshots/34_notepad_process_baseline.png)
 
 ## Step 3. Capture RAM with FTK Imager
+
+**What is RAM?** RAM (Random Access Memory) is temporary storage a computer uses while it is running. For example, it holds information about open programs. A memory capture preserves some of that information at a particular time; it may contain private data and must be protected.
+
+**What is FTK Imager?** FTK Imager is a forensic tool used to collect and examine digital evidence. For example, an analyst can open a verified disk image and read a document inside it. The tool also supports evidence capture; only the type of acquisition performed in this lab is claimed.
 
 **Download requirement:** The [free FTK Imager registration form](https://go.exterro.com/l/43312/2023-05-03/fc4b78) asks for a **business email address**. A personal email address was not accepted in this lab. Use a business address you’re authorized to use.
 
@@ -129,6 +149,8 @@ Record the checksum, capture date and time in UTC, tool version, image size, and
 
 ## Step 4. Check whether Volatility can parse Windows
 
+**What is memory parsing?** Parsing means reading the captured information in a form the tool can understand. For example, Volatility may identify the version of Windows recorded in memory. If the tool cannot interpret the capture, the result is a limitation, not proof of no activity.
+
 ~~~powershell
 & "$HOME\volatility-lab\Scripts\vol.exe" -f $Dump windows.info
 ~~~
@@ -144,6 +166,8 @@ Expect Windows system information if the capture is supported. The first Windows
 [![Figure 39: volatility windows info](screenshots/39_volatility_windows_info.png)](screenshots/39_volatility_windows_info.png)
 
 ## Step 5. Find the known process
+
+**What is a parent process ID (PPID)?** A PPID identifies the program that started another process. For example, a text editor may be launched by Windows Explorer. Reviewing the PID, parent ID, program name and start time helps establish context.
 
 Replace `1234` with the live PID you recorded. If you are using a trusted external training dump instead of your own capture, omit `--pid 1234` and document an observed process without claiming a live match.
 
@@ -164,6 +188,10 @@ Check **PID, PPID, ImageFileName, and CreateTime**. Match PID, image and creatio
 [![Figure 40: volatility notepad match](screenshots/40_volatility_notepad_match.png)](screenshots/40_volatility_notepad_match.png)
 
 ## Step 6. Report the result without overclaiming
+
+**How to read the results:** What was found describes the available evidence. What it means explains what that evidence supports and what remains uncertain.
+
+**Finding:** Volatility identified the known Notepad++ program with PID 9952 and the matching creation time. A separate Sysmon Event ID 1 was found in Splunk. These checks verified the training activity, not a malicious process.
 
 Record the capture tool, version, source, UTC, checksum location, and process fields. Mark **not run** or **not verified** if you don't have corresponding evidence. Do not publish raw RAM, private paths or unrelated process rows. This result verifies the known process was visible in the training image. It does not establish malware, compromise, or what the process did. [Read the completed memory report](incident-report.md).
 

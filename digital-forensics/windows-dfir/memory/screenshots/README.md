@@ -4,6 +4,8 @@
 
 The process was intentionally started in an authorized training VM. Only screenshots are public, not the memory image or its checksum. Figures keep their original sequence across the separate galleries. Open a figure to see the full-sized image.
 
+**How to read the figures:** Each screenshot shows one part of the authorized memory-forensics exercise. For example, compare Figure 34 (the known program's recorded ID and start time) with Figure 40 (the matching memory record). The screenshots establish the training result, not malicious activity.
+
 ## Record the known process and acquire memory
 
 ### Figure 34. Notepad++ process baseline

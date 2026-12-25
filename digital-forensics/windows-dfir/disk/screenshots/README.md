@@ -4,6 +4,8 @@
 
 The evidence was a synthetic Ext2 image, not a live disk. The Windows copy matched the recorded SHA-256 before FTK review. Figures keep their original sequence across the separate galleries. Open a figure to see the full-sized image.
 
+**How to read the figures:** Each numbered screenshot shows one step of the disk-forensics exercise. For example, the hash-verification figures show the recorded digital fingerprint comparison, while the note-preview figures show what each tool read. They document a training image, not a real incident.
+
 ## Create the Autopsy case and prepare the image
 
 ### Figure 3. Autopsy started

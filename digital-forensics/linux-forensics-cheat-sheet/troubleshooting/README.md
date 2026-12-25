@@ -4,6 +4,15 @@
 
 Use this page when a lab command fails. Check the fix before calling the result verified. Keep original evidence unchanged.
 
+**What is troubleshooting?** Troubleshooting is the process of identifying why a command or tool did not work. For example, a capture command may fail because it uses an example interface name instead of a real one. Correct the issue, repeat the relevant check and verify the result.
+
+| Issue | Meaning | Fix and commands |
+|---|---|---|
+| Network interface not found | The example interface name was not available. | [Check interfaces](#1-tcpdump-lab_iface-no-such-device-exists) |
+| HTTP 404 | The requested training document was not found. | [Check the local test file](#2-curl-http-404-for-training-notetxt) |
+| Missing image | The input file did not exist. | [Prepare the training image](#3-dd-failed-to-open-training-sourceimg-no-such-file-or-directory) |
+| Autopsy cannot find image | The supplied path did not locate the file. | [Verify the correct path](#4-autopsy-image-file-not-found) |
+
 ## 1. tcpdump: `LAB_IFACE: No such device exists`
 
 **Cause:** `LAB_IFACE` is an example, not a real interface name.

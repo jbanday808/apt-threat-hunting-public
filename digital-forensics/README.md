@@ -2,6 +2,10 @@
 
 [Repository home](../README.md)
 
+**What is digital forensics?** Digital forensics is the process of collecting, protecting and examining evidence from computers to understand what happened. For example, an analyst can examine a saved log or a copy of a disk to identify relevant activity without changing the original.
+
+**Why it matters:** Evidence must be collected and verified before a conclusion is reached. These labs use known training evidence, not a confirmed production compromise.
+
 **New to forensics?** Start with the Linux cron lab. It creates synthetic evidence, so you do not need a real incident or a disk image from another computer.
 
 | Guide | What you'll do |

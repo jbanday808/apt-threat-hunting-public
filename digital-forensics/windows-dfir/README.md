@@ -8,6 +8,8 @@ Start with **disk forensics**, then move to **memory forensics**. Each guide tel
 
 ## Disk forensics: Autopsy and FTK Imager
 
+**What is disk forensics?** Disk forensics is the examination of files and information stored on a drive or its image. For example, an analyst can read a practice note from a verified image and compare the result in two tools. The disk exercise here uses a constructed training image.
+
 **Start with the [disk walkthrough](disk/README.md).** Use Kali to create a practice disk image and open a note in Autopsy. Then verify the Windows copy and open the same note in FTK Imager.
 
 **You’re done when:** The Windows checksum matches the saved SHA-256 and both tools show the same note.
@@ -155,6 +157,8 @@ Start with **disk forensics**, then move to **memory forensics**. Each guide tel
 
 ## Memory forensics: FTK Imager and Volatility 3
 
+**What is memory forensics?** Memory forensics is the examination of information captured from a computer's temporary working memory (RAM). For example, an analyst may find a text editor that was running when the memory was captured. A process appearing in memory does not prove it was malicious.
+
 **Open the [memory walkthrough](memory/README.md).** Record the ID and start time of Notepad++ on the Windows VM. Capture RAM with FTK Imager, then look for that same process in Volatility.
 
 **You’re done when:** Volatility shows the same process name, ID, and start time. Keep the memory capture private.
@@ -196,14 +200,17 @@ Start with **disk forensics**, then move to **memory forensics**. Each guide tel
 
 ## Tools used in the forensic lab
 
-| Tool | What it did here |
-| --- | --- |
-| **Kali Linux and Ext2 tools** | Created a small practice filesystem image. `sha256sum` recorded and rechecked its checksum. |
-| **Autopsy and The Sleuth Kit** | Autopsy is the browser interface used to open the image and read the practice note. The Sleuth Kit provides the filesystem analysis behind it. |
-| **Windows PowerShell and SCP** | PowerShell checked the Windows copy’s checksum and recorded the live process ID. SCP securely copied the two practice files between the lab VMs. |
-| **Exterro FTK Imager** | Opened the verified disk copy and, in the separate memory exercise, captured the Windows VM’s RAM. |
-| **Notepad++** | A harmless process started on purpose so there was something known to find in memory. |
-| **Python and Volatility 3** | Python ran Volatility in a separate environment. Volatility read the RAM capture and found the Notepad++ process. |
+**Why these tools matter:** Autopsy and FTK Imager help examine storage evidence, Volatility helps examine memory, and PowerShell and SHA-256 help establish the evidence baseline and verify recorded results.
+
+| Tool | What it does | How it was used in the forensic lab |
+|---|---|---|
+| Kali Linux and Ext2 tools | Provide a Linux environment and create storage images. | Created a small practice image. |
+| SHA-256 | Creates a file's digital fingerprint. | Checked the image and working copies. |
+| Autopsy and The Sleuth Kit | Examine files inside a storage image. | Opened the image and displayed a known training note. |
+| Windows PowerShell and SCP | Check Windows records and securely copy files. | Verified the Windows copy, recorded the known process and transferred the practice files. |
+| FTK Imager | Examines or captures forensic evidence. | Opened the disk image and separately captured the lab VM's RAM. |
+| Notepad++ | A harmless text-editing application. | Provided a known running program for the memory exercise. |
+| Python and Volatility 3 | Run memory-forensics analysis. | Examined the RAM capture and located Notepad++. |
 
 ## What to record in either exercise: 7-step DFIR checklist
 

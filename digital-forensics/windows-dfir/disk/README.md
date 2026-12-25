@@ -4,6 +4,10 @@
 
 ## Case overview
 
+**What is a forensic image?** A forensic image is a file representing the contents and organization of a storage device or volume. For example, an analyst can examine a copy of a USB drive instead of repeatedly accessing the original device. The practice image in this guide was deliberately created for training.
+
+**What is SHA-256?** SHA-256 (Secure Hash Algorithm, 256-bit) creates a digital fingerprint of a file. For example, an analyst can compare a file's fingerprint before and after examining it. Matching fingerprints provide strong evidence that its contents have not changed.
+
 - **Goal:** Verify a synthetic disk image and confirm that two tools display the same training note.
 - **Setup:** Kali and Windows lab VMs, classic Autopsy, FTK Imager, PowerShell, and a practice Ext2 image.
 - **What you did:** [Create the image in Step 1](#step-1-create-the-image-on-kali), then verify it before opening it in the second tool.
@@ -15,6 +19,16 @@
 **Before you start:** Use authorized Kali and Windows lab VMs. You need classic Autopsy and Ext2 tools on Kali, FTK Imager and PowerShell on Windows, and an approved way to transfer files. The [official FTK Imager download form](https://go.exterro.com/l/43312/2023-05-03/fc4b78) asks for a **business email**; a personal address was not accepted in this lab. Use a business address you’re authorized to use.
 
 > **Practice files only.** A disk image is a file that represents a disk or volume. Work only with `training.img`. Do not use a physical disk, a `/dev/` path, or an image from a real computer.
+
+## Tools and software used
+
+| Tool | What it does | How it was used in the investigation |
+|---|---|---|
+| Kali / Ext2 tools | Create a training filesystem image. | Created a synthetic disk image containing one known text note. |
+| Autopsy | Visually examines storage images. | Displayed the training note from the Kali copy. |
+| SHA-256 / PowerShell | Calculate and compare digital fingerprints. | Verified the original image after Autopsy and the Windows copy before FTK. |
+| SCP | Copies files through an authorized encrypted connection. | Transferred only the practice image and checksum to Windows. |
+| FTK Imager | Examines stored forensic evidence. | Displayed the same training note on Windows. |
 
 ## Step 1. Create the image on Kali
 
@@ -62,6 +76,8 @@ realpath training.img
 </details>
 
 ## Step 2. Read the note in classic Autopsy
+
+**What is Autopsy?** Autopsy is a forensic tool that helps an analyst view files and their information inside a storage image. For example, it can display a saved document and its recorded file details without opening the original drive directly.
 
 **Where:** Same Kali terminal, then the Kali browser.
 
@@ -144,6 +160,8 @@ sha256sum -c training.sha256
 
 ## Step 3. Copy the files to Windows and check SHA-256
 
+**What is evidence verification?** Evidence verification checks that a working copy matches its recorded source. For example, a matching SHA-256 fingerprint after copying a training image to Windows provides strong evidence the copied contents are unchanged.
+
 **Where:** Windows PowerShell. Create a destination folder, then use an approved transfer method to put both **training.img** and **training.sha256** in it.
 
 ~~~powershell
@@ -209,6 +227,8 @@ $Actual -eq $Expected
 </details>
 
 ## Step 4. Read the same note in FTK Imager
+
+**What is FTK Imager?** FTK Imager is a forensic tool used to collect and examine digital evidence. For example, an analyst can open a verified disk image and read a document inside it. The tool also supports evidence capture; only the type of acquisition performed in this lab is claimed.
 
 **Where:** Windows lab VM. If you still need to install FTK Imager, verify the Exterro installer’s digital signature before running it. Skip optional Apple and Bonjour components and leave the Defender exclusion unchecked.
 
@@ -304,6 +324,17 @@ Record the filenames, tools and versions, UTC time, checksum results, note text,
 
 - **PowerShell says a file is missing or returns `False`:** Run `Get-ChildItem -LiteralPath $Dest` and check that both files are present and from the same Kali run. If needed, transfer both files to a fresh folder. Rerun Step 3 and wait for `True` before opening the image in FTK.
 - **FTK shows hex or the wrong file:** Select the verified image, expand the Ext2 root, open `training-note.txt`, and choose **Text**. Check for the same sentence you saw in Autopsy. If it differs, stop and verify the image and file path.
+
+## Summary of findings
+
+| Check | What was found | What it means |
+|---|---|---|
+| Kali image | SHA-256 matched after Autopsy review. | The image contents were preserved. |
+| Windows copy | SHA-256 matched before FTK review. | The transferred copy matched the saved fingerprint. |
+| Tool comparison | Autopsy and FTK Imager displayed the same note. | Both tools read the expected file. |
+| Limitation | No separate Windows post-review hash was recorded. | Integrity after that specific review was not independently verified. |
+
+**Conclusion:** The synthetic image was examined successfully. No live disk or security incident was investigated.
 
 ## Lessons learned
 
