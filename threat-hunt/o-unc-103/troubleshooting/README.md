@@ -6,6 +6,8 @@ Use this checklist when the hunt does not return expected results. All searches 
 
 **Start here:** Find the matching symptom below, follow the fix, rerun the query and record what changed. If the table remains missing or the result is unexplained, document the limitation and contact the authorized owner.
 
+**What is troubleshooting?** Troubleshooting means identifying why a tool or search did not produce the expected result. For example, a search may return no records because the selected workspace or time range is wrong. Verify the fix without treating missing data as proof of safety.
+
 ## 1. No results after filtering for an account
 
 **Observed:** The first account-specific query returned no results.

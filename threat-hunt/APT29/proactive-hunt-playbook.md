@@ -10,6 +10,12 @@ Start with published threat intelligence, not a local alert. Pick one campaign, 
 | **CaptiveCrunch: identity and endpoint activity** | Check Entra sign-ins and directory audit first. Use workload or endpoint records to validate a concrete lead. |
 | **Crop Up: intelligence context only** | Record the reported sighting. The cited source does not provide a campaign-specific indicator set or detection. |
 
+**What is proactive threat hunting?** Proactive threat hunting means actively searching security records for possible threats instead of waiting for an alert. For example, an analyst can review unusual sign-ins to determine whether an account may have been accessed without permission. Findings must be supported by evidence.
+
+**What is a threat hunt hypothesis?** A hypothesis is a specific question that can be tested against evidence. For example, an analyst may ask whether a known suspicious sign-in appeared in an approved account's records. Record whether the evidence supports the question, does not support it, or is inconclusive.
+
+**What is OSINT?** OSINT (Open-Source Intelligence) is information collected from publicly available sources. For example, a published threat report may provide indicators for a defensive search. It is not evidence that the same activity occurred in your organization.
+
 ## Quick start
 
 **First time?** Run the [copy-and-paste offline walkthrough](#offline-practice). It uses the bundled Zeek logs, so there is no tenant setup, paid service, live capture, or contact with indicator destinations.

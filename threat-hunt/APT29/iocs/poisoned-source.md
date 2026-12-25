@@ -6,6 +6,8 @@ The [defanged reference CSV](poisoned-source-iocs.csv) contains **18 unique publ
 
 **AndroSnitch intake checkpoint:** The exact public SHA-256 was verified in the [Sentinel indicator table](defender-indicator-guide.md#8-verify-a-standalone-androsnitch-indicator). Historical Android coverage was unavailable in the lab; [local exposure was not assessed](../../../templates/incident-report.md#december-12-follow-up-androsnitch-splunk-coverage).
 
+**What is an Indicator of Compromise (IOC)?** An IOC is a piece of information that may be associated with a threat, such as a filename, digital fingerprint, domain name or IP address. For example, an analyst may compare recorded network activity with a published suspicious domain. A match is a lead to investigate, not proof of infection.
+
 ## Search retained records first
 
 For patch triage and malware identification, see the [eight campaign CVEs and AndroSnitch metadata exercise](poisoned-source-cves.md). CVEs describe vulnerabilities, not indicators that a device was compromised.

@@ -1,5 +1,7 @@
 # MITRE ATT&CK mapping: ClearFake ClickFix / ACR-Amatera
 
+**What is MITRE ATT&CK?** MITRE ATT&CK is a reference that describes known attacker behaviors. For example, it includes a technique for using a valid account without authorization. A tactic is the attacker's goal; a technique is how that goal may be pursued. A mapping alone does not prove local activity.
+
 [Hunt walkthrough](../README.md) · [Incident report](incident-report.md) · [Suricata rules](../rules/clearfake-hunt.rules)
 
 This table describes what the **November 13, 2026 published Windows PCAP** can support. A campaign label is not an attribution. **Observed** means visible in this capture; **reported** is external context; **not established** means the available evidence does not show the behavior. None of the endpoint or exfiltration techniques below was confirmed by this review.

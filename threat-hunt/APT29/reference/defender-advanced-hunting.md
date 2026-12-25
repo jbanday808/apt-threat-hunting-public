@@ -4,6 +4,10 @@
 
 ![Browser tabs showing Azure Home and Microsoft Defender Advanced Hunting](../assets/defender/01_azure-and-defender-tabs.png)
 
+**What is Defender Advanced Hunting?** It is a search tool in Microsoft Defender that helps analysts examine available security records. For example, an analyst can check whether a recorded program started or a sign-in appeared during a particular period. Missing records must be treated as a visibility limitation.
+
+**What is log coverage?** Log coverage describes which activity was recorded, for which systems and during which time period. For example, if a computer's DNS logs start in December, those records cannot establish what happened in October. Confirm coverage before interpreting empty results.
+
 ## 1. Choose the hunt and confirm access
 
 This walkthrough starts with the **CaptiveCrunch endpoint checks**. The question is: “Did a device we monitor connect to published campaign infrastructure or record a matching file?” A match is a lead to investigate, not proof of APT29 activity.

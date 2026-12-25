@@ -13,6 +13,8 @@ This is a defensive lab. Use clean systems, approved test events, and private ne
 | splunk.lab.test | Private name used by the forwarder |
 | splunk.example.net | Example browser hostname; use a domain you control for a public CA |
 
+**What is troubleshooting?** Troubleshooting means identifying why a tool or search did not produce the expected result. For example, a search may return no records because the selected workspace or time range is wrong. Verify the fix without treating missing data as proof of safety.
+
 ## 1. Old address or IP range: fix the VM network before the application
 
 **Clues:** A DNS record resolves but the machine times out, or a guest still shows an address/default gateway from the old subnet. A correct DNS response does not show that the address is reachable.

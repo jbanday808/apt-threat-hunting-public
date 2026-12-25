@@ -4,6 +4,8 @@ Use campaign reports for attribution and observed dates. Use platform documentat
 
 **Scope:** The CYFIRMA/Crop Up sighting, Sekoia/Poisoned Source, and Microsoft/CaptiveCrunch are separate reporting threads. Publisher reports support campaign context; platform documentation supports the hunt procedures. Neither establishes a local sighting or incident. Use indicator values for log matching only; do not visit or probe listed infrastructure.
 
+**How to use these references:** Vendor threat reports describe observed activity and platform documentation explains tools. For example, use the original report to verify a reported indicator and Microsoft documentation to understand a sign-in field. Neither is a substitute for checking local evidence.
+
 ## Campaign intelligence and actor context
 
 - [CYFIRMA: Adversary Unmasked — APT29](https://www.cyfirma.com/research/adversary-unmasked-apt29/) — December 2, 2026 profile with the November 28 Crop Up sighting. The cited profile does not supply campaign-specific technical details for that sighting.

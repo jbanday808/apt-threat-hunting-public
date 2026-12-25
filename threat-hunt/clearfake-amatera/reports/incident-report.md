@@ -4,6 +4,12 @@
 
 **Summary:** On **December 20, 2026 HST (December 21 UTC)**, the **Cyber Threat Hunter** verified that client `10.11.13.128` in the November 13 Windows training capture contacted the reported ClearFake delivery host `d8815f-0edc4e94-b0180ec9a046a1e0b.palegrove[.]cc` and established **six TLS sessions to five reported follow-on hostnames**. Suricata recorded **one delivery alert and six follow-on alerts**, with **zero alerts** on the nonmatching GitLab TLS control. Endpoint execution and credential theft were not confirmed. The hunt was documented as **CAT 0: Training and Exercises**.
 
+**What is an incident report?** An incident report is a written record of a cybersecurity investigation. For example, an analyst can document a suspicious sign-in, the supporting evidence and the next action. A public-source or training report must not be presented as a confirmed production incident.
+
+**How to read the results:** A finding describes what the available records showed. A limitation describes what could not be established. For example, a recorded file reference does not prove that the file ran.
+
+**Why it matters:** The published packet capture corroborated contact with reported infrastructure. It did not establish that malware was installed or that credentials were stolen on a local or production computer.
+
 ## The 5 Ws
 
 - **Who:** The Cyber Threat Hunter reviewed the published capture. The primary client was `10.11.13.128`, an address in that training capture. No person, endpoint process, or adversary was identified independently.
@@ -16,7 +22,7 @@
 
 **See the figures at the investigation steps:** [Redirect and file ID](../README.md#step-3-verify-the-gitlab-redirect-in-zeek-and-wireshark) · [Delivery-side connection](../README.md#step-4-corroborate-delivery-side-contact) · [Follow-on sessions](../README.md#step-5-hunt-the-five-reported-follow-on-hostnames) · [Suricata validation](../README.md#step-6-validate-the-suricata-rules-on-the-full-capture)
 
-| Check | Verified finding | What it does not establish |
+| Check | What was found | What it means / limitations |
 | --- | --- | --- |
 | Capture identity | **51,294 packets**. Locally recorded extracted-PCAP SHA-256: `0afce482ca8fbea1d2862541aeceeec53f0bfb0b8ceaecb0ed51c14d16f9ecba`. | This is a checksum of the reviewed file, not independent publisher authentication. |
 | Plaintext redirect | Wireshark **frame 217** showed a **301** redirect to HTTPS on the same GitLab raw-file path. The client advertised a PowerShell 5.1 User-Agent. Zeek matched the **167-byte HTML response** to the file record by file ID. | The User-Agent does not identify the actual process. The redirect body was not a malware download. |

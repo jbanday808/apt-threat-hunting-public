@@ -1,5 +1,7 @@
 # Mitigations
 
+**What are mitigations?** Mitigations are protective measures that reduce the likelihood or impact of a security incident. For example, an organization can review unnecessary access permissions or apply security updates. The effectiveness of a change needs to be verified.
+
 1. Confirm whether commercial Ivanti ITSM held organization credentials. Follow the [Ivanti advisory](https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US) and [Microsoft recommendations](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/).
 2. If exposed, coordinate approved rotation of shared application secrets, certificates and other credentials; remove old credentials after validating replacements.
 3. Review enterprise apps, owners, permissions and role assignments; remove unnecessary access with approval.

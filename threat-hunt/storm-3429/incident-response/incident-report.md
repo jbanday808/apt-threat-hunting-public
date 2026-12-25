@@ -4,6 +4,10 @@
 
 **Summary:** On December 24, 2026 HST, the Cyber Threat Hunter investigated Storm-3429 and the Ivanti IT Service Management (ITSM) security incident using Microsoft Entra ID, Defender Advanced Hunting, Sentinel, Azure Portal and KQL. No matches were found for 26 published IP indicators across 17,023 Microsoft Graph records. No unauthorized application access was confirmed; missing application sign-in IP data limited the assessment. The hunt was documented as **CAT 0: Training and Exercises**.
 
+**What is an incident report?** An incident report is a written record of a cybersecurity investigation. For example, an analyst can document a suspicious sign-in, the supporting evidence and the next action. A public-source or training report must not be presented as a confirmed production incident.
+
+**How to read the results:** A finding describes what the available records showed. A limitation describes what could not be established. For example, a recorded file reference does not prove that the file ran.
+
 ## The 5 Ws
 
 - **Who:** Cyber Threat Hunter, conducting authorized training; no adversary identified locally.
@@ -14,7 +18,7 @@
 
 ## Evidence and limitations
 
-| Check | Verified finding | Limitation |
+| Check | What was found | What remains unknown |
 |---|---|---|
 | Application sign-in | 150 records, 148 errors and 2 successes, two recognized apps | 150/150 lacked IP addresses; exact IP comparison inconclusive |
 | Microsoft Graph IOC | 0 exact matches of 26 indicators in 17,023 rows | Covers only those IPs and records |

@@ -1,5 +1,7 @@
 # ClearFake hunt: Troubleshooting, errors, and fixes
 
+**What is troubleshooting?** Troubleshooting means identifying why a tool or search did not produce the expected result. For example, a search may return no records because the selected workspace or time range is wrong. Verify the fix without treating missing data as proof of safety.
+
 [Back to the hunt walkthrough](../README.md)
 
 Use this page if a step fails or gives an unexpected result. The walkthrough stays in the main guide.

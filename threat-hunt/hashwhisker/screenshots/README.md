@@ -4,6 +4,8 @@
 
 These captures document a scoped defensive hunt. No exact process-start checksum match was found. The available records did not establish historical network activity, and the generic Kali process shown was not Ligolo. Figures keep their original sequence across the separate galleries. Open a figure to see the full-sized image.
 
+**How to read the screenshots:** Each numbered figure documents a recorded step or result. For example, a successful log-matching screenshot shows that a specific record was found; it does not establish a broader incident. Public images are evidence references, not raw private records.
+
 ## Kali preparation
 
 ### Figure 1. YARA rule

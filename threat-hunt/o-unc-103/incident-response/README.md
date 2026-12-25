@@ -6,6 +6,8 @@
 
 **When to use:** If the hunt confirms unauthorized activity, activate the authorized incident response process. For a credible suspected incident, escalate without waiting for complete attribution.
 
+**What is incident response?** Incident response is a step-by-step process used to investigate and address a security incident. For example, a verified compromised computer may be isolated with approval and restored from clean evidence-backed backups. A recommendation is not a completed response action.
+
 ## Before you begin
 
 - Confirm the authorized SOC/CSIRT lead, case owner and affected service owners.

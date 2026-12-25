@@ -2,6 +2,10 @@
 
 In Splunk, open **Search & Reporting** using **SPL**, not SPL2. In Sentinel, open **Logs** in your destination workspace. Copy only the query above the separator. Replace example host names, indexes and time windows with your approved lab values.
 
+**What is SPL?** SPL (Search Processing Language) is Splunk's language for searching and summarizing security logs. For example, an analyst can count recorded sign-in events or search for a suspicious filename. The results depend on which records are available.
+
+**What is KQL?** KQL (Kusto Query Language) is used to search and summarize data in Microsoft security tools. For example, an analyst can filter sign-in records to a particular time period and count them. A query only finds information present in the records being searched.
+
 ## Splunk SPL
 
 | Query | Purpose |

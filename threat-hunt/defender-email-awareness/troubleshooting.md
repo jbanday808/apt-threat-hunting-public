@@ -4,6 +4,8 @@
 
 Start with the first tool that did not show the expected result. Work through one issue at a time and verify it before moving on. Use a lab mailbox and lab index. Have the authorized administrator handle any production license, DNS, or permission changes.
 
+**What is troubleshooting?** Troubleshooting means identifying why a tool or search did not produce the expected result. For example, a search may return no records because the selected workspace or time range is wrong. Verify the fix without treating missing data as proof of safety.
+
 ## 1. Defender Plan 2 would not assign to the lab user
 
 **Error:** Microsoft 365 said that assigning Defender for Office 365 Plan 2 required **Exchange Online (Plan 1)**.

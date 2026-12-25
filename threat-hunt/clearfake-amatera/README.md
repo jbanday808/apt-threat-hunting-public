@@ -2,6 +2,12 @@
 
 [Threat Hunt index](../README.md) · [Incident report](reports/incident-report.md) · [MITRE ATT&CK mapping](reports/mitre-attack.md) · [Suricata rules](rules/clearfake-hunt.rules) · [Rule explanations](rules/suricata-rules-explained.md) · [YARA IOC rule](rules/clearfake-hostname-iocs.yar) · [Hunt overview](#proactive-threat-hunt-overview) · [Tools used](#tools-used) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
 
+**What is ClickFix?** ClickFix is a social-engineering technique that tricks a user into taking an action under the appearance of fixing a problem. For example, a misleading web page may pretend that a visitor needs to perform a verification step. In this case, the analyst examined an existing published network capture; no lure or malware was executed.
+
+**What is a PCAP?** A PCAP (packet capture) is a saved record of network traffic. For example, an analyst can examine a recorded web connection without contacting the original website again. It only shows traffic captured within the recorded scope.
+
+**What is Suricata?** Suricata is a network security tool that identifies traffic matching detection rules. For example, a defender can test whether an authorized capture contains a reported hostname. An alert indicates a rule match, not confirmed malware execution.
+
 ## Case overview
 
 - **Goal:** Determine whether one Windows client contacted the reported ClearFake delivery and follow-on hostnames.
@@ -34,17 +40,18 @@ Keep the shell variables in the same terminal. Work from the saved capture only:
 
 ## Tools used
 
-| Tool | What it did in this hunt |
-| --- | --- |
-| Kali Linux terminal | Ran the analysis on saved files, without replaying traffic onto a network. |
-| 7-Zip (`7z`) | Listed the archive contents and extracted the selected packet capture. |
-| Kali shell utilities | `stat` and `ls` checked files and sizes; `sha256sum` recorded the capture checksum; `mktemp` and `cd` set up working folders. `awk`, `grep`, `sort`, `uniq`, and `head` filtered, ordered, and counted records. `cat` and `printf` wrote the rules and test text or printed values. |
-| Wireshark, `capinfos`, and TShark | Wireshark inspected the HTTP redirect and TLS handshakes; `capinfos` confirmed the packet count and time window; TShark saved one GitLab TLS stream as a nonmatching control. |
-| Zeek and `zeek-cut` | Turned packets into searchable logs and selected the fields needed to connect DNS, TLS, HTTP, file, and connection records. |
-| Suricata and `jq` | Suricata tested the two alert-only rules against saved packets; `jq` filtered and counted the resulting alerts in `eve.json`. |
-| VirusTotal | Added later reputation context for two hostnames, not proof of what the sessions carried. |
-| GitHub and `curl` | GitHub hosted the versioned YARA rule; `curl` downloaded that exact revision for the Kali test. |
-| YARA | Tested a known match and a lookalike, then checked the saved Zeek `ssl.log` for listed hostnames. |
+| Tool | What it does | How it supported this hunt |
+|---|---|---|
+| Kali Linux / shell | Provide a Linux command-line workspace. | Examined saved files offline without replaying traffic. |
+| 7-Zip | Lists archive contents and extracts selected files. | Prepared the selected saved packet capture. |
+| stat, ls, sha256sum, mktemp, cd | Check files, record fingerprints and organize workspace. | Verified the capture and prepared separate working folders. |
+| awk, grep, sort, uniq, head, cat, printf | Search, count, organize and display text. | Reviewed records and prepared defensive rules and test text. |
+| Wireshark, capinfos, TShark | Examine packets, capture details and selected network streams. | Reviewed redirects and encrypted connections; created a nonmatching GitLab control from saved traffic. |
+| Zeek / zeek-cut | Convert captured packets into readable network logs. | Correlated DNS, TLS, HTTP, file and connection records. |
+| Suricata / jq | Test network detection rules and read the recorded alerts. | Validated two alert-only rules against saved packets and counted alert entries. |
+| VirusTotal | Provides existing security reputation reports. | Checked two hostnames for context, not proof of payload contents. |
+| GitHub / curl | Host and retrieve the identified defensive rule revision. | Retrieved the exact YARA rule revision for testing. |
+| YARA | Scans file text or other patterns without executing files. | Tested a known match, lookalike and saved Zeek log. |
 
 ## Step 1: State the hypothesis and verify the inputs
 

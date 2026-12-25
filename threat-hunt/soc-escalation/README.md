@@ -1,5 +1,7 @@
 # Senior SOC walkthrough: review, respond, hand off
 
+**What is a SOC?** A Security Operations Center (SOC) is a team that monitors and investigates potential cybersecurity threats. For example, an analyst may investigate an unusual account sign-in and decide whether to escalate it. Escalation means asking the responsible team to review the evidence, not declaring compromise without validation.
+
 ## Case overview
 
 - **Goal:** Decide whether a synthetic sign-in and mailbox-rule alert warrant human escalation.
@@ -9,6 +11,14 @@
 - **What you’d do differently:** Look for a shared session or request identifier and verify rule approval before attributing both events to one actor.
 
 **Synthetic tabletop.** No employer data, live integration, or production incident result. This exercise is separate from the repository’s public APT29 research.
+
+## Tools and resources
+
+| Tool | What it does | Role in this guide |
+|---|---|---|
+| Synthetic case records | Practice evidence with known fictional details. | Reviewed the example sign-in and mailbox-rule alert. |
+| Python (optional) | Runs read-only data analysis scripts. | Supports the optional local practice check. |
+| Incident handoff format | Organizes findings and next decisions. | Documents the reason for escalation and unresolved questions. |
 
 ## Scenario and decision
 

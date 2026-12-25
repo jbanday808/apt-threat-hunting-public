@@ -10,6 +10,8 @@ Use approved accounts and log sources. These commands do not recreate the report
 | Practice without tenant logs | [Offline Zeek command sheet](../zeek/commands.md) or [inline identity exercise](../lab/) |
 | Decide what to report | [Validation and turnover checklist](hunt-validation-checklist.md) |
 
+**What are read-only commands?** Read-only investigation commands retrieve or examine information without changing monitored systems. For example, a search can list recorded sign-ins without modifying the account. Use approved access and scope.
+
 ## Quick start: clone and inspect
 
 In PowerShell:

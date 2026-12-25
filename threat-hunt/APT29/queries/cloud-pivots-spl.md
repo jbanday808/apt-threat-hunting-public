@@ -4,6 +4,8 @@
 
 Each example below has a separate runnable file with a plain-English explanation for every line. [See the complete SPL library](README.md#download-the-annotated-spl-files).
 
+**What is a pivot?** A pivot is the next investigative search based on a useful finding. For example, after identifying a recorded sign-in, an analyst can review related authorized account activity in the same period. A related record needs independent validation.
+
 ## 1. Establish coverage and identify a successful device-code sign-in
 
 [Open the annotated SPL file](cloud/01-identity-feed-coverage.spl).

@@ -8,6 +8,8 @@ This folder covers **all 17 rows in the indicator table** of [Microsoft Threat I
 
 **Where to put the IOCs:** Follow the [Defender and Sentinel indicator guide](defender-indicator-guide.md) for historical hunting, approved indicator import, and privacy-safe screenshots. The reference CSV above is not an import template.
 
+**What is an Indicator of Compromise (IOC)?** An IOC is a piece of information that may be associated with a threat, such as a filename, digital fingerprint, domain name or IP address. For example, an analyst may compare recorded network activity with a published suspicious domain. A match is a lead to investigate, not proof of infection.
+
 ## Separate mobile hunt: Poisoned Source
 
 Use the [Sekoia mobile-campaign pack](poisoned-source.md) for the November 4 investigation. Its [18 indicators](poisoned-source-iocs.csv) and [Defender query 10](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql) are separate from the CaptiveCrunch set above. See the [reported Sentinel intake status](../public-threat-hunt-2026-12-06.md#indicator-intake-status). Indicator intake is not a log match or a block. No campaign-specific indicators are published for the November 28 Crop Up sighting in the reviewed CYFIRMA profile.

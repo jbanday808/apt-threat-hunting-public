@@ -12,6 +12,8 @@ This folder contains **two separate exercises using synthetic data**. The identi
 | [`zeek_kql.py`](zeek_kql.py) | Prints one complete Zeek KQL example, including the synthetic logs | Run it in a terminal, then paste its **output** into a KQL editor. |
 | [`test_zeek_hunt.py`](test_zeek_hunt.py) | Checks the offline Zeek lookup and matching rules | Run it in a terminal with Python and `jq`. It does not run KQL or SPL. |
 
+**What is synthetic evidence?** Synthetic evidence is practice data created with known results. For example, a sample sign-in and a device registration can be created to test whether two records match. A synthetic match verifies the method, not real attack activity.
+
 ## Exercise 1: Match a sign-in to a device registration
 
 ### Run it

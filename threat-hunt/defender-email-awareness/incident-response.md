@@ -4,6 +4,10 @@
 
 This workflow is for a **future corroborated phishing alert**. It uses seven practical handling steps, informed by [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final). The current lab was **CAT 0: Training and Exercises**. No live campaign was launched, no compromise was confirmed, and no containment or recovery was required.
 
+**What is incident response?** Incident response is a step-by-step process used to investigate and address a security incident. For example, a verified compromised computer may be isolated with approval and restored from clean evidence-backed backups. A recommendation is not a completed response action.
+
+**What are mitigations?** Mitigations are protective measures that reduce the likelihood or impact of a security incident. For example, an organization can review unnecessary access permissions or apply security updates. The effectiveness of a change needs to be verified.
+
 ## 1. Preparation
 
 Define the mailboxes and dates in scope. Confirm who can approve response actions and where to preserve evidence privately. Verify which email, sign-in, and endpoint records are available and how long each source retains them. Use UTC in the case timeline.

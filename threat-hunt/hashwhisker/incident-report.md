@@ -4,6 +4,10 @@
 
 **Summary:** On **December 19, 2026 HST (December 19 UTC)**, the Cyber Threat Hunter found **zero exact matches across 1,844 indexed Windows process-start records with SHA-256**. The search covered one published HashWhisker sample on one Windows lab host. No usable connection records were found in the sources checked, so **historical contact with either reported IP was not assessed**. The hunt was documented as **CAT 0: Training and Exercises**.
 
+**What is an incident report?** An incident report is a written record of a cybersecurity investigation. For example, an analyst can document a suspicious sign-in, the supporting evidence and the next action. A public-source or training report must not be presented as a confirmed production incident.
+
+**How to read the results:** A finding describes what the available records showed. A limitation describes what could not be established. For example, a recorded file reference does not prove that the file ran.
+
 ## The 5 Ws
 
 - **Who:** The Cyber Threat Hunter reviewed the lab evidence. No user or threat actor was identified. Host and account identifiers are omitted from this public report.
@@ -14,7 +18,7 @@
 
 ## Evidence and limits
 
-| Check | Verified finding | What it does not establish |
+| Check | What was found | What it means / limitations |
 | --- | --- | --- |
 | Process telemetry control | Splunk showed one intentional Notepad++ start in Sysmon Event 1 with SHA-256. Its image, PID, and creation time matched the separate memory exercise. | One delivered record does not prove continuous process or network coverage. |
 | Exact checksum | Zero exact matches in **1,844** indexed process starts with SHA-256. | Covers one published file and the reviewed records only. Missing records, records without SHA-256, and alternate builds were not assessed. |

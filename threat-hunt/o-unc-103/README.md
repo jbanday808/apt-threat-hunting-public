@@ -6,6 +6,10 @@
 
 > **Scope:** A read-only practice investigation using a real, authorized Microsoft Entra ID account and actual security logs. No production incident or attribution was confirmed. Private details are masked in public screenshots; account placeholders are used in published KQL.
 
+**What is Microsoft Entra ID?** Microsoft Entra ID manages access to Microsoft cloud applications and records sign-in activity. For example, an analyst can review whether a user sign-in succeeded or required additional verification. A sign-in record alone does not establish who was behind it.
+
+**What is KQL?** KQL (Kusto Query Language) is used to search and summarize data in Microsoft security tools. For example, an analyst can filter sign-in records to a particular time period and count them. A query only finds information present in the records being searched.
+
 ## What is proactive threat hunting?
 
 Proactive threat hunting is the process of actively searching security records for signs of a potential threat instead of waiting for an alert. For example, an analyst may review unusual account sign-ins to determine whether someone accessed an account without permission. The analyst checks the evidence, documents what was found and recommends the next action.
@@ -20,12 +24,12 @@ Okta reported that O-UNC-103 is an active, likely China-aligned threat cluster u
 
 ## Before you begin
 
-| Tool | Purpose |
-| --- | --- |
-| [Microsoft Entra ID](https://entra.microsoft.com/) | Review user and application sign-ins and directory changes. |
-| [Microsoft Defender](https://security.microsoft.com/) with a connected Microsoft Sentinel workspace | Search security logs using Kusto Query Language (KQL). |
-| VirusTotal or approved IP intelligence | Review network ownership and reputation as additional context. |
-| TheHive or an approved case template | Record evidence, conclusions and follow-up tasks. This walkthrough used a written TheHive-style report. |
+| Tool | What it does | How it supported this hunt |
+|---|---|---|
+| [Microsoft Entra ID](https://entra.microsoft.com/) | Manages cloud identities and access. | Reviewed authorized user and application sign-ins and directory changes. |
+| [Microsoft Defender](https://security.microsoft.com/) and connected Sentinel workspace | Search available identity and security logs. | Used KQL to review scoped activity and check logging coverage. |
+| VirusTotal or approved IP intelligence | Provides network ownership and reputation context. | Reviewed selected IP addresses; reputation alone did not establish unauthorized access. |
+| TheHive-style report or approved case template | Organizes findings and follow-up actions. | Recorded evidence, limitations and next steps; no live TheHive deployment was established. |
 
 1. Obtain authorization to review the selected tenant and account. Use existing read-only access to Entra logs and the connected Sentinel workspace. Do not create resources, change logging or modify production settings without approval.
 2. In **Entra ID → Monitoring & health → Sign-in logs**, select the correct tenant and **Last 7 days**.

@@ -4,6 +4,10 @@ The [CaptiveCrunch reference CSV](captivecrunch-iocs.csv) contains **17 publishe
 
 For the **separate mobile hunt**, use the [Poisoned Source IOC pack](poisoned-source.md) and [query 10](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql): 6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes. Keep the two campaigns in separate searches and approved batches. [Sections 2–3](#2-hunt-for-all-17-in-retained-logs) use **CaptiveCrunch** for historical searching and the optional Endpoint policy example. [Sections 5–7](#5-add-a-new-indicator-in-intel-explorer) use **Poisoned Source** to demonstrate Sentinel intelligence entry through Intel explorer.
 
+**What is an Indicator of Compromise (IOC)?** An IOC is a piece of information that may be associated with a threat, such as a filename, digital fingerprint, domain name or IP address. For example, an analyst may compare recorded network activity with a published suspicious domain. A match is a lead to investigate, not proof of infection.
+
+**What is Defender Advanced Hunting?** It is a search tool in Microsoft Defender that helps analysts examine available security records. For example, an analyst can check whether a recorded program started or a sign-in appeared during a particular period. Missing records must be treated as a visibility limitation.
+
 ## 1. Start in the right portal
 
 If you have both Azure Home and Advanced Hunting open, switch to the **Advanced hunting** tab in the [Microsoft Defender portal](https://security.microsoft.com).

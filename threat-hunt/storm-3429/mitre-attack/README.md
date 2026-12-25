@@ -1,5 +1,7 @@
 # MITRE ATT&CK mapping
 
+**What is MITRE ATT&CK?** MITRE ATT&CK is a reference that describes known attacker behaviors. For example, it includes a technique for using a valid account without authorization. A tactic is the attacker's goal; a technique is how that goal may be pursued. A mapping alone does not prove local activity.
+
 The following techniques are reported by [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) for Storm-3429. The local hunt considered the behaviors; **none was confirmed as adversary activity**.
 
 | Tactic | Technique | Plain meaning | Hunt status |

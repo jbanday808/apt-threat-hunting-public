@@ -2,6 +2,8 @@
 
 This is a read-only collection plan for authorized environments. It identifies logs to check, not logs already searched. Keep **Poisoned Source**, **CaptiveCrunch**, and the **CYFIRMA Crop Up sighting** separate in queries, evidence, and reporting. Crop Up supplies context only; the cited sighting does not provide a campaign-specific query or indicator set. Do not visit, resolve, or probe IOC destinations as part of this hunt.
 
+**What is telemetry?** Telemetry is information a computer or security tool records about system activity. For example, a DNS record can show a hostname lookup and an identity log can show a sign-in. Check which records exist before claiming they cover a threat.
+
 ## Start here
 
 **Search order:** For Poisoned Source, start with covered mobile DNS or web records. For CaptiveCrunch, start with Entra sign-ins and audit records, then verify any lead in endpoint or workload logs.

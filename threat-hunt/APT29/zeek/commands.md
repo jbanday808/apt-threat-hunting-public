@@ -4,6 +4,10 @@
 
 Use Bash, Python 3.9+, and `jq` 1.6+. Start at the repository root and keep the same shell for steps 1-4. Zeek itself is only needed for a retained capture or Zeek TSV files. Do not start a live capture or contact an indicator.
 
+**What is Zeek?** Zeek is a network analysis tool that turns packet traffic into readable connection and protocol records. For example, an analyst can review which recorded hostnames a computer looked up. Network records alone do not prove that malware ran.
+
+**Why these commands matter:** The commands examine available captures and logs in an authorized environment. For example, a count of DNS records can show whether that source is present before an indicator search.
+
 ## 1. Select the input and a single IOC pack
 
 ```bash

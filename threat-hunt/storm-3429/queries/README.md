@@ -35,6 +35,10 @@ Each file contains a read-only search and a short explanation for every line bel
 | [Q14A](Q14A.kql) | Legacy Key Vault coverage | Executed |
 | [Q15](Q15.kql) | Key Vault secret/key/certificate operations | Optional; not run |
 
+**What is KQL?** KQL (Kusto Query Language) is used to search and summarize data in Microsoft security tools. For example, an analyst can filter sign-in records to a particular time period and count them. A query only finds information present in the records being searched.
+
+**What is log coverage?** Log coverage describes which activity was recorded, for which systems and during which time period. For example, if a computer's DNS logs start in December, those records cannot establish what happened in October. Confirm coverage before interpreting empty results.
+
 ## Indicators
 
 26 unique IPs from the Microsoft and Ivanti reports, after deduplication. Excluded corrected false positives 20.190.144.170 and 40.126.35.153. Exact matches are investigative leads, not proof of compromise. Do not browse indicator IPs.

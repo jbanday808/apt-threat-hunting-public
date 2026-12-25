@@ -4,6 +4,10 @@
 
 [Hunt walkthrough](../README.md) · [TheHive-style report](incident-report.md) · [Preventive mitigations](../mitigations/README.md) · [Seven-step incident response](README.md) · [Fine-tuned response KQL](queries/README.md)
 
+**What is a threat hunt hypothesis?** A hypothesis is a specific question that can be tested against evidence. For example, an analyst may ask whether a known suspicious sign-in appeared in an approved account's records. Record whether the evidence supports the question, does not support it, or is inconclusive.
+
+**What is incident response?** Incident response is a step-by-step process used to investigate and address a security incident. For example, a verified compromised computer may be isolated with approval and restored from clean evidence-backed backups. A recommendation is not a completed response action.
+
 ## Before you use these response procedures
 
 1. Review the [hunt evidence](incident-report.md), hypothesis and current coverage.

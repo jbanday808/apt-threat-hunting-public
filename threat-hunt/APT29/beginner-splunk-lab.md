@@ -4,6 +4,8 @@ This is an optional **personal, defensive lab**, not a prerequisite for reading 
 
 **Already troubleshooting?** Start with the [Splunk lab troubleshooting runbook](troubleshooting-runbook.md) for stale addresses, certificate and proxy errors, receiver TLS, and empty searches.
 
+**What is Splunk?** Splunk is a tool that collects and searches computer records. For example, an analyst can confirm that a known Windows event appears in a lab index. Use only the authorized private lab and existing approved network settings.
+
 ## 1. Know which console you are using
 
 | Console | What you do there |

@@ -6,6 +6,10 @@
 
 For the actual APT29 public-source review and its separate disposition, use the [December 6 report](../public-threat-hunt-2026-12-06.md). The events and response actions below belong only to this example.
 
+**What is an incident report?** An incident report is a written record of a cybersecurity investigation. For example, an analyst can document a suspicious sign-in, the supporting evidence and the next action. A public-source or training report must not be presented as a confirmed production incident.
+
+**How to read the results:** A finding describes what the available records showed. A limitation describes what could not be established. For example, a recorded file reference does not prove that the file ran.
+
 ## Executive summary
 
 A researcher’s account was used to access a shared study mailbox without authorization. Investigators linked the access to an unexpected device-code session and found an unauthorized registration on the same account. Responders blocked the identity, revoked sessions and disabled the suspicious device. No unauthorized access was seen in covered records after containment through the 12:00 UTC checkpoint. External disclosure is not established. APT29 tradecraft informed the hunt, but actor attribution is unconfirmed.

@@ -2,6 +2,10 @@
 
 [Proactive Threat Hunt](proactive-threat-hunt.md) · [Incident Response and Mitigation](incident-response.md) · [MITRE ATT&CK Mapping](mitre-attack.md)
 
+**What is phishing awareness?** Phishing awareness is learning to recognize suspicious messages that attempt to trick people. For example, a deceptive email may ask someone to verify an account urgently. This lab used a harmless delivery test to validate email records, not a live phishing campaign.
+
+**What is Microsoft Defender for Office 365?** It is a security service that helps protect email and collaboration tools from suspicious content. For example, an analyst can review the delivery status of a known harmless test email.
+
 ## Case overview
 
 - **Goal:** Recognize a suspicious request and trace a separate harmless delivery record from Defender to Splunk.
@@ -15,6 +19,15 @@
 **Goal:** Recognize a suspicious request, verify delivery of a separate harmless test email, and find the same record in Splunk. This is a defensive lab, not a live phishing campaign. Allow about 20 minutes if you already have access.
 
 **Before you start:** Use a Microsoft 365 lab mailbox you control, a second mailbox you control, read access to Defender Threat Explorer, and permission to upload a file to a Splunk lab index. No links, attachments, or credentials are needed in the test message. **No Defender access?** Complete Step 1, download the [sample CSV](samples/inbound-control.csv) using GitHub’s download button, then skip to Step 4.
+
+## Tools and software
+
+| Tool | What it does | Role in this guide |
+|---|---|---|
+| Microsoft Defender for Office 365 | Helps protect email and record security activity. | Reviewed a training preview and a separate harmless delivery test. |
+| Microsoft 365 / Exchange | Manages cloud mailboxes and mail delivery. | Reviewed authorized lab mailbox delivery and trace results. |
+| Splunk / SPL | Searches collected or imported security records. | Found the manually imported matching delivery record. |
+| MITRE ATT&CK | Reference for attacker behaviors. | Distinguished awareness practice from a confirmed phishing incident. |
 
 ## Step 1: Recognize and report a suspicious request
 

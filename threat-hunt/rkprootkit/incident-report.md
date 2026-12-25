@@ -4,6 +4,10 @@
 
 **Summary:** On **December 20, 2026 HST (December 20 UTC)**, the **Cyber Threat Hunter** found **zero exact SHA-256 matches among 21 retained Sysmon driver-load records with SHA-256**. No Event 6 rows or System Event 7045 rows were available in the scoped hour. The local Defender detection and quarantine were verified, but the corresponding records were not found in Splunk. The hunt was documented as **CAT 0: Training and Exercises**.
 
+**What is an incident report?** An incident report is a written record of a cybersecurity investigation. For example, an analyst can document a suspicious sign-in, the supporting evidence and the next action. A public-source or training report must not be presented as a confirmed production incident.
+
+**How to read the results:** A finding describes what the available records showed. A limitation describes what could not be established. For example, a recorded file reference does not prove that the file ran.
+
 ## The 5 Ws
 
 - **Who:** The Cyber Threat Hunter reviewed verified log copies. No adversary was identified.
@@ -16,7 +20,7 @@
 
 **See the figures at the investigation steps:** [Verified EVTX review figure](README.md#step-4-cross-check-the-preserved-sysmon-and-system-logs) · [Defender and Splunk comparison figures](README.md#step-5-confirm-defender-actions-and-check-splunk-delivery)
 
-| Check | Verified finding | What it does not establish |
+| Check | What was found | What it means / limitations |
 | --- | --- | --- |
 | Exact checksum | Zero exact matches in **21** retained Event 6 records containing SHA-256. | Covers one exact file and those retained records only. |
 | Driver telemetry | **0** Event 6 records in the scoped hour. | Driver-load coverage and activity in that hour were not established. |

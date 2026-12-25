@@ -1,5 +1,7 @@
 # Evidence screenshots
 
+**How to read the screenshots:** Each numbered figure documents a recorded step or result. For example, a successful log-matching screenshot shows that a specific record was found; it does not establish a broader incident. Public images are evidence references, not raw private records.
+
 35 numbered privacy-redacted copies, chronological order. Original records remain private; black masks hide tenant-specific identifiers, app IDs, and account information.
 
 | Figure | Screenshot |

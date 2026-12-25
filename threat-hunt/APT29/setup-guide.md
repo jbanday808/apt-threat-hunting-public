@@ -1,5 +1,11 @@
 # APT29 setup guide for beginners
 
+**What is Microsoft Sentinel?** Microsoft Sentinel brings security records from different sources into one place for investigation. For example, an analyst can search identity and network records to compare activity. The relevant records must be connected and available.
+
+**What is SPL?** SPL (Search Processing Language) is Splunk's language for searching and summarizing security logs. For example, an analyst can count recorded sign-in events or search for a suspicious filename. The results depend on which records are available.
+
+**What is log coverage?** Log coverage describes which activity was recorded, for which systems and during which time period. For example, if a computer's DNS logs start in December, those records cannot establish what happened in October. Confirm coverage before interpreting empty results.
+
 ## Start with the path that matches your setup
 
 1. **No lab yet?** Start with the [beginner hunt and Jira walkthrough](beginner-hunt-and-jira.md). The offline practice path needs no cloud account or production logs.

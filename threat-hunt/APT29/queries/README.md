@@ -12,6 +12,12 @@
 
 **New to SPL?** Start with the [step-by-step Splunk walkthrough](../beginner-spl-walkthrough.md). The [handset exact-match exercise](../beginner-spl-walkthrough.md#7-optional-practice-capture-one-phone-dns-query-and-import-it) uses one controlled import and two fictional rows. Use it to learn the logic, not to assess campaign exposure.
 
+**What is SPL?** SPL (Search Processing Language) is Splunk's language for searching and summarizing security logs. For example, an analyst can count recorded sign-in events or search for a suspicious filename. The results depend on which records are available.
+
+**What is KQL?** KQL (Kusto Query Language) is used to search and summarize data in Microsoft security tools. For example, an analyst can filter sign-in records to a particular time period and count them. A query only finds information present in the records being searched.
+
+**What is log coverage?** Log coverage describes which activity was recorded, for which systems and during which time period. For example, if a computer's DNS logs start in December, those records cannot establish what happened in October. Confirm coverage before interpreting empty results.
+
 ## Download the annotated SPL files
 
 Each file starts with the search. Copy the lines **above** the separator into **Search & Reporting** in **SPL** mode. The explanation below is a [Splunk search comment](https://help.splunk.com/en/splunk-enterprise/search/search-manual/10.6/use-the-search-app/add-comments-to-searches), numbered to match the query lines. It includes what to change, what to expect, and what the evidence cannot prove. Numbering restarts in every file.

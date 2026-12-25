@@ -12,6 +12,10 @@
 
 [Download the annotated SPL files](queries/README.md#splunk-lab-and-practice-searches) if you prefer one search per file with a line-by-line explanation.
 
+**What is SPL?** SPL (Search Processing Language) is Splunk's language for searching and summarizing security logs. For example, an analyst can count recorded sign-in events or search for a suspicious filename. The results depend on which records are available.
+
+**What is log coverage?** Log coverage describes which activity was recorded, for which systems and during which time period. For example, if a computer's DNS logs start in December, those records cannot establish what happened in October. Confirm coverage before interpreting empty results.
+
 ## Before you start
 
 1. Open **Splunk Web → Search & Reporting → Search**. Use **SPL**, not SPL2. Copy only what’s inside a code box. Paste **one** search at a time and click the green magnifying glass. Use **Statistics** for tables and **Events** to inspect an individual record.

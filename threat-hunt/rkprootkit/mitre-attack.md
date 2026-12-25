@@ -1,5 +1,7 @@
 # MITRE ATT&CK mapping: RKPRootkit
 
+**What is MITRE ATT&CK?** MITRE ATT&CK is a reference that describes known attacker behaviors. For example, it includes a technique for using a valid account without authorization. A tactic is the attacker's goal; a technique is how that goal may be pursued. A mapping alone does not prove local activity.
+
 [Threat hunt guide](README.md) · [Hunt report](incident-report.md)
 
 **Scope:** One authorized Windows lab host, December 20, 2026, 17:30–18:30 UTC (7:30–8:30 a.m. HST).

@@ -4,6 +4,8 @@
 
 Each active line beginning with `alert` is one complete rule. The `#` lines in the rule file are comments and do not affect matching. The parts before the parentheses set **what traffic to inspect**. The semicolon-separated options inside them set **what has to match** and **what the alert says**. Both rules are **alert-only** and were tested with Suricata 8.0.4.
 
+**What is Suricata?** Suricata is a network security tool that checks recorded or live authorized traffic against detection rules. For example, a rule may flag a recorded connection to a reported suspicious hostname. A rule match is a detection lead, not proof of successful compromise.
+
 ## Line 1: Reported delivery hostname (SID 9002101)
 
 ~~~text

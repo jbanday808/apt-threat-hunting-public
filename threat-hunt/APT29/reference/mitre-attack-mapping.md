@@ -2,6 +2,8 @@
 
 Use this matrix to select telemetry, interpret a hit, and document the evidence required before marking an ATT&CK technique as observed. **This is defensive coverage, not a list of confirmed local behaviors.** None of the mappings below were validated against a live environment for this repository. Read each row left to right: choose the source, run the check, and compare the result with the evidence threshold in the last column.
 
+**What is MITRE ATT&CK?** MITRE ATT&CK is a reference that describes known attacker behaviors. For example, it includes a technique for using a valid account without authorization. A tactic is the attacker's goal; a technique is how that goal may be pursued. A mapping alone does not prove local activity.
+
 ## Campaign boundaries
 
 - **CaptiveCrunch:** [Microsoft’s Storm-2945 reporting](https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/) informs the device-code, Entra device-registration, endpoint and cloud-access hunts.

@@ -1,5 +1,9 @@
 # APT29 proactive threat hunt
 
+**What is proactive threat hunting?** Proactive threat hunting means actively searching security records for possible threats instead of waiting for an alert. For example, an analyst can review unusual sign-ins to determine whether an account may have been accessed without permission. Findings must be supported by evidence.
+
+**What is APT29?** APT29 is a threat group described in public cybersecurity reporting. For example, published reports may associate different campaigns with a suspected group. This guide keeps reported campaign behavior separate from local lab findings and attribution.
+
 ## Case overview
 
 - **Goal:** Turn public APT29 reporting into defensive searches and check whether the lab has the logs to support them.
@@ -11,6 +15,16 @@
 **Hunt status:** Public-source review complete. Local exposure and impact have not been assessed.
 
 New to the case? Pick the public-report or lab route below. Do not treat results from the practice data as findings about your own environment.
+
+## Tools and software used
+
+| Tool | What it does | Role in this guide |
+|---|---|---|
+| Public threat reporting | Describes reported security events. | Choose a campaign and identify defensible leads. |
+| Microsoft Entra ID / Defender / Sentinel | Provide identity and security records and search tools. | Check documented identity visibility and use approved query templates. |
+| Splunk / SPL | Searches and summarizes collected logs. | Review authorized records and validate synthetic controls. |
+| Zeek | Produces network metadata from packet records. | Practice correlation using synthetic or existing records. |
+| MITRE ATT&CK | Describes known attacker behaviors. | Map evidence cautiously; public reporting is not local confirmation. |
 
 ## Start here
 

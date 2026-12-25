@@ -2,6 +2,8 @@
 
 [Lab guide](README.md) · [Proactive threat hunt](proactive-threat-hunt.md) · [Incident report](incident-report.md)
 
+**How to read the screenshots:** Each numbered figure documents a recorded step or result. For example, a successful log-matching screenshot shows that a specific record was found; it does not establish a broader incident. Public images are evidence references, not raw private records.
+
 ## Key evidence
 
 Start with [Figure 47](#figure-47) and [Figure 49](#figure-49). Together, they show that Defender recorded the harmless email as delivered and Splunk found the matching record after a manual CSV import. No campaign was launched.

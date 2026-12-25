@@ -6,6 +6,10 @@
 
 **Hunt ID:** PH-20261222-01
 
+**What is an incident report?** An incident report is a written record of a cybersecurity investigation. For example, an analyst can document a suspicious sign-in, the supporting evidence and the next action. A public-source or training report must not be presented as a confirmed production incident.
+
+**How to read the results:** A finding describes what the available records showed. A limitation describes what could not be established. For example, a recorded file reference does not prove that the file ran.
+
 ## The 5 Ws
 
 - **Who:** The Cyber Threat Hunter (James Banday) reviewed an authorized account and its available records. No adversary was identified.
@@ -23,7 +27,7 @@
 
 ## Evidence and limits
 
-| Check | Verified finding | What it does not establish |
+| Check | What was found | What it means / limitations |
 | --- | --- | --- |
 | [Interactive sign-ins](../screenshots/06_sign_in_result_counts.png) | Six groups: 44 successful records, four nonzero-result records (50074 and 50140). | Actual authorization for every event or account compromise. |
 | [Failed sign-ins](../screenshots/03_failed_sign_ins.png) | A detailed failure record showed password accepted, MFA not completed, Conditional Access failure and error 50074. | Successful access or malicious intent for that event. |

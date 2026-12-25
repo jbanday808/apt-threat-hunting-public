@@ -2,6 +2,8 @@
 
 [Proactive threat hunt](../README.md) · [Incident report](../incident-response/incident-report.md)
 
+**How to read the screenshots:** Each numbered figure documents a recorded step or result. For example, a successful log-matching screenshot shows that a specific record was found; it does not establish a broader incident. Public images are evidence references, not raw private records.
+
 ## Before you begin
 
 The original 14 screenshots were captured during a real authorized walkthrough on December 22, 2026 HST. Public image copies are opaque-redacted; originals remain private. Counts are unchanged. Figures are reference examples, not expected identical results in another tenant.

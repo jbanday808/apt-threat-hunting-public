@@ -2,6 +2,10 @@
 
 [Incident response actions](../incident-response.md#if-the-hypothesis-is-true) · [Seven-step process](../README.md) · [Original proactive hunt KQL](../../queries/README.md)
 
+**What is KQL?** KQL (Kusto Query Language) is used to search and summarize data in Microsoft security tools. For example, an analyst can filter sign-in records to a particular time period and count them. A query only finds information present in the records being searched.
+
+**What is log coverage?** Log coverage describes which activity was recorded, for which systems and during which time period. For example, if a computer's DNS logs start in December, those records cannot establish what happened in October. Confirm coverage before interpreting empty results.
+
 ## Before you begin
 
 These six read-only response queries are for a confirmed or credible suspected incident. They were prepared after the practice hunt and were not executed in that case. No production incident or containment was confirmed.

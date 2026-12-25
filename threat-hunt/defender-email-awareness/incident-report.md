@@ -2,6 +2,10 @@
 
 [Back to the lab guide](README.md) · [Proactive threat hunt](proactive-threat-hunt.md) · [Incident response and mitigation](incident-response.md) · [MITRE ATT&CK mapping](mitre-attack.md)
 
+**What is an incident report?** An incident report is a written record of a cybersecurity investigation. For example, an analyst can document a suspicious sign-in, the supporting evidence and the next action. A public-source or training report must not be presented as a confirmed production incident.
+
+**How to read the results:** A finding describes what the available records showed. A limitation describes what could not be established. For example, a recorded file reference does not prove that the file ran.
+
 ## Current TheHive-style IR summary (December 2026)
 
 **Title:** Microsoft Defender phishing-awareness exercise: Preview receipt and email delivery validation

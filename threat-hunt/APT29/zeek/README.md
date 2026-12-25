@@ -5,6 +5,10 @@
 - **Authorized Poisoned Source hunt:** Start with the [proactive Zeek workflow](../zeek-lab-report.md) to verify mobile coverage and run the appropriate queries. The public-source review is complete; internal log validation is pending.
 - **Practice offline:** Follow the steps below. These [synthetic Zeek logs](synthetic/) use reserved names and documentation IP addresses. No live capture, tenant, or connection to a destination is required.
 
+**What is Zeek?** Zeek is a network analysis tool that turns packet traffic into readable connection and protocol records. For example, an analyst can review which recorded hostnames a computer looked up. Network records alone do not prove that malware ran.
+
+**What is a PCAP?** A PCAP (packet capture) is a saved record of network traffic. For example, an analyst can examine a recorded web connection without contacting the original website again. It only shows traffic captured within the recorded scope.
+
 ## Which file answers which question?
 
 | File | Question and fields | Important limit |

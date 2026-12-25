@@ -4,6 +4,10 @@
 
 **Goal:** Practice looking for known activity without waiting for an alert. This is a controlled delivery check, not a search that confirmed a phishing incident. Use the separate plain-text test email, not the training preview.
 
+**What is proactive threat hunting?** Proactive threat hunting means actively searching security records for possible threats instead of waiting for an alert. For example, an analyst can review unusual sign-ins to determine whether an account may have been accessed without permission. Findings must be supported by evidence.
+
+**What is a threat hunt hypothesis?** A hypothesis is a specific question that can be tested against evidence. For example, an analyst may ask whether a known suspicious sign-in appeared in an approved account's records. Record whether the evidence supports the question, does not support it, or is inconclusive.
+
 ## Step 1: Start with a hypothesis
 
 > If Microsoft 365 processed my test email, Defender Explorer should show a delivery record for the lab recipient and time. If I import that record into Splunk, I should find one matching row.

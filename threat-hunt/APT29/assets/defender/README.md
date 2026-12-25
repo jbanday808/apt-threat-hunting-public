@@ -2,6 +2,8 @@
 
 These are sanitized lab evidence and setup examples. The earlier screenshots 01–24 remain in place. Browser and account details were cropped out of the new Splunk images; the Windows control omits raw event details and masks the host.
 
+**How to read the screenshots:** Each numbered figure documents a recorded step or result. For example, a successful log-matching screenshot shows that a specific record was found; it does not establish a broader incident. Public images are evidence references, not raw private records.
+
 ## AndroSnitch and hunt coverage
 
 | No. | Screenshot | What it shows |

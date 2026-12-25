@@ -8,6 +8,21 @@
 
 **Hypothesis:** If the reported MacFinger activity is in this capture, the same client should appear in the lure-site traffic, the downloads, and the follow-on connections. Check each link rather than treating one match as proof of infection.
 
+**What is a PCAP?** A PCAP (packet capture) is a saved record of network traffic. For example, an analyst can examine a recorded web connection without contacting the original website again. It only shows traffic captured within the recorded scope.
+
+**What is Zeek?** Zeek is a network analysis tool that turns packet traffic into readable connection and protocol records. For example, an analyst can review which recorded hostnames a computer looked up. Network records alone do not prove that malware ran.
+
+**What is ClickFix?** ClickFix is a social-engineering technique that makes a deceptive request appear to be a routine security or troubleshooting step. For example, a website might falsely tell a visitor to complete a verification. This guide reviews previously captured network traffic and does not demonstrate a user's action or malware execution.
+
+## Tools and software
+
+| Tool | What it does | Role in this guide |
+|---|---|---|
+| Kali Linux / 7-Zip | Provide a lab workspace and archive inspection. | Prepared the selected saved training capture. |
+| SHA-256 | Creates a digital fingerprint. | Verified the capture as recorded in the guide. |
+| Zeek | Produces readable network activity logs. | Followed recorded DNS and connection activity. |
+| Wireshark | Displays captured network packets. | Cross-checked the saved session and protocol information. |
+
 ## Step 1: Prepare the capture
 
 Run the commands one at a time in the same terminal.

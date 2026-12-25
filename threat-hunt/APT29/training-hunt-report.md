@@ -4,6 +4,10 @@
 
 This walkthrough uses [Sekoia’s published Poisoned Source investigation](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits) and the [December 6, 2026 public-source hunt report](public-threat-hunt-2026-12-06.md). The filename is retained so existing links still work. The [synthetic Zeek exercise](reference/synthetic-zeek-lab-report.md) is separate and is not evidence for this hunt.
 
+**What is an incident report?** An incident report is a written record of a cybersecurity investigation. For example, an analyst can document a suspicious sign-in, the supporting evidence and the next action. A public-source or training report must not be presented as a confirmed production incident.
+
+**How to read the results:** A finding describes what the available records showed. A limitation describes what could not be established. For example, a recorded file reference does not prove that the file ran.
+
 ## What the public review established
 
 | When | Public evidence or documented action | What it does not establish |

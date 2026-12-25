@@ -6,6 +6,20 @@
 
 **Looking for the offline PCAP screenshots?** See the [MacFinger / DownTheDRAIN lab](../macfinger-down-the-drain/README.md) and its [screenshots folder](../macfinger-down-the-drain/screenshots/). That capture is a separate practice case, not evidence for RandApp.
 
+**What is proactive threat hunting?** Proactive threat hunting means actively searching security records for possible threats instead of waiting for an alert. For example, an analyst can review unusual sign-ins to determine whether an account may have been accessed without permission. Findings must be supported by evidence.
+
+**What is an Indicator of Compromise (IOC)?** An IOC is a piece of information that may be associated with a threat, such as a filename, digital fingerprint, domain name or IP address. For example, an analyst may compare recorded network activity with a published suspicious domain. A match is a lead to investigate, not proof of infection.
+
+**What is a backdoor?** A backdoor is a program or feature that may allow unauthorized access to a computer. For example, an analyst may investigate whether a suspicious program created an unexpected connection. Contact with a reported website alone does not establish that a backdoor ran.
+
+## Tools and software for the planned hunt
+
+| Tool | What it does | Role in this guide |
+|---|---|---|
+| Public research / VirusTotal | Provide reported threat indicators and existing reputation information. | Use published leads to guide an approved search. |
+| Zeek / Sysmon / Windows event logs | Record network and selected Windows activity. | Review existing domain lookups, connections and device events where logged. |
+| Splunk / SPL | Searches available indexed logs. | Use the example searches only where the required logs are available. |
+
 ## Step 1: Set up and confirm you have logs
 
 **Hypothesis:** If a user followed the fake verification instructions, the same device may show a campaign-domain hit followed by a suspicious file, process, or automatic-start entry.

@@ -10,6 +10,10 @@
 
 [Download the leadership briefing (PowerPoint)](deliverables/APT29_Leadership_Threat_Hunt_Brief.pptx).
 
+**What is an incident report?** An incident report is a written record of a cybersecurity investigation. For example, an analyst can document a suspicious sign-in, the supporting evidence and the next action. A public-source or training report must not be presented as a confirmed production incident.
+
+**How to read the results:** A finding describes what the available records showed. A limitation describes what could not be established. For example, a recorded file reference does not prove that the file ran.
+
 ## Executive summary
 
 The most recent APT29 sighting I found in public reporting was dated **November 28, 2026**. [CYFIRMA published it on December 2](https://www.cyfirma.com/research/adversary-unmasked-apt29/) under its **Crop Up** label and did not publish additional technical detail for that sighting. This establishes the date and source of the reported activity. It does not provide enough detail to build a reliable Crop Up-specific detection or to identify an affected organization.

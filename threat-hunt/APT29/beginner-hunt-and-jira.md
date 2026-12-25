@@ -2,6 +2,10 @@
 
 **What you will finish:** One evidence-based decision, one clear handoff, and one detection or playbook improvement. The practice records below are fictional. They do not validate local APT29 activity, prove compromise, or represent a production SOC result.
 
+**What is a threat hunt hypothesis?** A hypothesis is a specific question that can be tested against evidence. For example, an analyst may ask whether a known suspicious sign-in appeared in an approved account's records. Record whether the evidence supports the question, does not support it, or is inconclusive.
+
+**What is Jira?** Jira is a tool for tracking work and decisions. For example, a SOC analyst can record an unresolved investigation lead, assign an owner and document the next check. A Jira ticket does not itself establish a confirmed incident.
+
 ## 1. Pick a route
 
 - **No lab or accounts:** Use the [offline Zeek exercise](zeek/) for network evidence or the [offline SOC walkthrough](../../threat-hunt/soc-escalation/README.md) for identity and mailbox evidence. Write the case locally if Jira is unavailable.

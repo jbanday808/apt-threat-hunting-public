@@ -1,5 +1,7 @@
 # MITRE ATT&CK mapping: email phishing awareness lab
 
+**What is MITRE ATT&CK?** MITRE ATT&CK is a reference that describes known attacker behaviors. For example, it includes a technique for using a valid account without authorization. A tactic is the attacker's goal; a technique is how that goal may be pursued. A mapping alone does not prove local activity.
+
 [Back to the lab guide](README.md) · [Proactive threat hunt](proactive-threat-hunt.md) · [Incident response and mitigation](incident-response.md)
 
 MITRE ATT&CK gives analysts common names for adversary behavior. Map the behavior supported by the evidence, not the name of the alert. This **CAT 0: Training and Exercises** lab confirmed receipt of an authorized preview and delivery of a separate harmless control. **No adversary technique was confirmed.**

@@ -4,6 +4,10 @@
 
 **Result at a glance:** Two clients looked up the target name, and two connected to the same IP. Only one connection showed the **target hostname**. The other client requested a different name at that IP. Follow the steps below to reproduce the finding.
 
+**What is Zeek?** Zeek is a network analysis tool that turns packet traffic into readable connection and protocol records. For example, an analyst can review which recorded hostnames a computer looked up. Network records alone do not prove that malware ran.
+
+**How to read the results:** A finding describes what the available records showed. A limitation describes what could not be established. For example, a recorded file reference does not prove that the file ran.
+
 ## Question, scope and method
 
 **Question:** Did both clients contact the named host, or did a shared IP make two different services look like the same thing?

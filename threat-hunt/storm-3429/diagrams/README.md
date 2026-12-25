@@ -1,5 +1,7 @@
 # Attack chain and decision diagrams
 
+**How to read the diagrams:** The reported attack chain describes events in public threat intelligence, while the hypothesis diagram describes the analyst's decision process. For example, missing application sign-in IPs result in an inconclusive check rather than proof that no attack occurred.
+
 ## Attack chain (campaign-reported, not observed locally)
 
 ![Attack chain](attack-chain.png)

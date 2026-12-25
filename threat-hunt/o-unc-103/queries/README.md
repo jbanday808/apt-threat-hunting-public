@@ -2,6 +2,10 @@
 
 [Proactive threat hunt guide](../README.md) · [Troubleshooting](../troubleshooting/README.md) · [Incident response KQL](../incident-response/queries/README.md)
 
+**What is KQL?** KQL (Kusto Query Language) is used to search and summarize data in Microsoft security tools. For example, an analyst can filter sign-in records to a particular time period and count them. A query only finds information present in the records being searched.
+
+**What is log coverage?** Log coverage describes which activity was recorded, for which systems and during which time period. For example, if a computer's DNS logs start in December, those records cannot establish what happened in October. Confirm coverage before interpreting empty results.
+
 ## Before you begin
 
 The hunt used a real authorized account; its address is withheld in the public files. Use an existing authorized Sentinel workspace in Microsoft Defender Advanced Hunting. Each query is read-only and includes a short overview and numbered line-by-line explanations.

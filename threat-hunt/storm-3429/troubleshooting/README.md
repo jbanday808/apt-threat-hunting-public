@@ -12,6 +12,8 @@
 
 Never create resources solely to manufacture evidence. A zero result or unavailable log is not proof of absence. [Microsoft Entra retention](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention) · [Azure Activity Log](https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log)
 
+**What is troubleshooting?** Troubleshooting means identifying why a tool or search did not produce the expected result. For example, a search may return no records because the selected workspace or time range is wrong. Verify the fix without treating missing data as proof of safety.
+
 ## IOC variable not recognized
 
 **Error:** The query could not resolve the name IOCs.

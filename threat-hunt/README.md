@@ -1,5 +1,9 @@
 # Threat Hunt
 
+**What is proactive threat hunting?** Proactive threat hunting means actively searching security records for possible threats instead of waiting for an alert. For example, an analyst can review unusual sign-ins to determine whether an account may have been accessed without permission. Findings must be supported by evidence.
+
+**How to use the portfolio:** Select a campaign or training scenario, open its step-by-step guide, and review the verified findings and limitations. For example, a cloud identity hunt examines sign-ins, while a packet-capture lab examines recorded network activity. The two methods provide different types of evidence.
+
 [Repository home](../README.md)
 
 **Start with the synthetic SOC walkthrough** if you have no SIEM or packet-capture tools. Use the table to choose a guide that fits the evidence you already have.

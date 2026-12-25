@@ -4,6 +4,8 @@ Use this guide to answer three separate questions: **Was the phone vulnerable at
 
 **Scope:** This is a defensive follow-up to [Sekoia’s November 4, 2026 Poisoned Source report](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits). Sekoia assessed the APT29 link with moderate-to-high confidence. The [public-source hunt](../public-threat-hunt-2026-12-06.md) did not search internal logs. Local exposure, exploitation, and impact have not been assessed.
 
+**What is a CVE?** CVE (Common Vulnerabilities and Exposures) is an identifier for a publicly documented security weakness. For example, an analyst can check whether a device has an update addressing a reported CVE. A vulnerable device is not automatically a compromised device.
+
 ## 1. Pick the device and time window
 
 1. Open the approved case. Record the mobile owner, device group, and exact UTC dates. If a network lead exists, preserve its source, event ID, hostname, action, and time.

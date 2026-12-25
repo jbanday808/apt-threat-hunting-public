@@ -2,6 +2,12 @@
 
 [Threat Hunt index](../README.md) · [Digital forensics](../../digital-forensics/rkprootkit/README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md) · [Incident report](incident-report.md) · [Screenshot index](../../malware/rkprootkit/screenshot-plan.md)
 
+**What is proactive threat hunting?** Proactive threat hunting means actively searching security records for possible threats instead of waiting for an alert. For example, an analyst can review unusual sign-ins to determine whether an account may have been accessed without permission. Findings must be supported by evidence.
+
+**What is a rootkit?** A rootkit is malicious software designed to hide activity or maintain privileged access on a computer. For example, a hidden malicious component might be difficult to see with ordinary tools. A driver file being present does not establish that it loaded or that a rootkit was installed.
+
+**What is SHA-256?** SHA-256 creates a digital fingerprint of a file. For example, an analyst can compare the fingerprint of a suspected file with a published value to check whether it is the same file. A matching fingerprint does not prove that file was executed.
+
 ## Case overview
 
 - **Goal:** Determine whether preserved Windows logs recorded a load of the exact RKPRootkit driver.
@@ -13,6 +19,16 @@
 **Lab role:** Threat Hunter. **Question:** Did preserved Windows records show that this exact driver loaded? **Scope:** One authorized lab endpoint, YOUR_LAB_HOST, December 20, 2026, **17:30–18:30 UTC (7:30–8:30 a.m. HST)**. Do not run malware to generate evidence. See the [MITRE ATT&CK mapping](mitre-attack.md) for what the hunt considered and what the logs could establish.
 
 **Choose your path:** Use Steps 4–6 to review preserved logs and write a finding if you do not have Splunk. Skip the Splunk portions and label indexed delivery **not assessed**. Never load the driver to fill a gap.
+
+## Tools and software used
+
+| Tool | What it does | Role in this guide |
+|---|---|---|
+| Splunk / SPL | Searches and summarizes collected logs. | Checked available Defender records and investigated telemetry coverage. |
+| Sysmon / System event logs | Record selected Windows activity. | Reviewed preserved event records for driver-related evidence. |
+| Microsoft Defender | Records malware detections and security actions. | Compared available quarantine records with indexed Defender events. |
+| PowerShell / SHA-256 | Review files and logs and verify fingerprints. | Correlated preserved records and checked exact file identity. |
+| MITRE ATT&CK | Reference for known attacker behavior. | Documented scoped findings without confirming a driver load or compromise. |
 
 ## Before you start: lab values used in this guide
 

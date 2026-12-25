@@ -1,5 +1,7 @@
 # Seven-step incident response (if TRUE)
 
+**What is incident response?** Incident response is a step-by-step process used to investigate and address a security incident. For example, a verified compromised computer may be isolated with approval and restored from clean evidence-backed backups. A recommendation is not a completed response action.
+
 Use this process if corroborated evidence establishes unauthorized activity. No response was performed in the original hunt.
 
 | Step | Action / what to look for | Tools | Recommendation |

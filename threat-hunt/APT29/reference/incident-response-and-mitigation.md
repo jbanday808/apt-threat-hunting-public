@@ -2,6 +2,10 @@
 
 Use this playbook for suspected unauthorized Entra, Microsoft 365, or related endpoint access. Follow approved authority, evidence handling, safety, and change-control procedures. Do not wait for attribution to escalate or contain corroborated unauthorized activity. If you have only a public indicator or one unverified match, use the [hunt validation checklist](hunt-validation-checklist.md) before declaring an incident.
 
+**What is incident response?** Incident response is a step-by-step process used to investigate and address a security incident. For example, a verified compromised computer may be isolated with approval and restored from clean evidence-backed backups. A recommendation is not a completed response action.
+
+**What are mitigations?** Mitigations are protective measures that reduce the likelihood or impact of a security incident. For example, an organization can review unnecessary access permissions or apply security updates. The effectiveness of a change needs to be verified.
+
 ## Full incident response lifecycle
 
 The seven phases below are the playbook’s operational sequence, not the phase names in [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), which integrates incident response throughout CSF 2.0. Phases can overlap. Do not delay urgent, authorized containment to complete evidence collection.

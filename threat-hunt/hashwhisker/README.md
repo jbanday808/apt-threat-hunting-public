@@ -1,5 +1,11 @@
 # Proactive threat hunt: HashWhisker
 
+**What is proactive threat hunting?** Proactive threat hunting means actively searching security records for possible threats instead of waiting for an alert. For example, an analyst can review unusual sign-ins to determine whether an account may have been accessed without permission. Findings must be supported by evidence.
+
+**What is SHA-256?** SHA-256 creates a digital fingerprint of a file. For example, an analyst can compare the fingerprint of a suspected file with a published value to check whether it is the same file. A matching fingerprint does not prove that file was executed.
+
+**What is log coverage?** Log coverage describes which activity was recorded, for which systems and during which time period. For example, if a computer's DNS logs start in December, those records cannot establish what happened in October. Confirm coverage before interpreting empty results.
+
 ## Case overview
 
 - **Goal:** Check whether existing telemetry shows the exact reported HashWhisker file or contact with reported infrastructure.
@@ -49,17 +55,16 @@ Threat intelligence is information about a threat that helps an analyst decide w
 
 ## Tools used in the hunt
 
-| Tool | What it did in this lab |
-| --- | --- |
-| **Splunk and SPL** | Splunk held the Windows logs. I used SPL, its search language, to count process starts with SHA-256 and look for the exact published checksum. |
-| **Sysmon and PowerShell** | Sysmon records Windows activity: **Event 1** is a process start, **Event 3** is a network connection when collection is enabled, and **Event 22** is a DNS lookup. I used PowerShell to check whether Event 3 records were available on the Windows computer itself. None appeared in the checked window. |
-| **Zeek** | Zeek records network activity. `conn.log` shows connections, `ssl.log` describes encrypted sessions, and `dns.log` shows name lookups. The Splunk index I checked returned no Zeek records for the hunt window, so it could not answer the network question. |
-| **Kali Linux and YARA** | Kali was the workspace for read-only checks. YARA compared a harmless file against the exact-checksum rule and did not match. The reported sample was neither scanned nor run. |
-| **VirusTotal** | I used its public reports to look up reputation for the two published IP addresses. A reputation flag did not show that the lab contacted either IP. |
-| **Ligolo agent** | Ligolo is a tool for tunneling network traffic. The process named `agent` turned out to be GeoClue, not Ligolo. I did not verify a Ligolo executable or its traffic. |
+| Tool | What it does | How it supported this hunt |
+|---|---|---|
+| Splunk / SPL | Searches and summarizes collected logs. | Counted process starts with fingerprints and searched the exact published checksum. |
+| Sysmon / PowerShell | Records Windows activity and retrieves local events. | Checked existing process and connection records; Event ID 3 was unavailable in scope. |
+| Zeek | Produces readable connection, TLS and DNS logs. | Checked Splunk for Zeek coverage; no relevant records were available. |
+| Kali Linux / YARA | Provides a defensive workspace and static file scanner. | Checked a harmless file with the checksum rule; reported sample was not scanned or run. |
+| VirusTotal | Provides existing reputation information. | Checked two published IP addresses; did not establish contact. |
+| Ligolo agent (investigative reference) | A network tunneling tool. | Investigated a generic process name; it was GeoClue, not verified Ligolo. |
 
-
-**Terms:** A SHA-256 checksum identifies a file by its bytes. An indicator of compromise (IOC) is a lead such as a published checksum or IP. MITRE ATT&CK names attacker behaviors; a mapping to reported behavior is not proof that it happened here.
+**What is MITRE ATT&CK?** MITRE ATT&CK describes reported attacker behaviors. For example, a hunt may examine whether a recorded connection supports a reported technique. A mapping does not establish that the technique happened locally.
 
 ## Threat Hunt
 

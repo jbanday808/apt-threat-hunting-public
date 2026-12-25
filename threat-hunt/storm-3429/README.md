@@ -4,24 +4,34 @@
 
 ## Overview of Proactive Threat Hunting
 
-Proactive threat hunting is a planned search for hidden security threats before an alert is raised. An analyst uses threat intelligence to form a hypothesis, searches available logs, validates suspicious activity, and documents the findings and next actions. A negative search does not prove a threat is absent when logging coverage is incomplete.
+**What is proactive threat hunting?** Proactive threat hunting means actively searching security records for possible threats instead of waiting for an alert. For example, an analyst can review unusual sign-ins to determine whether an account may have been accessed without permission. Findings must be supported by evidence.
+
+**What is a threat hunt hypothesis?** A hypothesis is a specific question that can be tested against evidence. For example, an analyst may ask whether a known suspicious sign-in appeared in an approved account's records. Record whether the evidence supports the question, does not support it, or is inconclusive.
+
+**What is Ivanti ITSM?** Ivanti IT Service Management is software that helps organizations manage IT support work and service requests. For example, an organization may connect it to Microsoft cloud services to support its workflow. This hunt considered reported exposure of integration credentials; no unauthorized application access was confirmed.
+
+**What is Microsoft Entra ID?** Microsoft Entra ID manages access to Microsoft cloud applications and records sign-in activity. For example, an analyst can review whether a user sign-in succeeded or required additional verification. A sign-in record alone does not establish who was behind it.
+
+**What is KQL?** KQL (Kusto Query Language) is used to search and summarize data in Microsoft security tools. For example, an analyst can filter sign-in records to a particular time period and count them. A query only finds information present in the records being searched.
+
+**What is log coverage?** Log coverage describes which activity was recorded, for which systems and during which time period. For example, if a computer's DNS logs start in December, those records cannot establish what happened in October. Confirm coverage before interpreting empty results.
 
 ## Tools and software used
 
-| Tool or software | What it does |
-|---|---|
-| Ivanti IT Service Management (ITSM) / Security Advisory | Manages IT services and vendor integrations; the advisory supplied campaign context, published indicators and defensive recommendations. No live Ivanti ITSM platform was accessed. |
-| Microsoft Defender XDR / Advanced Hunting | Searches security records to investigate application sign-ins and cloud activity. |
-| Microsoft Sentinel | Centralizes security logs for monitoring and investigation. |
-| Azure Log Analytics | Stores and searches records sent to the connected Sentinel workspace. |
-| Microsoft Entra ID / Entra admin center | Manages cloud identities, applications and permissions; provides sign-in and audit records. |
-| Microsoft Graph API audit logs | Show requests made by applications to Microsoft cloud services, including directory and mailbox activity. |
-| Azure Portal | Provides access to Azure subscriptions, resources and monitoring tools. |
-| Azure Resource Manager / Azure Activity Log | Helps review Azure resource management activity, permissions and recorded changes. |
-| Azure Key Vault | Stores secrets, keys and certificates; its inventory and audit coverage were checked. |
-| Kusto Query Language (KQL) | Filters, groups and counts security records to identify suspicious patterns and validate findings. |
-| MITRE ATT&CK | A reference framework for describing reported attacker behaviors and mapping evidence. |
-| TheHive-style incident report | A structured reporting format used to document evidence, limitations, findings and recommended actions; no live TheHive deployment was used. |
+| Tool | What it does | How it supported this hunt |
+|---|---|---|
+| Ivanti ITSM security advisory | Explains the vendor-reported security incident. | Used the advisory for indicators and context; no live Ivanti system was accessed. |
+| Microsoft Defender XDR / Advanced Hunting | Searches available security records. | Reviewed application sign-ins and Microsoft Graph activity. |
+| Microsoft Sentinel | Centralizes security records for analysis. | Checked whether application and cloud logs were available. |
+| Azure Log Analytics | Stores and searches logs in a workspace. | Checked workspace coverage and relevant Azure audit tables. |
+| Microsoft Entra ID | Manages cloud users, applications and access. | Reviewed sign-ins, application identities and directory changes. |
+| Microsoft Graph audit logs | Record application requests to Microsoft cloud services. | Reviewed directory and mailbox-related activity and compared published indicators. |
+| Azure Portal | Provides a visual view of Azure resources and monitoring. | Checked selected subscription resources and activity. |
+| Azure Resource Manager / Azure Activity Log | Manage and record Azure resource activity. | Checked for recorded resource management and permission changes. |
+| Azure Key Vault | Stores sensitive application secrets, keys and certificates. | Checked available inventory and audit coverage; historical activity remained unassessed. |
+| KQL | Searches, filters and counts security records. | Ran scoped queries and recorded matches, counts and missing visibility. |
+| MITRE ATT&CK | Describes known attacker behaviors. | Mapped reported behaviors; none confirmed locally. |
+| TheHive-style report | Structures findings and actions. | Documented evidence and limitations; no live TheHive deployment. |
 
 ## 1. Understanding the Threat
 

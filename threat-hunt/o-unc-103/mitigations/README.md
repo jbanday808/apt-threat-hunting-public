@@ -6,6 +6,8 @@
 
 **Goal:** Reduce the risk of compromised identities accessing Microsoft resources before an incident occurs.
 
+**What are mitigations?** Mitigations are protective measures that reduce the likelihood or impact of a security incident. For example, an organization can review unnecessary access permissions or apply security updates. The effectiveness of a change needs to be verified.
+
 ## Before you begin
 
 Confirm the tenant owner, affected accounts/applications, approval process and current security controls. Review configuration and evidence in read-only mode first. The owner must approve any production change.

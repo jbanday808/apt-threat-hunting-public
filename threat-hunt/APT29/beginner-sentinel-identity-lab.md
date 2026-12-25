@@ -2,6 +2,10 @@
 
 **December 12, 2026:** Successful interactive sign-ins were visible in native Entra logs, but initial Sentinel searches returned no sign-in events. The diagnostic route was configured and reported saved, and Entra ID P2 was activated. Delivery of a post-setup test event has **not** been verified. No CaptiveCrunch indicator search was run; local exposure and impact remain **not assessed**.
 
+**What is Microsoft Entra ID?** Microsoft Entra ID manages access to Microsoft cloud applications and records sign-in activity. For example, an analyst can review whether a user sign-in succeeded or required additional verification. A sign-in record alone does not establish who was behind it.
+
+**What is log coverage?** Log coverage describes which activity was recorded, for which systems and during which time period. For example, if a computer's DNS logs start in December, those records cannot establish what happened in October. Confirm coverage before interpreting empty results.
+
 ## 1. Check the route
 
 In an authorized lab tenant, open **Microsoft Entra admin center → Monitoring & health → Diagnostic settings**. Open the saved setting and verify **Send to Log Analytics workspace** points to the workspace you will search. The lab selected **AuditLogs** (directory changes), **SignInLogs** (sign-ins by people), **NonInteractiveUserSignInLogs** (background sign-ins on a user's behalf), and **ServicePrincipalSignInLogs** (sign-ins by applications). The exercise below tests only interactive sign-ins; check the other feeds independently. Microsoft 365 activity is a separate source.

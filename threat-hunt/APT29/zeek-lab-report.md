@@ -4,6 +4,10 @@
 
 This is the **network investigation workflow** for the real Poisoned Source hunt, based on [Sekoia’s public reporting](https://www.sekoia.com/blog/poisoned-source-apt29-watering-holes-targets-mobile-devices-with-n-day-exploits). Use it to determine what authorized network records can show about mobile exposure. It does not document local hits or a confirmed incident. The [offline Zeek lab](reference/synthetic-zeek-lab-report.md) is separate.
 
+**What is Zeek?** Zeek is a network analysis tool that turns packet traffic into readable connection and protocol records. For example, an analyst can review which recorded hostnames a computer looked up. Network records alone do not prove that malware ran.
+
+**How to read the results:** A finding describes what the available records showed. A limitation describes what could not be established. For example, a recorded file reference does not prove that the file ran.
+
 ## 1. Open the hunt and select the campaign
 
 **Question:** Did a monitored phone or tablet contact published Poisoned Source infrastructure during the reported period, and is there independent evidence of unauthorized activity?

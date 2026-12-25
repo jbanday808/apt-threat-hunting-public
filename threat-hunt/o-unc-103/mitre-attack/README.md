@@ -4,6 +4,8 @@
 
 **Scope:** Only techniques supported by the campaign reporting or relevant potential techniques specifically considered during this hunt are listed. Public reporting is not proof that the technique occurred in the reviewed tenant.
 
+**What is MITRE ATT&CK?** MITRE ATT&CK is a reference that describes known attacker behaviors. For example, it includes a technique for using a valid account without authorization. A tactic is the attacker's goal; a technique is how that goal may be pursued. A mapping alone does not prove local activity.
+
 ## How to use the mapping
 
 1. Read the [campaign intelligence](https://sec.okta.com/articles/state-aligned-artex-operator-targets-chipmakers-media/) and identify relevant observed behavior.
