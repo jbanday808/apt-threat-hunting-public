@@ -6,6 +6,22 @@
 
 Proactive threat hunting is a planned search for hidden security threats before an alert is raised. An analyst uses threat intelligence to form a hypothesis, searches available logs, validates suspicious activity, and documents the findings and next actions. A negative search does not prove a threat is absent when logging coverage is incomplete.
 
+## Tools and software used
+
+| Tool or software | What it does |
+|---|---|
+| Microsoft Defender XDR / Advanced Hunting | Searches security records to investigate application sign-ins and cloud activity. |
+| Microsoft Sentinel | Centralizes security logs for monitoring and investigation. |
+| Azure Log Analytics | Stores and searches records sent to the connected Sentinel workspace. |
+| Microsoft Entra ID / Entra admin center | Manages cloud identities, applications and permissions; provides sign-in and audit records. |
+| Microsoft Graph API audit logs | Show requests made by applications to Microsoft cloud services, including directory and mailbox activity. |
+| Azure Portal | Provides access to Azure subscriptions, resources and monitoring tools. |
+| Azure Resource Manager / Azure Activity Log | Helps review Azure resource management activity, permissions and recorded changes. |
+| Azure Key Vault | Stores secrets, keys and certificates; its inventory and audit coverage were checked. |
+| Kusto Query Language (KQL) | Filters, groups and counts security records to identify suspicious patterns and validate findings. |
+| MITRE ATT&CK | A reference framework for describing reported attacker behaviors and mapping evidence. |
+| TheHive-style incident report | A structured reporting format used to document evidence, limitations, findings and recommended actions; no live TheHive deployment was used. |
+
 ## 1. Understanding the Threat
 
 Storm-3429 is the cluster Microsoft reported abusing credentials shared with Ivanti IT Service Management (ITSM) integrations. The actor used application identities rather than ordinary user sign-ins; an application credential is a secret allowing software to authenticate without a person entering a password. The available reports concern credential exposure, not a confirmed zero-day. The hunt tests whether published IP indicators or suspicious application activity appear in an authorized Microsoft environment.
@@ -27,22 +43,6 @@ Before running queries, understand the three possible outcomes:
 - **TRUE:** Corroborated evidence confirms unauthorized access. Escalate and follow the approved incident response process.
 - **FALSE:** Adequate log coverage and validated evidence do not support the hypothesis within the reviewed scope. Document and continue monitoring.
 - **INCONCLUSIVE:** Evidence or log coverage is insufficient to determine the outcome. Investigate the gaps and reassess.
-
-### Tools and software used
-
-| Tool or software | What it does |
-|---|---|
-| Microsoft Defender XDR / Advanced Hunting | Searches security records to investigate application sign-ins and cloud activity. |
-| Microsoft Sentinel | Centralizes security logs for monitoring and investigation. |
-| Azure Log Analytics | Stores and searches records sent to the connected Sentinel workspace. |
-| Microsoft Entra ID / Entra admin center | Manages cloud identities, applications and permissions; provides sign-in and audit records. |
-| Microsoft Graph API audit logs | Show requests made by applications to Microsoft cloud services, including directory and mailbox activity. |
-| Azure Portal | Provides access to Azure subscriptions, resources and monitoring tools. |
-| Azure Resource Manager / Azure Activity Log | Helps review Azure resource management activity, permissions and recorded changes. |
-| Azure Key Vault | Stores secrets, keys and certificates; its inventory and audit coverage were checked. |
-| Kusto Query Language (KQL) | Filters, groups and counts security records to identify suspicious patterns and validate findings. |
-| MITRE ATT&CK | A reference framework for describing reported attacker behaviors and mapping evidence. |
-| TheHive-style incident report | A structured reporting format used to document evidence, limitations, findings and recommended actions; no live TheHive deployment was used. |
 
 ### Prepare the tools and scope
 
