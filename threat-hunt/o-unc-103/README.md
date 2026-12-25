@@ -8,7 +8,7 @@
 
 ## What is proactive threat hunting?
 
-Proactive threat hunting is a planned search for suspicious activity before waiting for a security alert. The analyst develops a hypothesis, investigates available evidence, validates the findings and recommends the next action.
+Proactive threat hunting is the process of actively searching security records for signs of a potential threat instead of waiting for an alert. For example, an analyst may review unusual account sign-ins to determine whether someone accessed an account without permission. The analyst checks the evidence, documents what was found and recommends the next action.
 
 ## Threat overview and hypothesis
 
