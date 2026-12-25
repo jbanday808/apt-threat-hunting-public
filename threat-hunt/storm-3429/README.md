@@ -2,6 +2,10 @@
 
 **Author:** James Banday · **Date:** December 24, 2026 HST · **Status:** Completed scoped training hunt; inconclusive overall.
 
+## Overview of Proactive Threat Hunting
+
+Proactive threat hunting is a planned search for hidden security threats before an alert is raised. An analyst uses threat intelligence to form a hypothesis, searches available logs, validates suspicious activity, and documents the findings and next actions. A negative search does not prove a threat is absent when logging coverage is incomplete.
+
 ## 1. Understanding the Threat
 
 Storm-3429 is the cluster Microsoft reported abusing credentials shared with Ivanti IT Service Management (ITSM) integrations. The actor used application identities rather than ordinary user sign-ins; an application credential is a secret allowing software to authenticate without a person entering a password. The available reports concern credential exposure, not a confirmed zero-day. The hunt tests whether published IP indicators or suspicious application activity appear in an authorized Microsoft environment.
@@ -24,17 +28,23 @@ Before running queries, understand the three possible outcomes:
 - **FALSE:** Adequate log coverage and validated evidence do not support the hypothesis within the reviewed scope. Document and continue monitoring.
 - **INCONCLUSIVE:** Evidence or log coverage is insufficient to determine the outcome. Investigate the gaps and reassess.
 
-### Prepare the tools and scope
+### Tools and software used
 
-| Tool | Purpose |
+| Tool or software | What it does |
 |---|---|
-| Microsoft Defender Advanced Hunting | Search Microsoft security records. |
-| Microsoft Sentinel / Log Analytics | Search connected workspace records. |
-| Microsoft Entra ID | Check application identities and audit changes. |
-| Azure Portal / Resource Manager | Review resource activity and Key Vault inventory. |
-| KQL | Filter and count records. |
-| MITRE ATT&CK | Describe reported behaviors consistently. |
-| TheHive-style report | Record evidence, limitations and next actions. |
+| Microsoft Defender XDR / Advanced Hunting | Searches security records to investigate application sign-ins and cloud activity. |
+| Microsoft Sentinel | Centralizes security logs for monitoring and investigation. |
+| Azure Log Analytics | Stores and searches records sent to the connected Sentinel workspace. |
+| Microsoft Entra ID / Entra admin center | Manages cloud identities, applications and permissions; provides sign-in and audit records. |
+| Microsoft Graph API audit logs | Show requests made by applications to Microsoft cloud services, including directory and mailbox activity. |
+| Azure Portal | Provides access to Azure subscriptions, resources and monitoring tools. |
+| Azure Resource Manager / Azure Activity Log | Helps review Azure resource management activity, permissions and recorded changes. |
+| Azure Key Vault | Stores secrets, keys and certificates; its inventory and audit coverage were checked. |
+| Kusto Query Language (KQL) | Filters, groups and counts security records to identify suspicious patterns and validate findings. |
+| MITRE ATT&CK | A reference framework for describing reported attacker behaviors and mapping evidence. |
+| TheHive-style incident report | A structured reporting format used to document evidence, limitations, findings and recommended actions; no live TheHive deployment was used. |
+
+### Prepare the tools and scope
 
 1. Sign in to an authorized account at [Microsoft Defender](https://security.microsoft.com).
 2. Open **Investigation & response → Hunting → Advanced hunting**; select the appropriate Sentinel workspace if connected.
@@ -267,3 +277,33 @@ See [seven-step incident response](incident-response/incident-response.md), [MIT
 [Incident report](incident-response/incident-report.md) · [All KQL queries](queries/README.md) · [All 35 screenshots](screenshots/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md)
 
 Public figures are numbered, privacy-redacted copies of original screenshots. Original evidence remains private.
+
+## References
+
+### Threat intelligence and vendor advisories
+
+- [Microsoft Security Blog: Storm-3429 investigation](https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/) — campaign behavior, attack chain, timeline and indicators.
+- [Ivanti ITSM Security Incident advisory](https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US) — vendor guidance, credential exposure, revised indicators and mitigation recommendations.
+
+### Microsoft investigation resources
+
+- [Microsoft Defender portal](https://security.microsoft.com) — Advanced Hunting entry point.
+- [Microsoft Entra admin center](https://entra.microsoft.com) — application inventory and identity checks.
+- [Microsoft Azure Portal](https://portal.azure.com) — subscription resources and activity review.
+- [EntraIdSpnSignInEvents table](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-entraidspnsigninevents-table) — application identity sign-in fields.
+- [GraphAPIAuditEvents table](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-graphapiauditevents-table) — Graph request and audit fields.
+- [Microsoft Graph activity logs overview](https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview) — Graph logging coverage and configuration.
+- [Microsoft Entra data retention](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention) — sign-in and audit record retention.
+- [Azure Activity Log](https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/activity-log) — resource-management activity and logging limitations.
+- [Verify Microsoft first-party applications](https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/governance/verify-first-party-apps-sign-in) — application identity verification.
+- [Microsoft Defender automatic attack disruption](https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption#disable-user-considerations) — identification of the reviewed Microsoft application ID.
+- [Microsoft Work IQ connectors overview](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview) — Work IQ application context.
+- [Microsoft guidance: secure application identities](https://learn.microsoft.com/en-us/security/saf/scenarios/minimize-damage/ai-enabled-attacks-secure-app-identities) — identity security and mitigation guidance.
+
+### MITRE ATT&CK and incident response
+
+- [MITRE ATT&CK framework](https://attack.mitre.org/) — adversary behavior classification.
+- [Campaign technique mapping](mitre-attack/README.md) — all 10 campaign-reported techniques with direct MITRE references and local hunt status.
+- [CISA Federal Government Cybersecurity Incident and Vulnerability Response Playbooks](https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf) — incident response procedures.
+- [Joint Chiefs of Staff incident categories (CAT 0: Training and Exercises)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) — training classification reference.
+
