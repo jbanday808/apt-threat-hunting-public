@@ -157,4 +157,10 @@ Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Oper
 
 *Figure 47: Confirmed Event IDs 1000 and 1001; private identifiers redacted. Keep the evidence VM offline.*
 
+**Baseline snapshot:** VMware Snapshot Manager confirmed creation of a new post-restore baseline at 11:18:26 AM HST on December 26. The snapshot provides a recovery point for the next authorized training exercise; it is not independent proof of malware absence.
+
+![Figure 48: Post-restore baseline snapshot created.](../../threat-hunt/patchwork/screenshots/48_winhunt01_verified_baseline_snapshot.png)
+
+*Figure 48: VMware baseline snapshot confirmed; lab hostname masked.*
+
 [Next: Defender threat hunting](../../detection-engineering/patchwork/kql/README.md)

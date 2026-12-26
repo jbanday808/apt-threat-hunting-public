@@ -8,7 +8,7 @@ A collection of practical, step-by-step cybersecurity investigations using autho
 
 | Investigation | What was accomplished |
 |---|---|
-| [Patchwork / QuasarRAT](threat-hunt/patchwork/README.md) | Ghidra, Sysmon, Noriben, YARA and eight Defender KQL searches. Verified the completed recovery scan; cloud hunt inconclusive. [Incident report](incident-response/patchwork/incident-report.md) · 47 evidence figures. |
+| [Patchwork / QuasarRAT](threat-hunt/patchwork/README.md) | Ghidra, Sysmon, Noriben, YARA and eight Defender KQL searches. Verified the completed recovery scan; cloud hunt inconclusive. [Incident report](incident-response/patchwork/incident-report.md) · 48 evidence figures. |
 | [WannaCry ransomware](malware/wannacry/README.md) | Malware analysis, YARA, SPL, Autopsy and The Sleuth Kit. Verified 16 evidence files and recovered four training files; no successful ransomware execution confirmed. [Incident report](incident-response/wannacry/incident-report.md) · 56 figures. |
 | [BLINDINGCAN published-research analysis](malware/blindingcan/README.md) | Built a harmless research analyzer using Visual Studio Enterprise and reverse-engineered five functions with IDA Pro. [Research report](incident-response/blindingcan/incident-report.md) · 19 figures. |
 | [DeskRAT](static-analysis/deskrat/README.md) | Examined a suspicious Windows shortcut using hashes, LNKInfo and ExifTool, without executing it. [Incident report](incident-response/deskrat/incident-report.md) · 18 figures. |

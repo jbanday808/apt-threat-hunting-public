@@ -95,7 +95,7 @@ Defender reported severe backdoor quarantine and removal of associated files and
 
 *Figure 31: Defender displayed Threat removed for the second detection.*
 
-[Defender response and evidence (Figures 28–34, 46–47)](../../dynamic-analysis/patchwork/README.md#step-8--preserve-and-review-the-evidence)
+[Defender response and evidence (Figures 28–34, 46–48)](../../dynamic-analysis/patchwork/README.md#step-8--preserve-and-review-the-evidence)
 
 ### Step 9 – Prepare threat intelligence
 Configure the exact SHA-256 in Intel explorer, distinct from endpoint blocking. The form passed conflict validation; the final saved-object state was not captured.
@@ -128,14 +128,14 @@ Document the observed local events, incomplete cloud coverage, containment measu
 | Detection engineering | One exact-sample YARA match; Linux control no match |
 | Evidence integrity | Five Kali files, one rule checksum and 13 Windows files passed checks |
 | Defender XDR | Eight searches; 25,841 historical VM records, seven targeted zero-match results |
-| Recovery | Known suspicious paths and task absent in scoped checks; full scan completed, 1,596,106 files scanned, zero threats found |
+| Recovery | Known suspicious paths and task absent in scoped checks; full scan completed, 1,596,106 files scanned, zero threats found; new baseline snapshot saved |
 
 **Why it matters:** Local evidence and cloud telemetry answer different questions. Missing cloud records cannot disprove observed local activity.
 
 ## Supporting material
 
 - [Diagrams and workflow](diagrams/README.md)
-- [Screenshot index](screenshots/README.md): 47 sanitized figures.
+- [Screenshot index](screenshots/README.md): 48 sanitized figures.
 - [Troubleshooting, errors and fixes](troubleshooting/README.md)
 - [Digital forensics and evidence limitations](../../digital-forensics/patchwork/README.md)
 - [Proactive threat hunt](threat-hunt/README.md)

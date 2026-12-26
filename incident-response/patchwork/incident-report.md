@@ -24,7 +24,7 @@
 | Defender | Severe backdoor records; later removal reported | Task execution and remote control unverified |
 | Integrity | 5 static files, original YARA checksum, 13 Windows files verified | Later Task Scheduler export not found after restore |
 | KQL | 25,841 historical VM records; seven zero-match searches | VM records ended before lab |
-| Recovery | Three paths absent; no active threats or named task returned | Full scan completed at 11:11:13 AM HST; 1,596,106 files scanned, zero threats found; scoped verification only |
+| Recovery | Three paths absent; no active threats or named task returned | Full scan completed at 11:11:13 AM HST; 1,596,106 files scanned, zero threats found; baseline snapshot created at 11:18:26 AM HST; scoped verification only |
 
 ## Root Cause Analysis
 
@@ -37,7 +37,7 @@
 
 **Disposition:** Local evidence supports the observed process launch and Defender-reported artifact removal. Overall cloud hunt **INCONCLUSIVE**. No successful task action, external access, production compromise or threat-actor attribution confirmed.
 
-**Next action:** Record the completed baseline scan, verify scoped post-scan security checks and review any trusted preserved log copies. Do not reconnect the suspect VM.
+**Next action:** Use the verified post-restore baseline for future authorized training; maintain isolation and review any trusted preserved log copies. Do not reconnect the suspect VM.
 
 **Handoff:** “Exact sample identity and scoped local activity were documented; Defender reported removal. Historical cloud data did not include the lab window. No outside compromise or task execution confirmed.”
 
