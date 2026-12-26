@@ -153,4 +153,4 @@ Document the observed local events, incomplete cloud coverage, containment measu
 - [Defender Advanced Hunting schema](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables) · [Intel explorer](https://learn.microsoft.com/en-us/defender-xdr/threat-intelligence-explorer)
 - [Historical DoD category reference](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51)
 
-[Threat hunt index](../README.md) · [Malware analysis index](../../malware/README.md)
+[Threat hunt index](../README.md) · [Malware analysis index](../../malware/README.md) · [QuasarRAT malware guide](../../malware/quasarrat/README.md)
