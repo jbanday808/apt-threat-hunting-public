@@ -4,7 +4,7 @@
 
 **Category:** [CAT 2 – User Level Intrusion](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52), simulated lab classification only. The historical category requires unauthorized non-privileged access, which was not confirmed. The authorized exercise remains CAT 0 in actual reporting context. No production incident or threat-actor attribution was established.
 
-**Summary:** On December 26, 2026 HST, the Cyber Threat Hunter investigated a QuasarRAT-associated file using Kali Linux, Ghidra, Sysmon, Noriben, YARA and Microsoft Defender. The YARA rule matched the sample; Noriben recorded a process launch, and Defender reported backdoor artifacts and removal. All 18 preserved evidence files passed integrity checks. A post-restore full scan found zero threats. Seven KQL searches returned no matches across available historical records, leaving the cloud hunt inconclusive. No production compromise was confirmed. **CAT 2 – User Level Intrusion (simulated training label).**
+**Summary:** On December 26, 2026 HST, the Cyber Threat Hunter investigated QuasarRAT using Ghidra, Sysmon, Noriben, YARA and Microsoft Defender. YARA matched the sample, Defender reported backdoor removal, and all 18 evidence files passed integrity checks. A full scan found zero threats. Seven KQL searches returned no matches; the cloud hunt remained inconclusive. **CAT 2 – User Level Intrusion (simulated training label).**
 
 ## The 5 Ws
 
