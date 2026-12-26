@@ -1,56 +1,63 @@
-# Cybersecurity Portfolio: Threat Hunt, Digital Forensics, and Malware
+# Cybersecurity Portfolio | Threat Hunting, DFIR & Malware Analysis
 
-Practical guides for investigating security alerts, preserving evidence, and testing detections. Each case separates what the evidence shows from what it cannot prove.
+**James Banday** · Proactive Threat Hunting, Digital Forensics & Incident Response, Malware Analysis, Reverse Engineering and Detection Engineering
 
-[Threat Hunt](threat-hunt/README.md) · [Digital Forensics](digital-forensics/README.md) · [Malware Analysis](malware/README.md)
+A collection of practical, step-by-step cybersecurity investigations using authorized lab environments and published threat research. Each guide explains what the analyst did, what the evidence showed, and what remains unconfirmed.
 
-## Investigation disciplines
+## Latest investigations
+
+| Investigation | What was accomplished |
+|---|---|
+| [Patchwork / QuasarRAT](threat-hunt/patchwork/README.md) | Ghidra, Sysmon, Noriben, YARA and eight Defender KQL searches. Verified the completed recovery scan; cloud hunt inconclusive. [Incident report](incident-response/patchwork/incident-report.md) · 47 evidence figures. |
+| [WannaCry ransomware](malware/wannacry/README.md) | Malware analysis, YARA, SPL, Autopsy and The Sleuth Kit. Verified 16 evidence files and recovered four training files; no successful ransomware execution confirmed. [Incident report](incident-response/wannacry/incident-report.md) · 56 figures. |
+| [BLINDINGCAN published-research analysis](malware/blindingcan/README.md) | Built a harmless research analyzer using Visual Studio Enterprise and reverse-engineered five functions with IDA Pro. [Research report](incident-response/blindingcan/incident-report.md) · 19 figures. |
+| [DeskRAT](static-analysis/deskrat/README.md) | Examined a suspicious Windows shortcut using hashes, LNKInfo and ExifTool, without executing it. [Incident report](incident-response/deskrat/incident-report.md) · 18 figures. |
+| [Storm-3429 / Ivanti ITSM](threat-hunt/storm-3429/README.md) | Reviewed 26 published IP indicators and 17,023 Microsoft Graph records; no exact matches. Missing sign-in IP data limited the assessment. [Incident report](incident-response/storm-3429/incident-report.md) · 35 figures. |
+| [O-UNC-103 / ARTEX](threat-hunt/o-unc-103/README.md) | Investigated cloud identity activity using Microsoft Entra ID, Defender and Sentinel. No unauthorized access confirmed in the reviewed records. [Incident report](incident-response/o-unc-103/incident-report.md). |
+
+## Explore by investigation discipline
 
 | Section | What you'll learn |
 |---|---|
-| [Static Analysis](static-analysis/README.md) | Examine files without running them. |
-| [Reverse Engineering](reverse-engineering/README.md) | Understand compiled programs using Ghidra and IDA Pro. |
-| [Dynamic Analysis](dynamic-analysis/README.md) | Review recorded endpoint activity and harmless monitoring exercises. |
-| [Detection Engineering](detection-engineering/README.md) | Create and validate defensive rules and searches. |
-| [Incident Response](incident-response/README.md) | Document findings, assess scope and coordinate response. |
-
-
-Each discipline contains the original detailed guides, rules or reports. Case overviews, shared evidence and case-specific supporting materials remain grouped by investigation. Old Markdown paths contain links to the new locations.
+| [Proactive Threat Hunting](threat-hunt/README.md) | Search security records for suspicious activity before an alert is raised. |
+| [Malware Analysis](malware/README.md) | Examine suspicious software to understand the available evidence. |
+| [Static Analysis](static-analysis/README.md) | Identify file formats, fingerprints and readable text without running the file. |
+| [Reverse Engineering](reverse-engineering/README.md) | Examine compiled instructions with Ghidra or IDA Pro to understand program structure. |
+| [Dynamic Analysis](dynamic-analysis/README.md) | Review recorded process, file and security activity, including harmless monitoring exercises. |
+| [Detection Engineering](detection-engineering/README.md) | Build and validate defensive YARA rules, SPL searches and KQL queries. |
+| [Digital Forensics](digital-forensics/README.md) | Preserve, examine, recover and verify digital evidence. |
+| [Incident Response](incident-response/README.md) | Document findings, determine scope, coordinate response and validate recovery. |
 
 ## Start here
 
-| If you want to… | Start with | What you need |
-| --- | --- | --- |
-| Practice an investigation without a lab | [Synthetic SOC walkthrough](threat-hunt/soc-escalation/README.md) | Read the example evidence and handoff. Python is optional. |
-| Hunt through a saved network capture | [ClearFake ClickFix](threat-hunt/clearfake-amatera/README.md) | A Linux lab, the published capture, Zeek and Wireshark. Suricata and YARA are used for the detection checks. |
-| Learn Splunk searches | [First proactive hunt in Splunk](threat-hunt/APT29/beginner-spl-walkthrough.md) | A Splunk lab. Start with the built-in practice data; forwarding is not required for the first exercise. |
-| Recover and verify a known file | [Linux cron forensic lab](digital-forensics/linux-dfir-cron/README.md) | A Kali lab and The Sleuth Kit. The guide creates synthetic evidence. |
-| Inspect malware evidence without running it | [Malware analysis guides](malware/README.md) | Start by reading the documented static findings. No malware sample is needed to read them or run the separate RKPRootkit monitoring control. |
+Choose a guide that matches the skills you want to practice.
 
-Case overviews use five labels: **Goal**, **Setup**, **What you did**, **What you found**, and **What you’d do differently**. Open the linked walkthrough for commands, queries, and evidence.
+| Objective | Recommended guide | What you need |
+|---|---|---|
+| Investigate an alert without a lab | [Synthetic SOC walkthrough](threat-hunt/soc-escalation/README.md) | Sample evidence and a written handoff; Python optional. |
+| Learn Splunk searches | [Beginner SPL walkthrough](threat-hunt/APT29/beginner-spl-walkthrough.md) | Splunk and built-in practice data. |
+| Investigate recorded network traffic | [ClearFake ClickFix](threat-hunt/clearfake-amatera/README.md) | A Linux lab, saved packet capture, Zeek and Wireshark. |
+| Examine suspicious files safely | [Static analysis guides](static-analysis/README.md) | Start with documented findings; no malware execution required. |
+| Recover and verify a file | [Linux cron forensic lab](digital-forensics/linux-dfir-cron/README.md) | Kali Linux and The Sleuth Kit; synthetic evidence is provided. |
 
-Work through one guide at a time. Use only authorized data, compare your output with the expected result, and record any missing coverage as **not assessed**. Never visit published indicators or upload private logs, raw evidence, or malware to GitHub.
+## Additional investigations
 
-## Proactive Threat Hunting and Digital Forensics
+- [APT29 / Midnight Blizzard](threat-hunt/APT29/README.md) · [HashWhisker](threat-hunt/hashwhisker/README.md) · [RandApp / DotNetAgent](threat-hunt/randapp/README.md)
+- [njRAT](threat-hunt/njrat/README.md) · [RKPRootkit](malware/rkprootkit/README.md) ([forensics](digital-forensics/rkprootkit/README.md) · [hunt](threat-hunt/rkprootkit/README.md))
+- [ClearFake / ACR-Amatera](threat-hunt/clearfake-amatera/README.md) · [MacFinger / DownTheDRAIN](threat-hunt/macfinger-down-the-drain/README.md) · [Defender email investigation](threat-hunt/defender-email-awareness/README.md)
+- [Linux forensics cheat sheet](digital-forensics/linux-forensics-cheat-sheet/README.md) · [Windows disk and memory forensics](digital-forensics/windows-dfir/README.md)
 
-- [Storm-3429 / Ivanti ITSM cloud identity hunt](threat-hunt/storm-3429/README.md) — Defender and Sentinel KQL, 35 sanitized evidence figures, Azure resource review and incident response. Completed scoped hunt; no compromise confirmed, overall inconclusive.
+## How to use this portfolio
 
-- [APT29 / Midnight Blizzard](threat-hunt/APT29/README.md): Public-source research with SPL, KQL, and separate lab validation. Local exposure was not assessed. [Findings](threat-hunt/APT29/public-threat-hunt-2026-12-06.md)
-- [HashWhisker](threat-hunt/hashwhisker/README.md): Search existing Windows telemetry for one exact checksum and check whether network coverage is available.
-- [Windows disk and memory forensics](digital-forensics/windows-dfir/README.md): Verify a practice image, then find a known process in a separate RAM capture.
+1. Select an investigation or discipline.
+2. Follow the walkthrough and read the short explanations of the tools and commands.
+3. Compare the results with the numbered screenshots.
+4. Review the incident report, findings and limitations.
 
-## RKPRootkit training case
-
-[Digital forensics](digital-forensics/rkprootkit/README.md) · [Static analysis and Windows monitoring](malware/rkprootkit/README.md) · [Proactive threat hunt](threat-hunt/rkprootkit/README.md)
-
-Compare file identification, Defender quarantine, and evidence of a driver load. The lab did not confirm a driver load or compromise.
-
-## Separate lab case studies
-
-[ClearFake ClickFix](threat-hunt/clearfake-amatera/README.md) · [njRAT](threat-hunt/njrat/README.md) · [Linux forensics cheat sheet](digital-forensics/linux-forensics-cheat-sheet/README.md) · [Defender email investigation](threat-hunt/defender-email-awareness/README.md)
+Case overviews link directly to the detailed guides, detection rules, queries and shared evidence. Use only authorized data. A zero-match result does not prove that a system is safe when logging coverage is missing. No malware executables or private raw logs are included.
 
 ## Reference
 
-[APT29 query desk](detection-engineering/APT29/queries/README.md) · [Splunk setup](threat-hunt/APT29/setup-guide.md) · [Troubleshooting](threat-hunt/APT29/troubleshooting-runbook.md) · [Briefing and runbook](threat-hunt/APT29/deliverables/README.md)
+[APT29 query desk](detection-engineering/APT29/queries/README.md) · [Splunk setup](threat-hunt/APT29/setup-guide.md) · [Troubleshooting](threat-hunt/APT29/troubleshooting-runbook.md) · [Briefing and runbook](threat-hunt/APT29/deliverables/README.md) · [Incident report template](templates/incident-report.md)
 
-**James Banday** · Threat Hunting, Detection Engineering, and Incident Response
+**Author:** [James Banday](https://github.com/jbanday808)
