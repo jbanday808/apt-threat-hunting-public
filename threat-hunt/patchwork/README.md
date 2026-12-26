@@ -51,11 +51,11 @@ Follow the linked sections in order. Screenshots are sanitized and placed beside
 
 ### Step 1 – Understand the threat
 Review historical Patchwork reporting and define a scoped hypothesis: whether existing evidence supports the presence or activity of this exact QuasarRAT-associated sample.
-[Threat intelligence and reputation (Figures 01–04)](static-analysis/README.md#step-1--understand-the-threat)
+[Threat intelligence and reputation (Figures 01–04)](../../static-analysis/patchwork/README.md#step-1--understand-the-threat)
 
 ### Step 2 – Prepare the laboratory
 Disconnect networking and shared channels, preserve the archive and organize evidence.
-[Lab preparation (Figures 05–06)](static-analysis/README.md#step-2--prepare-the-lab)
+[Lab preparation (Figures 05–06)](../../static-analysis/patchwork/README.md#step-2--prepare-the-lab)
 
 ### Step 3 – Verify and examine the file
 The archived member matched SHA-256, was **3,279,200 bytes** and identified as a 32-bit Windows PE with six sections. Extracted **5,978 string lines**.
@@ -63,11 +63,11 @@ The archived member matched SHA-256, was **3,279,200 bytes** and identified as a
 
 *Figure 08: File identifies 32-bit Windows GUI PE; six sections.*
 
-[Static analysis (Figures 07–12)](static-analysis/README.md#step-3--identify-and-verify-the-file)
+[Static analysis (Figures 07–12)](../../static-analysis/patchwork/README.md#step-3--identify-and-verify-the-file)
 
 ### Step 4 – Import into Ghidra
 Confirm the file identity, format and import limitations.
-[Import (Figures 13–14)](reverse-engineering/README.md#step-4--import-and-analyze)
+[Import (Figures 13–14)](../../reverse-engineering/patchwork/README.md#step-4--import-and-analyze)
 
 ### Step 5 – Reverse engineering
 Ghidra showed **83 defined strings**, two filtered installer-name references, and six function entries. Metadata names BraveBrowserSetup and FiveM External were inconsistent; the inconsistency is a clue, not an attribution.
@@ -75,11 +75,11 @@ Ghidra showed **83 defined strings**, two filtered installer-name references, an
 
 *Figure 17: 83 defined strings, filtered to two installer references.*
 
-[Static review (Figures 15–19)](reverse-engineering/README.md#step-5--examine-static-evidence)
+[Static review (Figures 15–19)](../../reverse-engineering/patchwork/README.md#step-5--examine-static-evidence)
 
 ### Step 6 – Validate YARA
 One combined rule matched both known strings and the exact sample hash. A Linux ELF control did not match; a Windows negative-control file was unavailable.
-[Rule and testing (Figures 20–22)](detection-engineering/README.md)
+[Rule and testing (Figures 20–22)](../../detection-engineering/patchwork/README.md)
 
 ### Step 7 – Review Windows monitoring evidence
 Sysmon was running and Defender protection was enabled. Noriben recorded the sample process launch and a related file-access/create event; an initialization error did not prove execution was prevented.
@@ -87,7 +87,7 @@ Sysmon was running and Defender protection was enabled. Noriben recorded the sam
 
 *Figure 27: Noriben recorded initial process creation and a related CreateFile event.*
 
-[Windows monitoring (Figures 23–27)](dynamic-analysis/README.md#step-7--review-windows-monitoring)
+[Windows monitoring (Figures 23–27)](../../dynamic-analysis/patchwork/README.md#step-7--review-windows-monitoring)
 
 ### Step 8 – Triage and preserve evidence
 Defender reported severe backdoor quarantine and removal of associated files and task artifacts. All **13 Windows evidence files** passed SHA-256 verification prior to restoration.
@@ -95,11 +95,11 @@ Defender reported severe backdoor quarantine and removal of associated files and
 
 *Figure 31: Defender displayed Threat removed for the second detection.*
 
-[Defender response and evidence (Figures 28–34)](dynamic-analysis/README.md#step-8--preserve-and-review-the-evidence)
+[Defender response and evidence (Figures 28–34)](../../dynamic-analysis/patchwork/README.md#step-8--preserve-and-review-the-evidence)
 
 ### Step 9 – Prepare threat intelligence
 Configure the exact SHA-256 in Intel explorer, distinct from endpoint blocking. The form passed conflict validation; the final saved-object state was not captured.
-[IOC setup (Figures 35–37)](detection-engineering/kql/README.md#intel-explorer-indicator)
+[IOC setup (Figures 35–37)](../../detection-engineering/patchwork/kql/README.md#intel-explorer-indicator)
 
 ### Step 10 – Conduct proactive hunting
 Run the eight documented KQL searches, including coverage and seven indicator checks. The VM's historical coverage totaled **25,841 events**; latest records predated the lab. All seven targeted searches returned zero matches.
@@ -107,15 +107,15 @@ Run the eight documented KQL searches, including coverage and seven indicator ch
 
 *Figure 38: Seven-day VM cloud coverage: five log types, 25,841 records, latest December 25.*
 
-[Proactive threat hunt walkthrough](threat-hunt/README.md) · [Fine-tuned KQL queries (Figures 38–45)](detection-engineering/kql/README.md)
+[Proactive threat hunt walkthrough](threat-hunt/README.md) · [Fine-tuned KQL queries (Figures 38–45)](../../detection-engineering/patchwork/kql/README.md)
 
 ### Step 11 – MITRE ATT&CK and response
 Map the observed lab launch and Defender-reported task artifacts separately from historical campaign behavior. Do not assume successful persistence or outside access.
-[ATT&CK mapping](mitre-attack/README.md) · [Seven-step response guide](incident-response/incident-response.md)
+[ATT&CK mapping](mitre-attack/README.md) · [Seven-step response guide](../../incident-response/patchwork/incident-response.md)
 
 ### Step 12 – Final incident report
 Document the observed local events, incomplete cloud coverage, containment measures and recovery limitations.
-[TheHive-style incident report](incident-response/incident-report.md)
+[TheHive-style incident report](../../incident-response/patchwork/incident-report.md)
 
 ## Summary of Findings
 
@@ -137,9 +137,9 @@ Document the observed local events, incomplete cloud coverage, containment measu
 - [Diagrams and workflow](diagrams/README.md)
 - [Screenshot index](screenshots/README.md): 45 sanitized figures.
 - [Troubleshooting, errors and fixes](troubleshooting/README.md)
-- [Digital forensics and evidence limitations](digital-forensics/README.md)
+- [Digital forensics and evidence limitations](../../digital-forensics/patchwork/README.md)
 - [Proactive threat hunt](threat-hunt/README.md)
-- [YARA and KQL](detection-engineering/README.md)
+- [YARA and KQL](../../detection-engineering/patchwork/README.md)
 
 **Evidence note:** No malware sample, raw private logs or quarantine contents are included. IDA Pro, Splunk SPL and disk-image forensic acquisition were not completed in this case; do not claim results from those tools.
 

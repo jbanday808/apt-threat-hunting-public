@@ -1,6 +1,6 @@
 # TheHive-style hunt report: Patchwork / QuasarRAT
 
-[Walkthrough](../README.md) · [Proactive threat hunt](../threat-hunt/README.md) · [Response guide](incident-response.md) · [Screenshot index](../screenshots/README.md)
+[Walkthrough](../../threat-hunt/patchwork/README.md) · [Proactive threat hunt](../../threat-hunt/patchwork/threat-hunt/README.md) · [Response guide](incident-response.md) · [Screenshot index](../../threat-hunt/patchwork/screenshots/README.md)
 
 **Category:** [CAT 2 – User Level Intrusion](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52), simulated lab classification only. The historical category requires unauthorized non-privileged access, which was not confirmed. The authorized exercise remains CAT 0 in actual reporting context. No production incident or threat-actor attribution was established.
 
@@ -41,4 +41,4 @@
 
 **Handoff:** “Exact sample identity and scoped local activity were documented; Defender reported removal. Historical cloud data did not include the lab window. No outside compromise or task execution confirmed.”
 
-[Walkthrough](../README.md) · [Response guide](incident-response.md) · [MITRE mapping](../mitre-attack/README.md)
+[Walkthrough](../../threat-hunt/patchwork/README.md) · [Response guide](incident-response.md) · [MITRE mapping](../../threat-hunt/patchwork/mitre-attack/README.md)

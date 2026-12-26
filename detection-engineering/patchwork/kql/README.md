@@ -1,6 +1,6 @@
 # Fine-tuned KQL threat hunting: QuasarRAT
 
-[Back to walkthrough](../../README.md) · [YARA detection](../README.md) · [Proactive threat hunt](../../threat-hunt/README.md)
+[Back to walkthrough](../../../threat-hunt/patchwork/README.md) · [YARA detection](../README.md) · [Proactive threat hunt](../../../threat-hunt/patchwork/threat-hunt/README.md)
 
 **What is KQL?** Kusto Query Language searches collected security records in Microsoft Defender. For example, an analyst can search a file's fingerprint and check whether a recorded event matches it.
 
@@ -12,17 +12,17 @@
 2. Choose Indicator, File (SHA-256), and enter `b6d48c125cbc7e307594d69991faeb8b8be83bf3c1ad47fe882fa6a55bee2850`.
 3. Name: QuasarRAT – BraveBrowserSetup-BRV010.exe; indicator type: Malicious activity.
 4. Execution describes the reported lab launch; Defender reported a possible persistence artifact. Command and Control is **unverified** and should not be included as a confirmed phase. Figure 36 shows a preliminary draft with that phase before the correction.
-![Figure 35: Intel explorer draft: SHA-256 and preliminary MITRE phases.](../../screenshots/35_quasarrat_ioc_and_kill_chain.png)
+![Figure 35: Intel explorer draft: SHA-256 and preliminary MITRE phases.](../../../threat-hunt/patchwork/screenshots/35_quasarrat_ioc_and_kill_chain.png)
 
 *Figure 35: Intel explorer draft: SHA-256 and preliminary MITRE phases.*
 
 5. Source MalwareBazaar; draft valid December 26 to January 25; severity 4/5, confidence 90 for sample identity, TLP White (public hash; current terminology CLEAR). Do not include private evidence. Leave unrelated target reference blank.
-![Figure 36: Draft validity, source, confidence, TLP and severity; C2 selection not verified.](../../screenshots/36_quasarrat_ioc_metadata_and_severity.png)
+![Figure 36: Draft validity, source, confidence, TLP and severity; C2 selection not verified.](../../../threat-hunt/patchwork/screenshots/36_quasarrat_ioc_metadata_and_severity.png)
 
 *Figure 36: Draft validity, source, confidence, TLP and severity; C2 selection not verified.*
 
 6. Review conflict status and select Add. The screenshot shows the form, not confirmation of a saved object. A Sentinel indicator does not itself enable Defender endpoint blocking.
-![Figure 37: Indicator form reports no conflict; saved-object status not independently captured.](../../screenshots/37_quasarrat_ioc_validation.png)
+![Figure 37: Indicator form reports no conflict; saved-object status not independently captured.](../../../threat-hunt/patchwork/screenshots/37_quasarrat_ioc_validation.png)
 
 *Figure 37: Indicator form reports no conflict; saved-object status not independently captured.*
 
@@ -48,7 +48,7 @@ union withsource=LogType DeviceProcessEvents, DeviceFileEvents, DeviceEvents, De
 
 **Result:** 25,841 historical VM records across five tables; latest December 25, before the December 26 lab.
 
-![Figure 38: Seven-day VM cloud coverage: five log types, 25,841 records, latest December 25.](../../screenshots/38_defender_telemetry_coverage.png)
+![Figure 38: Seven-day VM cloud coverage: five log types, 25,841 records, latest December 25.](../../../threat-hunt/patchwork/screenshots/38_defender_telemetry_coverage.png)
 
 *Figure 38: Seven-day VM cloud coverage: five log types, 25,841 records, latest December 25.*
 
@@ -68,7 +68,7 @@ DeviceFileEvents
 
 **Result:** 0 matches.
 
-![Figure 39: SHA-256 file search: zero matches.](../../screenshots/39_quasarrat_sha256_hunt.png)
+![Figure 39: SHA-256 file search: zero matches.](../../../threat-hunt/patchwork/screenshots/39_quasarrat_sha256_hunt.png)
 
 *Figure 39: SHA-256 file search: zero matches.*
 
@@ -90,7 +90,7 @@ DeviceProcessEvents
 
 **Result:** 0 matches.
 
-![Figure 40: Three related process filenames: zero matches.](../../screenshots/40_quasarrat_process_execution_hunt.png)
+![Figure 40: Three related process filenames: zero matches.](../../../threat-hunt/patchwork/screenshots/40_quasarrat_process_execution_hunt.png)
 
 *Figure 40: Three related process filenames: zero matches.*
 
@@ -112,7 +112,7 @@ DeviceFileEvents
 
 **Result:** 0 matches.
 
-![Figure 41: Related file events: zero matches.](../../screenshots/41_quasarrat_related_file_activity.png)
+![Figure 41: Related file events: zero matches.](../../../threat-hunt/patchwork/screenshots/41_quasarrat_related_file_activity.png)
 
 *Figure 41: Related file events: zero matches.*
 
@@ -134,7 +134,7 @@ DeviceEvents
 
 **Result:** 0 matches.
 
-![Figure 42: BraveUpdate scheduled-task search: zero matches.](../../screenshots/42_quasarrat_scheduled_task_hunt.png)
+![Figure 42: BraveUpdate scheduled-task search: zero matches.](../../../threat-hunt/patchwork/screenshots/42_quasarrat_scheduled_task_hunt.png)
 
 *Figure 42: BraveUpdate scheduled-task search: zero matches.*
 
@@ -156,7 +156,7 @@ DeviceRegistryEvents
 
 **Result:** 0 matches.
 
-![Figure 43: BraveUpdate registry search: zero matches.](../../screenshots/43_quasarrat_registry_persistence_hunt.png)
+![Figure 43: BraveUpdate registry search: zero matches.](../../../threat-hunt/patchwork/screenshots/43_quasarrat_registry_persistence_hunt.png)
 
 *Figure 43: BraveUpdate registry search: zero matches.*
 
@@ -178,7 +178,7 @@ AlertEvidence
 
 **Result:** 0 matches.
 
-![Figure 44: Alert evidence search: zero matches.](../../screenshots/44_quasarrat_defender_alert_hunt.png)
+![Figure 44: Alert evidence search: zero matches.](../../../threat-hunt/patchwork/screenshots/44_quasarrat_defender_alert_hunt.png)
 
 *Figure 44: Alert evidence search: zero matches.*
 
@@ -198,7 +198,7 @@ DeviceFileEvents
 
 **Result:** 0 matches.
 
-![Figure 45: Published SHA-1 file search: zero matches.](../../screenshots/45_quasarrat_sha1_hunt.png)
+![Figure 45: Published SHA-1 file search: zero matches.](../../../threat-hunt/patchwork/screenshots/45_quasarrat_sha1_hunt.png)
 
 *Figure 45: Published SHA-1 file search: zero matches.*
 

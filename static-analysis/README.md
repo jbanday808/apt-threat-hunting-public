@@ -8,7 +8,7 @@
 
 | Investigation | What the analyst did |
 |---|---|
-| [Patchwork / QuasarRAT](../threat-hunt/patchwork/static-analysis/README.md) | File identity, hashes and readable strings. |
+| [Patchwork / QuasarRAT](patchwork/README.md) | File identity, hashes and readable strings. |
 | [WannaCry](../malware/wannacry/static-analysis/README.md) | PE format, SHA-256 and extracted strings. |
 | [DeskRAT](../malware/deskrat/README.md) | Windows shortcut metadata and file identity. |
 | [RKPRootkit](../malware/rkprootkit/README.md) | Preserved driver-file evidence and static findings. |

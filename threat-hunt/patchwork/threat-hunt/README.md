@@ -1,6 +1,6 @@
 # Proactive threat hunt: Patchwork / QuasarRAT
 
-[Back to walkthrough](../README.md) · [KQL queries](../detection-engineering/kql/README.md) · [Incident report](../incident-response/incident-report.md)
+[Back to walkthrough](../README.md) · [KQL queries](../../../detection-engineering/patchwork/kql/README.md) · [Incident report](../../../incident-response/patchwork/incident-report.md)
 
 **What is proactive threat hunting?** Proactively searching security records for signs of a threat, even when no alert has appeared. For example, an analyst can compare a known malicious file's digital fingerprint with recorded file activity.
 
@@ -10,13 +10,13 @@
 
 | Step | What the analyst did | Detailed walkthrough |
 |---|---|---|
-| 1. Research the threat | Reviewed published reporting and sample reputation. | [Threat intelligence](../static-analysis/README.md#step-1--understand-the-threat) |
-| 2. Prepare indicators | Used the verified file fingerprint and related filenames. | [Intel explorer setup](../detection-engineering/kql/README.md#intel-explorer-indicator) |
-| 3. Check logging coverage | Counted available records and checked their latest timestamps. | [Coverage query](../detection-engineering/kql/README.md#1-verify-logging-coverage) |
-| 4. Search for file indicators | Searched exact SHA-256 and SHA-1 fingerprints. | [SHA-256](../detection-engineering/kql/README.md#2-exact-sha-256-file-search) · [SHA-1](../detection-engineering/kql/README.md#8-alternative-sha-1-file-search) |
-| 5. Search related activity | Reviewed process, file, scheduled-task, registry and alert records. | [KQL searches and evidence](../detection-engineering/kql/README.md#executed-queries) |
-| 6. Correlate findings | Compared cloud results with local Noriben and Defender evidence. | [Windows monitoring](../dynamic-analysis/README.md) |
-| 7. Document and respond | Recorded the outcome, limitations and recommended response. | [Incident report](../incident-response/incident-report.md) |
+| 1. Research the threat | Reviewed published reporting and sample reputation. | [Threat intelligence](../../../static-analysis/patchwork/README.md#step-1--understand-the-threat) |
+| 2. Prepare indicators | Used the verified file fingerprint and related filenames. | [Intel explorer setup](../../../detection-engineering/patchwork/kql/README.md#intel-explorer-indicator) |
+| 3. Check logging coverage | Counted available records and checked their latest timestamps. | [Coverage query](../../../detection-engineering/patchwork/kql/README.md#1-verify-logging-coverage) |
+| 4. Search for file indicators | Searched exact SHA-256 and SHA-1 fingerprints. | [SHA-256](../../../detection-engineering/patchwork/kql/README.md#2-exact-sha-256-file-search) · [SHA-1](../../../detection-engineering/patchwork/kql/README.md#8-alternative-sha-1-file-search) |
+| 5. Search related activity | Reviewed process, file, scheduled-task, registry and alert records. | [KQL searches and evidence](../../../detection-engineering/patchwork/kql/README.md#executed-queries) |
+| 6. Correlate findings | Compared cloud results with local Noriben and Defender evidence. | [Windows monitoring](../../../dynamic-analysis/patchwork/README.md) |
+| 7. Document and respond | Recorded the outcome, limitations and recommended response. | [Incident report](../../../incident-response/patchwork/incident-report.md) |
 
 ## Results
 
@@ -29,6 +29,6 @@
 
 **Why it matters:** No search results do not automatically mean no threat exists. Check whether the security records cover the relevant time before drawing a conclusion.
 
-**Evidence:** [Figures 35–45 and line-by-line KQL explanations](../detection-engineering/kql/README.md). All original evidence figures remain in the [screenshot index](../screenshots/README.md).
+**Evidence:** [Figures 35–45 and line-by-line KQL explanations](../../../detection-engineering/patchwork/kql/README.md). All original evidence figures remain in the [screenshot index](../screenshots/README.md).
 
-**Next:** [MITRE ATT&CK mapping](../mitre-attack/README.md) · [Incident response](../incident-response/incident-response.md).
+**Next:** [MITRE ATT&CK mapping](../mitre-attack/README.md) · [Incident response](../../../incident-response/patchwork/incident-response.md).

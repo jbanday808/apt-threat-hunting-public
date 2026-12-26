@@ -8,7 +8,7 @@
 
 | Investigation | What the analyst did |
 |---|---|
-| [Patchwork / QuasarRAT](../threat-hunt/patchwork/incident-response/incident-report.md) | Local evidence, Defender removal, root cause and cloud-hunt limitations. |
+| [Patchwork / QuasarRAT](patchwork/incident-report.md) | Local evidence, Defender removal, root cause and cloud-hunt limitations. |
 | [WannaCry](../malware/wannacry/incident-response/incident-report.md) | Unsuccessful launch, evidence review and case disposition. |
 | [BLINDINGCAN research analyzer](../malware/blindingcan/incident-response/incident-report.md) | Benign published-research training report. |
 | [DeskRAT](../malware/deskrat/incident-response/incident-report.md) | Shortcut analysis and incident response recommendations. |

@@ -8,7 +8,7 @@
 
 | Investigation | What the analyst did |
 |---|---|
-| [Patchwork / QuasarRAT](../threat-hunt/patchwork/detection-engineering/README.md) | Exact-sample YARA rule and Microsoft Defender KQL. |
+| [Patchwork / QuasarRAT](patchwork/README.md) | Exact-sample YARA rule and Microsoft Defender KQL. |
 | [WannaCry](../malware/wannacry/detection-engineering/README.md) | YARA and SPL detection examples. |
 | [BLINDINGCAN research analyzer](../malware/blindingcan/detection-engineering/README.md) | Published-research indicators and defensive query guidance. |
 | [APT29 query desk](../threat-hunt/APT29/queries/README.md) | SPL and KQL hunting queries. |

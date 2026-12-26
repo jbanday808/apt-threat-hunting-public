@@ -8,7 +8,7 @@
 
 | Investigation | What the analyst did |
 |---|---|
-| [Patchwork / QuasarRAT](../threat-hunt/patchwork/dynamic-analysis/README.md) | Noriben, Sysmon and Defender: review recorded process and file activity. |
+| [Patchwork / QuasarRAT](patchwork/README.md) | Noriben, Sysmon and Defender: review recorded process and file activity. |
 | [WannaCry](../malware/wannacry/dynamic-analysis/README.md) | Review the unsuccessful launch attempt and harmless monitoring records. |
 | [RKPRootkit](../malware/rkprootkit/README.md) | Review Windows monitoring evidence and benign controls. |
 

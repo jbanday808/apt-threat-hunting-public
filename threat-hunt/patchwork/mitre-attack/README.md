@@ -1,6 +1,6 @@
 # MITRE ATT&CK mapping: QuasarRAT
 
-[Back to walkthrough](../README.md) · [Incident report](../incident-response/incident-report.md)
+[Back to walkthrough](../README.md) · [Incident report](../../../incident-response/patchwork/incident-report.md)
 
 **What is MITRE ATT&CK?** A reference that organizes common attacker behaviors. For example, it describes opening a malicious file and creating scheduled tasks separately. A mapped behavior does not identify a particular threat actor by itself.
 

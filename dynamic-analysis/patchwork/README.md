@@ -1,5 +1,5 @@
 # Dynamic analysis and Windows forensic monitoring
-[Back to walkthrough](../README.md)
+[Back to walkthrough](../../threat-hunt/patchwork/README.md)
 
 **What is dynamic analysis?** Reviewing what a program does while activity is occurring. For example, a monitoring tool can record when a process starts or accesses a file. This guide reviews existing recorded evidence; it does not reproduce the live launch.
 
@@ -18,7 +18,7 @@ Get-Service -Name 'Sysmon*'
 ~~~
 **Purpose:** Verify Sysmon64 was running.
 
-![Figure 23: Windows external adapter absent; Sysmon64 running.](../screenshots/23_windows_monitoring_readiness.png)
+![Figure 23: Windows external adapter absent; Sysmon64 running.](../../threat-hunt/patchwork/screenshots/23_windows_monitoring_readiness.png)
 
 *Figure 23: Windows external adapter absent; Sysmon64 running.*
 
@@ -37,7 +37,7 @@ Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; 
 ~~~
 **Purpose:** Review recent event types. IDs 1 (464), 5 (331), 255 (2) and 4 (2) were returned; recent ID 3/11 visibility was not established.
 
-![Figure 24: Defender protections enabled; retained Sysmon records and recent event types.](../screenshots/24_windows_security_logging_coverage.png)
+![Figure 24: Defender protections enabled; retained Sysmon records and recent event types.](../../threat-hunt/patchwork/screenshots/24_windows_security_logging_coverage.png)
 
 *Figure 24: Defender protections enabled; retained Sysmon records and recent event types.*
 
@@ -52,18 +52,18 @@ python .\Noriben.py --help
 ~~~
 **Purpose:** Verify available options; version 2.0.4.
 
-![Figure 25: Noriben v2.0.4 found and help displayed.](../screenshots/25_noriben_monitoring_preparation.png)
+![Figure 25: Noriben v2.0.4 found and help displayed.](../../threat-hunt/patchwork/screenshots/25_noriben_monitoring_preparation.png)
 
 *Figure 25: Noriben v2.0.4 found and help displayed.*
 
 For a safe independent validation, use a harmless training file only, not the malware. Analyze the original preserved reports instead.
 
 3. Review the recorded timeline. The analyst clicked the file and Windows displayed an initialization error. Noriben nevertheless recorded Explorer starting the sample at 8:55:08 AM and a related file access/create event at 8:55:10 AM. The error dialog does not negate that process-start record.
-![Figure 26: Windows initialization error; not proof that code did not run.](../screenshots/26_quasarrat_unsuccessful_launch_error.png)
+![Figure 26: Windows initialization error; not proof that code did not run.](../../threat-hunt/patchwork/screenshots/26_quasarrat_unsuccessful_launch_error.png)
 
 *Figure 26: Windows initialization error; not proof that code did not run.*
 
-![Figure 27: Noriben recorded initial process creation and a related CreateFile event.](../screenshots/27_noriben_quasarrat_execution_timeline.png)
+![Figure 27: Noriben recorded initial process creation and a related CreateFile event.](../../threat-hunt/patchwork/screenshots/27_noriben_quasarrat_execution_timeline.png)
 
 *Figure 27: Noriben recorded initial process creation and a related CreateFile event.*
 
@@ -72,20 +72,20 @@ A separate Noriben report contained 11 process-start entries, 47 CreateFile entr
 ## Step 8 – Preserve and review the evidence
 
 1. Review Defender protection history. The earlier quarantine for BraveSetup.exe was reported before the 8:55 capture. A later screenshot showed the file present again, but its identity and causal relationship remain unverified.
-![Figure 28: Earlier severe backdoor quarantine for BraveSetup.exe, before the monitored launch.](../screenshots/28_defender_backdoor_quarantined.png)
+![Figure 28: Earlier severe backdoor quarantine for BraveSetup.exe, before the monitored launch.](../../threat-hunt/patchwork/screenshots/28_defender_backdoor_quarantined.png)
 
 *Figure 28: Earlier severe backdoor quarantine for BraveSetup.exe, before the monitored launch.*
 
-![Figure 29: BraveSetup.exe observed in the related folder; hash not independently verified.](../screenshots/29_quasarrat_secondary_file_present.png)
+![Figure 29: BraveSetup.exe observed in the related folder; hash not independently verified.](../../threat-hunt/patchwork/screenshots/29_quasarrat_secondary_file_present.png)
 
 *Figure 29: BraveSetup.exe observed in the related folder; hash not independently verified.*
 
 2. At 9:17 AM, Defender reported a severe backdoor involving BraveUpdate.exe, a task and related registry artifacts. The user selected removal, and Defender reported Threat removed.
-![Figure 30: Defender reported severe backdoor quarantine, BraveUpdate.exe and scheduled-task artifacts.](../screenshots/30_defender_backdoor_persistence_quarantined.png)
+![Figure 30: Defender reported severe backdoor quarantine, BraveUpdate.exe and scheduled-task artifacts.](../../threat-hunt/patchwork/screenshots/30_defender_backdoor_persistence_quarantined.png)
 
 *Figure 30: Defender reported severe backdoor quarantine, BraveUpdate.exe and scheduled-task artifacts.*
 
-![Figure 31: Defender displayed Threat removed for the second detection.](../screenshots/31_defender_backdoor_persistence_removed.png)
+![Figure 31: Defender displayed Threat removed for the second detection.](../../threat-hunt/patchwork/screenshots/31_defender_backdoor_persistence_removed.png)
 
 *Figure 31: Defender displayed Threat removed for the second detection.*
 
@@ -120,7 +120,7 @@ Import-Csv evidence_sha256.csv | ForEach-Object { [PSCustomObject]@{File=(Split-
 ~~~
 **Purpose:** Compare current file fingerprints with the manifest.
 
-![Figure 32: All 13 exported Windows evidence files verified before restore.](../screenshots/32_windows_forensic_evidence_integrity.png)
+![Figure 32: All 13 exported Windows evidence files verified before restore.](../../threat-hunt/patchwork/screenshots/32_windows_forensic_evidence_integrity.png)
 
 *Figure 32: All 13 exported Windows evidence files verified before restore.*
 
@@ -129,7 +129,7 @@ All 13 files passed checks at collection. Post-restore, the TaskScheduler.evtx p
 ## Recovery and validation
 
 The analyst reported restoration. Scoped checks returned no active Defender threats, three suspect paths absent, no BraveUpdate task and the adapter not present.
-![Figure 33: Post-restore checks: three paths absent, no named task or active threats returned.](../screenshots/33_post_restore_vm_security_verification.png)
+![Figure 33: Post-restore checks: three paths absent, no named task or active threats returned.](../../threat-hunt/patchwork/screenshots/33_post_restore_vm_security_verification.png)
 
 *Figure 33: Post-restore checks: three paths absent, no named task or active threats returned.*
 
@@ -143,10 +143,10 @@ Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Oper
 ~~~
 **Purpose:** Confirm start (1000), completion (1001), or interruption (1002) against the scan ID.
 
-![Figure 34: Full-scan status timestamp; corresponding scan was interrupted, not completed.](../screenshots/34_defender_post_restore_full_scan.png)
+![Figure 34: Full-scan status timestamp; corresponding scan was interrupted, not completed.](../../threat-hunt/patchwork/screenshots/34_defender_post_restore_full_scan.png)
 
 *Figure 34: Full-scan status timestamp; corresponding scan was interrupted, not completed.*
 
 **Finding:** Figure 34 shows timestamps for a scan that was interrupted (Event 1002). Later the restored VM displayed the December 25 completed scan, not a verified December 26 completion. No guarantee of cleanliness is made. Keep the evidence VM offline; any recovery scan should be on the verified known-clean baseline.
 
-[Next: Defender threat hunting](../detection-engineering/kql/README.md)
+[Next: Defender threat hunting](../../detection-engineering/patchwork/kql/README.md)

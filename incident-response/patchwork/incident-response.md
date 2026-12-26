@@ -1,5 +1,5 @@
 # Seven-step incident response: QuasarRAT
-[Incident report](incident-report.md) · [Back to walkthrough](../README.md)
+[Incident report](incident-report.md) · [Back to walkthrough](../../threat-hunt/patchwork/README.md)
 
 **What is incident response?** A structured process for identifying, limiting and recovering from a security problem. This table is an authorized response guide, not a claim that all production actions occurred.
 
