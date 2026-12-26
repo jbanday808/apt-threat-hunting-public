@@ -1,6 +1,6 @@
 # Notepad++ memory forensics: evidence screenshots
 
-[Back to the walkthrough](../README.md) · [Incident report](../incident-report.md) · [Matching Splunk control event](../../../../threat-hunt/hashwhisker/screenshots/41_splunk_notepad_control.png)
+[Back to the walkthrough](../README.md) · [Incident report](../../../../incident-response/windows-dfir/memory-report.md) · [Matching Splunk control event](../../../../threat-hunt/hashwhisker/screenshots/41_splunk_notepad_control.png)
 
 The process was intentionally started in an authorized training VM. Only screenshots are public, not the memory image or its checksum. Figures keep their original sequence across the separate galleries. Open a figure to see the full-sized image.
 

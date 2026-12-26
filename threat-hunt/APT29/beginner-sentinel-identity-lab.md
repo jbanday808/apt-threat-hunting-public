@@ -51,7 +51,7 @@ Compare the result to Entra by correlation ID, UTC event time, app, and outcome.
 ## 4. Record the handoff
 
 - Verify directory audit delivery separately in [`AuditLogs`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs). For timelines, use `ActivityDateTime` for audit events and [`CreatedDateTime`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs) for interactive sign-ins.
-- After the control passes, run the [coverage inventory](queries/00-coverage.kql), review warnings, and confirm which authorized logs cover the actual campaign dates. Today's test does not establish historical coverage.
+- After the control passes, run the [coverage inventory](../../detection-engineering/APT29/queries/00-coverage.kql), review warnings, and confirm which authorized logs cover the actual campaign dates. Today's test does not establish historical coverage.
 - Until verified, record **ingestion validation pending**, not **no matches**. Keep raw logs, account identifiers, and billing details private.
 
 **Takeaway:** Seeing a sign-in in Entra does not prove it reached Sentinel.

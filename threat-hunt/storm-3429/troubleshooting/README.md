@@ -18,7 +18,7 @@ Never create resources solely to manufacture evidence. A zero result or unavaila
 
 **Error:** The query could not resolve the name IOCs.
 
-1. Open [Q05A](../queries/Q05A.kql).
+1. Open [Q05A](../../../detection-engineering/storm-3429/queries/Q05A.kql).
 2. Select the full query, including the `let IOCs = dynamic(...);` line and following search.
 3. Click Run query.
 4. Confirm the results: 17,023 total and 0 matches in the completed hunt.

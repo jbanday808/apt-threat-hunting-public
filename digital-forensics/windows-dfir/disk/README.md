@@ -1,6 +1,6 @@
 # Disk forensics lab: Verify a practice disk image
 
-[DFIR overview](../README.md) · [Completed incident report](incident-report.md) · [Figure index](screenshots/README.md) · [Next: Memory forensics](../memory/README.md)
+[DFIR overview](../README.md) · [Completed incident report](../../../incident-response/windows-dfir/disk-report.md) · [Figure index](screenshots/README.md) · [Next: Memory forensics](../memory/README.md)
 
 ## Case overview
 
@@ -11,7 +11,7 @@
 - **Goal:** Verify a synthetic disk image and confirm that two tools display the same training note.
 - **Setup:** Kali and Windows lab VMs, classic Autopsy, FTK Imager, PowerShell, and a practice Ext2 image.
 - **What you did:** [Create the image in Step 1](#step-1-create-the-image-on-kali), then verify it before opening it in the second tool.
-- **What you found:** Both tools showed the same note. The Windows copy matched before FTK review. [Incident report](incident-report.md)
+- **What you found:** Both tools showed the same note. The Windows copy matched before FTK review. [Incident report](../../../incident-response/windows-dfir/disk-report.md)
 - **What you’d do differently:** Record a post-review Windows checksum as well; it was not recorded in the worked example.
 
 **Goal:** Create a practice disk image, verify it with SHA-256, and read the same note in Autopsy and FTK Imager. SHA-256 gives you a checksum to compare. A match tells you the file’s bytes did not change.
@@ -342,4 +342,4 @@ Record the filenames, tools and versions, UTC time, checksum results, note text,
 - **Separate tool warnings from findings.** The Autopsy warning was separate from the note. Report what you could actually read and verify.
 - **Keep the conclusion within the lab’s scope.** Both tools displayed the same known note. That confirms the exercise worked; it does not show that a real computer was acquired or cleared.
 
-[Completed incident report](incident-report.md) · [Kali Autopsy package](https://www.kali.org/tools/autopsy/) · [NIST forensic guidance](https://csrc.nist.gov/pubs/sp/800/86/final)
+[Completed incident report](../../../incident-response/windows-dfir/disk-report.md) · [Kali Autopsy package](https://www.kali.org/tools/autopsy/) · [NIST forensic guidance](https://csrc.nist.gov/pubs/sp/800/86/final)

@@ -20,7 +20,7 @@ Start with published threat intelligence, not a local alert. Pick one campaign, 
 
 **First time?** Run the [copy-and-paste offline walkthrough](#offline-practice). It uses the bundled Zeek logs, so there is no tenant setup, paid service, live capture, or contact with indicator destinations.
 
-**Authorized hunt?** Start at Step 1. Use the [Query Desk](queries/README.md) to select the platform and check its prerequisites.
+**Authorized hunt?** Start at Step 1. Use the [Query Desk](../../detection-engineering/APT29/queries/README.md) to select the platform and check its prerequisites.
 
 | Step | What you should have before moving on |
 | --- | --- |
@@ -94,7 +94,7 @@ Write: **“If [activity] happened in [approved group and dates], [source A] sho
 
 1. **Pick an event window.** Start with the activity dates in the publisher’s report, then check actual retention. A 30-day December search may miss the reported mid-October Poisoned Source activity. Set the query and portal to the same UTC window. Use an inclusive start and exclusive end where supported.
 2. **Confirm who and what you can see.** For mobile, verify the relevant app/device and whether its historical traffic reached a corporate resolver, proxy, per-app VPN or mobile protection service. A Windows Defender result does not cover phones. For identity, verify the directory tenant, interactive and non-interactive logs, audit records and any required workload logs.
-3. **Test a known event.** Find an approved known-good event in the native source and the indexed copy. Check the event ID, event vs. ingestion time, selected sensor/tenant and required fields. For Splunk use the Zeek [coverage search](queries/zeek-coverage.spl), for Sentinel use [Zeek 11](queries/11-zeek-coverage.kql) or [cloud 00](queries/00-coverage.kql), and for endpoints use the [Defender visibility check](reference/defender-advanced-hunting.md#3-prove-visibility-before-looking-for-indicators). On historic backfill, use the native timestamp if the workspace replaced its stored event timestamp; see the [query desk](queries/README.md#2-sentinel--log-analytics-zeek-json).
+3. **Test a known event.** Find an approved known-good event in the native source and the indexed copy. Check the event ID, event vs. ingestion time, selected sensor/tenant and required fields. For Splunk use the Zeek [coverage search](../../detection-engineering/APT29/queries/zeek-coverage.spl), for Sentinel use [Zeek 11](../../detection-engineering/APT29/queries/11-zeek-coverage.kql) or [cloud 00](../../detection-engineering/APT29/queries/00-coverage.kql), and for endpoints use the [Defender visibility check](reference/defender-advanced-hunting.md#3-prove-visibility-before-looking-for-indicators). On historic backfill, use the native timestamp if the workspace replaced its stored event timestamp; see the [query desk](../../detection-engineering/APT29/queries/README.md#2-sentinel--log-analytics-zeek-json).
 4. **Record the result:** `source | sensor/tenant | covered devices/routes | UTC dates available | required fields present | known event ID | delay/gap | owner`. Record missing hashes, unsupported devices, access restrictions, late arrival, truncation or missing periods.
 
 **Checkpoint:** Search only the parts you have verified. Report missing devices, routes, records or time windows as **inconclusive**, not as “no matches.”
@@ -103,17 +103,17 @@ Write: **“If [activity] happened in [approved group and dates], [source A] sho
 
 ### A. Poisoned Source: network and mobile first
 
-1. Search exact names and published IPs in approved DNS or web/proxy records. For Zeek, use the [offline commands](zeek/commands.md) or [Splunk/Sentinel query desk](queries/README.md). For covered Defender devices, [query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql) has separate network and file blocks. Run one block at a time. Sentinel query 12 needs its own watchlist; a Sentinel TI or Defender indicator entry does not fill that lookup.
+1. Search exact names and published IPs in approved DNS or web/proxy records. For Zeek, use the [offline commands](zeek/commands.md) or [Splunk/Sentinel query desk](../../detection-engineering/APT29/queries/README.md). For covered Defender devices, [query 10](../../detection-engineering/APT29/queries/10-poisoned-source-mobile-ioc-matches-mde.kql) has separate network and file blocks. Run one block at a time. Sentinel query 12 needs its own watchlist; a Sentinel TI or Defender indicator entry does not fill that lookup.
 2. For a DNS match, record the **client, queried name, returned IP and UTC time**. Check whether that client later connected to an answer IP. Apply the DHCP, NAT, VPN or device mapping valid at that time. A DNS UID describes the connection to the resolver; it is not the web connection’s UID.
 3. Use the web connection UID to check `conn` against `ssl` or `http`. Record the observed hostname and action. A shared IP does not identify the website. A certificate fingerprint links TLS evidence, not a file. Where visible, follow the HTTP response file ID to `files`; a file match does not prove execution.
-4. Corroborate a credible lead with an independent source, such as mobile protection, proxy or identity records. Compare the device’s **historical** OS, browser and manufacturer patch level to vendor guidance. [Query 15](queries/15-poisoned-source-cve-inventory-mde.kql) checks current inventory where supported; it does not establish historical exposure or exploitation. A source event and its SIEM copy are one source, not two.
+4. Corroborate a credible lead with an independent source, such as mobile protection, proxy or identity records. Compare the device’s **historical** OS, browser and manufacturer patch level to vendor guidance. [Query 15](../../detection-engineering/APT29/queries/15-poisoned-source-cve-inventory-mde.kql) checks current inventory where supported; it does not establish historical exposure or exploitation. A source event and its SIEM copy are one source, not two.
 
 ### B. CaptiveCrunch: identity and endpoint first
 
-1. Open the [identity and impact query desk](queries/README.md#3-identity-endpoint-and-impact-queries). Run **00 → 08** to check coverage and the operation names actually recorded. Run **01 → 02** to review device-code sign-ins and registrations. Check the initiating user object ID and tenant, both original records, and whether the enrollment was approved.
-2. Run **03 → 04** for app changes and workload sign-ins. Verify the affected **service-principal object ID** and the change ticket. Do not substitute an app/client ID or assume that a successful sign-in means a resource was accessed. Use the [cloud SPL pivots](queries/cloud-pivots-spl.md) if your approved records are in Splunk.
+1. Open the [identity and impact query desk](../../detection-engineering/APT29/queries/README.md#3-identity-endpoint-and-impact-queries). Run **00 → 08** to check coverage and the operation names actually recorded. Run **01 → 02** to review device-code sign-ins and registrations. Check the initiating user object ID and tenant, both original records, and whether the enrollment was approved.
+2. Run **03 → 04** for app changes and workload sign-ins. Verify the affected **service-principal object ID** and the change ticket. Do not substitute an app/client ID or assume that a successful sign-in means a resource was accessed. Use the [cloud SPL pivots](../../detection-engineering/APT29/queries/cloud-pivots-spl.md) if your approved records are in Splunk.
 3. Use **06 → 05** for the mapped user and mailbox. Check the original Purview records for the acting user/app, session context and Bind versus Sync. Determine disclosure separately from mailbox access.
-4. For the mapped **Defender for Endpoint device ID**, use **07**, then [query 09](queries/09-captivecrunch-ioc-matches-mde.kql) for CaptiveCrunch indicators. Run the network and file blocks separately. [Query 14](queries/14-process-execution-mde.kql) checks the recorded process image hash; missing SHA-256 or device coverage is not evidence that a file did not run.
+4. For the mapped **Defender for Endpoint device ID**, use **07**, then [query 09](../../detection-engineering/APT29/queries/09-captivecrunch-ioc-matches-mde.kql) for CaptiveCrunch indicators. Run the network and file blocks separately. [Query 14](../../detection-engineering/APT29/queries/14-process-execution-mde.kql) checks the recorded process image hash; missing SHA-256 or device coverage is not evidence that a file did not run.
 
 ### Offline practice
 
@@ -176,7 +176,7 @@ jq -c 'select(.fuid == "FStatus01") | {fuid,sha256,seen_bytes,missing_bytes}' "$
 
 The first connection has the matching TLS hostname. The HTTP request went to a **different name on the same IP** and returned the benign file `FStatus01`. The certificate fingerprint and file SHA-256 identify different artifacts. None of this establishes execution, compromise, or local campaign exposure.
 
-**5. Record the training outcome.** Write: “Two clients queried the training name. One connection showed the matching TLS hostname. The other HTTP request used a different hostname at the shared IP. No independent endpoint or identity evidence was part of the exercise.” Compare with the [worked report](reference/synthetic-zeek-lab-report.md). For additional formats, see the [Zeek command sheet](zeek/commands.md) or [inline KQL helper](queries/README.md#2-sentinel--log-analytics-zeek-json). The [inline Entra correlation control](lab/) is a separate exercise; expect only **S-021 → A-087** and do not join the fixtures.
+**5. Record the training outcome.** Write: “Two clients queried the training name. One connection showed the matching TLS hostname. The other HTTP request used a different hostname at the shared IP. No independent endpoint or identity evidence was part of the exercise.” Compare with the [worked report](reference/synthetic-zeek-lab-report.md). For additional formats, see the [Zeek command sheet](zeek/commands.md) or [inline KQL helper](../../detection-engineering/APT29/queries/README.md#2-sentinel--log-analytics-zeek-json). The [inline Entra correlation control](lab/) is a separate exercise; expect only **S-021 → A-087** and do not join the fixtures.
 
 **Checkpoint:** Save the query revision, parameters, UTC window, original IDs, matched field, warnings, counts and verified scope in the approved case system. Count **fields**, **unique events** and **distinct assets** separately.
 
@@ -195,7 +195,7 @@ The first connection has the matching TLS hostname. The HTTP request went to a *
    | Business evidence explains the activity | **Explained** | Record the owner’s evidence and why it resolves the lead. |
    | Unauthorized activity is corroborated | **Escalate to incident response** | Notify the incident lead under the approved playbook; do not wait for attribution. |
 
-**Checkpoint:** Another analyst can trace each conclusion back to the original records and identify the coverage limits. See the [training example](reference/synthetic-zeek-lab-report.md) or the [separate synthetic incident example](reference/example-incident-report.md) for how the dispositions differ.
+**Checkpoint:** Another analyst can trace each conclusion back to the original records and identify the coverage limits. See the [training example](reference/synthetic-zeek-lab-report.md) or the [separate synthetic incident example](../../incident-response/APT29/example-incident-report.md) for how the dispositions differ.
 
 ## 7. Write the incident-response record and mitigations
 
@@ -204,7 +204,7 @@ The first connection has the matching TLS hostname. The HTTP request went to a *
 - **Propose the narrowest useful control:** For mobile, verify OS/browser and manufacturer firmware and test logging coverage. For identity, evaluate device-code restrictions or account/session controls with the owner; protect emergency access and approved workflows. For apps or mailboxes, validate grants, affected resource and service impact before changes.
 - **Verify and hand off:** Record `decision UTC | evidence | approver | operator | action | rollback | verified outcome`. Confirm the action stopped unauthorized activity in the applicable identity and workload logs, then check safe recovery with the service owner. Record monitoring, rollback triggers and residual risk. Legal/Privacy owns notification decisions.
 
-Use the [seven-phase incident-response lifecycle and mitigation guide](reference/incident-response-and-mitigation.md) for the full procedure.
+Use the [seven-phase incident-response lifecycle and mitigation guide](../../incident-response/APT29/incident-response-and-mitigation.md) for the full procedure.
 
 ## 8. Write the incident or hunt report
 

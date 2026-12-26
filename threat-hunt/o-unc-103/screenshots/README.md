@@ -1,6 +1,6 @@
 # Sanitized evidence index
 
-[Proactive threat hunt](../README.md) · [Incident report](../incident-response/incident-report.md)
+[Proactive threat hunt](../README.md) · [Incident report](../../../incident-response/o-unc-103/incident-report.md)
 
 **How to read the screenshots:** Each numbered figure documents a recorded step or result. For example, a successful log-matching screenshot shows that a specific record was found; it does not establish a broader incident. Public images are evidence references, not raw private records.
 

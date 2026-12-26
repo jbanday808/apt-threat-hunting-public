@@ -1,6 +1,6 @@
 # MITRE ATT&CK mapping: O-UNC-103 identity hunt
 
-[Back to hunt walkthrough](../README.md) · [Hunt report](../incident-response/incident-report.md)
+[Back to hunt walkthrough](../README.md) · [Hunt report](../../../incident-response/o-unc-103/incident-report.md)
 
 **Scope:** Only techniques supported by the campaign reporting or relevant potential techniques specifically considered during this hunt are listed. Public reporting is not proof that the technique occurred in the reviewed tenant.
 
@@ -9,7 +9,7 @@
 ## How to use the mapping
 
 1. Read the [campaign intelligence](https://sec.okta.com/articles/state-aligned-artex-operator-targets-chipmakers-media/) and identify relevant observed behavior.
-2. Open the linked [hunt queries](../queries/README.md) and evidence screenshots; compare the actual behavior with the technique definition.
+2. Open the linked [hunt queries](../../../detection-engineering/o-unc-103/queries/README.md) and evidence screenshots; compare the actual behavior with the technique definition.
 3. Record each technique as campaign-reported, potential, confirmed in your own evidence, or not assessed. Missing logs or a suspicious event alone do not confirm a technique.
 
 ## MITRE ATT&CK mapping

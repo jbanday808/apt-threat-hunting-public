@@ -60,7 +60,7 @@ Before running queries, understand the three possible outcomes:
 1. Sign in to an authorized account at [Microsoft Defender](https://security.microsoft.com).
 2. Open **Investigation & response → Hunting → Advanced hunting**; select the appropriate Sentinel workspace if connected.
 3. Set the time range to cover December 17, 2026 UTC through the investigation end. The completed hunt ran December 24, 12:29–13:26 HST. KQL dates are UTC; the portal displayed HST. To repeat a fixed-window search, add `| where Timestamp < datetime(2026-12-24 23:27:00)` after the start filter (use `TimeGenerated` for workspace tables). Historical counts can differ because ingestion and retention change.
-4. Copy one query at a time from the [query library](queries/README.md), select the entire query and press **Run query**.
+4. Copy one query at a time from the [query library](../../detection-engineering/storm-3429/queries/README.md), select the entire query and press **Run query**.
 5. Save the result, count and time window. Do not change production resources; use approved read-only access.
 
 ![Figure 01: Microsoft Defender Advanced Hunting setup](screenshots/01_defender_setup.png)
@@ -69,7 +69,7 @@ Before running queries, understand the three possible outcomes:
 
 ## 3. Verify logging coverage
 
-**Run:** [Q01](queries/Q01.kql) · [Q01A](queries/Q01A.kql) · [Q02](queries/Q02.kql) · [Q03](queries/Q03.kql) · [Q03A](queries/Q03A.kql)
+**Run:** [Q01](../../detection-engineering/storm-3429/queries/Q01.kql) · [Q01A](../../detection-engineering/storm-3429/queries/Q01A.kql) · [Q02](../../detection-engineering/storm-3429/queries/Q02.kql) · [Q03](../../detection-engineering/storm-3429/queries/Q03.kql) · [Q03A](../../detection-engineering/storm-3429/queries/Q03A.kql)
 
 **What to look for:** Records, earliest timestamp and latest timestamp. The workspace application and Graph tables returned zero, but Defender-native tables returned records. Audit logs returned 72 records.
 
@@ -105,7 +105,7 @@ Counts increased as fresh events arrived. Zero rows do not prove the absence of 
 
 ## 4. Identify Ivanti integrations
 
-**Run:** [Q04](queries/Q04.kql)
+**Run:** [Q04](../../detection-engineering/storm-3429/queries/Q04.kql)
 
 In [Entra admin center](https://entra.microsoft.com), open **Enterprise applications → All applications**, search Ivanti; then **App registrations → All applications**, search Ivanti.
 
@@ -125,7 +125,7 @@ In [Entra admin center](https://entra.microsoft.com), open **Enterprise applicat
 
 ## 5. Check published indicators and application sign-ins
 
-**Run:** [Q05](queries/Q05.kql) · [Q06](queries/Q06.kql) · [Q06A](queries/Q06A.kql) · [Q06B](queries/Q06B.kql) · [Q05A](queries/Q05A.kql). Optional [Q07](queries/Q07.kql) only when application sign-in IPs are available.
+**Run:** [Q05](../../detection-engineering/storm-3429/queries/Q05.kql) · [Q06](../../detection-engineering/storm-3429/queries/Q06.kql) · [Q06A](../../detection-engineering/storm-3429/queries/Q06A.kql) · [Q06B](../../detection-engineering/storm-3429/queries/Q06B.kql) · [Q05A](../../detection-engineering/storm-3429/queries/Q05A.kql). Optional [Q07](../../detection-engineering/storm-3429/queries/Q07.kql) only when application sign-in IPs are available.
 
 **What to look for:** The 26 unique IP indicators from the vendor reports, unfamiliar applications, authentication failures and successful sign-ins. Do not interpret an empty IP field as a clean result.
 
@@ -155,7 +155,7 @@ The initial IOC variable error was corrected; see [troubleshooting: IOC variable
 
 ## 6. Review application and credential changes
 
-**Run:** [Q08](queries/Q08.kql) · [Q08A](queries/Q08A.kql) · [Q08B](queries/Q08B.kql) · [Q08C](queries/Q08C.kql) · [Q08D](queries/Q08D.kql)
+**Run:** [Q08](../../detection-engineering/storm-3429/queries/Q08.kql) · [Q08A](../../detection-engineering/storm-3429/queries/Q08A.kql) · [Q08B](../../detection-engineering/storm-3429/queries/Q08B.kql) · [Q08C](../../detection-engineering/storm-3429/queries/Q08C.kql) · [Q08D](../../detection-engineering/storm-3429/queries/Q08D.kql)
 
 **What to look for:** New application secrets or certificates, new service principals, permission changes, the initiating actor and the modified property. Check whether the change was approved.
 
@@ -183,7 +183,7 @@ The initial IOC variable error was corrected; see [troubleshooting: IOC variable
 
 ## 7. Review directory discovery and application activity
 
-**Run:** [Q09](queries/Q09.kql) · [Q09A](queries/Q09A.kql) · [Q09B](queries/Q09B.kql) · [Q09C](queries/Q09C.kql)
+**Run:** [Q09](../../detection-engineering/storm-3429/queries/Q09.kql) · [Q09A](../../detection-engineering/storm-3429/queries/Q09A.kql) · [Q09B](../../detection-engineering/storm-3429/queries/Q09B.kql) · [Q09C](../../detection-engineering/storm-3429/queries/Q09C.kql)
 
 **What to look for:** Unexpected applications requesting users, groups or roles. Confirm unfamiliar IDs with the owner and official first-party documentation; do not assume a missing delegated scope means malicious app-only access.
 
@@ -215,7 +215,7 @@ The initial IOC variable error was corrected; see [troubleshooting: IOC variable
 
 ## 8. Review mailbox requests and correlate tokens
 
-**Run:** [Q10](queries/Q10.kql) · [Q10A](queries/Q10A.kql) · [Q11](queries/Q11.kql) · [Q11A](queries/Q11A.kql)
+**Run:** [Q10](../../detection-engineering/storm-3429/queries/Q10.kql) · [Q10A](../../detection-engineering/storm-3429/queries/Q10A.kql) · [Q11](../../detection-engineering/storm-3429/queries/Q11.kql) · [Q11A](../../detection-engineering/storm-3429/queries/Q11A.kql)
 
 **What to look for:** Unexpected mailbox requests, access without known business purpose, and matching token identifiers between successful sign-ins and Graph requests. HTTP 200 means the request succeeded, not that it was approved.
 
@@ -239,7 +239,7 @@ The initial IOC variable error was corrected; see [troubleshooting: IOC variable
 
 ## 9. Check Azure Resource Manager and Key Vault
 
-**Run:** [Q12](queries/Q12.kql) · [Q14](queries/Q14.kql) · [Q14A](queries/Q14A.kql). If the corresponding logs are populated, use optional [Q13](queries/Q13.kql) · [Q15](queries/Q15.kql).
+**Run:** [Q12](../../detection-engineering/storm-3429/queries/Q12.kql) · [Q14](../../detection-engineering/storm-3429/queries/Q14.kql) · [Q14A](../../detection-engineering/storm-3429/queries/Q14A.kql). If the corresponding logs are populated, use optional [Q13](../../detection-engineering/storm-3429/queries/Q13.kql) · [Q15](../../detection-engineering/storm-3429/queries/Q15.kql).
 
 1. Open [Azure Portal](https://portal.azure.com) → **Monitor → Activity Log**. Select the authorized subscription and campaign dates.
 2. Review unexpected resource changes, role assignments, storage key retrieval, AKS administrator credential requests and VM operations where available. Azure Activity Log does not generally capture read-only discovery; check resource-specific audit logs.
@@ -276,7 +276,7 @@ Compare the verified results from Steps 3–9 with the decision criteria in [Ste
 
 ## 11. Apply the appropriate response
 
-See [seven-step incident response](incident-response/incident-response.md), [MITRE ATT&CK mapping](mitre-attack/README.md) and [mitigations](mitigations/README.md). No production response was performed. If an organization shared relevant credentials with commercial Ivanti ITSM, follow Ivanti's rotation guidance regardless of hunt results. Do not isolate or reimage a computer without endpoint evidence and authorization.
+See [seven-step incident response](../../incident-response/storm-3429/incident-response.md), [MITRE ATT&CK mapping](mitre-attack/README.md) and [mitigations](../../incident-response/storm-3429/mitigations/README.md). No production response was performed. If an organization shared relevant credentials with commercial Ivanti ITSM, follow Ivanti's rotation guidance regardless of hunt results. Do not isolate or reimage a computer without endpoint evidence and authorization.
 
 ## 12. Document and hand off
 
@@ -285,7 +285,7 @@ See [seven-step incident response](incident-response/incident-response.md), [MIT
 - Report what was confirmed, what was not assessed and the recommended next action.
 - Classification: [CAT 0: Training and Exercises](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) is a training label, not a confirmed production incident.
 
-[Incident report](incident-response/incident-report.md) · [All KQL queries](queries/README.md) · [All 35 screenshots](screenshots/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md)
+[Incident report](../../incident-response/storm-3429/incident-report.md) · [All KQL queries](../../detection-engineering/storm-3429/queries/README.md) · [All 35 screenshots](screenshots/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md)
 
 Public figures are numbered, privacy-redacted copies of original screenshots. Original evidence remains private.
 

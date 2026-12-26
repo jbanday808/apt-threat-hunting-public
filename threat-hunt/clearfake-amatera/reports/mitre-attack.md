@@ -2,7 +2,7 @@
 
 **What is MITRE ATT&CK?** MITRE ATT&CK is a reference that describes known attacker behaviors. For example, it includes a technique for using a valid account without authorization. A tactic is the attacker's goal; a technique is how that goal may be pursued. A mapping alone does not prove local activity.
 
-[Hunt walkthrough](../README.md) · [Incident report](incident-report.md) · [Suricata rules](../rules/clearfake-hunt.rules)
+[Hunt walkthrough](../README.md) · [Incident report](../../../incident-response/clearfake-amatera/incident-report.md) · [Suricata rules](../../../detection-engineering/clearfake-amatera/rules/clearfake-hunt.rules)
 
 This table describes what the **November 13, 2026 published Windows PCAP** can support. A campaign label is not an attribution. **Observed** means visible in this capture; **reported** is external context; **not established** means the available evidence does not show the behavior. None of the endpoint or exfiltration techniques below was confirmed by this review.
 
@@ -17,4 +17,4 @@ This table describes what the **November 13, 2026 published Windows PCAP** can s
 
 **If reproducing in an authorized environment:** Use endpoint process-creation or PowerShell logs to corroborate execution, and approved proxy, EDR, file, or DLP evidence to corroborate transfer or data loss. Keep the raw evidence private and do not contact the indicators.
 
-**Case references:** [Capture publisher](https://www.malware-traffic-analysis.net/2026/11/13/index.html) · [ThreatFox case-linked submission](https://threatfox.abuse.ch/ioc/2052962/) · [Verified packet and detection findings](incident-report.md)
+**Case references:** [Capture publisher](https://www.malware-traffic-analysis.net/2026/11/13/index.html) · [ThreatFox case-linked submission](https://threatfox.abuse.ch/ioc/2052962/) · [Verified packet and detection findings](../../../incident-response/clearfake-amatera/incident-report.md)

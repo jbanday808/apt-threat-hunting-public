@@ -31,11 +31,11 @@ This is the **network investigation workflow** for the real Poisoned Source hunt
 
 | Where you have approved data | Run in this order |
 | --- | --- |
-| **Splunk** with Zeek JSON | [Coverage](queries/zeek-coverage.spl) → [IOC matches](queries/zeek-ioc-matches.spl) → [evidence pivot](queries/zeek-evidence-pivot.spl). Set the approved index, sensor, UTC range and `campaign="poisoned-source"`. Check the lookup and search warnings. |
-| **Sentinel** with mapped Zeek data | [11: coverage](queries/11-zeek-coverage.kql) → [12: IOC matches](queries/12-zeek-ioc-matches.kql) → [13: evidence pivot](queries/13-zeek-evidence-pivot.kql). Set `Start`, `End`, `ScopeSensor` and, for 12, `Campaign`. Verify the dedicated watchlist; threat intelligence intake does not fill it. |
+| **Splunk** with Zeek JSON | [Coverage](../../detection-engineering/APT29/queries/zeek-coverage.spl) → [IOC matches](../../detection-engineering/APT29/queries/zeek-ioc-matches.spl) → [evidence pivot](../../detection-engineering/APT29/queries/zeek-evidence-pivot.spl). Set the approved index, sensor, UTC range and `campaign="poisoned-source"`. Check the lookup and search warnings. |
+| **Sentinel** with mapped Zeek data | [11: coverage](../../detection-engineering/APT29/queries/11-zeek-coverage.kql) → [12: IOC matches](../../detection-engineering/APT29/queries/12-zeek-ioc-matches.kql) → [13: evidence pivot](../../detection-engineering/APT29/queries/13-zeek-evidence-pivot.kql). Set `Start`, `End`, `ScopeSensor` and, for 12, `Campaign`. Verify the dedicated watchlist; threat intelligence intake does not fill it. |
 | **Authorized Zeek exports**, offline | Follow the [Zeek command sheet](zeek/commands.md). Replace the training folder, sensor, and dates with the approved case values. Set `CAMPAIGN=poisoned-source`. Keep exports and results out of GitHub. |
 
-See the [Query Desk](queries/README.md) for setup and parameters. Domain, address and file-hash matches are separate. A row is a matching **field**, not necessarily a unique event or affected device.
+See the [Query Desk](../../detection-engineering/APT29/queries/README.md) for setup and parameters. Domain, address and file-hash matches are separate. A row is a matching **field**, not necessarily a unique event or affected device.
 
 **Output per lead:** Original record ID, UTC time, sensor/tenant, observed value, indicator type, client attribution if known, and collection limits.
 
@@ -52,7 +52,7 @@ See the [Query Desk](queries/README.md) for setup and parameters. Domain, addres
 
 1. Compare the device’s dated OS, browser and manufacturer patch level with [vendor fixes](iocs/poisoned-source-cves.md). A vulnerable build plus a hostname match still does not establish exploitation.
 2. For a credible mapped lead, check approved mobile-protection, endpoint, sign-in and workload records. Verify the device/session relationship and exactly what was accessed. A new IP or missing fresh MFA prompt alone does not prove session theft.
-3. If the authorized Defender data supports it, run the network and file blocks of [query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql) separately. Do not infer handset coverage from results for a Windows endpoint. Use [mobile telemetry guidance](reference/telemetry-and-log-sources.md#poisoned-source-mobile-exposure-first) for unmonitored paths.
+3. If the authorized Defender data supports it, run the network and file blocks of [query 10](../../detection-engineering/APT29/queries/10-poisoned-source-mobile-ioc-matches-mde.kql) separately. Do not infer handset coverage from results for a Windows endpoint. Use [mobile telemetry guidance](reference/telemetry-and-log-sources.md#poisoned-source-mobile-exposure-first) for unmonitored paths.
 
 **Output:** Corroborating record references, the strongest benign explanation, the patch evidence date, and unresolved evidence.
 
@@ -64,7 +64,7 @@ See the [Query Desk](queries/README.md) for setup and parameters. Domain, addres
 | Required route, dates or data are missing | **Inconclusive for that scope**. Assign a source owner and a check time. |
 | No hits after coverage is established | **No matches in the records reviewed**. State dates, sources and exclusions. |
 | A match needs validation | **Exposure lead**, not a confirmed incident. Preserve the source event and assign the next check. |
-| Independent evidence supports unauthorized activity | Escalate through the [incident response playbook](reference/incident-response-and-mitigation.md); do not wait for actor attribution. |
+| Independent evidence supports unauthorized activity | Escalate through the [incident response playbook](../../incident-response/APT29/incident-response-and-mitigation.md); do not wait for actor attribution. |
 
 **Handoff:** Record the UTC window, coverage gaps, source IDs, what the evidence supports, who owns the next action, and when to escalate. Use the [turnover checklist](reference/hunt-validation-checklist.md#4-conducting-a-good-turnover). Keep internal evidence in the approved case system, not GitHub.
 

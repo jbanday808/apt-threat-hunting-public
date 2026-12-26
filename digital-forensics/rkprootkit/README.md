@@ -1,6 +1,6 @@
 # RKPRootkit: digital forensics investigation
 
-[Digital Forensics index](../README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Proactive threat hunt](../../threat-hunt/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md) · [Incident report](incident-report.md) · [Screenshot index](../../malware/rkprootkit/screenshot-plan.md)
+[Digital Forensics index](../README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Proactive threat hunt](../../threat-hunt/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md) · [Incident report](../../incident-response/rkprootkit/forensics-report.md) · [Screenshot index](../../malware/rkprootkit/screenshot-plan.md)
 
 ## Case overview
 
@@ -9,7 +9,7 @@
 - **Goal:** Verify a recovered practice note and independently preserve Windows lab logs without including the driver.
 - **Setup:** Kali, Autopsy, and The Sleuth Kit for the practice image. Optional Windows 11 lab, PowerShell, FTK Imager, and an evidence drive for log preservation.
 - **What you did:** [Start with preparation](#step-1-prepare), then follow the Kali path or add the separate Windows evidence step.
-- **What you found:** The recovered note matched its source. The external copy of the Windows log-only image also matched its source checksum. [Incident report](incident-report.md)
+- **What you found:** The recovered note matched its source. The external copy of the Windows log-only image also matched its source checksum. [Incident report](../../incident-response/rkprootkit/forensics-report.md)
 - **What you’d do differently:** Keep the two evidence sets separate. If Windows evidence is unavailable, document that portion as not performed.
 
 **Lab role:** Senior Forensic Analyst. **Goal:** Recover a note from a synthetic Kali image, then preserve the actual Windows lab event logs in a separate logical image. Neither image contains the driver or ZIP. CAT 0 training, not a production incident.
@@ -388,7 +388,7 @@ For Windows review, reopen the external AD1 via **Add Evidence Item → Image Fi
 | 4. Collect | Export the Windows logs, record their SHA-256 values, and package only the intended files in the AD1. | Tool versions, filenames, manifest, and acquisition notes. |
 | 5. Examine | Verify the AD1 and exported working copies before analysis. Review the Kali practice image without mounting it. | Verification results and warnings. |
 | 6. Analyze | Compare the recovered note with its source. Separate file presence, Defender action, and evidence of driver loading. | Matching results and telemetry gaps. |
-| 7. Report | Document verified findings, limits, and ownership of follow-up. | [DFIR report](incident-report.md) and evidence locations kept privately. |
+| 7. Report | Document verified findings, limits, and ownership of follow-up. | [DFIR report](../../incident-response/rkprootkit/forensics-report.md) and evidence locations kept privately. |
 
 This seven-step lab checklist expands the collection, examination, analysis, and reporting workflow in [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final).
 

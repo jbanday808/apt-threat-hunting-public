@@ -1,6 +1,6 @@
 # Phishing awareness and email investigation with Microsoft Defender and Splunk
 
-[Proactive Threat Hunt](proactive-threat-hunt.md) · [Incident Response and Mitigation](incident-response.md) · [MITRE ATT&CK Mapping](mitre-attack.md)
+[Proactive Threat Hunt](proactive-threat-hunt.md) · [Incident Response and Mitigation](../../incident-response/defender-email-awareness/incident-response.md) · [MITRE ATT&CK Mapping](mitre-attack.md)
 
 **What is phishing awareness?** Phishing awareness is learning to recognize suspicious messages that attempt to trick people. For example, a deceptive email may ask someone to verify an account urgently. This lab used a harmless delivery test to validate email records, not a live phishing campaign.
 
@@ -11,10 +11,10 @@
 - **Goal:** Recognize a suspicious request and trace a separate harmless delivery record from Defender to Splunk.
 - **Setup:** Authorized Microsoft 365 lab mailboxes, Defender Threat Explorer, and Splunk. Use the [sample CSV](samples/inbound-control.csv) if Defender is unavailable.
 - **What you did:** [Start with Step 1](#step-1-recognize-and-report-a-suspicious-request), then follow the delivery, export, import, and search steps.
-- **What you found:** The lab documents delivery and a manually imported record, not a real phishing incident. [Incident report](incident-report.md)
+- **What you found:** The lab documents delivery and a manually imported record, not a real phishing incident. [Incident report](../../incident-response/defender-email-awareness/incident-report.md)
 - **What you’d do differently:** Validate continuous forwarding separately. A successful manual import does not prove that future events will arrive automatically.
 
-[TheHive-style CAT 0 report](incident-report.md) · [Screenshot gallery](screenshot-index.md) · [Troubleshooting](troubleshooting.md)
+[TheHive-style CAT 0 report](../../incident-response/defender-email-awareness/incident-report.md) · [Screenshot gallery](screenshot-index.md) · [Troubleshooting](troubleshooting.md)
 
 **Goal:** Recognize a suspicious request, verify delivery of a separate harmless test email, and find the same record in Splunk. This is a defensive lab, not a live phishing campaign. Allow about 20 minutes if you already have access.
 

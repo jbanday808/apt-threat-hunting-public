@@ -35,7 +35,7 @@ This folder contains **two separate exercises using synthetic data**. The identi
 - **`where ... between`:** keeps registrations at or after sign-in and through **11:12:00 UTC**, including both endpoints. It drops `too-early` at 09:11:59 and `too-late` at 11:12:01.
 - **`project`:** shows the four fields needed to check the match. `A-087` occurred at **09:19:00**, seven minutes after the sign-in.
 
-**What it proves:** The synthetic join requires the same tenant and user within the forward time window. This is a small check of [query 02](../queries/02-device-registration-correlation.kql), not a test of native event names, coverage, or whether the registration was authorized. A time match is not proof of compromise.
+**What it proves:** The synthetic join requires the same tenant and user within the forward time window. This is a small check of [query 02](../../../detection-engineering/APT29/queries/02-device-registration-correlation.kql), not a test of native event names, coverage, or whether the registration was authorized. A time match is not proof of compromise.
 
 ## Exercise 2: Follow Zeek evidence without importing logs
 
@@ -63,7 +63,7 @@ This folder contains **two separate exercises using synthetic data**. The identi
 | `12` | Which fields match the training lookup? | **9 field matches**: 2 DNS questions, 3 DNS answers, 2 connection destinations, 1 TLS name, and 1 file SHA-256. No HTTP hostname match. This is not a count of visits or compromised devices. |
 | `13` | Which records share the connection ID? | The default `CTlsA01` returns **two** records: a connection and a TLS record. Compare the `LogType` and original `Event` fields. |
 
-The helper includes synthetic logs and a training lookup in the printed query. You do not need to import data or create a Sentinel watchlist. These results do not use the real Poisoned Source or CaptiveCrunch packs. See the [worked Zeek lab](../reference/synthetic-zeek-lab-report.md) for the next certificate and file pivots, or the [Query Desk](../queries/README.md#2-sentinel--log-analytics-zeek-json) for the authorized workspace version.
+The helper includes synthetic logs and a training lookup in the printed query. You do not need to import data or create a Sentinel watchlist. These results do not use the real Poisoned Source or CaptiveCrunch packs. See the [worked Zeek lab](../reference/synthetic-zeek-lab-report.md) for the next certificate and file pivots, or the [Query Desk](../../../detection-engineering/APT29/queries/README.md#2-sentinel--log-analytics-zeek-json) for the authorized workspace version.
 
 ## Optional: Run the offline Zeek self-check
 

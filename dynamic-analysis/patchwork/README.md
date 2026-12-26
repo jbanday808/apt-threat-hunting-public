@@ -147,6 +147,14 @@ Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Windows Defender/Oper
 
 *Figure 34: Full-scan status timestamp; corresponding scan was interrupted, not completed.*
 
-**Finding:** Figure 34 shows timestamps for a scan that was interrupted (Event 1002). Later the restored VM displayed the December 25 completed scan, not a verified December 26 completion. No guarantee of cleanliness is made. Keep the evidence VM offline; any recovery scan should be on the verified known-clean baseline.
+**Finding:** Figure 34 shows timestamps for a scan that was interrupted (Event 1002). The subsequent scan was confirmed complete: Event ID 1000 recorded the start at 10:40:02 AM HST, and Event ID 1001 recorded completion at 11:11:13 AM HST on December 26 with matching scan IDs. Defender displayed 1,596,106 files scanned and zero threats found (31 minutes, 9 seconds in the UI; 31 minutes, 10 seconds in the event). These checks support the restored baseline within scope; they do not guarantee the VM is malware-free.
+
+![Figure 46: Completed full scan; zero threats found.](../../threat-hunt/patchwork/screenshots/46_defender_full_scan_completed.png)
+
+*Figure 46: Completed full scan; zero threats found.*
+
+![Figure 47: Defender start and completion events; matching scan IDs verified before redaction.](../../threat-hunt/patchwork/screenshots/47_defender_full_scan_event_verification.png)
+
+*Figure 47: Confirmed Event IDs 1000 and 1001; private identifiers redacted. Keep the evidence VM offline.*
 
 [Next: Defender threat hunting](../../detection-engineering/patchwork/kql/README.md)

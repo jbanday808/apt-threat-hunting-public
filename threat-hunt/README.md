@@ -11,15 +11,16 @@
 | Case | What you'll use |
 | --- | --- |
 | [Synthetic SOC escalation](soc-escalation/README.md) | Offline example records and a written handoff. |
-| [ClearFake ClickFix / ACR-Amatera](clearfake-amatera/README.md) | Saved packets, Zeek, Wireshark, and offline Suricata and YARA checks. [Report](clearfake-amatera/reports/incident-report.md) · [ATT&CK mapping](clearfake-amatera/reports/mitre-attack.md) |
+| [ClearFake ClickFix / ACR-Amatera](clearfake-amatera/README.md) | Saved packets, Zeek, Wireshark, and offline Suricata and YARA checks. [Report](../incident-response/clearfake-amatera/incident-report.md) · [ATT&CK mapping](clearfake-amatera/reports/mitre-attack.md) |
 | [APT29 / Midnight Blizzard](APT29/README.md) | Public reporting and approved SIEM data. [Beginner Splunk walkthrough](APT29/beginner-spl-walkthrough.md) · [Public-source report](APT29/public-threat-hunt-2026-12-06.md) |
 | [MacFinger ClickFix / DownTheDRAIN](macfinger-down-the-drain/README.md) | Saved macOS packet capture, extraction evidence, and Zeek setup. |
 | [RandApp / DotNetAgent](randapp/README.md) | Existing Zeek and Sysmon logs in Splunk, plus separate Windows and macOS endpoint checks. |
-| [HashWhisker](hashwhisker/README.md) | Existing Windows process and network logs, where available. [Report](hashwhisker/incident-report.md) |
+| [HashWhisker](hashwhisker/README.md) | Existing Windows process and network logs, where available. [Report](../incident-response/hashwhisker/incident-report.md) |
 | [RKPRootkit](rkprootkit/README.md) | Preserved Windows event logs and optional Splunk comparisons. |
 | [Defender email investigation](defender-email-awareness/README.md) | A harmless lab email or a sample CSV. [Proactive hunt](defender-email-awareness/proactive-threat-hunt.md) |
-| [O-UNC-103 / ARTEX identity hunt](o-unc-103/README.md) | Microsoft Entra and Defender Advanced Hunting KQL with sanitized lab screenshots. [Report](o-unc-103/incident-response/incident-report.md) · [ATT&CK](o-unc-103/mitre-attack/README.md) · [Mitigations](o-unc-103/mitigations/README.md) · [Incident response](o-unc-103/incident-response/incident-response.md) |
-| [Storm-3429 / Ivanti ITSM](storm-3429/README.md) | Microsoft Entra, Defender Advanced Hunting, Sentinel and Azure; 30 KQL searches and 35 evidence figures. [Report](storm-3429/incident-response/incident-report.md) · [ATT&CK](storm-3429/mitre-attack/README.md) · [Incident response](storm-3429/incident-response/incident-response.md) |
+| [O-UNC-103 / ARTEX identity hunt](o-unc-103/README.md) | Microsoft Entra and Defender Advanced Hunting KQL with sanitized lab screenshots. [Report](../incident-response/o-unc-103/incident-report.md) · [ATT&CK](o-unc-103/mitre-attack/README.md) · [Mitigations](../incident-response/o-unc-103/mitigations/README.md) · [Incident response](../incident-response/o-unc-103/incident-response.md) |
+| [Storm-3429 / Ivanti ITSM](storm-3429/README.md) | Microsoft Entra, Defender Advanced Hunting, Sentinel and Azure; 30 KQL searches and 35 evidence figures. [Report](../incident-response/storm-3429/incident-report.md) · [ATT&CK](storm-3429/mitre-attack/README.md) · [Incident response](../incident-response/storm-3429/incident-response.md) |
 | [Patchwork / QuasarRAT](patchwork/README.md) | Ghidra, local Windows monitoring, YARA and eight Defender KQL searches. [Incident report](../incident-response/patchwork/incident-report.md) · [ATT&CK](patchwork/mitre-attack/README.md) |
+| [njRAT](njrat/README.md) | Static indicators, SPL and coverage verification. |
 
 Search approved evidence only. Check coverage before interpreting an empty search, and corroborate any match before claiming compromise.

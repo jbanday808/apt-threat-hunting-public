@@ -1,7 +1,7 @@
 # Evidence figures: Patchwork / QuasarRAT
 [Back to walkthrough](../README.md)
 
-All 45 screenshots from the supplied folder were reviewed and sanitized. Private login names, hostname, SID and task IDs are masked. Original evidence remains private. Figure numbering follows actual filenames.
+All 47 evidence screenshots were reviewed and sanitized. Private login names, hostname, SID and task IDs are masked. Original evidence remains private. Figure numbering follows actual filenames.
 
 | Figure | Evidence |
 |---:|---|
@@ -50,3 +50,5 @@ All 45 screenshots from the supplied folder were reviewed and sanitized. Private
 | 43 | [BraveUpdate registry search: zero matches.](43_quasarrat_registry_persistence_hunt.png) |
 | 44 | [Alert evidence search: zero matches.](44_quasarrat_defender_alert_hunt.png) |
 | 45 | [Published SHA-1 file search: zero matches.](45_quasarrat_sha1_hunt.png) |
+| 46 | [Full scan completed; 1,596,106 files scanned and zero threats found.](46_defender_full_scan_completed.png) |
+| 47 | [Defender events 1000 and 1001 confirmed completion, with private identifiers redacted.](47_defender_full_scan_event_verification.png) |

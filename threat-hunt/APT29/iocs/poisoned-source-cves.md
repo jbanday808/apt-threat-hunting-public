@@ -35,7 +35,7 @@ Sekoia reported **eight distinct CVEs** in delivered variants. Use this list to 
 ## 3. Optionally check current Defender inventory
 
 1. In **Microsoft Defender → Investigation & response → Hunting → Advanced hunting**, confirm the tenant and that the authorized device is actually reporting. Copy the **Defender for Endpoint device ID**, not the Entra device ID.
-2. Open [query 15](../queries/15-poisoned-source-cve-inventory-mde.kql). Replace the `MdeDevice` placeholder with that ID and run the read-only search.
+2. Open [query 15](../../../detection-engineering/APT29/queries/15-poisoned-source-cve-inventory-mde.kql). Replace the `MdeDevice` placeholder with that ID and run the read-only search.
 3. For a row, record the CVE, software/version and recommended update. Verify it against device management and the applicable vendor advisory. The [Defender table](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwarevulnerabilities-table) is vulnerability inventory, not an exploitation log.
 4. If the table is unavailable or returns nothing, verify platform support, device scope and reporting. Use authorized mobile-device management records and vendor guidance instead. An empty result does not establish a patch or clear the device.
 
@@ -44,7 +44,7 @@ Sekoia reported **eight distinct CVEs** in delivered variants. Use this list to 
 1. Verify that DNS, proxy, per-app VPN or mobile threat-defense records covered the relevant app, device and date. For off-network phones, a corporate resolver may not see cellular traffic. If visibility is missing, mark that route **inconclusive**.
 2. Use the [mobile telemetry guide](../reference/telemetry-and-log-sources.md#poisoned-source-mobile-exposure-first) to check the original hostname, whether traffic was blocked or allowed, and whether a connection was recorded. A DNS answer does not prove a visit; a connection does not establish exploitation.
 3. Corroborate a credible device-linked lead with authorized mobile, endpoint, identity or workload records. A vulnerable build plus a hostname match is a reason to investigate, not a finding of compromise or data theft. Missing file hashes on mobile do not rule out activity.
-4. Escalate corroborated unauthorized activity through the [incident response playbook](../reference/incident-response-and-mitigation.md). Do not wait for APT29 attribution. For an unverified lead, preserve evidence and name the next verification step.
+4. Escalate corroborated unauthorized activity through the [incident response playbook](../../../incident-response/APT29/incident-response-and-mitigation.md). Do not wait for APT29 attribution. For an unverified lead, preserve evidence and name the next verification step.
 
 ## What to record from MalwareBazaar
 
@@ -52,7 +52,7 @@ Sekoia reported **eight distinct CVEs** in delivered variants. Use this list to 
 
 1. Find the **already public** AndroSnitch SHA-256 in the [published indicator CSV](poisoned-source-iocs.csv). If your process allows, compare that exact public hash in a trusted metadata view. Do not upload files, private hashes, or case evidence.
 2. Record the exact hash, file type, reported label, submission time and lookup time in UTC, with the source. Submission time is not a campaign observation date. If the public hash has no exact metadata result, report **“No matching metadata record at lookup time.”** Do not substitute a similarly named file.
-3. Use [Defender query 10](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql) only for matching authorized retained records. Run its network and file blocks separately. Practice hash correlation with the benign `FStatus01` file record in the [offline Zeek exercise](../zeek/README.md), not a live sample.
+3. Use [Defender query 10](../../../detection-engineering/APT29/queries/10-poisoned-source-mobile-ioc-matches-mde.kql) only for matching authorized retained records. Run its network and file blocks separately. Practice hash correlation with the benign `FStatus01` file record in the [offline Zeek exercise](../zeek/README.md), not a live sample.
 
 ## 5. Record the outcome and hand off
 

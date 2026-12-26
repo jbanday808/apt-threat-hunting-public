@@ -1,6 +1,6 @@
 # RKPRootkit: proactive threat hunt
 
-[Threat Hunt index](../README.md) · [Digital forensics](../../digital-forensics/rkprootkit/README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md) · [Incident report](incident-report.md) · [Screenshot index](../../malware/rkprootkit/screenshot-plan.md)
+[Threat Hunt index](../README.md) · [Digital forensics](../../digital-forensics/rkprootkit/README.md) · [Static analysis and monitoring](../../malware/rkprootkit/README.md) · [Command reference](../../malware/rkprootkit/command-reference.md) · [Incident report](../../incident-response/rkprootkit/threat-hunt-report.md) · [Screenshot index](../../malware/rkprootkit/screenshot-plan.md)
 
 **What is proactive threat hunting?** Proactive threat hunting means actively searching security records for possible threats instead of waiting for an alert. For example, an analyst can review unusual sign-ins to determine whether an account may have been accessed without permission. Findings must be supported by evidence.
 
@@ -13,7 +13,7 @@
 - **Goal:** Determine whether preserved Windows logs recorded a load of the exact RKPRootkit driver.
 - **Setup:** Windows 11 lab; preserved Sysmon, System, and Defender logs; PowerShell; Splunk if available.
 - **What you did:** [Start with Step 1](#step-1-state-the-hypothesis-and-verify-the-inputs). Check coverage, search the checksum, and compare local and indexed records.
-- **What you found:** No exact match in 21 retained SHA-256-bearing driver-load events. None were in the scoped hour. Local Defender records verified quarantine of the Downloads copy. [Incident report](incident-report.md)
+- **What you found:** No exact match in 21 retained SHA-256-bearing driver-load events. None were in the scoped hour. Local Defender records verified quarantine of the Downloads copy. [Incident report](../../incident-response/rkprootkit/threat-hunt-report.md)
 - **What you’d do differently:** Verify driver-load coverage with approved activity on a clean lab host. Do not run the rootkit to fill the gap.
 
 **Lab role:** Threat Hunter. **Question:** Did preserved Windows records show that this exact driver loaded? **Scope:** One authorized lab endpoint, YOUR_LAB_HOST, December 20, 2026, **17:30–18:30 UTC (7:30–8:30 a.m. HST)**. Do not run malware to generate evidence. See the [MITRE ATT&CK mapping](mitre-attack.md) for what the hunt considered and what the logs could establish.

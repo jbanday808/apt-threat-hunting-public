@@ -30,7 +30,7 @@ def main():
         print(",\n".join(",".join(json.dumps(row[k]) for k in ("campaign", "type", "indicator", "context"))
                          for row in json.loads(pack)))
         print('] | where alias == "apt29_hunt_iocs"};')
-    print((ROOT / f"queries/{number}-zeek-{QUERIES[number]}.kql").read_text(), end="")
+    print((ROOT.parents[1] / f"detection-engineering/APT29/queries/{number}-zeek-{QUERIES[number]}.kql").read_text(), end="")
 
 
 if __name__ == "__main__":

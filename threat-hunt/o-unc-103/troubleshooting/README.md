@@ -1,6 +1,6 @@
 # Troubleshooting, errors and fixes
 
-[Back to the proactive threat hunt](../README.md) · [Incident report](../incident-response/incident-report.md) · [KQL query reference](../queries/README.md)
+[Back to the proactive threat hunt](../README.md) · [Incident report](../../../incident-response/o-unc-103/incident-report.md) · [KQL query reference](../../../detection-engineering/o-unc-103/queries/README.md)
 
 Use this checklist when the hunt does not return expected results. All searches are read-only. Before troubleshooting, confirm the authorized tenant, selected workspace, account and UTC time range. Never interpret an empty result as proof of no compromise.
 
@@ -118,6 +118,6 @@ AuditLogs
 - Verify the intended workspace, account and time filter.
 - Confirm the required log table exists and contains records.
 - Re-run the corrected query and document the result.
-- Preserve evidence privately and record remaining gaps or unresolved alerts in the [incident report](../incident-response/incident-report.md).
+- Preserve evidence privately and record remaining gaps or unresolved alerts in the [incident report](../../../incident-response/o-unc-103/incident-report.md).
 
 **Rule of thumb:** Verify coverage first, then corroborate suspicious activity. An unresolved result is not an all-clear.

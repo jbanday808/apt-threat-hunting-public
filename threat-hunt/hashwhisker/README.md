@@ -11,14 +11,14 @@
 - **Goal:** Check whether existing telemetry shows the exact reported HashWhisker file or contact with reported infrastructure.
 - **Setup:** Authorized Windows lab records in Splunk; published research; Zeek or other connection records if available.
 - **What you did:** [Start with Step 1](#step-1-define-what-you-expect-to-see). Check coverage, search for the checksum, then look for relevant network evidence.
-- **What you found:** No exact match in 1,844 SHA-256-bearing process starts. Network activity was not assessed. [Hunt report](incident-report.md)
+- **What you found:** No exact match in 1,844 SHA-256-bearing process starts. Network activity was not assessed. [Hunt report](../../incident-response/hashwhisker/incident-report.md)
 - **What you’d do differently:** Verify usable network telemetry for the same endpoint and time window before drawing a network conclusion.
 
 ## Evidence screenshots
 
 Every screenshot is placed beside the check it documents. [Open the complete figure index](screenshots/README.md).
 
-[Repository home](../../README.md) · [Completed hunt report](incident-report.md) · [Exact-file YARA rule](rules/hashwhisker_exact.yar)
+[Repository home](../../README.md) · [Completed hunt report](../../incident-response/hashwhisker/incident-report.md) · [Exact-file YARA rule](../../detection-engineering/hashwhisker/rules/hashwhisker_exact.yar)
 
 **Question:** Did the known HashWhisker Windows sample run on the lab endpoint, or do existing logs show contact with infrastructure named in the report?
 
@@ -240,7 +240,7 @@ Copy the GUID from an original Sysmon event, including braces if present. Compar
 
 ## Step 7. Optional: Validate the YARA rule on an approved file
 
-Save [the rule](rules/hashwhisker_exact.yar) in a lab folder. On Kali, in that folder:
+Save [the rule](../../detection-engineering/hashwhisker/rules/hashwhisker_exact.yar) in a lab folder. On Kali, in that folder:
 
 ~~~bash
 yara --version

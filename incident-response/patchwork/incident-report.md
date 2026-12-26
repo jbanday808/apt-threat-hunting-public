@@ -4,7 +4,7 @@
 
 **Category:** [CAT 2 – User Level Intrusion](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52), simulated lab classification only. The historical category requires unauthorized non-privileged access, which was not confirmed. The authorized exercise remains CAT 0 in actual reporting context. No production incident or threat-actor attribution was established.
 
-**Summary:** On December 26, 2026 HST, the Cyber Threat Hunter investigated a QuasarRAT-associated Windows file using Kali Linux, Ghidra, Noriben, Sysmon, YARA and Microsoft Defender. The verified sample matched one exact-sample YARA rule. Noriben recorded a process launch and related file activity; Defender reported severe backdoor-related artifacts and removal. All five static and 13 Windows evidence files passed integrity verification at collection. Seven targeted KQL searches returned no matches; 25,841 historical VM records predated the lab. **CAT 2 – User Level Intrusion (simulated training label); cloud hunt inconclusive.**
+**Summary:** On December 26, 2026 HST, the Cyber Threat Hunter investigated a QuasarRAT-associated Windows file using Kali Linux, Ghidra, Noriben, Sysmon, YARA and Microsoft Defender. The verified sample matched one exact-sample YARA rule. Noriben recorded a process launch and related file activity; Defender reported severe backdoor-related artifacts and removal. All five static and 13 Windows evidence files passed integrity verification at collection. Defender confirmed a completed full scan with zero threats found after restoration. Seven targeted KQL searches returned no matches; 25,841 historical VM records predated the lab. **CAT 2 – User Level Intrusion (simulated training label); cloud hunt inconclusive.**
 
 ## The 5 Ws
 
@@ -24,7 +24,7 @@
 | Defender | Severe backdoor records; later removal reported | Task execution and remote control unverified |
 | Integrity | 5 static files, original YARA checksum, 13 Windows files verified | Later Task Scheduler export not found after restore |
 | KQL | 25,841 historical VM records; seven zero-match searches | VM records ended before lab |
-| Recovery | Three paths absent; no active threats or named task returned | December 26 full scan completion remains unverified |
+| Recovery | Three paths absent; no active threats or named task returned | Full scan completed at 11:11:13 AM HST; 1,596,106 files scanned, zero threats found; scoped verification only |
 
 ## Root Cause Analysis
 
@@ -37,7 +37,7 @@
 
 **Disposition:** Local evidence supports the observed process launch and Defender-reported artifact removal. Overall cloud hunt **INCONCLUSIVE**. No successful task action, external access, production compromise or threat-actor attribution confirmed.
 
-**Next action:** Verify full-scan completion on a known-clean baseline and review any trusted preserved log copies. Do not reconnect the suspect VM.
+**Next action:** Record the completed baseline scan, verify scoped post-scan security checks and review any trusted preserved log copies. Do not reconnect the suspect VM.
 
 **Handoff:** “Exact sample identity and scoped local activity were documented; Defender reported removal. Historical cloud data did not include the lab window. No outside compromise or task execution confirmed.”
 

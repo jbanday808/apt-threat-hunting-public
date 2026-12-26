@@ -60,8 +60,8 @@ Trace one known event from its original source to the platform you will search. 
 
 ### 4. Search first for web exposure
 
-1. Use the [Query Desk](queries/README.md) to choose your platform. For covered Zeek data, run the coverage query, the typed IOC search, then the evidence pivot. In Sentinel, the Zeek IOC query requires its own watchlist; threat intelligence intake does not populate it.
-2. In Defender, use [query 10](queries/10-poisoned-source-mobile-ioc-matches-mde.kql) only where the required data is available. Run its network and file blocks separately. Set the approved time and device scope in both. Mobile browser activity may not produce a recorded endpoint file hash.
+1. Use the [Query Desk](../../detection-engineering/APT29/queries/README.md) to choose your platform. For covered Zeek data, run the coverage query, the typed IOC search, then the evidence pivot. In Sentinel, the Zeek IOC query requires its own watchlist; threat intelligence intake does not populate it.
+2. In Defender, use [query 10](../../detection-engineering/APT29/queries/10-poisoned-source-mobile-ioc-matches-mde.kql) only where the required data is available. Run its network and file blocks separately. Set the approved time and device scope in both. Mobile browser activity may not produce a recorded endpoint file hash.
 3. For each hit, record the original event ID, event time, sensor or tenant, device mapping, field that matched, and action. Keep a DNS lookup, a blocked request, and an observed allowed connection separate. Check the hostname and client identity before treating a shared IP as a lead.
 
 **Checkpoint:** Confirm that the match occurred in the intended scope and that it came from the right campaign pack. A DNS lookup is not a visit. A recorded visit is not proof that a vulnerability was used.
@@ -80,7 +80,7 @@ Trace one known event from its original source to the platform you will search. 
 | Missing dates, fields or relevant mobile routes | **Inconclusive** for the missing scope; name the owner and next check. |
 | Verified coverage and no hits | **No matches in the records reviewed**; state the exact dates, devices and exclusions. |
 | One credible hit without independent confirmation | **Lead requiring validation**; preserve the source record and assign the next check. |
-| Independent evidence corroborates unauthorized activity | **Escalate to incident response** under the [approved playbook](reference/incident-response-and-mitigation.md). Do not wait for actor attribution. |
+| Independent evidence corroborates unauthorized activity | **Escalate to incident response** under the [approved playbook](../../incident-response/APT29/incident-response-and-mitigation.md). Do not wait for actor attribution. |
 
 For turnover, record **who** owns the next check; **what** was observed and what remains unknown; **when** it occurred and when to update; **where** it was observed, including the source references; and **why** the result matters or warrants escalation. Use the [5 Ws and handoff template](reference/hunt-validation-checklist.md#the-5-ws-of-threat-hunt-turnover). Keep raw logs and private identifiers out of GitHub.
 

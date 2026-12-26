@@ -14,6 +14,9 @@ Practical guides for investigating security alerts, preserving evidence, and tes
 | [Detection Engineering](detection-engineering/README.md) | Create and validate defensive rules and searches. |
 | [Incident Response](incident-response/README.md) | Document findings, assess scope and coordinate response. |
 
+
+Each discipline contains the original detailed guides, rules or reports. Case overviews, shared evidence and case-specific supporting materials remain grouped by investigation. Old Markdown paths contain links to the new locations.
+
 ## Start here
 
 | If you want to… | Start with | What you need |
@@ -44,10 +47,10 @@ Compare file identification, Defender quarantine, and evidence of a driver load.
 
 ## Separate lab case studies
 
-[ClearFake ClickFix](threat-hunt/clearfake-amatera/README.md) · [njRAT](malware/njrat-incident-response/README.md) · [Linux forensics cheat sheet](digital-forensics/linux-forensics-cheat-sheet/README.md) · [Defender email investigation](threat-hunt/defender-email-awareness/README.md)
+[ClearFake ClickFix](threat-hunt/clearfake-amatera/README.md) · [njRAT](threat-hunt/njrat/README.md) · [Linux forensics cheat sheet](digital-forensics/linux-forensics-cheat-sheet/README.md) · [Defender email investigation](threat-hunt/defender-email-awareness/README.md)
 
 ## Reference
 
-[APT29 query desk](threat-hunt/APT29/queries/README.md) · [Splunk setup](threat-hunt/APT29/setup-guide.md) · [Troubleshooting](threat-hunt/APT29/troubleshooting-runbook.md) · [Briefing and runbook](threat-hunt/APT29/deliverables/README.md)
+[APT29 query desk](detection-engineering/APT29/queries/README.md) · [Splunk setup](threat-hunt/APT29/setup-guide.md) · [Troubleshooting](threat-hunt/APT29/troubleshooting-runbook.md) · [Briefing and runbook](threat-hunt/APT29/deliverables/README.md)
 
 **James Banday** · Threat Hunting, Detection Engineering, and Incident Response

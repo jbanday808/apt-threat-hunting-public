@@ -8,9 +8,9 @@
 | Splunk access, but no logs or forwarder | Run [Step 1](#1-practice-without-setting-up-log-forwarding). It makes practice rows on the spot. |
 | A personal Splunk lab with Windows or Linux logs | Run Steps 2–5. If a feed is missing, use the [forwarding runbook](troubleshooting-runbook.md). |
 | One test phone and a personal Splunk lab | [Step 7: capture and import a phone DNS query](#7-optional-practice-capture-one-phone-dns-query-and-import-it). |
-| Approved mobile or Zeek logs | Finish Step 6 before using the [campaign query desk](queries/README.md#1-splunk-zeek-json). |
+| Approved mobile or Zeek logs | Finish Step 6 before using the [campaign query desk](../../detection-engineering/APT29/queries/README.md#1-splunk-zeek-json). |
 
-[Download the annotated SPL files](queries/README.md#splunk-lab-and-practice-searches) if you prefer one search per file with a line-by-line explanation.
+[Download the annotated SPL files](../../detection-engineering/APT29/queries/README.md#splunk-lab-and-practice-searches) if you prefer one search per file with a line-by-line explanation.
 
 **What is SPL?** SPL (Search Processing Language) is Splunk's language for searching and summarizing security logs. For example, an analyst can count recorded sign-in events or search for a suspicious filename. The results depend on which records are available.
 
@@ -225,7 +225,7 @@ For the historical coverage check in this lab, the research window was **October
 1. State the question: **Did an authorized, covered mobile device look up or contact a published Poisoned Source destination?**
 2. Verify the right device, app, approved dates, and whether on-network and off-network traffic could reach your log source. Match a harmless handset DNS or web event against its indexed copy. Windows Sysmon and general Linux syslog don’t establish handset visibility.
 3. **Stop if the source is missing.** Record **Local mobile exposure not assessed**. Name the missing source and what would let you continue. Do not say “no matches.”
-4. **If coverage is verified:** Use the [Splunk Zeek coverage, match, and original-record searches](queries/README.md#1-splunk-zeek-json) or the equivalent approved source workflow. Use only one campaign pack and search stored records without contacting any indicator. Compare a match with an independent record before escalating or reporting impact.
+4. **If coverage is verified:** Use the [Splunk Zeek coverage, match, and original-record searches](../../detection-engineering/APT29/queries/README.md#1-splunk-zeek-json) or the equivalent approved source workflow. Use only one campaign pack and search stored records without contacting any indicator. Compare a match with an independent record before escalating or reporting impact.
 5. Write a handoff: **question | device group | source | UTC dates | test evidence | finding or gap | owner | next action**. Use the [Jira or plain-text case template](beginner-hunt-and-jira.md#5-copy-this-into-your-first-jira-case). Keep raw logs and private identifiers out of GitHub.
 
 **What the lab established:** Windows and Sysmon reached Splunk. One known Windows DNS event matched by record ID. Linux syslog was present. The lab did not verify a continuous mobile source or campaign-window visibility. [Step 7](#7-optional-practice-capture-one-phone-dns-query-and-import-it) verifies a separate manual handset import, not local Poisoned Source exposure.
@@ -342,4 +342,4 @@ A benign PowerShell lookup of `example.com` generated one Sysmon Event ID 22 in 
 
 ## More SPL already in the repo
 
-The searches above cover the lab and troubleshooting sequence. The [query desk](queries/README.md) holds the reusable Zeek coverage, indicator comparison, and event-pivot SPL. The [cloud cross-checks](queries/cloud-pivots-spl.md) and [Entra setup cross-check](setup-guide.md#4-run-the-splunk-cross-check-and-record-what-you-found) are for approved identity and mailbox records. Those need different data; the Windows DNS test did not validate them.
+The searches above cover the lab and troubleshooting sequence. The [query desk](../../detection-engineering/APT29/queries/README.md) holds the reusable Zeek coverage, indicator comparison, and event-pivot SPL. The [cloud cross-checks](../../detection-engineering/APT29/queries/cloud-pivots-spl.md) and [Entra setup cross-check](setup-guide.md#4-run-the-splunk-cross-check-and-record-what-you-found) are for approved identity and mailbox records. Those need different data; the Windows DNS test did not validate them.

@@ -1,6 +1,6 @@
 # HashWhisker proactive threat hunt: evidence screenshots
 
-[Back to the walkthrough](../README.md) · [Incident report](../incident-report.md)
+[Back to the walkthrough](../README.md) · [Incident report](../../../incident-response/hashwhisker/incident-report.md)
 
 These captures document a scoped defensive hunt. No exact process-start checksum match was found. The available records did not establish historical network activity, and the generic Kali process shown was not Ligolo. Figures keep their original sequence across the separate galleries. Open a figure to see the full-sized image.
 

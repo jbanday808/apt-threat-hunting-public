@@ -113,7 +113,7 @@ in_window "$LOGS/files.log" |
 
 > Two clients looked up the training hostname and contacted its shared IP. Only `CTlsA01` showed that hostname. `CHttpB01` requested a different name. The lab has no endpoint or identity evidence of execution or compromise.
 
-Use the [synthetic lab report](../reference/synthetic-zeek-lab-report.md) to reproduce all **9 matching fields** or review the full timeline. For SIEM practice, use the [Splunk and Sentinel equivalents](../queries/README.md). A field match count is not a visit or device count.
+Use the [synthetic lab report](../reference/synthetic-zeek-lab-report.md) to reproduce all **9 matching fields** or review the full timeline. For SIEM practice, use the [Splunk and Sentinel equivalents](../../../detection-engineering/APT29/queries/README.md). A field match count is not a visit or device count.
 
 ## Apply the pivot to authorized logs
 

@@ -2,7 +2,7 @@
 
 **Author:** James Banday | **Hunt date:** December 22, 2026 HST (December 23 UTC) | **Case:** PH-20261222-01
 
-[Threat-hunt index](../README.md) · [TheHive-style hunt report](incident-response/incident-report.md) · [MITRE ATT&CK mapping](mitre-attack/README.md) · [Mitigations](mitigations/README.md) · [Incident response actions](incident-response/incident-response.md) · [Seven-step incident response](incident-response/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md) · [All KQL files](queries/README.md) · [Sanitized screenshots](screenshots/README.md)
+[Threat-hunt index](../README.md) · [TheHive-style hunt report](../../incident-response/o-unc-103/incident-report.md) · [MITRE ATT&CK mapping](mitre-attack/README.md) · [Mitigations](../../incident-response/o-unc-103/mitigations/README.md) · [Incident response actions](../../incident-response/o-unc-103/incident-response.md) · [Seven-step incident response](../../incident-response/o-unc-103/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md) · [All KQL files](../../detection-engineering/o-unc-103/queries/README.md) · [Sanitized screenshots](screenshots/README.md)
 
 > **Scope:** A read-only practice investigation using a real, authorized Microsoft Entra ID account and actual security logs. No production incident or attribution was confirmed. Private details are masked in public screenshots; account placeholders are used in published KQL.
 
@@ -41,14 +41,14 @@ Okta reported that O-UNC-103 is an active, likely China-aligned threat cluster u
 
 **If a query fails or returns nothing:** Check the selected workspace, account filter, time range and table coverage. Use the [troubleshooting guide](troubleshooting/README.md). Never interpret missing logs as proof that a threat is absent.
 
-**KQL basics:** `|` passes records to the next instruction; `where` filters; `project` selects columns; `summarize` counts or groups; `order by` sorts. Each [KQL file](queries/README.md) includes numbered line-by-line explanations.
+**KQL basics:** `|` passes records to the next instruction; `where` filters; `project` selects columns; `summarize` counts or groups; `order by` sorts. Each [KQL file](../../detection-engineering/o-unc-103/queries/README.md) includes numbered line-by-line explanations.
 
 ## How to use the supporting sections
 
-1. Follow Steps 1–10 below; use the [KQL reference](queries/README.md) and [troubleshooting guide](troubleshooting/README.md) as needed.
+1. Follow Steps 1–10 below; use the [KQL reference](../../detection-engineering/o-unc-103/queries/README.md) and [troubleshooting guide](troubleshooting/README.md) as needed.
 2. Compare your results with the [redacted evidence index](screenshots/README.md) and [MITRE ATT&CK mapping](mitre-attack/README.md).
-3. At Step 11, use [mitigations](mitigations/README.md) or the [incident response workflow](incident-response/README.md) as appropriate.
-4. At Step 12, use the [TheHive-style report](incident-response/incident-report.md) as the handoff example.
+3. At Step 11, use [mitigations](../../incident-response/o-unc-103/mitigations/README.md) or the [incident response workflow](../../incident-response/o-unc-103/README.md) as appropriate.
+4. At Step 12, use the [TheHive-style report](../../incident-response/o-unc-103/incident-report.md) as the handoff example.
 
 ## Hypothesis decision diagram
 
@@ -60,7 +60,7 @@ Okta reported that O-UNC-103 is an active, likely China-aligned threat cluster u
 2. Confirm whether rows appear.
 3. In Advanced Hunting, run Query 01 to verify the connected workspace receives sign-in records.
 
-**Query 01 – Verify coverage:** [`01_verify_sign_in_logs.kql`](queries/01_verify_sign_in_logs.kql)
+**Query 01 – Verify coverage:** [`01_verify_sign_in_logs.kql`](../../detection-engineering/o-unc-103/queries/01_verify_sign_in_logs.kql)
 
 ```kusto
 SigninLogs
@@ -82,7 +82,7 @@ Shows up to ten recent sign-in records. If none appear, verify log collection be
 2. Open unfamiliar successful events and review their time, account, source network, application, and device/location details.
 3. Use the KQL equivalent below if desired.
 
-**Query 02 – Successful sign-ins (portal equivalent):** [`02_successful_sign_ins.kql`](queries/02_successful_sign_ins.kql)
+**Query 02 – Successful sign-ins (portal equivalent):** [`02_successful_sign_ins.kql`](../../detection-engineering/o-unc-103/queries/02_successful_sign_ins.kql)
 
 ```kusto
 SigninLogs
@@ -104,7 +104,7 @@ Shows successful authentications. Code 0 means success; compare candidates with 
 2. Open a failed event and review **Failure reason**, authentication details and Conditional Access.
 3. Record unusual source addresses or repeated failures; do not assume a failed login is malicious.
 
-**Query 03 – Failed sign-ins (portal equivalent):** [`03_failed_sign_ins.kql`](queries/03_failed_sign_ins.kql)
+**Query 03 – Failed sign-ins (portal equivalent):** [`03_failed_sign_ins.kql`](../../detection-engineering/o-unc-103/queries/03_failed_sign_ins.kql)
 
 ```kusto
 SigninLogs
@@ -127,7 +127,7 @@ Use the [Microsoft error-code reference](https://learn.microsoft.com/en-us/entra
 2. Select **Service principal sign-ins** (application identities), then keep **Last 7 days**.
 3. Check application names, source IP addresses and results against the owner’s expected activity. Optionally run Query 04.
 
-**Query 04 – Application sign-ins (optional KQL equivalent):** [`04_service_principal_sign_ins.kql`](queries/04_service_principal_sign_ins.kql)
+**Query 04 – Application sign-ins (optional KQL equivalent):** [`04_service_principal_sign_ins.kql`](../../detection-engineering/o-unc-103/queries/04_service_principal_sign_ins.kql)
 
 ```kusto
 AADServicePrincipalSignInLogs
@@ -146,7 +146,7 @@ Counts how often an application identity signed in and the result.
 
 Run Query 05, then Query 06. Replace the account placeholder in both.
 
-**Query 05 – Account timeline:** [`05_user_sign_in_timeline.kql`](queries/05_user_sign_in_timeline.kql)
+**Query 05 – Account timeline:** [`05_user_sign_in_timeline.kql`](../../detection-engineering/o-unc-103/queries/05_user_sign_in_timeline.kql)
 
 ```kusto
 SigninLogs
@@ -162,7 +162,7 @@ Lists event time, source IP, application and authentication result, newest first
 
 ![Defender account timeline and redacted IP context](screenshots/05_sign_in_timeline_ip_context.png)
 
-**Query 06 – Group sign-in outcomes:** [`06_sign_in_result_counts.kql`](queries/06_sign_in_result_counts.kql)
+**Query 06 – Group sign-in outcomes:** [`06_sign_in_result_counts.kql`](../../detection-engineering/o-unc-103/queries/06_sign_in_result_counts.kql)
 
 ```kusto
 SigninLogs
@@ -179,7 +179,7 @@ Counts each combination of source IP and result code. Look for unfamiliar source
 
 If the account query returns nothing, run Query 14 and verify that the chosen account appears.
 
-**Query 14 – Discover accounts (optional troubleshooting):** [`14_discover_accounts.kql`](queries/14_discover_accounts.kql)
+**Query 14 – Discover accounts (optional troubleshooting):** [`14_discover_accounts.kql`](../../detection-engineering/o-unc-103/queries/14_discover_accounts.kql)
 
 ```kusto
 SigninLogs
@@ -208,7 +208,7 @@ A second source was checked again in Step 9. Zero detections or familiar network
 
 Run Query 07 in Defender Advanced Hunting to see account changes and the result.
 
-**Query 07 – Directory audit activity:** [`07_audit_activity.kql`](queries/07_audit_activity.kql)
+**Query 07 – Directory audit activity:** [`07_audit_activity.kql`](../../detection-engineering/o-unc-103/queries/07_audit_activity.kql)
 
 ```kusto
 AuditLogs
@@ -225,7 +225,7 @@ Displays account-related changes such as user updates and whether the changes su
 
 For a closer review of any update, use the optional details query. Expand `TargetResources` to inspect changed properties and `InitiatedBy` to identify the actor.
 
-**Query 08 – Change details (optional):** [`08_audit_change_details.kql`](queries/08_audit_change_details.kql)
+**Query 08 – Change details (optional):** [`08_audit_change_details.kql`](../../detection-engineering/o-unc-103/queries/08_audit_change_details.kql)
 
 ```kusto
 AuditLogs
@@ -236,7 +236,7 @@ AuditLogs
 
 Shows who initiated the change and which resource or properties were affected. Keep raw details private.
 
-**Query 09 – Identify the actor:** [`09_audit_initiating_actor.kql`](queries/09_audit_initiating_actor.kql)
+**Query 09 – Identify the actor:** [`09_audit_initiating_actor.kql`](../../detection-engineering/o-unc-103/queries/09_audit_initiating_actor.kql)
 
 ```kusto
 AuditLogs
@@ -260,7 +260,7 @@ Confirm changes against approved administration or change records. Escalate unex
 
 Run Query 10 for the account, then Query 11 to verify whether the workspace received any Microsoft 365 records during the period.
 
-**Query 10 – Account activity:** [`10_office_activity.kql`](queries/10_office_activity.kql)
+**Query 10 – Account activity:** [`10_office_activity.kql`](../../detection-engineering/o-unc-103/queries/10_office_activity.kql)
 
 ```kusto
 OfficeActivity
@@ -275,7 +275,7 @@ Shows activity linked to the account, such as mailbox or file operations when lo
 
 ![Microsoft 365 account activity search with no results](screenshots/10_office_activity_no_results.png)
 
-**Query 11 – Microsoft 365 coverage:** [`11_office_activity_coverage.kql`](queries/11_office_activity_coverage.kql)
+**Query 11 – Microsoft 365 coverage:** [`11_office_activity_coverage.kql`](../../detection-engineering/o-unc-103/queries/11_office_activity_coverage.kql)
 
 ```kusto
 OfficeActivity
@@ -298,7 +298,7 @@ Complete the remaining network checks from Step 6 and review sign-ins that occur
 
 ![Sanitized second IPv4 reputation check](screenshots/12_ip_reputation_check_b.png)
 
-**Query 12 – Noninteractive sign-ins:** [`12_noninteractive_sign_ins.kql`](queries/12_noninteractive_sign_ins.kql)
+**Query 12 – Noninteractive sign-ins:** [`12_noninteractive_sign_ins.kql`](../../detection-engineering/o-unc-103/queries/12_noninteractive_sign_ins.kql)
 
 ```kusto
 AADNonInteractiveUserSignInLogs
@@ -317,7 +317,7 @@ If IPv6 addresses, source networks or unexpected sessions cannot be validated, k
 
 ## Step 10 – Verify Microsoft Graph activity coverage
 
-**Query 13 – Graph activity coverage:** [`13_graph_activity_coverage.kql`](queries/13_graph_activity_coverage.kql)
+**Query 13 – Graph activity coverage:** [`13_graph_activity_coverage.kql`](../../detection-engineering/o-unc-103/queries/13_graph_activity_coverage.kql)
 
 ```kusto
 MicrosoftGraphActivityLogs
@@ -342,7 +342,7 @@ Validate suspicious events against independent records and authorized owner expl
 | **FALSE / Not supported in scope** | When coverage is adequate and activity is explained or no supporting evidence is found, document the scoped result and continue monitoring. |
 | **INCONCLUSIVE** | Record missing or conflicting evidence, request additional records, review unresolved alerts and repeat the hunt. Escalate credible risks promptly. |
 
-See [preventive mitigations](mitigations/README.md), [incident response actions and focused KQL](incident-response/incident-response.md), and the [seven-step incident response process](incident-response/README.md). Do not change credentials, disable accounts or modify production systems without authorized incident-response approval.
+See [preventive mitigations](../../incident-response/o-unc-103/mitigations/README.md), [incident response actions and focused KQL](../../incident-response/o-unc-103/incident-response.md), and the [seven-step incident response process](../../incident-response/o-unc-103/README.md). Do not change credentials, disable accounts or modify production systems without authorized incident-response approval.
 
 **Original hunt outcome:** No unauthorized access or O-UNC-103 activity was confirmed in the reviewed records. The hypothesis was not supported by the available evidence; overall assessment remained inconclusive because cloud audit coverage was missing and IPv6 activity and an alert were unresolved.
 
@@ -359,13 +359,13 @@ Use this checklist so a second analyst can repeat the hunt without assistance:
 | Assessment | Supported, not supported within scope, or inconclusive |
 | Next actions | Unresolved alerts, missing records, assigned owner and due date |
 
-Keep raw evidence in the approved private case repository; redact identifiers in public copies. Classify the original walkthrough as **CAT 0: Training and Exercises**. See the [TheHive-style incident report](incident-response/incident-report.md), [MITRE ATT&CK mapping](mitre-attack/README.md) and [evidence index](screenshots/README.md).
+Keep raw evidence in the approved private case repository; redact identifiers in public copies. Classify the original walkthrough as **CAT 0: Training and Exercises**. See the [TheHive-style incident report](../../incident-response/o-unc-103/incident-report.md), [MITRE ATT&CK mapping](mitre-attack/README.md) and [evidence index](screenshots/README.md).
 
 ### Actual incident report summary
 
 **Summary:** On **December 22, 2026 HST (December 23 UTC)**, the **Cyber Threat Hunter** used Microsoft Defender Advanced Hunting to analyze Entra ID and Sentinel records, including repeated sign-ins and an incomplete MFA challenge. Two reviewed IPv4 sources had expected network explanations and zero VirusTotal vendor detections. No unauthorized access or O-UNC-103 activity was confirmed in the available records. The hunt was documented as **CAT 0: Training and Exercises**.
 
-[Complete incident report, including evidence and limitations](incident-response/incident-report.md).
+[Complete incident report, including evidence and limitations](../../incident-response/o-unc-103/incident-report.md).
 
 **Interview explanation:** “I used Microsoft Entra ID and Defender Advanced Hunting to investigate sign-ins, validate network activity and review account changes. I found no confirmed compromise in the available evidence and documented missing cloud audit records and unresolved findings for follow-up.”
 

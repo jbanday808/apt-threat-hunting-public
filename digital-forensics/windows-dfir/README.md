@@ -14,7 +14,7 @@ Start with **disk forensics**, then move to **memory forensics**. Each guide tel
 
 **You’re done when:** The Windows checksum matches the saved SHA-256 and both tools show the same note.
 
-[Completed disk report](disk/incident-report.md) · [Disk figure index](disk/screenshots/README.md)
+[Completed disk report](../../incident-response/windows-dfir/disk-report.md) · [Disk figure index](disk/screenshots/README.md)
 
 **Figure 33.** FTK Imager recognizes Ext2 and displays the same training note as Autopsy.
 
@@ -163,7 +163,7 @@ Start with **disk forensics**, then move to **memory forensics**. Each guide tel
 
 **You’re done when:** Volatility shows the same process name, ID, and start time. Keep the memory capture private.
 
-[Completed memory report](memory/incident-report.md) · [Memory figure index](memory/screenshots/README.md)
+[Completed memory report](../../incident-response/windows-dfir/memory-report.md) · [Memory figure index](memory/screenshots/README.md)
 
 **Figure 40.** Volatility lists Notepad++ PID 9952, parent PID 8524, and the matching start time.
 

@@ -1,6 +1,6 @@
 # Defender email awareness lab: Screenshot gallery
 
-[Lab guide](README.md) · [Proactive threat hunt](proactive-threat-hunt.md) · [Incident report](incident-report.md)
+[Lab guide](README.md) · [Proactive threat hunt](proactive-threat-hunt.md) · [Incident report](../../incident-response/defender-email-awareness/incident-report.md)
 
 **How to read the screenshots:** Each numbered figure documents a recorded step or result. For example, a successful log-matching screenshot shows that a specific record was found; it does not establish a broader incident. Public images are evidence references, not raw private records.
 
@@ -223,4 +223,4 @@ Expand a group to see its screenshots. Select an image to open it at full size. 
 
 </details>
 
-The [incident report](incident-report.md) uses its own numbering: report Figures 1 and 2 correspond to gallery Figures 47 and 49.
+The [incident report](../../incident-response/defender-email-awareness/incident-report.md) uses its own numbering: report Figures 1 and 2 correspond to gallery Figures 47 and 49.

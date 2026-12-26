@@ -2,7 +2,7 @@
 
 The [CaptiveCrunch reference CSV](captivecrunch-iocs.csv) contains **17 published indicators: 7 domains, 8 IPv4 addresses, and 2 SHA-256 file hashes**. It is a defanged research list, not a Defender or Sentinel import template. The screenshots are walkthrough examples, not evidence of a completed upload. The repository maintainer’s reported intake of the separate Poisoned Source indicators is recorded in the [public hunt report](../public-threat-hunt-2026-12-06.md#indicator-intake-status).
 
-For the **separate mobile hunt**, use the [Poisoned Source IOC pack](poisoned-source.md) and [query 10](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql): 6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes. Keep the two campaigns in separate searches and approved batches. [Sections 2–3](#2-hunt-for-all-17-in-retained-logs) use **CaptiveCrunch** for historical searching and the optional Endpoint policy example. [Sections 5–7](#5-add-a-new-indicator-in-intel-explorer) use **Poisoned Source** to demonstrate Sentinel intelligence entry through Intel explorer.
+For the **separate mobile hunt**, use the [Poisoned Source IOC pack](poisoned-source.md) and [query 10](../../../detection-engineering/APT29/queries/10-poisoned-source-mobile-ioc-matches-mde.kql): 6 domains, 3 IPv4 addresses, and 9 SHA-256 hashes. Keep the two campaigns in separate searches and approved batches. [Sections 2–3](#2-hunt-for-all-17-in-retained-logs) use **CaptiveCrunch** for historical searching and the optional Endpoint policy example. [Sections 5–7](#5-add-a-new-indicator-in-intel-explorer) use **Poisoned Source** to demonstrate Sentinel intelligence entry through Intel explorer.
 
 **What is an Indicator of Compromise (IOC)?** An IOC is a piece of information that may be associated with a threat, such as a filename, digital fingerprint, domain name or IP address. For example, an analyst may compare recorded network activity with a published suspicious domain. A match is a lead to investigate, not proof of infection.
 
@@ -17,7 +17,7 @@ If you have both Azure Home and Advanced Hunting open, switch to the **Advanced 
 | What you want to do | Where to go | Effect |
 | --- | --- | --- |
 | Look for the 17 indicators in past events | **Investigation & response → Hunting → Advanced hunting** | Read-only search against retained logs. No upload or policy change. |
-| Compare Zeek events with a Sentinel lookup | [Sentinel watchlist for query 12](../queries/README.md#2-sentinel--log-analytics-zeek-json) | Separate CSV lookup for matching. An Intel explorer or STIX import does not populate it. |
+| Compare Zeek events with a Sentinel lookup | [Sentinel watchlist for query 12](../../../detection-engineering/APT29/queries/README.md#2-sentinel--log-analytics-zeek-json) | Separate CSV lookup for matching. An Intel explorer or STIX import does not populate it. |
 | Manage indicators for Defender for Endpoint | **Settings → Endpoints → Indicators**, under **Rules** | Creates or changes indicator policy for supported, in-scope devices. |
 | Look up a campaign or manage Sentinel intelligence | **Threat intelligence → Intel explorer** | Searches intelligence and can manage Sentinel indicators when enabled and authorized. It does not by itself block anything in Defender for Endpoint. |
 
@@ -28,7 +28,7 @@ If you have both Azure Home and Advanced Hunting open, switch to the **Advanced 
 ![Defender navigation showing Investigation & response, Hunting, and Advanced hunting](../assets/defender/02_advanced-hunting-navigation.png)
 
 1. Open **Advanced hunting → New query** in Advanced mode. Confirm tenant, authorized devices and search window. Start with the [known-device visibility check](../reference/defender-advanced-hunting.md#3-prove-visibility-before-looking-for-indicators).
-2. Open [Defender query 09](../queries/09-captivecrunch-ioc-matches-mde.kql). Run **Block 1** for seven domains and eight IP addresses against network records. In a separate tab, run **Block 2** for two hashes against file records. The query includes the values already; there is nothing to import or visit.
+2. Open [Defender query 09](../../../detection-engineering/APT29/queries/09-captivecrunch-ioc-matches-mde.kql). Run **Block 1** for seven domains and eight IP addresses against network records. In a separate tab, run **Block 2** for two hashes against file records. The query includes the values already; there is nothing to import or visit.
 3. Use **Run query**. For this read-only route, do not use **Create detection rule** or **Create summary rule**. Set the time picker to cover the query window where data is retained, rather than leaving it at **Last 7 days**.
 
 ![Advanced Hunting toolbar showing Run query and the time-range picker](../assets/defender/03_advanced-hunting-query-toolbar.png)
@@ -107,7 +107,7 @@ This example uses the **three published IPv4 addresses** in the [Sekoia Poisoned
 1. Leave **Revoked** unchecked for a new active indicator. Keep **Confidence → Is null** unless you have a supported numeric score. Leave **Severity level** blank if allowed; a source-reported indicator is not an incident severity.
 2. Use **White** (the legacy label for **TLP:CLEAR**) only if the source permits public sharing, the record contains no restricted details, and your policy allows it. Keep **Target reference** blank unless you have a verified related intelligence object to link.
 3. Review the selected workspace, values, generated pattern, dates, and description. **No conflict found** is a form check, not confirmation that the indicator was saved or seen in your logs. Select **Add** only when approved.
-4. Return to **Indicators**, refresh after a few minutes if needed, and search for the name. Open the saved object and verify its source context, validity and pattern. For a read-only check against retained endpoint records, run [Poisoned Source query 10, Block 1](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql). An intelligence entry is not a local sighting, alert, or block.
+4. Return to **Indicators**, refresh after a few minutes if needed, and search for the name. Open the saved object and verify its source context, validity and pattern. For a read-only check against retained endpoint records, run [Poisoned Source query 10, Block 1](../../../detection-engineering/APT29/queries/10-poisoned-source-mobile-ioc-matches-mde.kql). An intelligence entry is not a local sighting, alert, or block.
 
 ![New TI object review showing confidence, traffic light protocol, severity, an unselected target and the Add button](../assets/defender/09_new-indicator-review.png)
 
@@ -148,7 +148,7 @@ ad.starx-net[.]com
 
 Leave **Revoked** unchecked. Keep **Confidence → Is null** unless you have a supported numeric score. Leave **Severity level** and **Target reference** blank unless your workflow requires them and you have evidence to fill them. Use **White** (the legacy label for **TLP:CLEAR**) only when the source and your policy allow public sharing and the record contains no restricted details.
 
-Confirm the workspace, hostnames, **OR** pattern and dates. Select **Add** only in the authorized workspace, then reopen the entry from **Indicators** to verify it was saved. **No conflict found** is a form check, not proof of a saved indicator or a local sighting. Saving this record doesn't block the domains. To search retained endpoint telemetry without importing anything, use [Poisoned Source query 10, Block 1](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql).
+Confirm the workspace, hostnames, **OR** pattern and dates. Select **Add** only in the authorized workspace, then reopen the entry from **Indicators** to verify it was saved. **No conflict found** is a form check, not proof of a saved indicator or a local sighting. Saving this record doesn't block the domains. To search retained endpoint telemetry without importing anything, use [Poisoned Source query 10, Block 1](../../../detection-engineering/APT29/queries/10-poisoned-source-mobile-ioc-matches-mde.kql).
 
 ![Defender domain indicator review showing confidence, sharing label, severity, relationship fields and Add](../assets/defender/12_domain-indicator-review.png)
 
@@ -201,7 +201,7 @@ If the intended analytics rule doesn't support a grouped pattern, or you need se
 
 *Group 2 review before submission. Reopen the saved record to verify it contains four unique hashes and the correct matching logic.*
 
-To look for the hashes in retained endpoint logs without saving indicators, use [Poisoned Source query 10, Block 2](../queries/10-poisoned-source-mobile-ioc-matches-mde.kql). A matching file record alone doesn't prove execution; records missing SHA-256 are outside the file search's coverage.
+To look for the hashes in retained endpoint logs without saving indicators, use [Poisoned Source query 10, Block 2](../../../detection-engineering/APT29/queries/10-poisoned-source-mobile-ioc-matches-mde.kql). A matching file record alone doesn't prove execution; records missing SHA-256 are outside the file search's coverage.
 
 ## 8. Verify a standalone AndroSnitch indicator
 

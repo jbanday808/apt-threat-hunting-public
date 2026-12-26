@@ -9,10 +9,19 @@
 | Investigation | What the analyst did |
 |---|---|
 | [Patchwork / QuasarRAT](patchwork/incident-report.md) | Local evidence, Defender removal, root cause and cloud-hunt limitations. |
-| [WannaCry](../malware/wannacry/incident-response/incident-report.md) | Unsuccessful launch, evidence review and case disposition. |
-| [BLINDINGCAN research analyzer](../malware/blindingcan/incident-response/incident-report.md) | Benign published-research training report. |
-| [DeskRAT](../malware/deskrat/incident-response/incident-report.md) | Shortcut analysis and incident response recommendations. |
-| [Storm-3429 / Ivanti ITSM](../threat-hunt/storm-3429/incident-response/incident-report.md) | Cloud identity investigation and scoped findings. |
-| [O-UNC-103 / ARTEX](../threat-hunt/o-unc-103/incident-response/incident-report.md) | Cloud identity hunting, evidence and outcome. |
+| [WannaCry](wannacry/incident-report.md) | Unsuccessful launch, evidence review and case disposition. |
+| [BLINDINGCAN research analyzer](blindingcan/incident-report.md) | Benign published-research training report. |
+| [DeskRAT](deskrat/incident-report.md) | Shortcut analysis and incident response recommendations. |
+| [Storm-3429 / Ivanti ITSM](storm-3429/incident-report.md) | Cloud identity investigation and scoped findings. |
+| [O-UNC-103 / ARTEX](o-unc-103/incident-report.md) | Cloud identity hunting, evidence and outcome. |
+| [APT29 training scenario](APT29/example-incident-report.md) | Synthetic example and response playbook. |
+| [ClearFake / ACR-Amatera](clearfake-amatera/incident-report.md) | Packet-based investigation findings. |
+| [Defender email investigation](defender-email-awareness/incident-report.md) | Training email investigation report. |
+| [HashWhisker](hashwhisker/incident-report.md) | Scoped file-hash and endpoint investigation. |
+| [njRAT](njrat/incident-report.md) | Evidence, limitations and response. |
+| [RKPRootkit](rkprootkit/README.md) | Separate static, forensic and hunting reports. |
+| [Linux cron forensic lab](linux-dfir-cron/incident-report.md) | Synthetic evidence report. |
+| [Windows disk and memory](windows-dfir/README.md) | Separate disk and memory training reports. |
+| [SOC escalation](../threat-hunt/soc-escalation/README.md) | Synthetic incident triage and handoff. |
 
-**How to use this section:** Open a guide to find its commands, evidence, findings and limitations. Original guides and screenshots remain in their case folders.
+**How to use this section:** Open a guide to find its commands, evidence, findings and limitations. Detailed guides are organized by discipline; shared evidence and case overviews remain available in the original case folders.

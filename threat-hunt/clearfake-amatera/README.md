@@ -1,6 +1,6 @@
 # ClearFake ClickFix (Fake CAPTCHA): Proactive Threat Hunt
 
-[Threat Hunt index](../README.md) · [Incident report](reports/incident-report.md) · [MITRE ATT&CK mapping](reports/mitre-attack.md) · [Suricata rules](rules/clearfake-hunt.rules) · [Rule explanations](rules/suricata-rules-explained.md) · [YARA IOC rule](rules/clearfake-hostname-iocs.yar) · [Hunt overview](#proactive-threat-hunt-overview) · [Tools used](#tools-used) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
+[Threat Hunt index](../README.md) · [Incident report](../../incident-response/clearfake-amatera/incident-report.md) · [MITRE ATT&CK mapping](reports/mitre-attack.md) · [Suricata rules](../../detection-engineering/clearfake-amatera/rules/clearfake-hunt.rules) · [Rule explanations](../../detection-engineering/clearfake-amatera/rules/suricata-rules-explained.md) · [YARA IOC rule](../../detection-engineering/clearfake-amatera/rules/clearfake-hostname-iocs.yar) · [Hunt overview](#proactive-threat-hunt-overview) · [Tools used](#tools-used) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
 
 **What is ClickFix?** ClickFix is a social-engineering technique that tricks a user into taking an action under the appearance of fixing a problem. For example, a misleading web page may pretend that a visitor needs to perform a verification step. In this case, the analyst examined an existing published network capture; no lure or malware was executed.
 
@@ -340,9 +340,9 @@ A separate later VirusTotal snapshot showed **7/92** flags for `edge.wickenfell[
 
 ## Step 6: Validate the Suricata rules on the full capture
 
-New to Suricata? Read the [line-by-line explanation of both rules](rules/suricata-rules-explained.md), then use the tested rule file below.
+New to Suricata? Read the [line-by-line explanation of both rules](../../detection-engineering/clearfake-amatera/rules/suricata-rules-explained.md), then use the tested rule file below.
 
-Create `clearfake-hunt.rules` in the current Zeek output folder. Copy and paste the whole block, including the last `EOF` on its own line. The [repository rule file](rules/clearfake-hunt.rules) includes line-by-line comments; its two active rules match the copy-ready block below.
+Create `clearfake-hunt.rules` in the current Zeek output folder. Copy and paste the whole block, including the last `EOF` on its own line. The [repository rule file](../../detection-engineering/clearfake-amatera/rules/clearfake-hunt.rules) includes line-by-line comments; its two active rules match the copy-ready block below.
 
 ~~~bash
 cat > clearfake-hunt.rules <<'EOF'
@@ -474,11 +474,11 @@ The verified result was **0 alerts** for these two rules. This establishes that 
 
 **Verdict:** The hypothesis is supported for **network contact and relative ordering**. It is not proven that a particular script ran or that one session caused the next. This was a training exercise; no conclusion about a live endpoint follows from this capture.
 
-**Handoff:** “One training client contacted the reported delivery hostname and five follow-on hostnames. Zeek showed six established follow-on TLS sessions. Suricata returned seven alerts on the training capture and zero on one nonmatching TLS control. This evidence does not identify the encrypted payload or confirm execution or credential theft.” See the [incident report](reports/incident-report.md) for the full timeline, confidence, and evidence limits.
+**Handoff:** “One training client contacted the reported delivery hostname and five follow-on hostnames. Zeek showed six established follow-on TLS sessions. Suricata returned seven alerts on the training capture and zero on one nonmatching TLS control. This evidence does not identify the encrypted payload or confirm execution or credential theft.” See the [incident report](../../incident-response/clearfake-amatera/incident-report.md) for the full timeline, confidence, and evidence limits.
 
 ## Step 9: Optional YARA triage of saved text evidence
 
-Use the [ClearFake YARA rule](rules/clearfake-hostname-iocs.yar) for a **local copy of a text artifact**, such as a Zeek export or a sanitized transcript. Save the `.yar` file in the current working directory before running the commands. Suricata inspects the TLS hostname in packets; YARA looks for hostname text in a file. This rule does not parse the PCAP, decrypt TLS, fetch a URL, identify an Amatera binary, or prove execution.
+Use the [ClearFake YARA rule](../../detection-engineering/clearfake-amatera/rules/clearfake-hostname-iocs.yar) for a **local copy of a text artifact**, such as a Zeek export or a sanitized transcript. Save the `.yar` file in the current working directory before running the commands. Suricata inspects the TLS hostname in packets; YARA looks for hostname text in a file. This rule does not parse the PCAP, decrypt TLS, fetch a URL, identify an Amatera binary, or prove execution.
 
 | Rule part | What it does |
 | --- | --- |

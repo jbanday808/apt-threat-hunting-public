@@ -17,4 +17,4 @@ The following techniques are reported by [Microsoft](https://www.microsoft.com/e
 | Collection | [T1114.002 – Remote Email Collection](https://attack.mitre.org/techniques/T1114/002/) | Retrieves cloud email | Mailbox GETs reviewed; unauthorized collection not confirmed |
 | Collection | [T1119 – Automated Collection](https://attack.mitre.org/techniques/T1119/) | Repeated automated collection | Graph grouping; unauthorized collection not confirmed |
 
-The mapping for T1552.008 reflects campaign reporting; the hunt did not establish chat-message access. See [incident report](../incident-response/incident-report.md).
+The mapping for T1552.008 reflects campaign reporting; the hunt did not establish chat-message access. See [incident report](../../../incident-response/storm-3429/incident-report.md).

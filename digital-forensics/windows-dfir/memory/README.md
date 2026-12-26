@@ -14,7 +14,7 @@
 
 The screenshots sit beside the capture and verification steps. [Open the complete figure index](screenshots/README.md).
 
-[DFIR overview](../README.md) · [Completed memory report](incident-report.md) · [Disk investigation](../disk/README.md)
+[DFIR overview](../README.md) · [Completed memory report](../../../incident-response/windows-dfir/memory-report.md) · [Disk investigation](../disk/README.md)
 
 **Question:** Can Volatility find the same Notepad++ process that PowerShell saw before a RAM capture?
 
@@ -193,7 +193,7 @@ Check **PID, PPID, ImageFileName, and CreateTime**. Match PID, image and creatio
 
 **Finding:** Volatility identified the known Notepad++ program with PID 9952 and the matching creation time. A separate Sysmon Event ID 1 was found in Splunk. These checks verified the training activity, not a malicious process.
 
-Record the capture tool, version, source, UTC, checksum location, and process fields. Mark **not run** or **not verified** if you don't have corresponding evidence. Do not publish raw RAM, private paths or unrelated process rows. This result verifies the known process was visible in the training image. It does not establish malware, compromise, or what the process did. [Read the completed memory report](incident-report.md).
+Record the capture tool, version, source, UTC, checksum location, and process fields. Mark **not run** or **not verified** if you don't have corresponding evidence. Do not publish raw RAM, private paths or unrelated process rows. This result verifies the known process was visible in the training image. It does not establish malware, compromise, or what the process did. [Read the completed memory report](../../../incident-response/windows-dfir/memory-report.md).
 
 **Optional cross-check:** Search the same lab host's existing Sysmon Event 1 in Splunk for the process name, PID and creation time. A matching event validates delivery of that event only. It does not validate network logging or replace the memory result.
 

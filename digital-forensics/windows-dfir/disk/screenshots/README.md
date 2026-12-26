@@ -1,6 +1,6 @@
 # Synthetic disk forensics: evidence screenshots
 
-[Back to the walkthrough](../README.md) · [Incident report](../incident-report.md)
+[Back to the walkthrough](../README.md) · [Incident report](../../../../incident-response/windows-dfir/disk-report.md)
 
 The evidence was a synthetic Ext2 image, not a live disk. The Windows copy matched the recorded SHA-256 before FTK review. Figures keep their original sequence across the separate galleries. Open a figure to see the full-sized image.
 

@@ -122,6 +122,6 @@ jq -c --arg f "$FUID" 'select(.fuid == $f) | {fuid,sha256,seen_bytes,missing_byt
 
 **Copy-ready turnover:** “Between 12:00:00 and 12:00:05 UTC on January 1, 2026, the training sensor recorded 12 events and 9 matching fields. Both clients used the shared IP, but only `CTlsA01` showed the exact training hostname. `CHttpB01` used a different HTTP hostname. No endpoint execution, account impact, or real-world exposure was assessed.”
 
-For an authorized hunt, pass the UTC window, native evidence IDs and missing sources to the next analyst using the [turnover checklist](hunt-validation-checklist.md#4-conducting-a-good-turnover). Corroborated unauthorized activity belongs in the [incident response workflow](incident-response-and-mitigation.md), not in this lab report.
+For an authorized hunt, pass the UTC window, native evidence IDs and missing sources to the next analyst using the [turnover checklist](hunt-validation-checklist.md#4-conducting-a-good-turnover). Corroborated unauthorized activity belongs in the [incident response workflow](../../../incident-response/APT29/incident-response-and-mitigation.md), not in this lab report.
 
-[Full Zeek command reference](../zeek/commands.md) · [Equivalent SPL and KQL](../queries/README.md) · [Training PowerPoint](../deliverables/APT29_Training_Hunt_Readout.pptx)
+[Full Zeek command reference](../zeek/commands.md) · [Equivalent SPL and KQL](../../../detection-engineering/APT29/queries/README.md) · [Training PowerPoint](../deliverables/APT29_Training_Hunt_Readout.pptx)

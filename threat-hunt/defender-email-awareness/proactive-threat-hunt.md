@@ -1,6 +1,6 @@
 # Proactive threat hunt: Microsoft Defender email awareness lab
 
-[Back to the lab guide](README.md) · [Incident response and mitigation](incident-response.md) · [Incident report](incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md)
+[Back to the lab guide](README.md) · [Incident response and mitigation](../../incident-response/defender-email-awareness/incident-response.md) · [Incident report](../../incident-response/defender-email-awareness/incident-report.md) · [MITRE ATT&CK mapping](mitre-attack.md)
 
 **Goal:** Practice looking for known activity without waiting for an alert. This is a controlled delivery check, not a search that confirmed a phishing incident. Use the separate plain-text test email, not the training preview.
 
@@ -74,8 +74,8 @@ For a future suspicious email, start with the reported message and look for matc
 ## Step 5: Hand off or close
 
 1. Record the hypothesis, UTC window, sources checked, matches, gaps, and next action.
-2. Close the scoped **CAT 0: Training and Exercises** lab record. See the [incident report](incident-report.md).
-3. If a future hunt finds corroborated suspicious activity, follow the [incident response workflow](incident-response.md) rather than using this lab’s disposition.
+2. Close the scoped **CAT 0: Training and Exercises** lab record. See the [incident report](../../incident-response/defender-email-awareness/incident-report.md).
+3. If a future hunt finds corroborated suspicious activity, follow the [incident response workflow](../../incident-response/defender-email-awareness/incident-response.md) rather than using this lab’s disposition.
 
 **Example handoff:** “Outlook and Defender Explorer confirmed test delivery. Splunk matched one manually imported event. Advanced Hunting returned no matching rows; cause unverified. No incident confirmed.”
 

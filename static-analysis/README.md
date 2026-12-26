@@ -9,9 +9,9 @@
 | Investigation | What the analyst did |
 |---|---|
 | [Patchwork / QuasarRAT](patchwork/README.md) | File identity, hashes and readable strings. |
-| [WannaCry](../malware/wannacry/static-analysis/README.md) | PE format, SHA-256 and extracted strings. |
-| [DeskRAT](../malware/deskrat/README.md) | Windows shortcut metadata and file identity. |
-| [RKPRootkit](../malware/rkprootkit/README.md) | Preserved driver-file evidence and static findings. |
-| [BLINDINGCAN research analyzer](../malware/blindingcan/README.md) | Benign research-based executable examined offline. |
+| [WannaCry](wannacry/README.md) | PE format, SHA-256 and extracted strings. |
+| [DeskRAT](deskrat/README.md) | Windows shortcut metadata and file identity. |
+| [RKPRootkit](rkprootkit/README.md) | Preserved driver-file evidence and static findings. |
+| [BLINDINGCAN research analyzer](blindingcan/README.md) | Benign research-based executable examined offline. |
 
-**How to use this section:** Open a guide to find its commands, evidence, findings and limitations. Original guides and screenshots remain in their case folders.
+**How to use this section:** Open a guide to find its commands, evidence, findings and limitations. Detailed guides are organized by discipline; shared evidence and case overviews remain available in the original case folders.

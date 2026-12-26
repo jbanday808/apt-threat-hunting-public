@@ -9,9 +9,13 @@
 | Investigation | What the analyst did |
 |---|---|
 | [Patchwork / QuasarRAT](patchwork/README.md) | Exact-sample YARA rule and Microsoft Defender KQL. |
-| [WannaCry](../malware/wannacry/detection-engineering/README.md) | YARA and SPL detection examples. |
-| [BLINDINGCAN research analyzer](../malware/blindingcan/detection-engineering/README.md) | Published-research indicators and defensive query guidance. |
-| [APT29 query desk](../threat-hunt/APT29/queries/README.md) | SPL and KQL hunting queries. |
-| [ClearFake / ACR-Amatera](../threat-hunt/clearfake-amatera/README.md) | Network and file detection using saved training evidence. |
+| [WannaCry](wannacry/README.md) | YARA and SPL detection examples. |
+| [BLINDINGCAN research analyzer](blindingcan/README.md) | Published-research indicators and defensive query guidance. |
+| [APT29 query desk](APT29/queries/README.md) | SPL and KQL hunting queries. |
+| [ClearFake / ACR-Amatera](clearfake-amatera/README.md) | Network and file detection using saved training evidence. |
+| [O-UNC-103 / ARTEX](o-unc-103/queries/README.md) | Microsoft identity and endpoint KQL. |
+| [Storm-3429](storm-3429/queries/README.md) | Microsoft Graph, application sign-in and Azure KQL. |
+| [HashWhisker](hashwhisker/rules/hashwhisker_exact.yar) | Exact-sample YARA rule. |
+| [njRAT](njrat/rules/README.md) | YARA rule, static indicators and validation. |
 
-**How to use this section:** Open a guide to find its commands, evidence, findings and limitations. Original guides and screenshots remain in their case folders.
+**How to use this section:** Open a guide to find its commands, evidence, findings and limitations. Detailed guides are organized by discipline; shared evidence and case overviews remain available in the original case folders.

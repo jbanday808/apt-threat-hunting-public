@@ -9,7 +9,7 @@
 | Investigation | What the analyst did |
 |---|---|
 | [Patchwork / QuasarRAT](patchwork/README.md) | Ghidra: structure, imports, strings and function inventory. |
-| [WannaCry](../malware/wannacry/reverse-engineering/README.md) | Ghidra: program structure, defined strings and functions. |
-| [BLINDINGCAN research analyzer](../malware/blindingcan/reverse-engineering/README.md) | IDA Pro: inspect a benign training program. |
+| [WannaCry](wannacry/README.md) | Ghidra: program structure, defined strings and functions. |
+| [BLINDINGCAN research analyzer](blindingcan/README.md) | IDA Pro: inspect a benign training program. |
 
-**How to use this section:** Open a guide to find its commands, evidence, findings and limitations. Original guides and screenshots remain in their case folders.
+**How to use this section:** Open a guide to find its commands, evidence, findings and limitations. Detailed guides are organized by discipline; shared evidence and case overviews remain available in the original case folders.
