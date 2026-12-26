@@ -4,6 +4,16 @@ Practical guides for investigating security alerts, preserving evidence, and tes
 
 [Threat Hunt](threat-hunt/README.md) · [Digital Forensics](digital-forensics/README.md) · [Malware Analysis](malware/README.md)
 
+## Investigation disciplines
+
+| Section | What you'll learn |
+|---|---|
+| [Static Analysis](static-analysis/README.md) | Examine files without running them. |
+| [Reverse Engineering](reverse-engineering/README.md) | Understand compiled programs using Ghidra and IDA Pro. |
+| [Dynamic Analysis](dynamic-analysis/README.md) | Review recorded endpoint activity and harmless monitoring exercises. |
+| [Detection Engineering](detection-engineering/README.md) | Create and validate defensive rules and searches. |
+| [Incident Response](incident-response/README.md) | Document findings, assess scope and coordinate response. |
+
 ## Start here
 
 | If you want to… | Start with | What you need |
