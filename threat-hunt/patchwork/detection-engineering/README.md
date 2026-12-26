@@ -1,6 +1,6 @@
 # Detection engineering: QuasarRAT YARA and Microsoft Defender KQL
 
-[Back to walkthrough](../README.md) · [YARA rule](rules/quasarrat_combined_static_ioc.yar) · [Fine-tuned KQL queries](kql/README.md)
+[Back to walkthrough](../README.md) · [YARA rule](rules/quasarrat_combined_static_ioc.yar) · [Fine-tuned KQL queries](kql/README.md) · [Proactive threat hunt](../threat-hunt/README.md)
 
 **What is detection engineering?** Creating and testing rules that identify suspicious activity. For example, an analyst can test whether a rule recognizes an identified malicious file while leaving a harmless file unmatched.
 

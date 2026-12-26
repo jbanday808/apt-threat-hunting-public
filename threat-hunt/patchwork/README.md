@@ -107,7 +107,7 @@ Run the eight documented KQL searches, including coverage and seven indicator ch
 
 *Figure 38: Seven-day VM cloud coverage: five log types, 25,841 records, latest December 25.*
 
-[Fine-tuned KQL queries (Figures 38–45)](detection-engineering/kql/README.md)
+[Proactive threat hunt walkthrough](threat-hunt/README.md) · [Fine-tuned KQL queries (Figures 38–45)](detection-engineering/kql/README.md)
 
 ### Step 11 – MITRE ATT&CK and response
 Map the observed lab launch and Defender-reported task artifacts separately from historical campaign behavior. Do not assume successful persistence or outside access.
@@ -138,6 +138,7 @@ Document the observed local events, incomplete cloud coverage, containment measu
 - [Screenshot index](screenshots/README.md): 45 sanitized figures.
 - [Troubleshooting, errors and fixes](troubleshooting/README.md)
 - [Digital forensics and evidence limitations](digital-forensics/README.md)
+- [Proactive threat hunt](threat-hunt/README.md)
 - [YARA and KQL](detection-engineering/README.md)
 
 **Evidence note:** No malware sample, raw private logs or quarantine contents are included. IDA Pro, Splunk SPL and disk-image forensic acquisition were not completed in this case; do not claim results from those tools.

@@ -1,6 +1,6 @@
 # TheHive-style hunt report: Patchwork / QuasarRAT
 
-[Walkthrough](../README.md) · [Response guide](incident-response.md) · [Screenshot index](../screenshots/README.md)
+[Walkthrough](../README.md) · [Proactive threat hunt](../threat-hunt/README.md) · [Response guide](incident-response.md) · [Screenshot index](../screenshots/README.md)
 
 **Category:** [CAT 2 – User Level Intrusion](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52), simulated lab classification only. The historical category requires unauthorized non-privileged access, which was not confirmed. The authorized exercise remains CAT 0 in actual reporting context. No production incident or threat-actor attribution was established.
 

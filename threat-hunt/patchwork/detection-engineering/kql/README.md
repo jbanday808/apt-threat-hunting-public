@@ -1,6 +1,6 @@
 # Fine-tuned KQL threat hunting: QuasarRAT
 
-[Back to walkthrough](../../README.md) · [YARA detection](../README.md)
+[Back to walkthrough](../../README.md) · [YARA detection](../README.md) · [Proactive threat hunt](../../threat-hunt/README.md)
 
 **What is KQL?** Kusto Query Language searches collected security records in Microsoft Defender. For example, an analyst can search a file's fingerprint and check whether a recorded event matches it.
 
