@@ -1,0 +1,4 @@
+DeviceEvents
+| where Timestamp > ago(7d)
+| where ActionType contains "ScheduledTask"
+| where AdditionalFields contains "BraveUpdate"

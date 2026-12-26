@@ -1,0 +1,4 @@
+AlertEvidence
+| where Timestamp > ago(7d)
+| where FileName in~ ("BraveBrowserSetup-BRV010.exe", "BraveSetup.exe", "BraveUpdate.exe") or ThreatFamily contains "Quasar"
+| project Timestamp, AlertId, DeviceName, FileName, ThreatFamily

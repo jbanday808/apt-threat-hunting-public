@@ -1,0 +1,4 @@
+union withsource=LogType DeviceProcessEvents, DeviceFileEvents, DeviceEvents, DeviceRegistryEvents, DeviceNetworkEvents
+| where Timestamp >= ago(7d)
+| where DeviceName =~ "LAB-VM" or DeviceName startswith "LAB-VM."
+| summarize Events=count(), LastSeen=max(Timestamp) by LogType

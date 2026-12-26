@@ -1,0 +1,3 @@
+DeviceFileEvents
+| where Timestamp > ago(7d)
+| where SHA1 =~ "ec7cc8f5e5a5da70909bdcab878dc396b27f4771"

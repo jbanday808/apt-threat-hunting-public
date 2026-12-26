@@ -1,0 +1,4 @@
+DeviceFileEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("BraveBrowserSetup-BRV010.exe", "BraveSetup.exe", "BraveUpdate.exe")
+| project Timestamp, DeviceName, ActionType, FileName, FolderPath

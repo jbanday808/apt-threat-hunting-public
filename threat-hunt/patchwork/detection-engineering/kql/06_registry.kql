@@ -1,0 +1,4 @@
+DeviceRegistryEvents
+| where Timestamp > ago(7d)
+| where RegistryKey contains "BraveUpdate" or RegistryValueData contains "BraveUpdate"
+| project Timestamp, DeviceName, ActionType, RegistryKey, RegistryValueData
