@@ -18,12 +18,12 @@
 - Maintain supported endpoint security, monitoring and tested backups.
 - **Maintain a verified VM baseline.** After restoring the lab and confirming the completed Defender scan found zero threats, create a new recovery snapshot. Keep the VM isolated and use the snapshot as a starting point for the next authorized investigation.
 
-![Figure 48: Post-restore baseline snapshot created.](../../threat-hunt/patchwork/screenshots/48_winhunt01_verified_baseline_snapshot.png)
-
-*Figure 48: Baseline snapshot created December 26, 2026, at 11:18:26 AM HST. This is a recovery point, not a guarantee that every threat was detected.*
-
 - Apply updates, restrict unapproved software and remove unnecessary administrative access.
 - Preserve evidence before recovery; never reconnect a potentially compromised evidence system.
 - Validate results before broad production detection or blocking changes.
 
 The central [root cause analysis](incident-report.md#root-cause-analysis) avoids repeating findings.
+
+![Figure 48: Post-restore baseline snapshot created.](../../threat-hunt/patchwork/screenshots/48_winhunt01_verified_baseline_snapshot.png)
+
+*Figure 48: Baseline snapshot created December 26, 2026, at 11:18:26 AM HST. This is a recovery point, not a guarantee that every threat was detected.*
