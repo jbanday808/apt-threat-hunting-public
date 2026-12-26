@@ -3,9 +3,9 @@
 **Author:** James Banday  
 **Date:** December 26, 2026 (HST)  
 **Case ID:** INC2026-1226-PATCHWORK  
-**Outcome:** **CAT 0 – Training and Exercises; cloud hunt INCONCLUSIVE**
+**Outcome:** **CAT 2 – User Level Intrusion (simulated training label); cloud hunt INCONCLUSIVE**
 
-An authorized isolated laboratory investigation of a QuasarRAT-associated sample, covering threat intelligence, static analysis, Ghidra reverse engineering, Windows forensic monitoring, detection engineering and incident response. The sample was launched in the lab despite an initialization error; security software reported backdoor-related artifacts. No production compromise, external command-and-control communication or attribution to Patchwork was confirmed.
+An authorized isolated laboratory investigation of a QuasarRAT-associated sample, covering threat intelligence, static analysis, Ghidra reverse engineering, Windows forensic monitoring, detection engineering and incident response. The sample was launched in the lab despite an initialization error; security software reported backdoor-related artifacts. No production compromise, unauthorized user-level access, external command-and-control communication or attribution to Patchwork was confirmed. The historical CAT 2 designation is a simulated scenario label only; the authorized exercise remains CAT 0 in actual reporting context.
 
 ## Overview
 
