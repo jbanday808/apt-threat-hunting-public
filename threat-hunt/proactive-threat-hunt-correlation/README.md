@@ -237,6 +237,20 @@ python3 correlate_hunts.py --add "New Hunt" T1071.001 T1059.001
 
 If an individual layer already exists, edit that layer in `layers/` and rerun Step 2 instead. The two training-only controls are excluded by filename. Keep combined layers outside the `layers/` folder.
 
+#### Optional: Test the automation with an example hunt
+
+Only in the temporary test workspace, run:
+
+```bash
+python3 correlate_hunts.py --add "Example Future Hunt" T1071.001 T1059.001
+```
+
+**Overview:** Adds one simulated hunt and automatically recalculates the correlation. This is a test, not an actual new threat hunt.
+
+![Figure 11: Adding an example hunt](screenshots/10_automation_add_example_hunt.png)
+
+**Figure 11:** Live test confirms 11 hunts, 31 unique techniques and five hunts sharing the highest-scored technique. The published real-hunt dataset remains unchanged.
+
 ### Step 4 – View the updated matrix
 
 1. Open [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
