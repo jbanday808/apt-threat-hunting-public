@@ -1,0 +1,417 @@
+# Detection Engineering Cheat Sheet | Defensive Research & Windows Telemetry
+
+**Author:** James Banday  
+**Date:** December 27, 2026 (HST)  
+**Status:** Study reference in progress  
+
+A beginner-friendly reference for researching attacker behavior, comparing detection coverage and observing normal Windows process and file activity. These are original, reusable defensive exercises based on public documentation. Use only your own or authorized laboratory systems.
+
+> Learning context: HTB Academy's Introduction to Detection Engineering. This is not a course solution or walkthrough. It does not contain assessment questions, flags, lab credentials, proprietary course material or lab-specific answers.
+
+## Overview
+
+### What is detection engineering?
+
+Creating and validating ways to identify suspicious activity. For example, an analyst can monitor unusual processes rather than relying only on a known malicious file name.
+
+### What I learned
+
+| Concept | Plain-language meaning |
+|---|---|
+| Pyramid of Pain | A file fingerprint is easy for attackers to change; detecting recurring behaviors is generally more durable. |
+| MITRE ATT&CK | Common vocabulary for attacker goals (tactics), methods (techniques) and individual implementations (procedures). |
+| MITRE CAR | Example detection analytics and their required evidence sources. |
+| MITRE D3FEND | Defensive methods and the system artifacts they examine. |
+| ATT&CK Navigator | Color-coded visual comparison of techniques across hunts. |
+| Windows telemetry | Records and observations that describe activity on a computer. |
+| WinAPI and Frida | Windows functions and a tool for observing their arguments in an authorized test process. |
+
+**Analysis objective:** Select a technique, choose suitable telemetry, examine the recorded activity, validate a harmless control and document evidence gaps.
+
+## Tools and software used
+
+| Tool | Purpose |
+|---|---|
+| Kali Linux, Python, curl, jq, grep | Retrieve and examine public threat and detection references. |
+| ATT&CK Python Client | Retrieve structured MITRE ATT&CK data. |
+| ATT&CK Navigator | Compare and score techniques. |
+| Windows PowerShell and CMD | Inspect Windows records and start harmless test processes. |
+| Frida | Observe application calls in a disposable user-owned lab process. |
+| Microsoft Sysmon | Review process, network and file-related activity when collected. |
+
+## 1. Kali Linux – Command essentials
+
+```bash
+python3 -m venv ~/attackcti-env
+```
+**Overview:** Creates an isolated Python environment.
+
+```bash
+source ~/attackcti-env/bin/activate
+```
+**Overview:** Activates the environment.
+
+```bash
+python -m pip install attackcti requests taxii2-client
+```
+**Overview:** Installs the Python packages for working with ATT&CK data. If installation fails, consult the [ATT&CK Python Client documentation](https://attackcti.com/).
+
+```bash
+python -m pip show attackcti
+```
+**Overview:** Displays the installed package version.
+
+| Command pattern | Overview |
+|---|---|
+| `curl -fsSL URL` | Retrieves public content and follows redirects. |
+| `jq 'keys'` | Lists the fields in a JSON response. |
+| `grep -i 'term' file.txt` | Finds matching text without case sensitivity. |
+| `grep -oE 'pattern' file.txt` | Displays only the matching text. |
+| `sed 's/<[^>]*>//g'` | Removes simple HTML tags from a text stream; not a full HTML parser. |
+| `xdg-open FILE_OR_URL` | Opens a file or website in the default application. |
+
+Replace placeholders with your chosen public reference or authorized file.
+
+## 2. MITRE ATT&CK – Research attacker behavior
+
+Run these commands with the Python environment activated. They retrieve public ATT&CK data; no target system is required.
+
+```bash
+python3 -c "from attackcti import attack_client; c=attack_client(); print(sorted(c.get_enterprise().keys()))"
+```
+**Overview:** Lists the available Enterprise ATT&CK data categories.
+
+```bash
+python3 -c "from attackcti import attack_client; c=attack_client(); print([t['name'] for t in c.get_enterprise_tactics()])"
+```
+**Overview:** Lists attacker goals in the Enterprise matrix.
+
+```bash
+python3 -c "from attackcti import attack_client; c=attack_client(); print([t['name'] for t in c.get_enterprise_techniques()[:5]])"
+```
+**Overview:** Displays a small example of documented attacker methods.
+
+```bash
+python3 -c "from attackcti import attack_client; c=attack_client(); print(len(c.get_enterprise_relationships()))"
+```
+**Overview:** Counts recorded relationships between ATT&CK objects.
+
+```bash
+deactivate
+```
+**Overview:** Exits the isolated Python environment.
+
+**What I learned:** STIX is a structured format for threat intelligence; TAXII is a way to exchange that information. ATT&CK data changes over time. Record the version and distinguish public reporting from local evidence.
+
+[ATT&CK Enterprise matrix](https://attack.mitre.org/matrices/enterprise/) · [ATT&CK Python Client](https://attackcti.com/playground/2-Collect_Matrix_Specific_Functions.html)
+
+## 3. MITRE CAR – Find detection ideas
+
+**What is CAR?** A collection of example analytics that helps analysts understand what activity to look for and which data is required.
+
+```bash
+xdg-open https://car.mitre.org/analytics/by_technique
+```
+**Overview:** Opens the public detection catalog by technique.
+
+```bash
+git clone --depth 1 https://github.com/mitre-attack/car.git ~/car-reference
+```
+**Overview:** Downloads the public analytic definitions for offline reading. Skip this if the folder already exists.
+
+```bash
+grep -Ril 'T1059' ~/car-reference/analytics
+```
+**Overview:** Lists analytic files referencing command and scripting behavior.
+
+```bash
+CAR_FILE="$HOME/car-reference/analytics/CAR-2013-07-005.yaml"
+```
+**Overview:** Selects a published analytic definition for review.
+
+```bash
+grep -nEi 'EventCode|EventID|Event ID' "$CAR_FILE"
+```
+**Overview:** Searches the selected rule for event identifiers, if present.
+
+**What I learned:** First identify the behavior, then the necessary logs, and then the detection logic. Confirm the log source exists before running an analytic. A rule match requires investigation, not an immediate incident declaration.
+
+[Public CAR repository](https://github.com/mitre-attack/car)
+
+## 4. MITRE D3FEND – Research defensive methods
+
+**What is D3FEND?** A knowledge graph that connects security countermeasures with the behaviors and artifacts they address.
+
+```bash
+xdg-open https://d3fend.mitre.org/
+```
+**Overview:** Opens the defensive technique matrix.
+
+```bash
+curl -fsSL 'https://d3fend.mitre.org/api/offensive-technique/attack/T1059.001.json' | jq 'keys'
+```
+**Overview:** Retrieves a public technique reference and inspects the JSON fields.
+
+```bash
+curl -fsSL 'https://d3fend.mitre.org/api/offensive-technique/attack/T1059.001.json' |
+  jq -r '[.off_to_def.results.bindings[]? | .def_tech_label.value // empty] | unique[]'
+```
+**Overview:** Lists related defensive technique names returned by the API.
+
+```bash
+curl -fsSL 'https://d3fend.mitre.org/api/technique/d3f:ProcessSpawnAnalysis.json' |
+  jq -r '[.def_to_off.results.bindings[]? | .def_artifact_label.value // empty] | unique[]'
+```
+**Overview:** Lists related artifacts from an example process-monitoring technique, where available.
+
+**What I learned:** ATT&CK describes attacker methods; CAR suggests analytics; D3FEND helps identify defensive approaches. API schemas and mappings can change. Empty output does not mean that a defensive method is unavailable.
+
+[D3FEND API documentation](https://next.d3fend.mitre.org/api-docs/)
+
+## 5. ATT&CK Navigator – Compare documented threat hunts
+
+```bash
+xdg-open https://mitre-attack.github.io/attack-navigator/
+```
+**Overview:** Opens the interactive matrix in your browser.
+
+1. Create an Enterprise layer for each investigation.
+2. Select only the techniques supported or considered in the hunt.
+3. Assign the same score per mapped technique, such as 10.
+4. Under **Create Layer from Other Layers**, combine the scores.
+
+```text
+a+b
+```
+**Overview:** Adds the technique scores from two existing layers. Use the actual yellow layer variables shown in Navigator.
+
+**What I learned:** A high score means the technique was mapped in more hunts, not that it was confirmed malicious. Use the full context and evidence before prioritizing detections.
+
+[My 10-hunt correlation, ready-made JSON layers and manual guide](../../threat-hunt/proactive-threat-hunt-correlation/README.md)
+
+### Capture a training screenshot in Kali (Xfce)
+
+```bash
+xfce4-screenshooter -f -d 10 -s ~/navigator_example.png
+```
+**Overview:** Takes a full-screen screenshot after ten seconds.
+
+```bash
+xdg-open ~/navigator_example.png
+```
+**Overview:** Opens the saved screenshot. Check it for sensitive information before sharing.
+
+## 6. Windows – Understand telemetry and check visibility
+
+Use an authorized Windows VM for these read-only checks.
+
+| Source | What I learned |
+|---|---|
+| Windows Security and Sysmon | Record selected process and system activity when configured. |
+| ETW (Event Tracing for Windows) | Provides event tracing from many operating system and application providers. |
+| Kernel callbacks | Can notify a security driver about supported operating system activity. |
+| Native API and system calls | Connect application requests to lower-level operating system services. |
+| NDIS and Windows Filtering Platform | Support observing and filtering network traffic at different levels. |
+| File-system minifilters | Observe or filter selected file operations. |
+| AMSI (Antimalware Scan Interface) | Allows integrated applications to submit content for malware scanning. |
+| User-mode instrumentation | Can observe API arguments without proving all activity is captured. |
+
+### Connect to your authorized Windows VM
+
+Run from Kali:
+
+```bash
+xfreerdp3 /v:LAB_WINDOWS_IP /u:LAB_USER /dynamic-resolution
+```
+**Overview:** Opens Remote Desktop. Replace the placeholders with your authorized VM details and enter the password when prompted.
+
+### Read Windows logs (PowerShell)
+
+```powershell
+Get-WinEvent -ListLog '*Sysmon*' | Select-Object LogName, RecordCount
+```
+**Overview:** Checks whether a Sysmon event channel is present and has records.
+
+```powershell
+Get-WinEvent -FilterHashtable @{
+    LogName = 'Microsoft-Windows-Sysmon/Operational'
+    Id = 1
+    StartTime = (Get-Date).AddHours(-1)
+} -MaxEvents 10 | Select-Object TimeCreated, Id, Message
+```
+**Overview:** Reviews recent Sysmon process-creation events, if collected.
+
+```powershell
+Get-WinEvent -FilterHashtable @{
+    LogName = 'Security'
+    Id = 4688
+    StartTime = (Get-Date).AddHours(-1)
+} -MaxEvents 10 | Select-Object TimeCreated, Id, Message
+```
+**Overview:** Reviews the Windows Security process-creation audit records, if enabled and authorized. Command-line logging requires additional configuration.
+
+```powershell
+Get-WinEvent -ListProvider '*Kernel*' | Select-Object Name
+```
+**Overview:** Lists available kernel-related event providers. A listed provider does not prove that events are collected.
+
+### Inspect Windows defensive components
+
+```powershell
+Get-Item "$env:SystemRoot\System32\amsi.dll"
+```
+**Overview:** Checks the installed antimalware scanning library.
+
+```powershell
+Get-AuthenticodeSignature "$env:SystemRoot\System32\amsi.dll"
+```
+**Overview:** Examines the file's digital signature.
+
+```powershell
+[Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$env:SystemRoot\System32\amsi.dll")) -cmatch 'AmsiInitialize'
+```
+**Overview:** Checks whether a documented function name appears in the DLL's binary text; this does not prove export, invocation or scan results.
+
+```cmd
+dumpbin /exports %SystemRoot%\System32\amsi.dll | findstr Amsi
+```
+**Overview:** Lists matching exported names. Requires the Visual Studio Developer Command Prompt; it is not a standard CMD or PowerShell command.
+
+```powershell
+fltmc filters
+```
+**Overview:** Lists currently attached file-system minifilter drivers. Use an authorized elevated prompt if required.
+
+```powershell
+Get-NetAdapterBinding | Select-Object Name, DisplayName, Enabled
+```
+**Overview:** Lists network adapter components and their binding status; this is an inventory, not a detection test.
+
+**What I learned:** Logs, providers and installed components describe different types of visibility. Check the time range, permissions and collection configuration before judging an empty result.
+
+[Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) · [Windows process auditing](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-process-creation) · [AMSI documentation](https://learn.microsoft.com/en-us/windows/win32/amsi/antimalware-scan-interface-portal) · [Filter Manager](https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/filter-manager-concepts) · [Windows Filtering Platform](https://learn.microsoft.com/en-us/windows/win32/fwp/)
+
+## 7. Frida – Observe benign application activity
+
+**What is Frida?** A dynamic instrumentation toolkit that can observe function calls in a running process. This independent practice uses only your own disposable CMD window and a harmless text file. Do not instrument security software, third-party processes or sensitive sessions.
+
+### Step 1 – Start your test process
+
+In Windows PowerShell:
+
+```powershell
+Start-Process cmd.exe -PassThru | Select-Object Id
+```
+**Overview:** Opens CMD and displays its process ID (PID). Keep that test window open.
+
+In the newly opened CMD:
+
+```cmd
+echo detection-engineering-demo>"%TEMP%\telemetry-demo.txt"
+```
+**Overview:** Creates a harmless text file owned by the lab user.
+
+### Step 2 – Prepare a telemetry script
+
+In PowerShell:
+
+```powershell
+notepad "$env:USERPROFILE\telemetry-demo.js"
+```
+**Overview:** Opens the JavaScript file for editing.
+
+Paste and save the code below, or download the [ready-to-use demo script](scripts/telemetry-demo.js):
+
+```javascript
+function findApi(name) {
+    return typeof Module.getExportByName === 'function'
+        ? Module.getExportByName('kernel32.dll', name)
+        : Process.getModuleByName('kernel32.dll').getExportByName(name);
+}
+
+Interceptor.attach(findApi('CreateProcessW'), {
+    onEnter(args) {
+        if (args[1].isNull()) return;
+        const command = args[1].readUtf16String();
+        if (command && /hostname\.exe/i.test(command)) {
+            console.log('Process command: ' + command);
+        }
+    }
+});
+
+Interceptor.attach(findApi('CreateFileW'), {
+    onEnter(args) {
+        if (args[0].isNull()) return;
+        const file = args[0].readUtf16String();
+        if (file && file.toLowerCase().endsWith('telemetry-demo.txt')) {
+            console.log('Demo file: ' + file);
+            console.log('Requested access: 0x'
+                + args[1].toUInt32().toString(16));
+        }
+    }
+});
+```
+**Overview:** Logs a benign process command and requested access to the demo file. It does not alter the function arguments or disable any security control. The function lookup accommodates both Frida 16 and newer API styles.
+
+### Step 3 – Attach to the test process
+
+Open an Anaconda Prompt or CMD with Frida installed:
+
+```cmd
+frida --version
+```
+**Overview:** Displays the installed Frida version.
+
+```cmd
+frida -p PID -l "%USERPROFILE%\telemetry-demo.js"
+```
+**Overview:** Attaches Frida to the PID from Step 1 and loads the monitoring script. Replace PID with your own test process ID.
+
+### Step 4 – Generate harmless telemetry
+
+In the monitored CMD window:
+
+```cmd
+hostname.exe
+```
+**Overview:** Starts a benign process; observe its command string in Frida.
+
+```cmd
+type "%TEMP%\telemetry-demo.txt"
+```
+**Overview:** Reads the demo file; observe the requested file access value in Frida.
+
+Type `exit` in the Frida prompt to detach after the exercise.
+
+**What I learned:** Process creation and file activity have different API arguments. A recorded request describes requested activity, not necessarily a successful operation. Corroborate with Sysmon or Windows event logs if they are enabled.
+
+[Frida JavaScript API](https://frida.re/docs/javascript-api/) · [Windows process creation API](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw) · [Windows file API](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew)
+
+## Troubleshooting
+
+| Issue | Fix |
+|---|---|
+| `Start-Process` not recognized | You're in CMD. Run `powershell` first. |
+| Empty PowerShell file path | Set the variable before using it, or use the full path in the command. |
+| `dumpbin` not recognized | Use Visual Studio Developer Command Prompt, or the read-only PowerShell alternative above. |
+| Python package unavailable | Activate your virtual environment and verify the package version. |
+| No Frida output | Verify the PID and script path; run the benign test in the monitored CMD, not the Frida console. |
+| No event log results | Check logging configuration, retention, permissions and time range. Do not infer absence of activity. |
+| Navigator Create button disabled | Use the same Enterprise version and visible layer variables. Keep within its ten-layer limit. |
+
+## Summary of Findings
+
+- Use ATT&CK to organize behaviors, CAR to find analytic examples, D3FEND to research defensive methods, and Navigator to compare priorities.
+- Establish telemetry coverage before interpreting a search result.
+- Test detection logic with known benign activity and document what the evidence actually supports.
+- Preserve privacy and distinguish intelligence, hypotheses, and verified observations.
+
+## References
+
+- [HTB Academy – Introduction to Detection Engineering](https://academy.hackthebox.com/course/preview/introduction-to-detection-engineering) — learning context.
+- [HTB publication guidelines](https://help.hackthebox.com/en/articles/5188925-streaming-writeups-walkthrough-guidelines).
+- [MITRE ATT&CK](https://attack.mitre.org/) · [MITRE CAR](https://car.mitre.org/) · [MITRE D3FEND](https://d3fend.mitre.org/) · [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
+- [Microsoft Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent) · [Sysmon event descriptions](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events).
+- [Frida JavaScript API](https://frida.re/docs/javascript-api/) · [FreeRDP on Kali](https://www.kali.org/tools/freerdp3/).
+
+[Detection Engineering index](../README.md) · [Repository home](../../README.md)
