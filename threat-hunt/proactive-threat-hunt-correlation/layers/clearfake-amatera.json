@@ -1,0 +1,310 @@
+{
+  "name": "ClearFake ClickFix / ACR-Amatera",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.3.2",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Repository-documented ATT&CK technique overlap: 10 points per mapped case. Reported, potential, unassessed and authorized lab behavior are not confirmed adversary activity. ClearFake ClickFix / ACR-Amatera",
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false,
+    "aggregateFunction": "sum",
+    "expandedSubtechniques": "annotated"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1041",
+      "score": 10,
+      "color": "#f16b6b",
+      "comment": "ClearFake ClickFix / ACR-Amatera — Not assessed or insufficient evidence: No stolen data established in encrypted exchanges.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Case count",
+          "value": "1"
+        },
+        {
+          "name": "Scoring",
+          "value": "10 per mapped hunt; not confidence, detection coverage or compromise"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1041/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 10,
+      "color": "#f16b6b",
+      "comment": "ClearFake ClickFix / ACR-Amatera — Partial corroboration, full technique not established: PowerShell user-agent is a clue, not process evidence.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Case count",
+          "value": "1"
+        },
+        {
+          "name": "Scoring",
+          "value": "10 per mapped hunt; not confidence, detection coverage or compromise"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1071.001",
+      "score": 10,
+      "color": "#f16b6b",
+      "comment": "ClearFake ClickFix / ACR-Amatera — Partial corroboration, full technique not established: TLS infrastructure contact seen; C2 messages unverified.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Case count",
+          "value": "1"
+        },
+        {
+          "name": "Scoring",
+          "value": "10 per mapped hunt; not confidence, detection coverage or compromise"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1102.001",
+      "score": 10,
+      "color": "#f16b6b",
+      "comment": "ClearFake ClickFix / ACR-Amatera — Reported context / capability, not confirmed locally: GitLab redirect observed; dead-drop content or use not established.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Case count",
+          "value": "1"
+        },
+        {
+          "name": "Scoring",
+          "value": "10 per mapped hunt; not confidence, detection coverage or compromise"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1102/001/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 10,
+      "color": "#f16b6b",
+      "comment": "ClearFake ClickFix / ACR-Amatera — Partial corroboration, full technique not established: Inbound bytes consistent with transfer; actual tool identity unknown.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Case count",
+          "value": "1"
+        },
+        {
+          "name": "Scoring",
+          "value": "10 per mapped hunt; not confidence, detection coverage or compromise"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1204.004",
+      "score": 10,
+      "color": "#f16b6b",
+      "comment": "ClearFake ClickFix / ACR-Amatera — Reported context / capability, not confirmed locally: ClickFix reported; capture cannot show paste or execution.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Case count",
+          "value": "1"
+        },
+        {
+          "name": "Scoring",
+          "value": "10 per mapped hunt; not confidence, detection coverage or compromise"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1204/004/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#f16b6b",
+      "#ffb75f",
+      "#f4df6c",
+      "#8bd36c"
+    ],
+    "minValue": 10,
+    "maxValue": 40
+  },
+  "legendItems": [
+    {
+      "label": "10: 1 mapped hunt",
+      "color": "#f16b6b"
+    },
+    {
+      "label": "20: 2 mapped hunts",
+      "color": "#ffb75f"
+    },
+    {
+      "label": "30: 3 mapped hunts",
+      "color": "#f4df6c"
+    },
+    {
+      "label": "40: 4 mapped hunts",
+      "color": "#8bd36c"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#343747",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false,
+  "metadata": [
+    {
+      "name": "Author / source portfolio",
+      "value": "James Banday"
+    },
+    {
+      "name": "Scope",
+      "value": "1 repository hunt(s), as reviewed December 27, 2026 HST"
+    },
+    {
+      "name": "Meaning of scores",
+      "value": "Each case contributes +10 once per exact technique ID. No parent technique score is inferred."
+    }
+  ],
+  "links": [
+    {
+      "label": "Threat Hunt index",
+      "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/README.md"
+    }
+  ]
+}

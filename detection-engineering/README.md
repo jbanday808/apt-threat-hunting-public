@@ -8,6 +8,7 @@
 
 | Investigation | What the analyst did |
 |---|---|
+| [Cross-APT ATT&CK correlation](../threat-hunt/proactive-threat-hunt-correlation/README.md) | Compare documented detection-relevant techniques, source coverage and evidence gaps across proactive hunts. |
 | [Patchwork / QuasarRAT](patchwork/README.md) | Exact-sample YARA rule and Microsoft Defender KQL. |
 | [WannaCry](wannacry/README.md) | YARA and SPL detection examples. |
 | [BLINDINGCAN research analyzer](blindingcan/README.md) | Published-research indicators and defensive query guidance. |

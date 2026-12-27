@@ -10,6 +10,7 @@
 
 | Case | What you'll use |
 | --- | --- |
+| [Proactive threat hunt correlation — MITRE ATT&CK Navigator](proactive-threat-hunt-correlation/README.md) | Cross-hunt technique scoring, four named actor/cluster layers, ten threat cases, evidence matrix and screenshots. |
 | [Synthetic SOC escalation](soc-escalation/README.md) | Offline example records and a written handoff. |
 | [ClearFake ClickFix / ACR-Amatera](clearfake-amatera/README.md) | Saved packets, Zeek, Wireshark, and offline Suricata and YARA checks. [Report](../incident-response/clearfake-amatera/incident-report.md) · [ATT&CK mapping](clearfake-amatera/reports/mitre-attack.md) |
 | [APT29 / Midnight Blizzard](APT29/README.md) | Public reporting and approved SIEM data. [Beginner Splunk walkthrough](APT29/beginner-spl-walkthrough.md) · [Public-source report](APT29/public-threat-hunt-2026-12-06.md) |

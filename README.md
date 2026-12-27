@@ -8,6 +8,7 @@ A collection of practical, step-by-step cybersecurity investigations using autho
 
 | Investigation | What was accomplished |
 |---|---|
+| [Cross-APT Threat Hunt Correlation](threat-hunt/proactive-threat-hunt-correlation/README.md) | MITRE ATT&CK Navigator comparison of four named actor/cluster hunts and ten proactive threat cases, 31 mapped techniques, scored JSON layers and 20 evidence screenshots. |
 | [Patchwork / QuasarRAT](threat-hunt/patchwork/README.md) | Ghidra, Sysmon, Noriben, YARA and eight Defender KQL searches. Verified the completed recovery scan; cloud hunt inconclusive. [Incident report](incident-response/patchwork/incident-report.md) · 48 evidence figures. |
 | [WannaCry ransomware](malware/wannacry/README.md) | Malware analysis, YARA, SPL, Autopsy and The Sleuth Kit. Verified 16 evidence files and recovered four training files; no successful ransomware execution confirmed. [Incident report](incident-response/wannacry/incident-report.md) · 56 figures. |
 | [BLINDINGCAN published-research analysis](malware/blindingcan/README.md) | Built a harmless research analyzer using Visual Studio Enterprise and reverse-engineered five functions with IDA Pro. [Research report](incident-response/blindingcan/incident-report.md) · 19 figures. |
@@ -35,6 +36,7 @@ Choose a guide that matches the skills you want to practice.
 | Objective | Recommended guide | What you need |
 |---|---|---|
 | Investigate an alert without a lab | [Synthetic SOC walkthrough](threat-hunt/soc-escalation/README.md) | Sample evidence and a written handoff; Python optional. |
+| Compare threat groups and campaign techniques | [ATT&CK Navigator correlation](threat-hunt/proactive-threat-hunt-correlation/README.md) | MITRE ATT&CK Navigator and the supplied JSON layers. |
 | Learn Splunk searches | [Beginner SPL walkthrough](threat-hunt/APT29/beginner-spl-walkthrough.md) | Splunk and built-in practice data. |
 | Investigate recorded network traffic | [ClearFake ClickFix](threat-hunt/clearfake-amatera/README.md) | A Linux lab, saved packet capture, Zeek and Wireshark. |
 | Examine suspicious files safely | [Static analysis guides](static-analysis/README.md) | Start with documented findings; no malware execution required. |

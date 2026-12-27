@@ -1,0 +1,271 @@
+{
+  "name": "O-UNC-103 / ARTEX",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.3.2",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Repository-documented ATT&CK technique overlap: 10 points per mapped case. Reported, potential, unassessed and authorized lab behavior are not confirmed adversary activity. O-UNC-103 / ARTEX",
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false,
+    "aggregateFunction": "sum",
+    "expandedSubtechniques": "annotated"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1078.004",
+      "score": 10,
+      "color": "#f16b6b",
+      "comment": "O-UNC-103 / ARTEX — Reported context / capability, not confirmed locally: Campaign-reported; sign-in review did not confirm unauthorized use.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Case count",
+          "value": "1"
+        },
+        {
+          "name": "Scoring",
+          "value": "10 per mapped hunt; not confidence, detection coverage or compromise"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1078/004/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Grouped sign-ins; unauthorized access not confirmed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/06_sign_in_result_counts.png"
+        },
+        {
+          "label": "Evidence: Zero Office activity records; mailbox collection not assessed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/11_office_activity_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.001",
+      "score": 10,
+      "color": "#f16b6b",
+      "comment": "O-UNC-103 / ARTEX — Hunt hypothesis or planned check: Potential additional credentials; ordinary-looking updates require validation.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Case count",
+          "value": "1"
+        },
+        {
+          "name": "Scoring",
+          "value": "10 per mapped hunt; not confidence, detection coverage or compromise"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1098/001/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Grouped sign-ins; unauthorized access not confirmed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/06_sign_in_result_counts.png"
+        },
+        {
+          "label": "Evidence: Zero Office activity records; mailbox collection not assessed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/11_office_activity_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.003",
+      "score": 10,
+      "color": "#f16b6b",
+      "comment": "O-UNC-103 / ARTEX — Hunt hypothesis or planned check: Potential unauthorized cloud roles; not established.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Case count",
+          "value": "1"
+        },
+        {
+          "name": "Scoring",
+          "value": "10 per mapped hunt; not confidence, detection coverage or compromise"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1098/003/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Grouped sign-ins; unauthorized access not confirmed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/06_sign_in_result_counts.png"
+        },
+        {
+          "label": "Evidence: Zero Office activity records; mailbox collection not assessed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/11_office_activity_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1114.002",
+      "score": 10,
+      "color": "#f16b6b",
+      "comment": "O-UNC-103 / ARTEX — Not assessed or insufficient evidence: Potential email collection; mailbox audit unavailable.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Case count",
+          "value": "1"
+        },
+        {
+          "name": "Scoring",
+          "value": "10 per mapped hunt; not confidence, detection coverage or compromise"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1114/002/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Grouped sign-ins; unauthorized access not confirmed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/06_sign_in_result_counts.png"
+        },
+        {
+          "label": "Evidence: Zero Office activity records; mailbox collection not assessed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/11_office_activity_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1550.001",
+      "score": 10,
+      "color": "#f16b6b",
+      "comment": "O-UNC-103 / ARTEX — Reported context / capability, not confirmed locally: Campaign-reported token abuse; no local token theft established.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Case count",
+          "value": "1"
+        },
+        {
+          "name": "Scoring",
+          "value": "10 per mapped hunt; not confidence, detection coverage or compromise"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1550/001/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Grouped sign-ins; unauthorized access not confirmed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/06_sign_in_result_counts.png"
+        },
+        {
+          "label": "Evidence: Zero Office activity records; mailbox collection not assessed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/11_office_activity_coverage.png"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#f16b6b",
+      "#ffb75f",
+      "#f4df6c",
+      "#8bd36c"
+    ],
+    "minValue": 10,
+    "maxValue": 40
+  },
+  "legendItems": [
+    {
+      "label": "10: 1 mapped hunt",
+      "color": "#f16b6b"
+    },
+    {
+      "label": "20: 2 mapped hunts",
+      "color": "#ffb75f"
+    },
+    {
+      "label": "30: 3 mapped hunts",
+      "color": "#f4df6c"
+    },
+    {
+      "label": "40: 4 mapped hunts",
+      "color": "#8bd36c"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#343747",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false,
+  "metadata": [
+    {
+      "name": "Author / source portfolio",
+      "value": "James Banday"
+    },
+    {
+      "name": "Scope",
+      "value": "1 repository hunt(s), as reviewed December 27, 2026 HST"
+    },
+    {
+      "name": "Meaning of scores",
+      "value": "Each case contributes +10 once per exact technique ID. No parent technique score is inferred."
+    }
+  ],
+  "links": [
+    {
+      "label": "Threat Hunt index",
+      "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/README.md"
+    }
+  ]
+}
