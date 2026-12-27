@@ -14,6 +14,16 @@ A beginner-friendly reference for researching attacker behavior, comparing detec
 
 Creating and validating ways to identify suspicious activity. For example, an analyst can monitor unusual processes rather than relying only on a known malicious file name.
 
+### Pyramid of Pain
+
+The Pyramid of Pain explains how difficult it is for an attacker to change the things defenders detect and disrupt. The higher the level, the more work an attacker must do to adapt. Lower levels remain useful clues; behavior-based detection can provide more durable coverage.
+
+![Pyramid of Pain: six indicator levels, from file fingerprints at the bottom to attacker behaviors at the top](diagrams/pyramid-of-pain.svg)
+
+**Example:** Recognizing one suspicious file is helpful, but recognizing a recurring suspicious pattern can help protect against many related files.
+
+**Source:** [David J. Bianco — The Pyramid of Pain](https://speakerdeck.com/davidjbianco/the-pyramid-of-pain-intel-driven-detection-and-response-to-increase-your-adversarys-cost-of-operations).
+
 ### What I learned
 
 | Concept | Plain-language meaning |
