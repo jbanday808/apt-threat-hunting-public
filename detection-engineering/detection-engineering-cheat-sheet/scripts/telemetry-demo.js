@@ -1,5 +1,5 @@
 // Monitor harmless process and file requests without changing them.
-// Find a Windows API using the installed Frida version.
+// Find a Windows function using the installed Frida version.
 function findApi(name) {
     // Defines a helper that accepts a Windows function name.
     return typeof Module.getExportByName === 'function'
@@ -9,7 +9,7 @@ function findApi(name) {
         : Process.getModuleByName('kernel32.dll').getExportByName(name);
         // Otherwise, finds it using the newer Frida method.
 }
-// Ends the API lookup helper.
+// Ends the function lookup helper.
 
 // Log the command line when the test program is launched.
 Interceptor.attach(findApi('CreateProcessW'), {
@@ -33,7 +33,7 @@ Interceptor.attach(findApi('CreateProcessW'), {
 
 // Log the demo file path and requested access rights.
 Interceptor.attach(findApi('CreateFileW'), {
-    // Attaches a monitor to the file-opening function.
+    // Monitors the function that creates or opens a file.
     onEnter(args) {
         // Runs this code when the function is called.
         if (args[0].isNull()) return;
@@ -41,7 +41,7 @@ Interceptor.attach(findApi('CreateFileW'), {
         const file = args[0].readUtf16String();
         // Reads the file path as Windows Unicode text.
         if (file && file.toLowerCase().endsWith('telemetry-demo.txt')) {
-            // Matches only the demo filename, ignoring letter case.
+            // Checks the end of the file path, ignoring letter case.
             console.log('Demo file: ' + file);
             // Prints the matching file path.
             console.log('Requested access: 0x'
