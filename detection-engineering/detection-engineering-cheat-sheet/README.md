@@ -18,7 +18,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 
 **Summiting the Pyramid** is a framework from the MITRE Center for Threat-Informed Defense that helps security teams build and evaluate reliable detections. It builds on the Pyramid of Pain by considering both what defenders notice and the quality of the evidence available to them.
 
-![Summiting the Pyramid: how security clues relate to behaviors, tools and short-lived details, and five levels of detection strength](diagrams/summiting-the-pyramid.svg)
+![Summiting the Pyramid: how security clues relate to behaviors, tools and short-lived details, and five levels of detection strength](diagrams/summiting-the-pyramid-refined.svg)
 
 **How to read the diagram:** Start on the left with the clues defenders can notice. The middle groups those clues into three types: behaviors, tools, and short-lived details. The right shows how dependable a detection can be, from temporary clues (level 1) to the essential behavior of a technique (level 5).
 
