@@ -33,14 +33,14 @@ Identify shared techniques, highlight monitoring priorities and retain supportin
 
 ### Step 1 – Identify the threat hunts
 
-Four named actor or threat-cluster hunts were compared first:
+The comparison covers 10 documented threat hunts, including four named actor or threat-cluster cases:
 
 - [APT29 / Midnight Blizzard](../APT29/README.md)
 - [O-UNC-103 / ARTEX](../o-unc-103/README.md)
 - [Storm-3429 / Ivanti ITSM](../storm-3429/README.md)
 - [Patchwork / QuasarRAT](../patchwork/README.md)
 
-Six additional campaign and malware hunts were included in the wider comparison: [ClearFake](../clearfake-amatera/README.md), [MacFinger](../macfinger-down-the-drain/README.md), [RandApp](../randapp/README.md), [HashWhisker](../hashwhisker/README.md), [RKPRootkit](../rkprootkit/README.md) and [njRAT](../njrat/README.md).
+The other six campaign and malware cases: [ClearFake](../clearfake-amatera/README.md), [MacFinger](../macfinger-down-the-drain/README.md), [RandApp](../randapp/README.md), [HashWhisker](../hashwhisker/README.md), [RKPRootkit](../rkprootkit/README.md) and [njRAT](../njrat/README.md).
 
 ### Step 2 – Open ATT&CK Navigator
 
@@ -50,33 +50,29 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Overview:** Opens the interactive ATT&CK matrix.
 
-Download [four individual layers](APT_4_Individual_Layers.json) and select **Open Existing Layer → Upload from local**. Each mapped technique receives 10 points per hunt.
+Download [the combined layer for all 10 hunts](Combined_All_Threat_Hunts.json) and select **Open Existing Layer → Upload from local**.
 
-### Step 3 – Combine the threat groups
+### Step 3 – Combine all 10 threat hunts
 
-Select **+ → Create Layer from Other Layers → Enterprise ATT&CK v20**.
+Each mapped technique receives 10 points per hunt. To recreate the comparison, combine the four actor layers and six campaign layers in two batches.
 
-Enter the score expression:
+| Layers | Score expression |
+|---|---|
+| [Four actor layers](APT_4_Individual_Layers.json) | `a+b+c+d` |
+| [Six campaign and malware layers](Campaign_Malware_6_Individual_Layers.json) | `a+b+c+d+e+f` |
+| Both combined layers | `a+b` |
 
-```text
-a+b+c+d
-```
+Use the letters shown on the open Navigator tabs. Save each batch before closing its original tabs to stay within the ten-active-layer limit.
 
-**Overview:** Adds the scores to identify techniques shared across hunts.
+**Overview:** Adds the scores of shared techniques across all 10 hunts.
 
-![Figure 01: Combined named actor threat hunts](01_combined_apt_groups_matrix.png)
-
-**Figure 01:** Color-coded preview of shared techniques across four named actor and cluster hunts.
-
-[Download the combined APT layer](Combined_APT_Hunts.json)
-
-### Step 4 – Compare all proactive threat hunts
-
-Open [the combined layer for all 10 hunts](Combined_All_Threat_Hunts.json). A score of 40 means a technique appears in four documented hunts.
+### Step 4 – Review the correlation
 
 ![Figure 02: Combined proactive threat hunts](02_combined_proactive_hunts_matrix.png)
 
-**Figure 02:** Color-coded preview of techniques across the ten threat-hunt cases.
+**Figure 02:** The combined matrix shows common techniques across all 10 hunts. A score of 40 means a technique was mapped in four hunts.
+
+[Combined layer for all 10 hunts](Combined_All_Threat_Hunts.json) · [Four-actor comparison](Combined_APT_Hunts.json)
 
 ### Step 5 – Review the supporting evidence
 
@@ -97,12 +93,12 @@ Review the recorded results before treating a correlation as an actual threat. F
 | T1098.001 – Additional Cloud Credentials | 30 | Three hunts considered adding unauthorized cloud sign-in credentials. |
 | T1114.002 – Remote Email Collection | 30 | Three hunts considered unauthorized email access. |
 
-**Why it matters:** These shared behaviors help security teams decide what to monitor first. A higher score indicates more hunts considered the technique, not a more severe incident or confirmed attack. No technique was shared by all four named actor cases.
+**Why it matters:** These shared behaviors help security teams decide what to monitor first. A higher score indicates more hunts considered the technique, not a more severe incident or confirmed attack. Web Protocols was the highest-scoring technique across the ten cases.
 
 ## Supporting material
 
-- [Individual Navigator layers](layers/) — one layer per documented hunt or training case.
-- [Detailed correlation and setup guide](detailed-correlation.md) — scoring, case descriptions and evidence status.
+- [Individual Navigator layers](layers/) — one layer per documented case.
+- [Detailed setup guide](detailed-correlation.md) · [Four-actor matrix preview](01_combined_apt_groups_matrix.png).
 - [Screenshot gallery](detailed-correlation.md#5-evidence-screenshots) — 20 supporting screenshots.
 - [Correlation matrix (CSV)](correlation-matrix.csv) · [Evidence manifest](evidence-manifest.csv).
 - [Optional portfolio layer including two training controls](Combined_Portfolio_Including_Controls.json).
