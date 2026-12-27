@@ -1,0 +1,168 @@
+# Ghidra Windows Debugger | Setup and Troubleshooting
+
+**Author:** James Banday  
+**Status:** Debugger connection verified in an authorized disposable practice environment.
+
+## Overview
+
+Ghidra can inspect executable files without running them. Its Debugger tool can also observe a running program when the appropriate Windows debugger and Python dependencies are available.
+
+This guide documents general software setup and troubleshooting using sanitized screenshots. It does not contain a lab sample, course task, assessment solution or runtime answer. Use a harmless program you own or are authorized to test.
+
+## Step 1 – Create a practice project
+
+1. Open Ghidra and select **File → New Project → Non-Shared Project**.
+2. Choose a working directory and project name.
+3. Import your own benign Windows executable. In the Project Manager, drag the imported file onto the **Debugger** tool (blue bug icon).
+4. Use the global launch menu to configure the Windows debugger (`dbgeng`).
+
+![Figure 02: Ghidra project setup](screenshots/02_ghidra_project_setup.png)
+
+**Figure 02:** New non-shared project; private directory hidden.
+
+![Figure 03: Debugger menu](screenshots/03_ghidra_debugger_launcher_menu.png)
+
+**Figure 03:** Available debugger launchers, cropped to show only the application menu.
+
+![Figure 04: Initial Windows debugger configuration](screenshots/04_ghidra_initial_debugger_configuration.png)
+
+**Figure 04:** Default Python setting and debugger configuration; the executable path is hidden.
+
+## Step 2 – Check the Python interpreter
+
+In PowerShell:
+
+```powershell
+Get-Command python -ErrorAction SilentlyContinue | Select-Object Source
+```
+**Overview:** Identifies where Windows resolves the Python command.
+
+```powershell
+python --version
+```
+**Overview:** Verifies that the interpreter really starts. A Windows Store shortcut is not a working interpreter.
+
+If you use Anaconda Prompt:
+
+```cmd
+where python
+```
+**Overview:** Lists available Python executable paths. In PowerShell, use `where.exe python` instead.
+
+![Figure 05: Interpreter launch error](screenshots/05_python_interpreter_launch_error.png)
+
+**Figure 05:** The debugger timed out because Python could not be located.
+
+![Figure 06: Dependency error](screenshots/06_debugger_dependency_error.png)
+
+**Figure 06:** A missing compatibility package also prevented the debugger from connecting.
+
+## Step 3 – Install the matching Python version
+
+Check your installed Ghidra release's bundled package files. Set `$ghidra` to your actual installation directory. This example is for Ghidra 11.3.2 on 64-bit Windows; other releases may require different versions.
+
+```powershell
+$ghidra = "C:\Tools\ghidra_11.3.2_PUBLIC"
+```
+**Overview:** Sets the Ghidra installation path. Replace the example path with your own.
+
+```powershell
+Get-ChildItem "$ghidra\Ghidra\Debug\Debugger-agent-dbgeng\pypkg\dist" -Filter "pywin32*.whl" | Select-Object Name
+```
+**Overview:** Checks which Windows Python package is available. A filename containing `cp312` requires Python 3.12.
+
+In this practice environment, Python 3.13 was incompatible with the bundled Python 3.12 wheel. A separate offline installation solved the compatibility issue without changing the existing Conda environment.
+
+Download the [official Python 3.12.10 64-bit Windows installer](https://www.python.org/downloads/release/python-31210/) only if you need this exact older version for compatibility in a disposable authorized lab. It is the last Python 3.12 release with a traditional Windows installer; newer releases and environments should use a supported, up-to-date interpreter.
+
+```powershell
+Get-AuthenticodeSignature "$env:USERPROFILE\Downloads\python-3.12.10-amd64.exe" | Select-Object Status, SignerCertificate
+```
+**Overview:** Checks the installer's digital signature. Confirm the status is valid and the publisher is the Python Software Foundation before installation.
+
+![Figure 07: Signed installer verification](screenshots/07_python_signed_installer.png)
+
+**Figure 07:** Verified publisher and Python installation progress.
+
+Install for the current user without adding the interpreter to the shared command path if preserving another Python environment.
+
+![Figure 08: Installation success](screenshots/08_python312_installation_success.png)
+
+**Figure 08:** Separate compatible Python installation completed.
+
+```powershell
+$py = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
+```
+**Overview:** Selects the new interpreter explicitly.
+
+```powershell
+& $py --version
+```
+**Overview:** Confirms the expected Python version.
+
+## Step 4 – Install the bundled dependencies
+
+```powershell
+& $py -m pip install --no-index --find-links "$ghidra\Ghidra\Debug\Debugger-agent-dbgeng\pypkg\dist" --find-links "$ghidra\Ghidra\Debug\Debugger-rmi-trace\pypkg\dist" pybag protobuf setuptools
+```
+**Overview:** Installs the Windows debugger support, messaging and Python compatibility packages from Ghidra's local package folders. No internet download is needed. The correct Python version and architecture must match the available files.
+
+```powershell
+Get-Item "$env:windir\System32\dbgeng.dll" -ErrorAction SilentlyContinue | Select-Object FullName
+```
+**Overview:** Checks whether Windows already provides a debugger engine.
+
+```powershell
+$env:WINDBG_DIR = "$env:windir\System32"
+```
+**Overview:** Points the current PowerShell session to the existing Windows debugger engine. Only use this path if the required engine exists and is compatible. Other installations may require [Microsoft Debugging Tools for Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/debugger-download-tools).
+
+```powershell
+& $py -c "import pybag, google.protobuf; print('Imports successful')"
+```
+**Overview:** Tests the installed packages without launching any executable under analysis.
+
+![Figure 09: Dependency verification](screenshots/09_debugger_dependency_verification.png)
+
+**Figure 09:** The bundled compatibility package installed and the debugger imports passed.
+
+## Step 5 – Configure the Windows debugger
+
+1. Reopen the `dbgeng` launch dialog.
+2. Set **Python command** to the full path of the compatible Python interpreter.
+3. Set **Image** to your own harmless test executable, leave arguments blank if not needed, and point **Path to dbgeng.dll directory** to the verified compatible debugger folder.
+4. Launch inside an authorized disposable lab.
+
+![Figure 10: Corrected configuration](screenshots/10_ghidra_corrected_configuration.png)
+
+**Figure 10:** Corrected Python and debugger-engine configuration, with the program path hidden.
+
+## Step 6 – Verify the runtime connection
+
+Confirm an active debugger session appears in the Model panel. Under **Processes → Modules**, inspect loaded images for your own benign program. Record the module name and path only when they are actually visible. Static imports alone do not prove runtime activity.
+
+![Figure 11: Connected debugger](screenshots/11_debugger_connection_verified.png)
+
+**Figure 11:** Successful Windows debugger connection. Process identifiers, program name and all assessment-specific module results have been removed; the image verifies the connection, not a course answer.
+
+## Summary of Findings
+
+| Issue | Resolution |
+|---|---|
+| Launch timed out | Inspect the actual terminal error and verify the interpreter path. |
+| Python alias instead of real interpreter | Select the installed interpreter by full path. |
+| Incompatible bundled Windows package | Match Python version and architecture to the bundled wheel. |
+| Windows debugger engine not found | Locate a supported engine and configure its directory. |
+| Missing compatibility dependency | Install the bundled `setuptools` package and retest imports. |
+
+**Outcome:** Fixed the dependency and engine configuration, verified successful Python imports and established a live debugger session. This is a training-environment tool setup result, not an organizational deployment or confirmed security incident.
+
+## References
+
+- [Ghidra Debugger getting started](https://ghidra.re/ghidra_docs/GhidraClass/Debugger/A1-GettingStarted.html)
+- [Ghidra Modules and memory map](https://ghidra.re/ghidra_docs/GhidraClass/Debugger/A6-MemoryMap.html)
+- [Microsoft Debugging Tools for Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/debugger-download-tools)
+- [Official Python 3.12.10 release](https://www.python.org/downloads/release/python-31210/)
+- [Hack The Box publication guidelines](https://help.hackthebox.com/en/articles/5188925-streaming-writeups-walkthrough-guidelines)
+
+[Detection Engineering cheat sheet](README.md)

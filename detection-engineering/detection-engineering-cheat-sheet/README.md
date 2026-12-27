@@ -4,7 +4,7 @@
 **Date:** December 27, 2026 (Hawaii Standard Time)  
 **Status:** Study reference in progress  
 
-A beginner-friendly reference for researching attacker behavior, comparing detection coverage and observing normal Windows process and file activity. These are original, reusable defensive exercises based on public documentation. Use only your own or authorized laboratory systems.
+A beginner-friendly reference for researching attacker behavior, comparing detection coverage, examining Windows activity and preparing a debugger for authorized analysis. These are original, reusable defensive exercises based on public documentation. Use only your own or authorized laboratory systems.
 
 > Learning context: Hack The Box Academy's Introduction to Detection Engineering. This is not a course solution or walkthrough. It does not contain assessment questions, flags, lab credentials, proprietary course material or lab-specific answers.
 
@@ -25,6 +25,8 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | ATT&CK Navigator | Color-coded visual comparison of techniques across hunts. |
 | Windows telemetry | Records and observations that describe activity on a computer. |
 | Windows application programming interface and Frida | Windows functions and a tool for observing their arguments in an authorized test process. |
+| Static and dynamic analysis | Inspect what a program may do, then verify what was observed during execution. |
+| Debugger troubleshooting | Resolve interpreter and library compatibility issues before collecting runtime evidence. |
 
 **Analysis objective:** Select a technique, choose suitable telemetry, examine the recorded activity, validate a harmless control and document evidence gaps.
 
@@ -45,6 +47,10 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | Conda | Creates separate workspaces and manages the software installed in each. |
 | Frida | Shows what functions a running program calls and the information it passes to them. |
 | Microsoft Sysmon (System Monitor) | Records selected program, network and file activity for security investigations when configured. |
+| Splunk Enterprise | Searches and organizes collected security records. |
+| Microsoft Process Monitor | Records live program, file, and registry activity. |
+| Ghidra | Examines executable files and, with a configured debugger, observes running programs. |
+| Windows debugger engine (WinDbg / DbgEng) | Connects Ghidra to Windows processes for runtime observation. |
 
 ## 1. Kali Linux – Command essentials
 
@@ -390,6 +396,10 @@ Start-Process cmd.exe -PassThru | Select-Object Id
 ```
 **Overview:** Opens Command Prompt and displays its process identifier. Keep that test window open.
 
+![Sanitized test-process launch](screenshots/01_test_process_creation.png)
+
+**Figure 01:** Harmless Command Prompt launch; the temporary process identifier is hidden.
+
 In the newly opened Command Prompt:
 
 ```cmd
@@ -502,6 +512,63 @@ Type `exit` in the Frida prompt to detach after the exercise.
 
 [Frida JavaScript application programming interface](https://frida.re/docs/javascript-api/) · [Windows process creation application programming interface](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw) · [Windows file application programming interface](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew)
 
+## 9. Static and dynamic analysis – Verify observed behavior
+
+**Static analysis:** Inspect a file without running it. A file fingerprint, readable text or imported library can suggest capabilities; these alone do not prove execution.
+
+**Dynamic analysis:** Observe a running program or examine its recorded activity. In the practice environment, I compared recorded library-load events in Splunk and native System Monitor, practiced Process Monitor filtering, and restored a working Ghidra debugger session after resolving several dependency issues.
+
+### Step 1 – Inspect a known benign Windows program
+
+```powershell
+Get-Item "$env:SystemRoot\System32\notepad.exe" | Select-Object Name, Length, FullName
+```
+**Overview:** Checks the file's name, size and location without starting it.
+
+```powershell
+Get-FileHash "$env:SystemRoot\System32\notepad.exe" -Algorithm SHA256
+```
+**Overview:** Calculates the file's 256-bit Secure Hash Algorithm fingerprint for identification.
+
+For static inspection in Ghidra, import a benign program you control into a non-shared project. Review its file header and imported libraries. A listed import does not prove that the library was loaded during a specific execution.
+
+### Step 2 – Review recorded image-load events
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=7} -MaxEvents 20 | Select-Object TimeCreated, Id, Message
+```
+**Overview:** Reviews recent recorded library loads, if image-load logging is enabled.
+
+In Splunk, replace the example index with your own authorized Windows event index and use a benign program that has actually been observed in your environment:
+
+```spl
+index=your_windows_index EventCode=7 Image="*notepad.exe"
+| table _time Computer Image ImageLoaded ProcessId
+```
+**Overview:** Lists a program's recorded library loads and process identifiers.
+
+**Evidence check:** Verify the source computer, time range, process image and loaded library. Process identifiers may be reused; correlate with the process GUID (Globally Unique Identifier) when available. Splunk may contain the same underlying System Monitor record, not independent evidence. No results may indicate a logging or retention gap.
+
+### Step 3 – Observe benign activity with Process Monitor
+
+1. Open [Microsoft Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon).
+2. Stop capture with `Ctrl + E` if active; clear the displayed capture with `Ctrl + X` in the disposable practice session.
+3. Open filters with `Ctrl + L`. Include the process name of a benign program you control and the **Load Image** operation.
+4. Enable process and thread activity, start capture, and open the benign program.
+5. Stop capture. Review the library path and operation rather than relying on the file name alone.
+
+**What I learned:** An empty filtered screen does not prove a library was never loaded. A file access event is not the same as a library-load event. A matching Process Monitor load was not established during my earlier filtering exercise; the recorded System Monitor evidence and later debugger observation provided the verification instead.
+
+## 10. Ghidra debugger setup and troubleshooting
+
+[Open the illustrated Ghidra Windows debugger setup guide](debugger-setup.md) for Python version compatibility, offline dependencies, the Windows debugger engine and connection verification.
+
+**What I accomplished:** Resolved an interpreter shortcut, incompatible Python package, missing debugger engine path and missing compatibility dependency. Verified successful package imports and a connected 64-bit Windows debugger session with a loaded-module view.
+
+## Screenshot evidence and publication scope
+
+[View 11 sanitized screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger errors, dependency repair and a successful debugger connection. Course samples, assessment-specific queries, answers, identifiers and results are intentionally excluded, not merely hidden behind renamed files. Original lab screenshots remain private. The screenshots document tool preparation and troubleshooting only; they are not a walkthrough of the paid module.
+
 ## Troubleshooting
 
 | Issue | Fix |
@@ -514,6 +581,10 @@ Type `exit` in the Frida prompt to detach after the exercise.
 | `frida` not recognized | Activate the correct Conda environment and run `python -m pip show frida-tools`. See [Verify Frida](#check-the-existing-environment) or [Install Frida if needed](#optional--set-up-a-separate-practice-environment). |
 | No Frida output | Verify the process identifier and script path. See [Attach to the test process](#step-3--attach-to-the-test-process) and [Generate harmless telemetry](#step-4--generate-harmless-telemetry). |
 | No event log results | Check logging configuration, retention, permissions and time range. Do not infer absence of activity. See [Check event log availability](#check-event-log-availability) and [Review Windows event logs](#review-windows-event-logs). |
+| Ghidra launch timed out | Check the actual terminal error and Python interpreter. See [Debugger setup](debugger-setup.md#step-2--check-the-python-interpreter). |
+| Bundled Windows debugger package has no compatible version | Match its wheel to the Python version and architecture. See [Python compatibility](debugger-setup.md#step-3--install-the-matching-python-version). |
+| Windows debugger engine not found or missing compatibility dependency | Check the engine path and install matching bundled packages. See [Dependency setup](debugger-setup.md#step-4--install-the-bundled-dependencies). |
+| Process Monitor has no matching results | Verify categories, capture timing and filters. See [Process Monitor](#step-3--observe-benign-activity-with-process-monitor). |
 | Navigator Create button disabled | Use the same Enterprise version and visible layer variables. Keep within its ten-layer limit. See [Combine layer scores](#combine-layer-scores) and [Navigator troubleshooting](../../threat-hunt/proactive-threat-hunt-correlation/manual-correlation.md#troubleshooting). |
 
 ## Summary of Findings
@@ -522,6 +593,7 @@ Type `exit` in the Frida prompt to detach after the exercise.
 - Establish telemetry coverage before interpreting a search result.
 - Test detection logic with known benign activity and document what the evidence actually supports.
 - Preserve privacy and distinguish intelligence, hypotheses, and verified observations.
+- Compare static file information with recorded or live runtime evidence; troubleshoot debugger dependencies before relying on a capture.
 
 ## References
 
@@ -529,6 +601,7 @@ Type `exit` in the Frida prompt to detach after the exercise.
 - [Hack The Box publication guidelines](https://help.hackthebox.com/en/articles/5188925-streaming-writeups-walkthrough-guidelines).
 - [MITRE ATT&CK](https://attack.mitre.org/) · [MITRE Cyber Analytics Repository](https://car.mitre.org/) · [MITRE D3FEND](https://d3fend.mitre.org/) · [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
 - [Microsoft Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent) · [Sysmon event descriptions](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events).
+- [Ghidra Debugger](https://ghidra.re/ghidra_docs/GhidraClass/Debugger/A1-GettingStarted.html) · [Microsoft Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon) · [Python 3.12.10](https://www.python.org/downloads/release/python-31210/).
 - [Frida JavaScript application programming interface](https://frida.re/docs/javascript-api/) · [FreeRDP on Kali](https://www.kali.org/tools/freerdp3/).
 
 [Detection Engineering index](../README.md) · [Repository home](../../README.md)
