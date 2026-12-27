@@ -61,7 +61,15 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Overview:** Loads all 10 hunts into a single layer with scores already calculated. No manual scoring or merging is required.
 
-**Want to build the correlation yourself?** Follow the [manual ten-layer walkthrough](manual-correlation.md) to create, score and combine each hunt from scratch.
+#### Easiest method: Create all 10 individual layers at once
+
+1. Download [All_10_Individual_Layers.json](All_10_Individual_Layers.json) using GitHub's **Download raw file** button.
+2. Close any existing layers in Navigator, then select **Open Existing Layer → Upload from local**.
+3. Open the downloaded file. All ten individual hunt tabs open with their technique scores already set to 10.
+
+**Overview:** One import replaces creating and scoring ten separate layers manually. To view the final correlation, close the source tabs and upload [Combined_All_Threat_Hunts.json](Combined_All_Threat_Hunts.json).
+
+**Want to combine the layers yourself?** Import the [four actor layers](APT_4_Individual_Layers.json) first and the [six campaign/malware layers](Campaign_Malware_6_Individual_Layers.json) second. Combine each batch, save and close its tabs, then combine the two saved totals. This avoids Navigator's ten-active-layer limit. Follow the [manual ten-layer walkthrough](manual-correlation.md#step-5--combine-the-first-four-layers).
 
 #### Optional: Creating and scoring the first APT29 layer
 
@@ -127,7 +135,7 @@ Review the evidence before declaring an incident. For example, the Storm-3429 se
 
 ## Supporting material
 
-- [Ready-to-use combined layer](Combined_All_Threat_Hunts.json) · [Individual layers](layers/).
+- [Ready-to-use combined layer](Combined_All_Threat_Hunts.json) · [All 10 individual layers in one file](All_10_Individual_Layers.json) · [Separate layer files](layers/).
 - [Manual ten-layer correlation walkthrough](manual-correlation.md) — create and combine individual layers from scratch.
 - [20 evidence screenshots](detailed-correlation.md#5-evidence-screenshots).
 - [CSV correlation matrix](correlation-matrix.csv) · [Evidence manifest](evidence-manifest.csv).
