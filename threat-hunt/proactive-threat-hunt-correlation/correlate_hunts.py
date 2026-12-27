@@ -15,24 +15,6 @@
 # | 9    | Create the combined color-coded matrix.             |
 # | 10   | Save the results and display a summary.             |
 # | 11   | Execute the automated workflow.                     |
-#
-# INTERVIEW Q&A
-# Question: Describe a process or script you created that helped improve
-# an organization.
-#
-# Answer: As part of my detection engineering portfolio, I created a Python
-# workflow to address a common security challenge: manually comparing threat
-# hunts. It automatically identifies shared attacker behaviors, prevents
-# duplicate counting and generates a color-coded MITRE ATT&CK Navigator matrix.
-# I validated it against 10 completed threat hunts covering 31 unique
-# techniques. This approach can help security teams reduce manual work,
-# standardize investigations and prioritize detection efforts. I demonstrated
-# the workflow in my portfolio, not in an organizational production deployment.
-#
-# Follow-up: How did you validate the script?
-# Answer: I compared its scores with the original matrix, then added a test hunt
-# and verified that a shared technique's score increased from 40 to 50 while
-# duplicate entries were counted only once.
 
 # Step 1: Load Python's built-in tools.
 # Reads command options, structured files, text patterns, groups and file paths.
