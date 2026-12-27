@@ -36,6 +36,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | ATT&CK Python Client | Retrieve structured MITRE ATT&CK data. |
 | ATT&CK Navigator | Compare and score techniques. |
 | Windows PowerShell and CMD | Inspect Windows records and start harmless test processes. |
+| Anaconda / Conda | Manage Python tools and isolated workspaces on Windows. |
 | Frida | Observe application calls in a disposable user-owned lab process. |
 | Microsoft Sysmon | Review process, network and file-related activity when collected. |
 
@@ -304,7 +305,47 @@ Get-NetAdapterBinding | Select-Object Name, DisplayName, Enabled
 
 [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) · [Windows process auditing](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-process-creation) · [AMSI documentation](https://learn.microsoft.com/en-us/windows/win32/amsi/antimalware-scan-interface-portal) · [Filter Manager](https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/filter-manager-concepts) · [Windows Filtering Platform](https://learn.microsoft.com/en-us/windows/win32/fwp/)
 
-## 7. Frida – Observe benign application activity
+## 7. Anaconda Prompt – Prepare Python and Frida
+
+**What is Anaconda?** A Python distribution that includes Conda, a tool for managing software packages and separate workspaces. Anaconda Prompt is a Windows command-line window configured to use Conda.
+
+**Example:** Keep Frida and its Python requirements in a separate workspace so they do not interfere with other projects.
+
+### Check the existing environment
+
+On Windows, open **Start → Anaconda Prompt**. A prompt beginning with `(base)` means the default Conda environment is active. Run these commands separately:
+
+| Command | Overview |
+|---|---|
+| `conda --version` | Displays the Conda version. |
+| `conda info --envs` | Lists environments; the asterisk marks the active one. |
+| `conda activate base` | Switches to the default environment, if needed. |
+| `python --version` | Displays the active Python version. |
+| `where python` | Locates Python executables on the current command path. |
+| `conda list` | Lists packages in the active environment. |
+| `python -m pip show frida-tools` | Checks whether Frida's command-line tools are installed. |
+| `where frida` | Locates the Frida executable on the command path. |
+| `frida --version` | Displays the installed Frida version. |
+
+If Frida already works in the existing environment, skip the installation below and continue to the Frida exercise.
+
+### Optional – Set up a separate practice environment
+
+Only install software in your own or approved lab VM. Run these commands in order if a new environment is needed:
+
+| Command | Overview |
+|---|---|
+| `conda create -n detection-lab python=3.11 pip` | Creates a workspace with Python and pip. Confirm the package plan when prompted. |
+| `conda activate detection-lab` | Activates the new workspace. |
+| `python -m pip install frida-tools` | Installs Frida's command-line tools into the active workspace. |
+| `frida --version` | Verifies that Frida is available. |
+| `conda deactivate` | Leaves the environment after you finish using Frida. |
+
+**What I learned:** Use Anaconda Prompt to manage Python tools, PowerShell for PowerShell commands, and a separate CMD window to generate harmless test activity. Keep the environment active while running Frida.
+
+[Conda getting started](https://docs.conda.io/projects/conda/en/stable/user-guide/getting-started.html) · [Frida installation](https://frida.re/docs/installation/)
+
+## 8. Frida – Observe benign application activity
 
 **What is Frida?** A dynamic instrumentation toolkit that can observe function calls in a running process. This independent practice uses only your own disposable CMD window and a harmless text file. Do not instrument security software, third-party processes or sensitive sessions.
 
@@ -408,6 +449,8 @@ Type `exit` in the Frida prompt to detach after the exercise.
 | Empty PowerShell file path | Set the variable before using it, or use the full path in the command. |
 | `dumpbin` not recognized | Use Visual Studio Developer Command Prompt, or the read-only PowerShell alternative above. |
 | Python package unavailable | Activate your virtual environment and verify the package version. |
+| `conda` not recognized | Open Anaconda Prompt from the Windows Start menu. |
+| `frida` not recognized | Activate the correct Conda environment and check `python -m pip show frida-tools`. |
 | No Frida output | Verify the PID and script path; run the benign test in the monitored CMD, not the Frida console. |
 | No event log results | Check logging configuration, retention, permissions and time range. Do not infer absence of activity. |
 | Navigator Create button disabled | Use the same Enterprise version and visible layer variables. Keep within its ten-layer limit. |
