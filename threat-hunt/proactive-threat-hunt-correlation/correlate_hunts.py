@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Correlate completed proactive threat hunt layers for ATT&CK Navigator."""
 
+# Step 1: Load Python's built-in tools.
+# Reads command options, structured files, text patterns, groups and file paths.
 import argparse
 import json
 import re
 from collections import defaultdict
 from pathlib import Path
 
+# Step 2: Configure the input folder, output file and score colors.
 ROOT = Path(__file__).resolve().parent
 LAYERS = ROOT / "layers"
 OUTPUT = ROOT / "Combined_Threat_Hunts.generated.json"
@@ -15,21 +18,25 @@ EXCLUDE = {"defender-email-awareness.json", "soc-escalation.json"}
 COLORS = ["#f16b6b", "#ffb75f", "#f4df6c", "#8bd36c"]
 
 
+# Step 3: Define a safe file-saving function.
 def save(path, data):
-    # Replace a file only after the complete result has been written.
+    # Write the complete result first, then replace the destination.
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temp.replace(path)
 
 
 def main():
+    # Step 4: Read the analyst's command-line inputs.
+    # Accept a new hunt name, technique identifiers and an optional report link.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--add", nargs="+", metavar="VALUE",
                         help='New hunt name followed by mapped technique IDs')
     parser.add_argument("--reference", help="Optional public hunt report URL")
     args = parser.parse_args()
 
-    # Read only individual completed hunt layers, never a combined layer.
+    # Step 5: Load the completed hunt layers.
+    # Exclude the two training-only controls; keep combined files outside layers/.
     files = [p for p in sorted(LAYERS.glob("*.json")) if p.name not in EXCLUDE]
     cases = [(p, json.loads(p.read_text(encoding="utf-8-sig"))) for p in files]
     if not cases:
@@ -39,7 +46,8 @@ def main():
     if args.reference and (not args.add or not args.reference.startswith("https://")):
         parser.error("--reference requires --add and an HTTPS report URL.")
 
-    # Optional: create an individual scored layer from the new hunt's final mapping.
+    # Step 6: Add a new completed hunt when requested.
+    # Assign 10 points to each unique mapped technique and retain its report link.
     new = None
     if args.add:
         name, *ids = args.add
@@ -64,7 +72,9 @@ def main():
         cases.append(new)
         cases.sort(key=lambda entry: entry[0])
 
-    # Count each exact technique once per completed hunt, retaining notes and links.
+    # Step 7: Validate and group the techniques.
+    # Reject duplicate hunt names, mismatched versions and invalid identifier formats.
+    # Group each exact technique once per hunt so duplicate entries do not inflate scores.
     matches = defaultdict(dict)
     seen = set()
     for path, case in cases:
@@ -89,7 +99,8 @@ def main():
         if not mapped:
             parser.error(f"No scored techniques in {path.name}.")
 
-    # Build one color-coded Enterprise layer regardless of the number of hunts.
+    # Step 8: Calculate the correlation scores and retain supporting evidence.
+    # Each mapped hunt adds 10 points; shared techniques get a higher score.
     techniques = []
     for tid, hunts in sorted(matches.items()):
         count = len(hunts)
@@ -109,6 +120,8 @@ def main():
             "links": links,
         })
 
+    # Step 9: Build one color-coded Enterprise Navigator layer.
+    # Include the legend, technique labels and all included hunt names.
     combined = {
         "name": f"Combined proactive threat hunts — {len(cases)} threat cases",
         "domain": "enterprise-attack", "versions": versions,
@@ -124,6 +137,8 @@ def main():
         "metadata": [{"name": "Included hunts", "value": ", ".join(c["name"] for _, c in cases)}],
     }
 
+    # Step 10: Save the updated layers and print the results.
+    # The original published combined layer remains unchanged.
     if new:
         save(*new)
     save(OUTPUT, combined)
@@ -132,5 +147,6 @@ def main():
     print(f"Navigator layer: {OUTPUT}")
 
 
+# Step 11: Run the workflow when the script is executed directly.
 if __name__ == "__main__":
     main()
