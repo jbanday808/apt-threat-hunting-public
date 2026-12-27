@@ -14,7 +14,7 @@ Comparing investigations to identify shared patterns. For example, several hunts
 
 ### What is MITRE ATT&CK Navigator?
 
-An interactive, color-coded map of known attacker behaviors.
+An interactive, color-coded map of known attacker behaviors. For example, if four threat hunts examine suspicious web communications, Navigator can highlight that shared behavior to help analysts decide what to monitor.
 
 ### Analysis objective
 
