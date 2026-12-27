@@ -4,11 +4,18 @@
 
 **What is detection engineering?** Detection engineering means creating and testing rules that help identify suspicious files or activity. For example, an analyst can use YARA to find a known file fingerprint or KQL to search recorded endpoint events.
 
+## Start here – Detection planning
+
+[Proactive Threat Hunt Correlation | MITRE ATT&CK Navigator](../threat-hunt/proactive-threat-hunt-correlation/README.md) — compare common behaviors across 10 threat hunts with one ready-to-use matrix.
+
+**Why it matters:** Correlation helps analysts choose what to monitor before creating detection rules. For example, a shared web communication technique can guide a review of network logs. A match is a lead, not proof of compromise.
+
+**Recommended workflow:** Compare techniques → check available security records → choose a detection guide below → validate the results.
+
 ## Step-by-step guides
 
 | Investigation | What the analyst did |
 |---|---|
-| [Cross-APT ATT&CK correlation](../threat-hunt/proactive-threat-hunt-correlation/README.md) | Compare documented detection-relevant techniques, source coverage and evidence gaps across proactive hunts. |
 | [Patchwork / QuasarRAT](patchwork/README.md) | Exact-sample YARA rule and Microsoft Defender KQL. |
 | [WannaCry](wannacry/README.md) | YARA and SPL detection examples. |
 | [BLINDINGCAN research analyzer](blindingcan/README.md) | Published-research indicators and defensive query guidance. |
