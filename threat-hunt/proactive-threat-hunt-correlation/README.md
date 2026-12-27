@@ -63,6 +63,22 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Want to build the correlation yourself?** Follow the [manual ten-layer walkthrough](manual-correlation.md) to create, score and combine each hunt from scratch.
 
+#### Optional: Creating and scoring the first APT29 layer
+
+1. Select **Create New Layer → Enterprise ATT&CK v20**. Name the layer **APT29** under Layer Controls.
+
+![Figure 01A: Creating the first APT29 layer](screenshots/01_apt29_first_layer.png)
+
+**Figure 01A:** APT29 layer created under Enterprise ATT&CK v20.
+
+2. Select the mapped techniques, open **Technique Controls → Score** (bar-chart icon), enter `10` and press **Enter**.
+
+![Figure 01B: Assigning a score of 10](screenshots/02_apt29_scored_techniques.png)
+
+**Figure 01B:** The score field shows 10 and the scored cells are highlighted.
+
+**Note:** These screenshots demonstrate the controls using a broader APT29 profile. To reproduce the portfolio correlation, score only the eight case-specific APT29 technique IDs in the [manual guide](manual-correlation.md#step-4--create-the-remaining-nine-layers).
+
 ### Step 5 – Read and verify the correlation
 
 1. Under **Layer Controls**, use the sorting button to sort by descending score (highest first).
