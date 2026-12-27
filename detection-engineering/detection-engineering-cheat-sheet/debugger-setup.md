@@ -24,6 +24,24 @@ It allows you to:
 
 **Common tools:** Ghidra Debugger, WinDbg, x64dbg, and GDB.
 
+### What is WinDbg?
+
+WinDbg is a debugger developed by Microsoft for investigating Windows applications, system crashes, and drivers. It can inspect program state and analyze Windows crash dumps.
+
+**Example:** An IT administrator uses WinDbg to examine a crash dump and investigate why a Windows application stopped responding.
+
+### What is x64dbg?
+
+x64dbg is an open-source debugger for 32-bit and 64-bit Windows applications. Its graphical interface lets analysts examine program instructions, variables in memory, and processor registers.
+
+**Example:** A developer uses x64dbg to inspect a harmless Windows calculator program when it returns an unexpected result.
+
+### What is GDB?
+
+GDB (GNU Debugger) is an open-source debugger commonly used on Linux and other platforms to investigate compiled programs, including those written in C and C++.
+
+**Example:** A Linux developer uses GDB to inspect a program that crashes because of an invalid memory access.
+
 ## Step 1 – Create a practice project
 
 1. Open Ghidra and select **File → New Project → Non-Shared Project**.
