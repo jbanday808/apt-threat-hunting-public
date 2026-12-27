@@ -30,6 +30,24 @@ This guide documents general software setup and troubleshooting using sanitized 
 
 ## Step 2 – Check the Python interpreter
 
+### What is Python?
+
+Python is a high-level, general-purpose programming language known for its simple, readable syntax. It is commonly used for automation, data analysis, software development, and cybersecurity.
+
+**Example:**
+
+```python
+print("Hello, World!")
+```
+
+**Output:**
+
+```text
+Hello, World!
+```
+
+In Ghidra, Python also supports scripting and communication with debugger components.
+
 In PowerShell:
 
 ```powershell
