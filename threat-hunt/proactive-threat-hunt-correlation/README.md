@@ -259,6 +259,24 @@ python3 correlate_hunts.py --add "Example Future Hunt" T1071.001 T1059.001
 
 **Overview:** Green indicates a technique mapped in four or more hunts. The exact score divided by 10 is the number of hunts. Scores indicate overlap, not attack severity, detection coverage or confirmed compromise.
 
+#### Verify the numerical score in Navigator
+
+1. Under **Command and Control**, left-click **T1071.001 – Web Protocols**.
+2. Select **Technique Controls**, then click the **Score** (bar-chart) icon.
+3. Verify that the field displays `50` for the optional eleventh-hunt test. Do not change the value.
+
+![Figure 12: Navigator score 50](screenshots/11_automation_navigator_score_50.png)
+
+**Figure 12:** Red highlight and arrow identify the score of 50, confirming five hunts mapped to Web Protocols in the test. The original 10-hunt correlation remains at 40.
+
+Optional terminal verification (requires `jq`):
+
+```bash
+jq '.techniques[] | select(.score == 50) | {techniqueID, score}' Combined_Threat_Hunts.generated.json
+```
+
+**Overview:** Displays only techniques scored 50 in the generated file; the test returned `T1071.001`.
+
 **Validation:** Tested against the 10 existing threat hunts. All 31 technique scores match the published matrix. An example eleventh hunt increased a shared technique's score from 40 to 50. Duplicate technique IDs within a hunt are counted only once.
 
 ## Summary of Findings
