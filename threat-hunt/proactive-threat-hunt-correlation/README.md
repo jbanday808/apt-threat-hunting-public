@@ -122,6 +122,56 @@ Review the evidence before declaring an incident. For example, the Storm-3429 se
 
 **Troubleshooting:** If no colors appear, confirm you uploaded the combined JSON instead of creating a blank layer. If a technique is hidden, expand the annotated sub-techniques.
 
+## Automated correlation for future hunts
+
+[Python correlation script](correlate_hunts.py) automatically scores and combines completed hunt mappings into one Enterprise Navigator layer, without manually creating or merging tabs. No additional Python packages are required.
+
+### Step 1 – Open the project in Kali Linux
+
+If you do not already have a local copy, download the repository:
+
+```bash
+git clone https://github.com/jbanday808/apt-threat-hunting-public.git
+```
+
+**Overview:** Downloads the existing reports, script and individual layers.
+
+```bash
+cd apt-threat-hunting-public/threat-hunt/proactive-threat-hunt-correlation
+```
+
+**Overview:** Opens the correlation project folder. If you already cloned the repository, navigate to this folder in your existing checkout instead.
+
+### Step 2 – Generate the current correlation
+
+```bash
+python3 correlate_hunts.py
+```
+
+**Overview:** Reads the completed hunts in `layers/` and regenerates `Combined_Threat_Hunts.generated.json`. The existing published snapshot remains unchanged.
+
+### Step 3 – Add a completed hunt
+
+After completing the next hunt, enter its unique case name and the technique IDs from your reviewed MITRE ATT&CK mapping. Replace the example values below with your own (use a public report URL only if appropriate).
+
+```bash
+python3 correlate_hunts.py --add "New Hunt" T1071.001 T1059.001
+```
+
+**Overview:** Saves the new individual layer, assigns 10 points per mapped technique and immediately rebuilds the combined correlation. Repeat this command with a different case name after each completed hunt. Optionally append `--reference "https://your-public-report-url"` to retain a link to the hunt report. Verify the technique IDs against Enterprise ATT&CK before running; the script checks their format, not membership in the ATT&CK catalog.
+
+If an individual layer already exists, edit that layer in `layers/` and rerun Step 2 instead. The two training-only controls are excluded by filename. Keep combined layers outside the `layers/` folder.
+
+### Step 4 – View the updated matrix
+
+1. Open [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
+2. Select **Open Existing Layer → Upload from local**.
+3. Open `Combined_Threat_Hunts.generated.json` and sort by descending score.
+
+**Overview:** Green indicates a technique mapped in four or more hunts. The exact score divided by 10 is the number of hunts. Scores indicate overlap, not attack severity, detection coverage or confirmed compromise.
+
+**Validation:** Tested against the 10 existing threat hunts. All 31 technique scores match the published matrix. An example eleventh hunt increased a shared technique's score from 40 to 50. Duplicate technique IDs within a hunt are counted only once.
+
 ## Summary of Findings
 
 | Shared technique | Score | Meaning |
@@ -135,6 +185,7 @@ Review the evidence before declaring an incident. For example, the Storm-3429 se
 
 ## Supporting material
 
+- [Automated correlation script](correlate_hunts.py) · [Automation instructions](#automated-correlation-for-future-hunts).
 - [Ready-to-use combined layer](Combined_All_Threat_Hunts.json) · [All 10 individual layers in one file](All_10_Individual_Layers.json) · [Separate layer files](layers/).
 - [Manual ten-layer correlation walkthrough](manual-correlation.md) — create and combine individual layers from scratch.
 - [20 evidence screenshots](detailed-correlation.md#5-evidence-screenshots).
@@ -146,5 +197,6 @@ Review the evidence before declaring an incident. For example, the Storm-3429 se
 - [HTB Academy – Introduction to Detection Engineering](https://academy.hackthebox.com/course/preview/introduction-to-detection-engineering) (ATT&CK Navigator training)
 - [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/)
 - [Navigator usage guide](https://github.com/mitre-attack/attack-navigator/blob/main/USAGE.md)
+- [Navigator layer file format v4.5](https://github.com/mitre-attack/attack-navigator/blob/master/layers/spec/v4.5/layerformat.md)
 
 [Threat Hunt index](../README.md) · [Detection Engineering](../../detection-engineering/README.md) · [Repository home](../../README.md)
