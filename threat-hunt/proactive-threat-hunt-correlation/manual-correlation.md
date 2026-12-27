@@ -50,11 +50,15 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 2. Enable the ATT&CK ID search field in **Search Settings** if needed.
 3. Search for `T1078.004`. Under **Techniques**, select only the exact ID, **Cloud Accounts**. Do not select an entire Threat Group profile; that could include techniques outside this hunt.
 4. Repeat the search and select each of the other seven APT29 IDs in the table below. The selection buttons add techniques to the existing selection.
-5. With those techniques selected, open **Technique Controls → Score**, enter `10` and press Enter.
+5. With those techniques selected, click **Technique Controls** (upper-right). Click the **Score** (bar-chart icon) dropdown, type `10` in the score field and press **Enter**. Selected technique cells change color.
 6. Hover over a selected cell to confirm the score is 10. Expand annotated sub-techniques if a scored technique is hidden.
 7. Click **Save Layer → Download single layer as JSON**. Save as `APT29.json`.
 
 **Overview:** Assigns 10 points to each of the eight techniques mapped to APT29.
+
+![Figure 01B: Entering a score of 10 for selected APT29 techniques](screenshots/02_apt29_scored_techniques.png)
+
+**Figure 01B:** The open Score dropdown displays 10, and scored cells are highlighted. This screenshot demonstrates the control using a broader APT29 profile. To reproduce this repository's correlation, score only the eight case-specific IDs in Step 4. If the broader profile has already been scored, start with a blank layer or clear the unwanted annotations before continuing.
 
 ### Step 4 – Create the remaining nine layers
 
