@@ -37,6 +37,7 @@ Choose a guide that matches the skills you want to practice.
 |---|---|---|
 | Investigate an alert without a lab | [Synthetic SOC walkthrough](threat-hunt/soc-escalation/README.md) | Sample evidence and a written handoff; Python optional. |
 | Compare threat groups and campaign techniques | [ATT&CK Navigator correlation](threat-hunt/proactive-threat-hunt-correlation/README.md) | MITRE ATT&CK Navigator and the supplied JSON layers. |
+| Learn detection engineering basics | [Beginner command cheat sheet](detection-engineering/detection-engineering-cheat-sheet/README.md) | Public research tools, ATT&CK Navigator and an authorized Windows practice VM. |
 | Learn Splunk searches | [Beginner SPL walkthrough](threat-hunt/APT29/beginner-spl-walkthrough.md) | Splunk and built-in practice data. |
 | Investigate recorded network traffic | [ClearFake ClickFix](threat-hunt/clearfake-amatera/README.md) | A Linux lab, saved packet capture, Zeek and Wireshark. |
 | Examine suspicious files safely | [Static analysis guides](static-analysis/README.md) | Start with documented findings; no malware execution required. |
