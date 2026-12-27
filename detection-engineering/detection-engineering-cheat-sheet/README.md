@@ -32,13 +32,19 @@ Creating and validating ways to identify suspicious activity. For example, an an
 
 | Tool | Purpose |
 |---|---|
-| Kali Linux, Python, curl, jq, grep | Retrieve and examine public threat and detection references. |
-| ATT&CK Python Client | Retrieve structured MITRE ATT&CK data. |
-| ATT&CK Navigator | Compare and score techniques. |
-| Windows PowerShell and Command Prompt | Inspect Windows records and start harmless test processes. |
-| Anaconda / Conda | Manage Python tools and isolated workspaces on Windows. |
-| Frida | Observe application calls in a disposable user-owned lab process. |
-| Microsoft Sysmon (System Monitor) | Review process, network and file-related activity when collected. |
+| Kali Linux | A cybersecurity practice environment for running and learning security tools. |
+| Python | A programming language used to collect, organize and analyze security information. |
+| curl | Downloads public information from websites using commands. |
+| jq | Extracts specific information from structured data, making it easier to review. |
+| grep | Searches files and command output for matching words or patterns. |
+| ATT&CK Python Client | Retrieves information about known attacker behaviors from the MITRE knowledge base. |
+| ATT&CK Navigator | Displays attacker behaviors on a color-coded map to compare threat hunts. |
+| Windows PowerShell | Uses commands to inspect Windows settings, files and security logs. |
+| Windows Command Prompt | Runs Windows commands and starts simple programs for testing. |
+| Anaconda | Provides Python and tools for managing software in one place. |
+| Conda | Creates separate workspaces and manages the software installed in each. |
+| Frida | Shows what functions a running program calls and the information it passes to them. |
+| Microsoft Sysmon (System Monitor) | Records selected program, network and file activity for security investigations when configured. |
 
 ## 1. Kali Linux – Command essentials
 
