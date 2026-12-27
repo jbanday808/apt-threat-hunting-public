@@ -11,6 +11,7 @@
 
 | Comparison | Navigator JSON |
 |---|---|
+| All ten individual pre-scored hunt layers | [All_10_Individual_Layers.json](All_10_Individual_Layers.json) |
 | Four individual named actor / cluster layers (all scored 10) | [APT_4_Individual_Layers.json](APT_4_Individual_Layers.json) |
 | Four named actor / cluster combined | [Combined_APT_Hunts.json](Combined_APT_Hunts.json) |
 | All 10 proactive threat cases combined | [Combined_All_Threat_Hunts.json](Combined_All_Threat_Hunts.json) |
