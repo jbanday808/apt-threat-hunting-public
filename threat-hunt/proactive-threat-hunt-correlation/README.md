@@ -194,6 +194,10 @@ ls -l correlate_hunts.py
 
 **Overview:** Confirms the Python script is available.
 
+![Figure 08: Script availability](screenshots/07_automation_verify_script.png)
+
+**Figure 08:** The Python script exists in the test workspace.
+
 ```bash
 python3 correlate_hunts.py
 ```
@@ -207,11 +211,19 @@ python3 correlate_hunts.py
 Highest overlap: 4 hunts
 ```
 
+![Figure 09: Baseline execution](screenshots/08_automation_baseline_test.png)
+
+**Figure 09:** Live Kali test confirms 10 hunts, 31 unique techniques and a highest overlap of four hunts.
+
 ```bash
 ls -lh Combined_Threat_Hunts.generated.json
 ```
 
 **Overview:** Confirms the combined Navigator layer was created.
+
+![Figure 10: Generated Navigator file](screenshots/09_automation_verify_generated_layer.png)
+
+**Figure 10:** The generated layer exists (61 KB as displayed in Kali). Local username and file owner/group names are redacted.
 
 ### Step 3 – Add a completed hunt
 
