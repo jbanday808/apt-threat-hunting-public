@@ -181,6 +181,8 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 3. Assign the same score per mapped technique, such as 10.
 4. Under **Create Layer from Other Layers**, combine the scores.
 
+### Combine layer scores
+
 ```text
 a+b
 ```
@@ -241,10 +243,20 @@ xfreerdp3 /v:LAB_WINDOWS_IP /u:LAB_USER /dynamic-resolution
 
 ### Read Windows logs (PowerShell)
 
+#### Check event log availability
+
 ```powershell
 Get-WinEvent -ListLog '*Sysmon*' | Select-Object LogName, RecordCount
 ```
 **Overview:** Checks whether a Sysmon event channel is present and has records.
+
+```powershell
+Get-WinEvent -ListLog 'Security','Microsoft-Windows-Sysmon/Operational' |
+    Select-Object LogName, IsEnabled, RecordCount, LogMode, MaximumSizeInBytes
+```
+**Overview:** Checks if each log is enabled, its record count, retention mode and maximum size. Missing or inaccessible channels may report an error.
+
+#### Review Windows event logs
 
 ```powershell
 Get-WinEvent -FilterHashtable @{
@@ -271,6 +283,18 @@ Get-WinEvent -ListProvider '*Kernel*' | Select-Object Name
 
 ### Inspect Windows defensive components
 
+#### Check a PowerShell file path
+
+```powershell
+$dll = "$env:SystemRoot\System32\amsi.dll"
+```
+**Overview:** Sets the path variable before using it.
+
+```powershell
+Test-Path -LiteralPath $dll
+```
+**Overview:** Confirms the file exists. Continue only if the result is `True`.
+
 ```powershell
 Get-Item "$env:SystemRoot\System32\amsi.dll"
 ```
@@ -280,6 +304,8 @@ Get-Item "$env:SystemRoot\System32\amsi.dll"
 Get-AuthenticodeSignature "$env:SystemRoot\System32\amsi.dll"
 ```
 **Overview:** Examines the file's digital signature.
+
+#### Check library function names
 
 ```powershell
 [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$env:SystemRoot\System32\amsi.dll")) -cmatch 'AmsiInitialize'
@@ -474,15 +500,15 @@ Type `exit` in the Frida prompt to detach after the exercise.
 
 | Issue | Fix |
 |---|---|
-| `Start-Process` not recognized | You're in Command Prompt. Run `powershell` first. |
-| Empty PowerShell file path | Set the variable before using it, or use the full path in the command. |
-| `dumpbin` not recognized | Use Visual Studio Developer Command Prompt, or the read-only PowerShell alternative above. |
-| Python package unavailable | Activate your virtual environment and verify the package version. |
-| `conda` not recognized | Open Anaconda Prompt from the Windows Start menu. |
-| `frida` not recognized | Activate the correct Conda environment and check `python -m pip show frida-tools`. |
-| No Frida output | Verify the process identifier and script path; run the benign test in the monitored Command Prompt, not the Frida console. |
-| No event log results | Check logging configuration, retention, permissions and time range. Do not infer absence of activity. |
-| Navigator Create button disabled | Use the same Enterprise version and visible layer variables. Keep within its ten-layer limit. |
+| `Start-Process` not recognized | You're in Command Prompt. Run `powershell` first. See [Start a test process](#step-1--start-your-test-process). |
+| Empty PowerShell file path | Set the path variable before using it and verify the file exists. See [Check a PowerShell file path](#check-a-powershell-file-path). |
+| `dumpbin` not recognized | Use Visual Studio Developer Command Prompt or the read-only PowerShell alternative. See [Check library function names](#check-library-function-names). |
+| Python package unavailable | Activate the correct environment and check the package version. See [Kali Python commands](#1-kali-linux--command-essentials) or [Anaconda environment commands](#check-the-existing-environment). |
+| `conda` not recognized | Open Anaconda Prompt from the Windows Start menu. Run `conda --version`. See [Check the existing environment](#check-the-existing-environment). |
+| `frida` not recognized | Activate the correct Conda environment and run `python -m pip show frida-tools`. See [Verify Frida](#check-the-existing-environment) or [Install Frida if needed](#optional--set-up-a-separate-practice-environment). |
+| No Frida output | Verify the process identifier and script path. See [Attach to the test process](#step-3--attach-to-the-test-process) and [Generate harmless telemetry](#step-4--generate-harmless-telemetry). |
+| No event log results | Check logging configuration, retention, permissions and time range. Do not infer absence of activity. See [Check event log availability](#check-event-log-availability) and [Review Windows event logs](#review-windows-event-logs). |
+| Navigator Create button disabled | Use the same Enterprise version and visible layer variables. Keep within its ten-layer limit. See [Combine layer scores](#combine-layer-scores) and [Navigator troubleshooting](../../threat-hunt/proactive-threat-hunt-correlation/manual-correlation.md#troubleshooting). |
 
 ## Summary of Findings
 
