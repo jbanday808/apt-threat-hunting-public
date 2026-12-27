@@ -9,6 +9,21 @@ Ghidra can inspect executable files without running them. Its Debugger tool can 
 
 This guide documents general software setup and troubleshooting using sanitized screenshots. It does not contain a lab sample, course task, assessment solution or runtime answer. Use a harmless program you own or are authorized to test.
 
+## What is a Debugger?
+
+A **debugger** is a software tool that helps developers and security analysts understand how a program behaves while it runs.
+
+It allows you to:
+
+- Pause a program at a breakpoint.
+- Execute code one step at a time.
+- Inspect variables, memory, and registers.
+- Identify errors and investigate unexpected behavior.
+
+**Example:** A developer uses a debugger to pause a calculator program and inspect its variables to determine why it produces an incorrect result.
+
+**Common tools:** Ghidra Debugger, WinDbg, x64dbg, and GDB.
+
 ## Step 1 – Create a practice project
 
 1. Open Ghidra and select **File → New Project → Non-Shared Project**.
