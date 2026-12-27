@@ -58,7 +58,7 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 ![Figure 01B: Entering a score of 10 for selected APT29 techniques](screenshots/02_apt29_scored_techniques.png)
 
-**Figure 01B:** The open Score dropdown displays 10, and scored cells are highlighted. This screenshot demonstrates the control using a broader APT29 profile. To reproduce this repository's correlation, score only the eight case-specific IDs in Step 4. If the broader profile has already been scored, start with a blank layer or clear the unwanted annotations before continuing.
+**Figure 01B:** The yellow outline and red arrow identify the Score dropdown, which displays 10. Scored cells are highlighted. [Original screenshot](screenshots/02_apt29_scored_techniques_original.png). This screenshot demonstrates the control using a broader APT29 profile. To reproduce this repository's correlation, score only the eight case-specific IDs in Step 4. If the broader profile has already been scored, start with a blank layer or clear the unwanted annotations before continuing.
 
 ### Step 4 – Create the remaining nine layers
 

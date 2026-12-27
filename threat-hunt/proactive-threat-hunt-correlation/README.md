@@ -83,7 +83,7 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 ![Figure 01B: Assigning a score of 10](screenshots/02_apt29_scored_techniques.png)
 
-**Figure 01B:** The score field shows 10 and the scored cells are highlighted.
+**Figure 01B:** The yellow outline and red arrow identify the Score field set to 10. The colored cells show the scored techniques. [Original screenshot](screenshots/02_apt29_scored_techniques_original.png).
 
 **Note:** These screenshots demonstrate the controls using a broader APT29 profile. To reproduce the portfolio correlation, score only the eight case-specific APT29 technique IDs in the [manual guide](manual-correlation.md#step-4--create-the-remaining-nine-layers).
 
