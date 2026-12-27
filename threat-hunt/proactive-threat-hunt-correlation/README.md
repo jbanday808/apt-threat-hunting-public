@@ -61,6 +61,8 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Overview:** Loads all 10 hunts into a single layer with scores already calculated. No manual scoring or merging is required.
 
+**Want to build the correlation yourself?** Follow the [manual ten-layer walkthrough](manual-correlation.md) to create, score and combine each hunt from scratch.
+
 ### Step 5 – Read and verify the correlation
 
 1. Under **Layer Controls**, use the sorting button to sort by descending score (highest first).
@@ -110,7 +112,7 @@ Review the evidence before declaring an incident. For example, the Storm-3429 se
 ## Supporting material
 
 - [Ready-to-use combined layer](Combined_All_Threat_Hunts.json) · [Individual layers](layers/).
-- [Optional manual correlation from individual layers](detailed-correlation.md#1-open-the-four-named-actor-layers) — how the scores were combined.
+- [Manual ten-layer correlation walkthrough](manual-correlation.md) — create and combine individual layers from scratch.
 - [20 evidence screenshots](detailed-correlation.md#5-evidence-screenshots).
 - [CSV correlation matrix](correlation-matrix.csv) · [Evidence manifest](evidence-manifest.csv).
 - [All 12 portfolio cases, including two training-only exercises](Combined_Portfolio_Including_Controls.json).
