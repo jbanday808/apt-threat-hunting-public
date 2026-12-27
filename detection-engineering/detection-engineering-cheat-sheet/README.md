@@ -14,21 +14,23 @@ A beginner-friendly reference for researching attacker behavior, comparing detec
 
 Creating and validating ways to identify suspicious activity. For example, an analyst can monitor unusual processes rather than relying only on a known malicious file name.
 
-### Pyramid of Pain
+### What is Summiting the Pyramid?
 
-The Pyramid of Pain explains how difficult it is for an attacker to change the things defenders detect and disrupt. The higher the level, the more work an attacker must do to adapt. Lower levels remain useful clues; behavior-based detection can provide more durable coverage.
+**Summiting the Pyramid** is a framework from the MITRE Center for Threat-Informed Defense that helps security teams build and evaluate reliable detections. It builds on the Pyramid of Pain by considering both what defenders notice and the quality of the evidence available to them.
 
-![Pyramid of Pain: six indicator levels, from file fingerprints at the bottom to attacker behaviors at the top](diagrams/pyramid-of-pain.svg)
+![Summiting the Pyramid: five levels of detection robustness and three steps to improve detections](diagrams/summiting-the-pyramid.svg)
 
-**Example:** Recognizing one suspicious file is helpful, but recognizing a recurring suspicious pattern can help protect against many related files.
+**Example:** Instead of alerting only when one known suspicious file is found, a security team looks for a recurring suspicious activity pattern, uses trustworthy records to verify it, and tests whether the alert works consistently. This makes detection more useful even when individual clues change.
 
-**Source:** [David J. Bianco — The Pyramid of Pain](https://speakerdeck.com/davidjbianco/the-pyramid-of-pain-intel-driven-detection-and-response-to-increase-your-adversarys-cost-of-operations).
+**Key takeaway:** Collect reliable evidence, design alerts around meaningful behavior, and regularly test and improve them.
+
+**Source:** [MITRE CTID — Summiting the Pyramid](https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/).
 
 ### What I learned
 
 | Concept | Plain-language meaning |
 |---|---|
-| Pyramid of Pain | A file fingerprint is easy for attackers to change; detecting recurring behaviors is generally more durable. |
+| Summiting the Pyramid | Build stronger detections using meaningful behaviors, reliable evidence, and ongoing validation. |
 | [MITRE ATT&CK](https://capec.mitre.org/about/attack_comparison.html) | Adversarial Tactics, Techniques, and Common Knowledge. A common vocabulary for attacker goals (tactics), methods (techniques) and individual implementations (procedures). |
 | [MITRE Cyber Analytics Repository (CAR)](https://car.mitre.org/) | Example detection analytics and their required evidence sources. |
 | [MITRE D3FEND](https://d3fend.mitre.org/faq/) | Detection, Denial, and Disruption Framework Empowering Network Defense. Documents defensive methods and the system artifacts they examine. |
