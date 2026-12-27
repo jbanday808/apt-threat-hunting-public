@@ -143,6 +143,7 @@ Review the evidence before declaring an incident. For example, the Storm-3429 se
 
 ## References
 
+- [HTB Academy – Introduction to Detection Engineering](https://academy.hackthebox.com/course/preview/introduction-to-detection-engineering) (ATT&CK Navigator training)
 - [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/)
 - [Navigator usage guide](https://github.com/mitre-attack/attack-navigator/blob/main/USAGE.md)
 
