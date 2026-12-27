@@ -126,29 +126,92 @@ Review the evidence before declaring an incident. For example, the Storm-3429 se
 
 [Python correlation script](correlate_hunts.py) automatically scores and combines completed hunt mappings into one Enterprise Navigator layer, without manually creating or merging tabs. No additional Python packages are required.
 
-### Step 1 – Open the project in Kali Linux
+### Step 1 – Prepare a temporary test workspace in Kali Linux
 
-If you do not already have a local copy, download the repository:
+If you already have the repository, you can navigate to the correlation folder in your existing checkout. For a safe disposable test using the smallest required checkout, run these commands individually:
 
-```bash
-git clone https://github.com/jbanday808/apt-threat-hunting-public.git
-```
-
-**Overview:** Downloads the existing reports, script and individual layers.
+1. Create a temporary workspace.
 
 ```bash
-cd apt-threat-hunting-public/threat-hunt/proactive-threat-hunt-correlation
+cd "$(mktemp -d)"
 ```
 
-**Overview:** Opens the correlation project folder. If you already cloned the repository, navigate to this folder in your existing checkout instead.
+**Overview:** Creates and opens a temporary directory, leaving the existing portfolio untouched.
+
+2. Download a lightweight repository copy.
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/jbanday808/apt-threat-hunting-public.git
+```
+
+**Overview:** Retrieves the recent repository history and downloads file contents on demand.
+
+![Figure 04: Temporary workspace and clone](screenshots/03_automation_temporary_workspace_and_clone.png)
+
+**Figure 04:** Temporary workspace and initial repository download.
+
+3. Open the repository.
+
+```bash
+cd apt-threat-hunting-public
+```
+
+**Overview:** Enters the downloaded repository folder.
+
+![Figure 05: Opening the repository](screenshots/04_automation_open_repository.png)
+
+**Figure 05:** Entering the cloned repository.
+
+4. Retrieve only the correlation project.
+
+```bash
+git sparse-checkout set threat-hunt/proactive-threat-hunt-correlation
+```
+
+**Overview:** Downloads the selected project files without retrieving the entire portfolio.
+
+![Figure 06: Additional repository clone output](screenshots/05_automation_additional_clone_output.png)
+
+**Figure 06:** Additional repository download captured during setup. This screenshot shows a clone command, not the sparse-checkout command; the extra clone is not required.
+
+5. Open the correlation folder.
+
+```bash
+cd threat-hunt/proactive-threat-hunt-correlation
+```
+
+**Overview:** Opens the Python script and individual hunt layers.
+
+![Figure 07: Opening the correlation folder](screenshots/06_automation_open_correlation_folder.png)
+
+**Figure 07:** Correlation project folder ready for testing. Local terminal usernames are redacted in all four screenshots.
 
 ### Step 2 – Generate the current correlation
+
+```bash
+ls -l correlate_hunts.py
+```
+
+**Overview:** Confirms the Python script is available.
 
 ```bash
 python3 correlate_hunts.py
 ```
 
 **Overview:** Reads the completed hunts in `layers/` and regenerates `Combined_Threat_Hunts.generated.json`. The existing published snapshot remains unchanged.
+
+**Expected baseline output:**
+
+```text
+10 hunts | 31 unique techniques
+Highest overlap: 4 hunts
+```
+
+```bash
+ls -lh Combined_Threat_Hunts.generated.json
+```
+
+**Overview:** Confirms the combined Navigator layer was created.
 
 ### Step 3 – Add a completed hunt
 
