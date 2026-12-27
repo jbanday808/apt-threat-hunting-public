@@ -38,7 +38,11 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 3. Under **Layer Controls → Layer Information**, name the layer **APT29 / Midnight Blizzard**.
 4. Under **Selection Controls → Selection Behavior**, enable **Select techniques across tactics**, and disable **Select sub-techniques with parent**. This selects the same technique across columns without selecting unrelated techniques.
 
-**Overview:** Creates a blank matrix for one hunt.
+**Overview:** Creates the first matrix and names it APT29.
+
+![Figure 01A: First APT29 Enterprise layer in Navigator](screenshots/01_apt29_first_layer.png)
+
+**Figure 01A:** Actual APT29 layer setup in MITRE ATT&CK Navigator. Layer Information confirms the name, Enterprise domain and version 20. The blue outlines show selected cells, not verified scores. Before scoring, clear any selections from the full group profile and select only the eight APT29 technique IDs listed in Step 4.
 
 ### Step 3 – Select and score the mapped techniques
 
@@ -155,7 +159,7 @@ Save the final layer as `combined_10_proactive_threat_hunts.json`. Capture these
 
 | Screenshot | What to capture |
 |---|---|
-| `01_new_enterprise_layer.png` | The new Enterprise layer. |
+| `01_apt29_first_layer.png` | The first APT29 Enterprise layer (example above). |
 | `02_apt29_scored_techniques.png` | Selected APT29 techniques assigned score 10. |
 | `03_batch1_score_expression.png` | Four-layer score expression. |
 | `04_batch2_score_expression.png` | Six-layer score expression. |
