@@ -34,39 +34,67 @@ Combine all 10 threat hunts into one matrix and identify shared techniques.
 
 The combined layer includes four named actor or cluster hunts: [APT29](../APT29/README.md), [O-UNC-103](../o-unc-103/README.md), [Storm-3429](../storm-3429/README.md) and [Patchwork](../patchwork/README.md), plus six campaign or malware cases: [ClearFake](../clearfake-amatera/README.md), [MacFinger](../macfinger-down-the-drain/README.md), [RandApp](../randapp/README.md), [HashWhisker](../hashwhisker/README.md), [RKPRootkit](../rkprootkit/README.md) and [njRAT](../njrat/README.md).
 
-### Step 2 – Open ATT&CK Navigator
+### Step 2 – Download the ready-made layer
 
-Open [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) in any web browser, or run from Kali:
+1. Open [Combined_All_Threat_Hunts.json](Combined_All_Threat_Hunts.json).
+2. Click GitHub's **Download raw file** button (download icon).
+3. Save the `.json` file in your Downloads folder.
+
+**Overview:** The file contains the 31 mapped techniques, scores and evidence links for all 10 hunts.
+
+### Step 3 – Open MITRE ATT&CK Enterprise Navigator
+
+Open [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) in any web browser, or run this command from Kali:
 
 ```bash
 xdg-open https://mitre-attack.github.io/attack-navigator/
 ```
 
-**Overview:** Opens the interactive matrix.
+**Overview:** Opens the interactive ATT&CK matrix. No account or software installation is required.
 
-### Step 3 – Load all 10 hunts at once
+### Step 4 – Create the combined correlation
 
-Download the [combined Navigator layer](Combined_All_Threat_Hunts.json) using GitHub's **Download raw file** button. In Navigator, select **Open Existing Layer → Upload from local** and choose the downloaded JSON file.
+1. Select **Open Existing Layer**. If another layer is open, click **+** to open a new tab.
+2. Click **Upload from local**.
+3. Select `Combined_All_Threat_Hunts.json` from Downloads and click **Open**.
+4. Confirm the tab is named **Combined proactive threat hunts — 10 threat cases** and the Enterprise matrix is displayed.
 
-**Overview:** Loads all 10 hunts with scores already calculated. No manual scoring or merging is required.
+**Overview:** Loads all 10 hunts into a single layer with scores already calculated. No manual scoring or merging is required.
 
-### Step 4 – Review the correlation
+### Step 5 – Read and verify the correlation
 
-Sort the techniques by score (highest first). Each hunt contributes 10 points to a mapped technique.
+1. Under **Layer Controls**, use the sorting button to sort by descending score (highest first).
+2. If necessary, expand annotated sub-techniques to reveal the colored cells.
+3. Open the **legend** at the bottom-right of the matrix.
+
+| Color | Score | Meaning |
+|---|---:|---|
+| Red | 10 | One hunt |
+| Orange | 20 | Two hunts |
+| Yellow | 30 | Three hunts |
+| Green | 40 | Four hunts |
+
+4. Under **Command and Control**, locate **T1071.001 – Web Protocols**. Hover over the cell to verify its score of **40** and read the case notes. Right-click it for evidence links.
 
 ![Figure 02: Combined proactive threat hunts](02_combined_proactive_hunts_matrix.png)
 
-**Figure 02:** Matrix preview showing the shared techniques across all 10 hunts. Green (40) indicates four hunts; yellow (30) indicates three.
+**Figure 02:** Matrix preview of all 10 hunts. Web Protocols has the highest score, appearing in four hunts.
 
-### Step 5 – Review the supporting evidence
+### Step 6 – Save and document the results
 
-Confirm findings against the source hunts and their evidence before declaring an incident.
+1. Click the **Save Layer** button and choose the single-layer JSON download to retain a copy.
+2. Capture the combined matrix with its legend visible. For a full-size image, select **Render Layer to SVG** and download the rendered image.
+3. Save your own screenshot as `combined_proactive_threat_hunts.png`.
+
+Review the evidence before declaring an incident. For example, the Storm-3429 search found no exact matches for 26 published IP indicators in 17,023 reviewed records.
 
 ![Figure 03: Storm-3429 indicator comparison](evidence/15_storm-3429_16_graph_ioc_results.png)
 
-**Figure 03:** Storm-3429's indicator search found no exact matches in the reviewed records.
+**Figure 03:** The reviewed indicator search did not confirm suspicious activity.
 
 [View all 20 supporting screenshots](detailed-correlation.md#5-evidence-screenshots)
+
+**Troubleshooting:** If no colors appear, confirm you uploaded the combined JSON instead of creating a blank layer. If a technique is hidden, expand the annotated sub-techniques.
 
 ## Summary of Findings
 
@@ -82,7 +110,8 @@ Confirm findings against the source hunts and their evidence before declaring an
 ## Supporting material
 
 - [Ready-to-use combined layer](Combined_All_Threat_Hunts.json) · [Individual layers](layers/).
-- [Optional manual layer comparison](detailed-correlation.md#1-open-the-four-named-actor-layers) · [20 evidence screenshots](detailed-correlation.md#5-evidence-screenshots).
+- [Optional manual correlation from individual layers](detailed-correlation.md#1-open-the-four-named-actor-layers) — how the scores were combined.
+- [20 evidence screenshots](detailed-correlation.md#5-evidence-screenshots).
 - [CSV correlation matrix](correlation-matrix.csv) · [Evidence manifest](evidence-manifest.csv).
 - [All 12 portfolio cases, including two training-only exercises](Combined_Portfolio_Including_Controls.json).
 
