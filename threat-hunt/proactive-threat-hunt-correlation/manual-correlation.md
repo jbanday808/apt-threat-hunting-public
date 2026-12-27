@@ -79,7 +79,7 @@ Click the **+** tab, select **Create New Layer → Enterprise ATT&CK v20**, then
 
 **Important:** Score only the IDs in each row at 10. Do not score the same technique's parent unless it is listed. The [CSV matrix](correlation-matrix.csv) provides the evidence status for each ID.
 
-**Shortcut:** To skip the manual entry, import [four pre-scored actor layers](APT_4_Individual_Layers.json) and [six pre-scored campaign/malware layers](Campaign_Malware_6_Individual_Layers.json) in separate batches. Then continue to Step 5.
+**Easiest method:** Open [All_10_Individual_Layers.json](All_10_Individual_Layers.json) using **Open Existing Layer → Upload from local** with no other layers open. All ten pre-scored layer tabs load in one import. For manual combining, close the source tabs and import the [four pre-scored actor layers](APT_4_Individual_Layers.json) and [six pre-scored campaign/malware layers](Campaign_Malware_6_Individual_Layers.json) in separate batches. Then continue to Step 5.
 
 ### Step 5 – Combine the first four layers
 
