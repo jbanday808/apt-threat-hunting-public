@@ -211,10 +211,23 @@ Use an authorized Windows VM for these read-only checks.
 | ETW (Event Tracing for Windows) | Provides event tracing from many operating system and application providers. |
 | Kernel callbacks | Can notify a security driver about supported operating system activity. |
 | Native API and system calls | Connect application requests to lower-level operating system services. |
+| Processor model-specific registers and kernel thread structures | Help explain how system transitions and threads are represented; definitions are not proof of runtime behavior. |
 | NDIS and Windows Filtering Platform | Support observing and filtering network traffic at different levels. |
 | File-system minifilters | Observe or filter selected file operations. |
 | AMSI (Antimalware Scan Interface) | Allows integrated applications to submit content for malware scanning. |
 | User-mode instrumentation | Can observe API arguments without proving all activity is captured. |
+
+### Research operating-system definitions from Kali
+
+```bash
+curl -fsSL 'https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/include/asm/msr-index.h' | grep -w MSR_EFER
+```
+**Overview:** Reads a published example of a processor register definition, without reading or modifying the running CPU.
+
+```bash
+curl -fsSL 'https://learn.microsoft.com/en-us/windows/win32/fwp/' | grep -i 'filtering' | sed 's/<[^>]*>//g'
+```
+**Overview:** Searches public Windows network-filtering documentation for a keyword.
 
 ### Connect to your authorized Windows VM
 
