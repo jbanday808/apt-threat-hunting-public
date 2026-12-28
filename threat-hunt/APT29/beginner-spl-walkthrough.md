@@ -6,7 +6,7 @@
 | --- | --- |
 | No Splunk login | Follow the [offline practice walkthrough](../../threat-hunt/soc-escalation/README.md). To build your own lab, use the [Splunk setup guide](beginner-splunk-lab.md). |
 | Splunk access, but no logs or forwarder | Run [Step 1](#1-practice-without-setting-up-log-forwarding). It makes practice rows on the spot. |
-| A personal Splunk lab with Windows or Linux logs | Run Steps 2–5. If a feed is missing, use the [forwarding runbook](troubleshooting-runbook.md). |
+| A personal Splunk lab with Windows or Linux logs | Run Steps 2–5. If a feed is missing, use the [forwarding runbook](../../troubleshooting/threat-hunt/APT29/troubleshooting-runbook.md). |
 | One test phone and a personal Splunk lab | [Step 7: capture and import a phone DNS query](#7-optional-practice-capture-one-phone-dns-query-and-import-it). |
 | Approved mobile or Zeek logs | Finish Step 6 before using the [campaign query desk](../../detection-engineering/APT29/queries/README.md#1-splunk-zeek-json). |
 
@@ -126,7 +126,7 @@ index=sysmon host="LAB-WINDOWS" earliest=-10m latest=now
 
 **What it does:** Counts events received in the last 15 minutes using index time, even if their event timestamps are older.
 
-**Read it:** This allows old event timestamps but only counts records Splunk indexed in the last 15 minutes. To check just after a forwarder restart, use **_index_earliest=-5m**. If results appear only here, older records may have arrived late; compare with a fresh native event before declaring the feed healthy. If both checks are empty, verify native logging, the target index, collection settings, and permissions in the [runbook](troubleshooting-runbook.md#5-receiver-works-but-windowssysmon-searches-return-zero).
+**Read it:** This allows old event timestamps but only counts records Splunk indexed in the last 15 minutes. To check just after a forwarder restart, use **_index_earliest=-5m**. If results appear only here, older records may have arrived late; compare with a fresh native event before declaring the feed healthy. If both checks are empty, verify native logging, the target index, collection settings, and permissions in the [runbook](../../troubleshooting/threat-hunt/APT29/troubleshooting-runbook.md#5-receiver-works-but-windowssysmon-searches-return-zero).
 
 **Optional receiver check:** A receiver can see a forwarder’s connection while receiving no usable events. The following search needs access to the receiver’s **_internal** logs. Replace the documentation address **192.0.2.20** with your own lab forwarder’s address:
 

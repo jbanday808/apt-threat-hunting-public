@@ -27,6 +27,7 @@ A collection of practical, step-by-step cybersecurity investigations using autho
 | [Dynamic Analysis](dynamic-analysis/README.md) | Review recorded process, file and security activity, including harmless monitoring exercises. |
 | [Detection Engineering](detection-engineering/README.md) | Build and validate defensive YARA rules, SPL searches and KQL queries. |
 | [Digital Forensics](digital-forensics/README.md) | Preserve, examine, recover and verify digital evidence. |
+| [Troubleshooting](troubleshooting/README.md) | Find common errors, causes and fixes across all practice investigations. |
 | [Incident Response](incident-response/README.md) | Document findings, determine scope, coordinate response and validate recovery. |
 
 ## Start here
@@ -61,6 +62,6 @@ Case overviews link directly to the detailed guides, detection rules, queries an
 
 ## Reference
 
-[APT29 query desk](detection-engineering/APT29/queries/README.md) · [Splunk setup](threat-hunt/APT29/setup-guide.md) · [Troubleshooting](threat-hunt/APT29/troubleshooting-runbook.md) · [Briefing and runbook](threat-hunt/APT29/deliverables/README.md) · [Incident report template](templates/incident-report.md)
+[APT29 query desk](detection-engineering/APT29/queries/README.md) · [Splunk setup](threat-hunt/APT29/setup-guide.md) · [Troubleshooting](troubleshooting/threat-hunt/APT29/troubleshooting-runbook.md) · [Briefing and runbook](threat-hunt/APT29/deliverables/README.md) · [Incident report template](templates/incident-report.md)
 
 **Author:** [James Banday](https://github.com/jbanday808)

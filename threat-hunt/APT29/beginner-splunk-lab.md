@@ -2,7 +2,7 @@
 
 This is an optional **personal, defensive lab**, not a prerequisite for reading the public APT29 report. Use only your own machines or an explicitly approved lab. Do not run malware, visit indicators, expose Splunk to the internet, or use employer logs. The [offline SOC exercise](../../threat-hunt/soc-escalation/README.md) works without VMware, Splunk, certificates, or Jira.
 
-**Already troubleshooting?** Start with the [Splunk lab troubleshooting runbook](troubleshooting-runbook.md) for stale addresses, certificate and proxy errors, receiver TLS, and empty searches.
+**Already troubleshooting?** Start with the [Splunk lab troubleshooting runbook](../../troubleshooting/threat-hunt/APT29/troubleshooting-runbook.md) for stale addresses, certificate and proxy errors, receiver TLS, and empty searches.
 
 **What is Splunk?** Splunk is a tool that collects and searches computer records. For example, an analyst can confirm that a known Windows event appears in a lab index. Use only the authorized private lab and existing approved network settings.
 

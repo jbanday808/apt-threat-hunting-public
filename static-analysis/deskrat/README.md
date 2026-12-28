@@ -391,7 +391,7 @@ No incident response or Windows DFIR actions were performed in the static lab.
 - Report what was confirmed and what was not assessed. Do not execute malware to create evidence.
 - Classification: [CAT 0: Training and Exercises](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) is a training label, not a confirmed production incident. Windows DFIR was not performed.
 
-[Analysis report](../../incident-response/deskrat/incident-report.md) · [Seven-step incident response](../../incident-response/deskrat/incident-response.md) · [MITRE ATT&CK mapping](../../malware/deskrat/mitre-attack/README.md) · [All 18 screenshots](../../malware/deskrat/screenshots/README.md) · [Troubleshooting, errors and fixes](../../malware/deskrat/troubleshooting/README.md) · [Malware Analysis index](../../malware/README.md)
+[Analysis report](../../incident-response/deskrat/incident-report.md) · [Seven-step incident response](../../incident-response/deskrat/incident-response.md) · [MITRE ATT&CK mapping](../../malware/deskrat/mitre-attack/README.md) · [All 18 screenshots](../../malware/deskrat/screenshots/README.md) · [Troubleshooting, errors and fixes](../../troubleshooting/malware/deskrat/README.md) · [Malware Analysis index](../../malware/README.md)
 
 Public figures are numbered, privacy-redacted copies. The analyst's Kali username and hostname are masked wherever visible. Original evidence remains private.
 

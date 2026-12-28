@@ -136,7 +136,7 @@ Document the observed local events, incomplete cloud coverage, containment measu
 
 - [Diagrams and workflow](diagrams/README.md)
 - [Screenshot index](screenshots/README.md): 48 sanitized figures.
-- [Troubleshooting, errors and fixes](troubleshooting/README.md)
+- [Troubleshooting, errors and fixes](../../troubleshooting/threat-hunt/patchwork/README.md)
 - [Digital forensics and evidence limitations](../../digital-forensics/patchwork/README.md)
 - [Proactive threat hunt](threat-hunt/README.md)
 - [YARA and KQL](../../detection-engineering/patchwork/README.md)

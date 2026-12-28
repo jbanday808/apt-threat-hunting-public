@@ -2,7 +2,7 @@
 
 **Author:** James Banday | **Hunt date:** December 22, 2026 HST (December 23 UTC) | **Case:** PH-20261222-01
 
-[Threat-hunt index](../README.md) · [TheHive-style hunt report](../../incident-response/o-unc-103/incident-report.md) · [MITRE ATT&CK mapping](mitre-attack/README.md) · [Mitigations](../../incident-response/o-unc-103/mitigations/README.md) · [Incident response actions](../../incident-response/o-unc-103/incident-response.md) · [Seven-step incident response](../../incident-response/o-unc-103/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md) · [All KQL files](../../detection-engineering/o-unc-103/queries/README.md) · [Sanitized screenshots](screenshots/README.md)
+[Threat-hunt index](../README.md) · [TheHive-style hunt report](../../incident-response/o-unc-103/incident-report.md) · [MITRE ATT&CK mapping](mitre-attack/README.md) · [Mitigations](../../incident-response/o-unc-103/mitigations/README.md) · [Incident response actions](../../incident-response/o-unc-103/incident-response.md) · [Seven-step incident response](../../incident-response/o-unc-103/README.md) · [Troubleshooting, errors and fixes](../../troubleshooting/threat-hunt/o-unc-103/README.md) · [All KQL files](../../detection-engineering/o-unc-103/queries/README.md) · [Sanitized screenshots](screenshots/README.md)
 
 > **Scope:** A read-only practice investigation using a real, authorized Microsoft Entra ID account and actual security logs. No production incident or attribution was confirmed. Private details are masked in public screenshots; account placeholders are used in published KQL.
 
@@ -39,13 +39,13 @@ Okta reported that O-UNC-103 is an active, likely China-aligned threat cluster u
 
 **Time range:** Portal checks use seven days; most account-specific queries use 14 days. The original hunt was performed December 22 HST / December 23 UTC. Counts will differ in another tenant or on a different date. Record your actual UTC start/end times, workspace, account and log coverage. Exact fixed query boundaries were not exported for the original session.
 
-**If a query fails or returns nothing:** Check the selected workspace, account filter, time range and table coverage. Use the [troubleshooting guide](troubleshooting/README.md). Never interpret missing logs as proof that a threat is absent.
+**If a query fails or returns nothing:** Check the selected workspace, account filter, time range and table coverage. Use the [troubleshooting guide](../../troubleshooting/threat-hunt/o-unc-103/README.md). Never interpret missing logs as proof that a threat is absent.
 
 **KQL basics:** `|` passes records to the next instruction; `where` filters; `project` selects columns; `summarize` counts or groups; `order by` sorts. Each [KQL file](../../detection-engineering/o-unc-103/queries/README.md) includes numbered line-by-line explanations.
 
 ## How to use the supporting sections
 
-1. Follow Steps 1–10 below; use the [KQL reference](../../detection-engineering/o-unc-103/queries/README.md) and [troubleshooting guide](troubleshooting/README.md) as needed.
+1. Follow Steps 1–10 below; use the [KQL reference](../../detection-engineering/o-unc-103/queries/README.md) and [troubleshooting guide](../../troubleshooting/threat-hunt/o-unc-103/README.md) as needed.
 2. Compare your results with the [redacted evidence index](screenshots/README.md) and [MITRE ATT&CK mapping](mitre-attack/README.md).
 3. At Step 11, use [mitigations](../../incident-response/o-unc-103/mitigations/README.md) or the [incident response workflow](../../incident-response/o-unc-103/README.md) as appropriate.
 4. At Step 12, use the [TheHive-style report](../../incident-response/o-unc-103/incident-report.md) as the handoff example.

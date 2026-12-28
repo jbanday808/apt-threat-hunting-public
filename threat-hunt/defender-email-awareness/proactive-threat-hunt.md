@@ -61,7 +61,7 @@
 2. Replace the sample address and set a window that covers your test. The guide’s last-24-hours filter is for a recent test. For an older test, use the recorded UTC window if it is still within retention.
 3. Record whether the query found a row, returned zero, or could not run. Keep the query and time range with your notes.
 
-**Checkpoint:** The recorded lab returned **zero matching rows**. Keep this separate from the Outlook and Explorer evidence. The cause was not established. See [Advanced Hunting troubleshooting](troubleshooting.md#5-advanced-hunting-returned-zero-rows-even-though-the-message-arrived).
+**Checkpoint:** The recorded lab returned **zero matching rows**. Keep this separate from the Outlook and Explorer evidence. The cause was not established. See [Advanced Hunting troubleshooting](../../troubleshooting/threat-hunt/defender-email-awareness/troubleshooting.md#5-advanced-hunting-returned-zero-rows-even-though-the-message-arrived).
 
 ## Step 4: Write the finding and its limits
 

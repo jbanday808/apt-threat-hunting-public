@@ -34,7 +34,7 @@ New to the case? Pick the public-report or lab route below. Do not treat results
 | Run a read-only hunt | [Full playbook](proactive-hunt-playbook.md) · [SPL and KQL query desk](../../detection-engineering/APT29/queries/README.md) |
 | Learn SPL from scratch | [Step-by-step Splunk threat hunt](beginner-spl-walkthrough.md) |
 | Practice or set up a lab | [Setup guide](setup-guide.md) · [Offline Zeek lab](zeek/) · [Jira practice](beginner-hunt-and-jira.md) |
-| Fix Splunk forwarding | [Troubleshooting runbook](troubleshooting-runbook.md) |
+| Fix Splunk forwarding | [Troubleshooting runbook](../../troubleshooting/threat-hunt/APT29/troubleshooting-runbook.md) |
 | Browse supporting materials | [Reference library](reference/README.md) · [Word and PowerPoint files](deliverables/) |
 
 ## Run in this order

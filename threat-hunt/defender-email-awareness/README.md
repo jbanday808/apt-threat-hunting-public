@@ -14,7 +14,7 @@
 - **What you found:** The lab documents delivery and a manually imported record, not a real phishing incident. [Incident report](../../incident-response/defender-email-awareness/incident-report.md)
 - **What you’d do differently:** Validate continuous forwarding separately. A successful manual import does not prove that future events will arrive automatically.
 
-[TheHive-style CAT 0 report](../../incident-response/defender-email-awareness/incident-report.md) · [Screenshot gallery](screenshot-index.md) · [Troubleshooting](troubleshooting.md)
+[TheHive-style CAT 0 report](../../incident-response/defender-email-awareness/incident-report.md) · [Screenshot gallery](screenshot-index.md) · [Troubleshooting](../../troubleshooting/threat-hunt/defender-email-awareness/troubleshooting.md)
 
 **Goal:** Recognize a suspicious request, verify delivery of a separate harmless test email, and find the same record in Splunk. This is a defensive lab, not a live phishing campaign. Allow about 20 minutes if you already have access.
 
@@ -125,4 +125,4 @@ index=m365_lab sourcetype=csv host=defender-explorer "Inbound Control Test"
 
 ## Troubleshooting: errors, fixes, and verification
 
-See [Troubleshooting: Errors, Fixes, and Verification](troubleshooting.md) for the six lab issues, how to check each fix, and the unresolved Advanced Hunting gap.
+See [Troubleshooting: Errors, Fixes, and Verification](../../troubleshooting/threat-hunt/defender-email-awareness/troubleshooting.md) for the six lab issues, how to check each fix, and the unresolved Advanced Hunting gap.

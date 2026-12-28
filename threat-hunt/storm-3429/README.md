@@ -151,7 +151,7 @@ In [Entra admin center](https://entra.microsoft.com), open **Enterprise applicat
 
 *Figure 16: Microsoft Graph IOC comparison results.*
 
-The initial IOC variable error was corrected; see [troubleshooting: IOC variable error](troubleshooting/README.md#ioc-variable-not-recognized) for Figures 14–15.
+The initial IOC variable error was corrected; see [troubleshooting: IOC variable error](../../troubleshooting/threat-hunt/storm-3429/README.md#ioc-variable-not-recognized) for Figures 14–15.
 
 ## 6. Review application and credential changes
 
@@ -285,7 +285,7 @@ See [seven-step incident response](../../incident-response/storm-3429/incident-r
 - Report what was confirmed, what was not assessed and the recommended next action.
 - Classification: [CAT 0: Training and Exercises](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) is a training label, not a confirmed production incident.
 
-[Incident report](../../incident-response/storm-3429/incident-report.md) · [All KQL queries](../../detection-engineering/storm-3429/queries/README.md) · [All 35 screenshots](screenshots/README.md) · [Troubleshooting, errors and fixes](troubleshooting/README.md)
+[Incident report](../../incident-response/storm-3429/incident-report.md) · [All KQL queries](../../detection-engineering/storm-3429/queries/README.md) · [All 35 screenshots](screenshots/README.md) · [Troubleshooting, errors and fixes](../../troubleshooting/threat-hunt/storm-3429/README.md)
 
 Public figures are numbered, privacy-redacted copies of original screenshots. Original evidence remains private.
 

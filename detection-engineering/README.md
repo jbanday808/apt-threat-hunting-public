@@ -6,7 +6,7 @@
 
 ## Start here – Detection planning
 
-[Detection Engineering Cheat Sheet](detection-engineering-cheat-sheet/README.md) — beginner-friendly command reference for public threat research, ATT&CK mapping, Windows telemetry, benign analysis exercises and [Ghidra debugger setup](detection-engineering-cheat-sheet/debugger-setup.md). Study reference in progress.
+[Detection Engineering Cheat Sheet](detection-engineering-cheat-sheet/README.md) — beginner-friendly command reference for public threat research, ATT&CK mapping, Windows telemetry, benign analysis exercises and [Ghidra debugger setup](../troubleshooting/detection-engineering/detection-engineering-cheat-sheet/debugger-setup.md). Study reference in progress.
 
 [Proactive Threat Hunt Correlation | MITRE ATT&CK Navigator](../threat-hunt/proactive-threat-hunt-correlation/README.md) — compare common behaviors across 10 threat hunts with one ready-to-use matrix and a [Python correlation script](../threat-hunt/proactive-threat-hunt-correlation/correlate_hunts.py).
 

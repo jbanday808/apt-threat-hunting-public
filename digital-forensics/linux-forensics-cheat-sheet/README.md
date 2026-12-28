@@ -1,6 +1,6 @@
 # Linux Forensics Cheat Sheet
 
-[Digital Forensics index](../README.md) · [Synthetic Linux disk lab](../linux-dfir-cron/README.md) · [Troubleshooting: Errors and Fixes](troubleshooting/README.md)
+[Digital Forensics index](../README.md) · [Synthetic Linux disk lab](../linux-dfir-cron/README.md) · [Troubleshooting: Errors and Fixes](../../troubleshooting/digital-forensics/linux-forensics-cheat-sheet/README.md)
 
 ## Case overview
 

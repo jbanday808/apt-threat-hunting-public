@@ -1,6 +1,6 @@
 # KQL query reference
 
-[Proactive threat hunt guide](../../../threat-hunt/o-unc-103/README.md) · [Troubleshooting](../../../threat-hunt/o-unc-103/troubleshooting/README.md) · [Incident response KQL](../../../incident-response/o-unc-103/queries/README.md)
+[Proactive threat hunt guide](../../../threat-hunt/o-unc-103/README.md) · [Troubleshooting](../../../troubleshooting/threat-hunt/o-unc-103/README.md) · [Incident response KQL](../../../incident-response/o-unc-103/queries/README.md)
 
 **What is KQL?** KQL (Kusto Query Language) is used to search and summarize data in Microsoft security tools. For example, an analyst can filter sign-in records to a particular time period and count them. A query only finds information present in the records being searched.
 

@@ -42,4 +42,4 @@
 | Figure 34 | [legacy key vault coverage](34_legacy_key_vault_coverage.png) |
 | Figure 35 | [key vault inventory](35_key_vault_inventory.png) |
 
-[Walkthrough](../README.md) · [Troubleshooting, errors and fixes](../troubleshooting/README.md)
+[Walkthrough](../README.md) · [Troubleshooting, errors and fixes](../../../troubleshooting/threat-hunt/storm-3429/README.md)

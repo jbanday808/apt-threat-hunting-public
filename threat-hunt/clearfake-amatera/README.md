@@ -1,6 +1,6 @@
 # ClearFake ClickFix (Fake CAPTCHA): Proactive Threat Hunt
 
-[Threat Hunt index](../README.md) · [Incident report](../../incident-response/clearfake-amatera/incident-report.md) · [MITRE ATT&CK mapping](reports/mitre-attack.md) · [Suricata rules](../../detection-engineering/clearfake-amatera/rules/clearfake-hunt.rules) · [Rule explanations](../../detection-engineering/clearfake-amatera/rules/suricata-rules-explained.md) · [YARA IOC rule](../../detection-engineering/clearfake-amatera/rules/clearfake-hostname-iocs.yar) · [Hunt overview](#proactive-threat-hunt-overview) · [Tools used](#tools-used) · [Troubleshooting](troubleshooting/README.md) · [References](#references)
+[Threat Hunt index](../README.md) · [Incident report](../../incident-response/clearfake-amatera/incident-report.md) · [MITRE ATT&CK mapping](reports/mitre-attack.md) · [Suricata rules](../../detection-engineering/clearfake-amatera/rules/clearfake-hunt.rules) · [Rule explanations](../../detection-engineering/clearfake-amatera/rules/suricata-rules-explained.md) · [YARA IOC rule](../../detection-engineering/clearfake-amatera/rules/clearfake-hostname-iocs.yar) · [Hunt overview](#proactive-threat-hunt-overview) · [Tools used](#tools-used) · [Troubleshooting](../../troubleshooting/threat-hunt/clearfake-amatera/README.md) · [References](#references)
 
 **What is ClickFix?** ClickFix is a social-engineering technique that tricks a user into taking an action under the appearance of fixing a problem. For example, a misleading web page may pretend that a visitor needs to perform a verification step. In this case, the analyst examined an existing published network capture; no lure or malware was executed.
 
@@ -555,7 +555,7 @@ yara clearfake-hostname-iocs.yar "$LOGDIR/ssl.log"
 
 ## Troubleshooting and fixes
 
-[Open the troubleshooting guide](troubleshooting/README.md) for capture, Zeek, Suricata, and YARA errors and fixes.
+[Open the troubleshooting guide](../../troubleshooting/threat-hunt/clearfake-amatera/README.md) for capture, Zeek, Suricata, and YARA errors and fixes.
 
 ## References
 
