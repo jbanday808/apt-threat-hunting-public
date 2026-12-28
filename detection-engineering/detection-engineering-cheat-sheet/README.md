@@ -43,6 +43,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | Debugger troubleshooting | Resolve interpreter and library compatibility issues before collecting runtime evidence. |
 | Host and network detection scoring | Classify observable behaviors and the telemetry that records them. |
 | PUA investigation | Review recorded process, network and file activity and compare it with static file information. |
+| Suspicious DLL and registry activity | Compare library-load and registry records with a known-good configuration. |
 
 **Analysis objective:** Select a technique, choose suitable telemetry, examine the recorded activity, validate a harmless control and document evidence gaps.
 
@@ -750,6 +751,73 @@ index=* (EventCode=11 OR EventID=11)
 
 **References:** [Microsoft Defender PUA guidance](https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus) · [Windows CreateRemoteThread documentation](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread) · [Microsoft Sysmon events](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events)
 
+## 13. Suspicious DLL activity – Investigate Windows registry changes
+
+**Objective:** Use recorded library-load and registry events to understand unexpected software activity without running a suspicious file or changing the registry.
+
+**What is the Windows registry?** A database that stores Windows and application settings. For example, it stores information about which program should open a particular type of file.
+
+**What is a file association?** A setting that connects a file type to a program. For example, opening a text file normally starts the user's preferred text editor.
+
+**What is Microsoft Management Console (MMC)?** A Windows tool that provides a common interface for administrative tools such as Event Viewer. An unexpected change to an administrative setting warrants investigation.
+
+### Step 1 – Identify the program that loaded a library
+
+Set the investigation time range in Splunk and use authorized Windows logs.
+
+```spl
+index=* (EventCode=7 OR EventID=7)
+| table _time host Image ImageLoaded
+```
+**Overview:** Displays recorded library loads, the computer involved, the program that loaded the library and the library path.
+
+**Example:** If an ordinary program loads an unexpected library, verify the library's location and whether the behavior is normal. A library load by itself does not prove malicious intent.
+
+### Step 2 – Review registry change records
+
+```spl
+index=* (EventCode=13 OR EventID=13)
+| stats count by Image TargetObject
+```
+**Overview:** Groups recorded registry value changes by program and registry location. Narrow the time range to the relevant activity if there are too many results.
+
+| Field | Simple explanation |
+|---|---|
+| `_time` | When the recorded activity occurred. |
+| `Image` | The program associated with the event. |
+| `TargetObject` | The registry location and value name recorded in the event. |
+| `Details` | The newly recorded value data, when available. |
+
+**Evidence check:** Event ID 13 reports a recorded value change, not necessarily its previous value. Compare related events in time order and with an approved baseline. A later change may be a restoration; do not assume it proves successful remediation.
+
+### Step 3 – Verify the original record and known-good configuration
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=13} -MaxEvents 5 | ForEach-Object { $_.ToXml() }
+```
+**Overview:** Retrieves up to five recent local registry-value events in XML format. This is a read-only way to inspect structured event data instead of relying on a rendered message.
+
+```powershell
+cmd /c ftype
+```
+**Overview:** Lists the current Windows file-type associations without changing them. Compare an authorized known-good configuration with the recorded evidence, not with a guessed value.
+
+**Why check both?** A historical record shows what was observed in the past. The current configuration shows what is configured now. They may differ.
+
+### Step 4 – Document the findings
+
+| Evidence | What I learned |
+|---|---|
+| Library-load records | Identified the program associated with an unexpected library. |
+| Registry-change records | Reviewed changes in time order and distinguished earlier and later values. |
+| Local event lookup | The specific historical record was not available on the current VM; the historical Splunk records remained useful. |
+| File-association check | Verified the current legitimate configuration using a read-only Windows command. |
+| Event message formatting | Text displayed by an event viewer can differ from the original data. |
+
+**What I learned:** Check multiple records before deciding whether suspicious activity occurred. A displayed error message can be a formatting artifact instead of an actual error. Preserve the original evidence, verify with a known-good baseline and document any remaining gaps. This exercise does not establish credential theft or a confirmed production incident.
+
+**References:** [Microsoft Sysmon event descriptions](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events) · [Windows event message formatting](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-identifiers) · [Windows error codes](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-)
+
 ## Screenshot evidence and publication scope
 
 [View 11 sanitized screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger errors, dependency repair and a successful debugger connection. Course samples, assessment-specific queries, answers, identifiers and results are intentionally excluded, not merely hidden behind renamed files. Original lab screenshots remain private. The screenshots document tool preparation and troubleshooting only; they are not a walkthrough of the paid module.
@@ -777,6 +845,9 @@ The following tables consolidate the documented setup, telemetry and scoring iss
 | No event log results | Collection, retention, permissions or time range may be limiting the result. | Check the log channel and event count before widening the time range. See [Check event log availability](#check-event-log-availability). |
 | Splunk shows events outside the incident period | Search time range is set to All time. | Specify the incident start and end dates before reviewing results. |
 | Original filename field is blank | The executable may not have original filename metadata, or the field may not be extracted. | Record the observed file name and path; note the missing metadata. |
+| Too many registry events in Splunk | Broad time range includes routine Windows changes. | Narrow the investigation time range and review grouped records. |
+| Historical event not found in the local Windows log | The event may have been archived, collected elsewhere or aged out. | Review the authorized historical Splunk evidence; do not assume the activity never occurred. |
+| Event displays an unexpected error message within a recorded value | Event formatting may substitute a message for a literal token. | Compare the original structured evidence with a known-good configuration rather than guessing. |
 | Process Monitor has no matching results | Filter, capture timing or activity categories may not match the event. | Review filters, enable the relevant activity category and repeat a benign test. See [Process Monitor](#step-3--observe-benign-activity-with-process-monitor). |
 | Navigator Create button disabled | Check layer variables, Enterprise version and the layer limit. | Use matching Enterprise versions, the displayed layer variables and no more than ten layers. See [Navigator troubleshooting](../../threat-hunt/proactive-threat-hunt-correlation/manual-correlation.md#troubleshooting). |
 
@@ -813,6 +884,7 @@ The following tables consolidate the documented setup, telemetry and scoring iss
 - Compare static file information with recorded or live runtime evidence; troubleshoot debugger dependencies before relying on a capture.
 - Classify host and network observables using Summiting the Pyramid, link them to reliable telemetry and document evidence limitations.
 - Investigate PUA alerts using recorded process, network and file evidence; compare static imports with observed activity.
+- Review library-load and registry-change records in chronological order and verify baseline configurations without changing them.
 
 ## References
 
