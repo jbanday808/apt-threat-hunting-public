@@ -56,9 +56,9 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Overview:** Assigns 10 points to each of the eight techniques mapped to APT29.
 
-![Figure 01B: Entering a score of 10 for selected APT29 techniques](screenshots/02_apt29_scored_techniques.png)
+![Figure 01B: Large-text guide to entering a score of 10](diagrams/score-control-large-text.svg)
 
-**Figure 01B:** The yellow outline and red arrow identify the Score dropdown, which displays 10. Scored cells are highlighted. [Original screenshot](screenshots/02_apt29_scored_techniques_original.png). This screenshot demonstrates the control using a broader APT29 profile. To reproduce this repository's correlation, score only the eight case-specific IDs in Step 4. If the broader profile has already been scored, start with a blank layer or clear the unwanted annotations before continuing.
+**Figure 01B:** Simplified, large-text illustration of the scoring control. [Annotated Navigator screenshot](screenshots/02_apt29_scored_techniques.png) · [Original screenshot](screenshots/02_apt29_scored_techniques_original.png). The actual screenshot demonstrates the control using a broader APT29 profile. To reproduce this correlation, score only the eight case-specific IDs in Step 4. If the broader profile has already been scored, start with a blank layer or clear the unwanted annotations before continuing.
 
 ### Step 4 – Create the remaining nine layers
 
@@ -98,9 +98,9 @@ a+b+c+d
 
 **Overview:** Adds the scores from the four named actor or cluster hunts. A technique contained in three hunts scores 30.
 
-![Figure 01: Four named actor and cluster hunts](01_combined_apt_groups_matrix.png)
+![Figure 01: Large-text view of all 19 techniques in the four named actor hunts](diagrams/four-actor-hunts-large-text.svg)
 
-**Figure 01:** Expected preview of the first combined matrix; the top shared score is 30.
+**Figure 01:** Large-text view of the same 19 mapped techniques and their scores, ordered highest first. The top shared score is 30. [Original Navigator-style matrix preview](01_combined_apt_groups_matrix.png).
 
 ### Step 6 – Combine the other six layers
 
@@ -142,9 +142,9 @@ a+b
 3. Under **Command and Control**, find **T1071.001 – Web Protocols** and hover over it. Its expected score is **40**.
 4. Under **Initial Access**, **Persistence** or **Collection**, verify the three shared cloud techniques below.
 
-![Figure 02: All ten proactive threat hunts](02_combined_proactive_hunts_matrix.png)
+![Figure 02: Large-text view of all 31 techniques in the ten proactive threat hunts](diagrams/ten-proactive-hunts-large-text.svg)
 
-**Figure 02:** Navigator-style preview of the final combined matrix. The manual result should match the scores in the [ready-made combined layer](Combined_All_Threat_Hunts.json). The imported ready-made layer also includes evidence notes and links.
+**Figure 02:** Large-text view of the final 31 mapped techniques and their scores, ordered highest first. The scores match the [ready-made combined layer](Combined_All_Threat_Hunts.json), which also includes evidence notes and links. [Original Navigator-style matrix preview](02_combined_proactive_hunts_matrix.png).
 
 ## Summary of Findings
 
