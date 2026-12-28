@@ -41,6 +41,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | Windows application programming interface and Frida | Windows functions and a tool for observing their arguments in an authorized test process. |
 | Static and dynamic analysis | Inspect what a program may do, then verify what was observed during execution. |
 | Debugger troubleshooting | Resolve interpreter and library compatibility issues before collecting runtime evidence. |
+| Host and network detection scoring | Classify observable behaviors and the telemetry that records them. |
 
 **Analysis objective:** Select a technique, choose suitable telemetry, examine the recorded activity, validate a harmless control and document evidence gaps.
 
@@ -62,6 +63,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | Frida | Shows what functions a running program calls and the information it passes to them. |
 | Microsoft Sysmon (System Monitor) | Records selected program, network and file activity for security investigations when configured. |
 | Splunk Enterprise | Searches and organizes collected security records. |
+| Zeek | Records network protocol and connection metadata for investigation. |
 | Microsoft Process Monitor | Records live program, file, and registry activity. |
 | Ghidra | Examines executable files and, with a configured debugger, observes running programs. |
 | Windows debugger engine (WinDbg / DbgEng) | Connects Ghidra to Windows processes for runtime observation. |
@@ -579,6 +581,83 @@ index=your_windows_index EventCode=7 Image="*notepad.exe"
 
 **What I accomplished:** Resolved an interpreter shortcut, incompatible Python package, missing debugger engine path and missing compatibility dependency. Verified successful package imports and a connected 64-bit Windows debugger session with a loaded-module view.
 
+## 11. Regsvr32 – Classify defensive observables with Summiting the Pyramid
+
+**Objective:** Evaluate the reliability of host and network evidence before designing a detection for [MITRE ATT&CK T1218.010 – Regsvr32](https://attack.mitre.org/techniques/T1218/010/).
+
+**What is Regsvr32?** A legitimate Windows utility used to register or unregister software components. Unexpected use warrants investigation, but the utility's presence alone does not establish malicious activity.
+
+**What is an observable?** A detail recorded by a security sensor, such as a process relationship, a library load, a file fingerprint or a network connection.
+
+### Step 1 – Understand the scoring model
+
+The number describes the type of observable; the letter describes the source of evidence.
+
+| Level | Plain-language explanation |
+|---:|---|
+| 1 | Temporary or exact values, such as a file fingerprint or IP address. |
+| 2 | Details associated with externally supplied tools or artifacts. |
+| 3 | Details associated with existing system tools or the organization's environment. |
+| 4 | Behavior shared by some implementations of a technique. |
+| 5 | Essential behavior shared by every implementation of a technique. |
+
+| Model | Code | Meaning |
+|---|---|---|
+| Host | A | Application-level evidence |
+| Host | U | User-mode operating system evidence |
+| Host | K | Kernel-mode operating system evidence |
+| Network | H | Protocol header evidence |
+| Network | P | Protocol payload evidence |
+
+**Example:** An exact file hash is a Level 1 observable. A general behavior observed across several implementations may be Level 4. The letter depends on the actual sensor that records the evidence.
+
+### Step 2 – Review host and network telemetry
+
+#### Host-based evidence
+
+| Data source | What to review |
+|---|---|
+| Windows Security Event ID 4688 or Sysmon Event ID 1 | Process creation, parent process and available command-line information. |
+| Sysmon Event ID 7 | Recorded library loads; review path, signature and process context when available. |
+| Sysmon Event ID 11 | File creation and target path; obtain an actual file hash from authorized evidence rather than assuming this event contains one. |
+| Sysmon Event ID 3 / endpoint network telemetry | The process associated with a network connection, when collection is enabled. |
+| AMSI-integrated application telemetry | Available script content and security observations; visibility depends on the application. |
+
+**Example:** A software installer may legitimately register a component. Review its parent process, expected installation activity and supporting records before treating that event as suspicious.
+
+#### Network-based evidence
+
+| Zeek log | What to review |
+|---|---|
+| `conn.log` | Source and destination addresses, ports, timing and connection metadata. |
+| `http.log` | Observed HTTP method, URI, user-agent and other available HTTP metadata. |
+| `dns.log` | DNS queries and answers. |
+| `files.log` / authorized packet capture | Available file metadata or captured content, subject to configuration and visibility. |
+
+**Example:** A connection to a known suspicious address is useful intelligence, but it is not enough on its own to identify the originating application or confirm an incident.
+
+### Step 3 – Investigate and validate the evidence
+
+1. Confirm the event sources, collection settings and investigation time range.
+2. Review the process tree and compare it with expected administrative or installation activity.
+3. Correlate endpoint and network records using the host, timestamps and connection details. Use process identifiers or GUIDs where available.
+4. Classify each finding using the scoring model. Record the observed evidence, score, rationale and any limitations.
+5. Document whether the activity is explained, requires further investigation or cannot be assessed with the available evidence.
+
+| Example observation | Classification | Why |
+|---|---|---|
+| Exact known file fingerprint | Level 1 | Identifies one specific file. |
+| Fixed network address and port | 1H | Identifies specific connection metadata. |
+| Exact DNS query name | 1P | Identifies a particular value in the DNS question section. |
+| Existing approved application context | Level 3 | Relates to the known system environment. |
+| Repeated behavior shared by several implementations | Level 4 | Describes behavior rather than a single artifact. |
+
+**Evidence check:** Standard Zeek connection logs do not identify the originating process by themselves. Correlate with endpoint telemetry. Standard HTTP logs do not preserve the complete response body, and encrypted traffic may limit visibility. PowerShell Event ID 4104 is PowerShell script-block logging, not a general JScript or VBScript log.
+
+**What I learned:** The score helps communicate detection robustness, not the probability that an event is malicious. Combine meaningful observations, confirm sensor coverage and investigate the context before making an incident determination. This is a study exercise, not a claim that a new detection was executed or validated.
+
+**References:** [MITRE Summiting the Pyramid scoring levels](https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/) · [MITRE Regsvr32 detection strategy](https://attack.mitre.org/detectionstrategies/DET0282/) · [Microsoft Sysmon events](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events) · [Zeek log guidance](https://docs.zeek.org/en/current/reference/zeekscript/log-files.html)
+
 ## Screenshot evidence and publication scope
 
 [View 11 sanitized screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger errors, dependency repair and a successful debugger connection. Course samples, assessment-specific queries, answers, identifiers and results are intentionally excluded, not merely hidden behind renamed files. Original lab screenshots remain private. The screenshots document tool preparation and troubleshooting only; they are not a walkthrough of the paid module.
@@ -608,6 +687,7 @@ index=your_windows_index EventCode=7 Image="*notepad.exe"
 - Test detection logic with known benign activity and document what the evidence actually supports.
 - Preserve privacy and distinguish intelligence, hypotheses, and verified observations.
 - Compare static file information with recorded or live runtime evidence; troubleshoot debugger dependencies before relying on a capture.
+- Classify host and network observables using Summiting the Pyramid, link them to reliable telemetry and document evidence limitations.
 
 ## References
 
