@@ -844,6 +844,10 @@ cmd /c ftype
 
 **Example:** Like changing a document from editable to read-only. Malware can misuse this capability; the function name alone does not prove an attack.
 
+**What is a decompiler?** A tool that translates compiled program instructions into more readable code without running the program.
+
+**Example:** Ghidra can show the logic of a simple calculator so an analyst can understand how it adds two numbers.
+
 #### Step 1 – Prepare a separate investigation folder
 
 Use an isolated, authorized analysis environment. The following commands use a generic training file name; replace it with your authorized file.
