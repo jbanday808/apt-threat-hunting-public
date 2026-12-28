@@ -42,6 +42,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | Static and dynamic analysis | Inspect what a program may do, then verify what was observed during execution. |
 | Debugger troubleshooting | Resolve interpreter and library compatibility issues before collecting runtime evidence. |
 | Host and network detection scoring | Classify observable behaviors and the telemetry that records them. |
+| PUA investigation | Review recorded process, network and file activity and compare it with static file information. |
 
 **Analysis objective:** Select a technique, choose suitable telemetry, examine the recorded activity, validate a harmless control and document evidence gaps.
 
@@ -680,6 +681,75 @@ These simplified examples illustrate the score format. The actual score depends 
 
 **References:** [MITRE Summiting the Pyramid scoring levels](https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/) · [MITRE Regsvr32 detection strategy](https://attack.mitre.org/detectionstrategies/DET0282/) · [Microsoft Sysmon events](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events) · [Zeek log guidance](https://docs.zeek.org/en/current/reference/zeekscript/log-files.html)
 
+## 12. Potentially Unwanted Application (PUA) – Investigate recorded evidence
+
+**Objective:** Use Splunk and Ghidra to examine suspicious software activity without running the sample again.
+
+**What is a PUA?** Software that may not be welcome on a computer because it behaves in undesirable ways, such as displaying unwanted advertisements or installing additional software. A PUA alert is a reason to investigate, not automatically proof of malware.
+
+**What is CreateRemoteThread?** A Windows function that allows one running program to create a thread (a unit of work) inside another running program.
+
+**Example:** An authorized diagnostic tool may need to inspect another program while it is running. A security analyst should investigate unexpected interaction between programs to determine whether it is approved activity. The function's name alone does not prove process injection occurred.
+
+**What is a DLL?** A Dynamic-Link Library is a file containing reusable code that a program can use. For example, multiple Windows applications can use a library to perform common tasks. A newly created DLL is not automatically malicious.
+
+### Step 1 – Set the investigation period
+
+Open Splunk Search & Reporting and select the time range relevant to the alert. Start with authorized Windows logs. The following are reusable defensive search examples, not course-specific queries or answers. Use only indexes you are permitted to access and narrow the time range before searching.
+
+### Step 2 – Review process and network records
+
+```spl
+index=* (EventCode=1 OR EventID=1)
+| table _time host Image OriginalFileName
+```
+**Overview:** Lists recorded program starts, their paths and available original filename metadata. If the metadata is blank, record the observed name from the path rather than guessing.
+
+```spl
+index=* (EventCode=3 OR EventID=3)
+| stats count by Image DestinationIp DestinationPort
+```
+**Overview:** Groups recorded network connections by program, destination address and port. This helps an analyst review which destinations are associated with a program.
+
+**Example:** If a program appears in a download folder and has unexpected network connections, review its records together. Frequent connections alone do not establish a malicious callback.
+
+### Step 3 – Review cross-process activity
+
+```spl
+index=* (EventCode=8 OR EventID=8)
+| table _time host SourceImage TargetImage
+```
+**Overview:** Displays recorded remote-thread events and their source and target programs. Compare the results with known administrative and diagnostic activity.
+
+In Ghidra, open a non-shared project using an authorized static-analysis file. Review **Symbol Tree → Imports** to see functions referenced by the file without executing it. An imported function indicates possible capability; the recorded events help determine what activity actually occurred.
+
+**Why it matters:** A Sysmon Event ID 8 record describes remote-thread creation, but does not independently identify the exact API called. Static imports provide additional context, not proof of successful execution.
+
+### Step 4 – Review file activity
+
+```spl
+index=* (EventCode=11 OR EventID=11)
+| search TargetFilename="*.dll"
+| table _time host Image TargetFilename
+```
+**Overview:** Lists recorded DLL file creation events, including the program associated with the event and the created file path.
+
+**Evidence check:** File creation and library loading are different events. Review Sysmon Event ID 7 for recorded library loads if available. A file written to disk does not establish that its code ran.
+
+### Step 5 – Document the findings
+
+| Evidence | What it tells the analyst |
+|---|---|
+| Process creation | Which program started and where it was located. |
+| Network connection | Which destination was contacted. |
+| Remote-thread activity | Which programs were involved in recorded cross-process activity. |
+| Static imports | Which Windows functions the file may use. |
+| File creation / library load | Which files were created or recorded as loaded. |
+
+**What I learned:** I practiced process and network log analysis in Splunk, reviewed remote-thread records and inspected Windows API imports in Ghidra. Combining the records helps explain suspicious software activity. A detection is not confirmed by an isolated clue; document the evidence, context and limitations. This is an authorized study exercise, not a production incident or independently validated detection rule.
+
+**References:** [Microsoft Defender PUA guidance](https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus) · [Windows CreateRemoteThread documentation](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread) · [Microsoft Sysmon events](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events)
+
 ## Screenshot evidence and publication scope
 
 [View 11 sanitized screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger errors, dependency repair and a successful debugger connection. Course samples, assessment-specific queries, answers, identifiers and results are intentionally excluded, not merely hidden behind renamed files. Original lab screenshots remain private. The screenshots document tool preparation and troubleshooting only; they are not a walkthrough of the paid module.
@@ -705,6 +775,8 @@ The following tables consolidate the documented setup, telemetry and scoring iss
 | Error / issue | Cause or check | Fix |
 |---|---|---|
 | No event log results | Collection, retention, permissions or time range may be limiting the result. | Check the log channel and event count before widening the time range. See [Check event log availability](#check-event-log-availability). |
+| Splunk shows events outside the incident period | Search time range is set to All time. | Specify the incident start and end dates before reviewing results. |
+| Original filename field is blank | The executable may not have original filename metadata, or the field may not be extracted. | Record the observed file name and path; note the missing metadata. |
 | Process Monitor has no matching results | Filter, capture timing or activity categories may not match the event. | Review filters, enable the relevant activity category and repeat a benign test. See [Process Monitor](#step-3--observe-benign-activity-with-process-monitor). |
 | Navigator Create button disabled | Check layer variables, Enterprise version and the layer limit. | Use matching Enterprise versions, the displayed layer variables and no more than ten layers. See [Navigator troubleshooting](../../threat-hunt/proactive-threat-hunt-correlation/manual-correlation.md#troubleshooting). |
 
@@ -712,6 +784,8 @@ The following tables consolidate the documented setup, telemetry and scoring iss
 
 | Error / issue | Cause or check | Fix |
 |---|---|---|
+| `ghidra` not recognized in PowerShell | The command is not available in the current command path. | Locate `ghidraRun.bat` in the actual installation folder and open it using its full path. |
+| Launcher command reports a placeholder path not found | The example placeholder was copied literally. | Replace it with the verified launcher path from the local computer. |
 | Debugger launch timed out | The terminal error showed that Python could not be located. | Verify the real Python interpreter and set its full path in the launcher. |
 | Python resolves to a Store shortcut | A shortcut is not a functioning interpreter. | Use `Get-Command python` or `where.exe python`, then test the installed interpreter with `--version`. |
 | Bundled Windows Python package is incompatible | The practice environment had Python 3.13, but Ghidra 11.3.2 bundled a Python 3.12 wheel. | Install a separate compatible 64-bit interpreter for the disposable lab; keep the existing Conda environment intact. |
@@ -738,6 +812,7 @@ The following tables consolidate the documented setup, telemetry and scoring iss
 - Preserve privacy and distinguish intelligence, hypotheses, and verified observations.
 - Compare static file information with recorded or live runtime evidence; troubleshoot debugger dependencies before relying on a capture.
 - Classify host and network observables using Summiting the Pyramid, link them to reliable telemetry and document evidence limitations.
+- Investigate PUA alerts using recorded process, network and file evidence; compare static imports with observed activity.
 
 ## References
 
