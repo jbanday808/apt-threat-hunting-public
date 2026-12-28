@@ -40,7 +40,9 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Overview:** Creates the first matrix and names it APT29.
 
-![Figure 01A: Readable guide to creating the first APT29 Enterprise layer](diagrams/apt29-layer-setup-large-text.svg)
+<img src="diagrams/apt29-layer-setup-large-text.svg" alt="Figure 01A: Readable guide to creating the first APT29 Enterprise layer" width="600">
+
+[Open full-size diagram](diagrams/apt29-layer-setup-large-text.svg)
 
 **Figure 01A:** Simplified view of the layer information, with the name, Enterprise domain and version 20. [Actual Navigator screenshot](screenshots/01_apt29_first_layer.png). The blue outlines in the actual screenshot show selected cells, not verified scores. Before scoring, clear any selections from the full group profile and select only the eight APT29 technique IDs listed in Step 4.
 
@@ -56,7 +58,9 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Overview:** Assigns 10 points to each of the eight techniques mapped to APT29.
 
-![Figure 01B: Large-text guide to entering a score of 10](diagrams/score-control-large-text.svg)
+<img src="diagrams/score-control-large-text.svg" alt="Figure 01B: Large-text guide to entering a score of 10" width="600">
+
+[Open full-size diagram](diagrams/score-control-large-text.svg)
 
 **Figure 01B:** Simplified, large-text illustration of the scoring control. [Annotated Navigator screenshot](screenshots/02_apt29_scored_techniques.png) · [Original screenshot](screenshots/02_apt29_scored_techniques_original.png). The actual screenshot demonstrates the control using a broader APT29 profile. To reproduce this correlation, score only the eight case-specific IDs in Step 4. If the broader profile has already been scored, start with a blank layer or clear the unwanted annotations before continuing.
 
@@ -98,7 +102,9 @@ a+b+c+d
 
 **Overview:** Adds the scores from the four named actor or cluster hunts. A technique contained in three hunts scores 30.
 
-![Figure 01: Large-text view of all 19 techniques in the four named actor hunts](diagrams/four-actor-hunts-large-text.svg)
+<img src="diagrams/four-actor-hunts-large-text.svg" alt="Figure 01: Large-text view of all 19 techniques in the four named actor hunts" width="600">
+
+[Open full-size diagram](diagrams/four-actor-hunts-large-text.svg)
 
 **Figure 01:** Large-text view of the same 19 mapped techniques and their scores, ordered highest first. The top shared score is 30. [Original Navigator-style matrix preview](01_combined_apt_groups_matrix.png).
 
@@ -142,7 +148,9 @@ a+b
 3. Under **Command and Control**, find **T1071.001 – Web Protocols** and hover over it. Its expected score is **40**.
 4. Under **Initial Access**, **Persistence** or **Collection**, verify the three shared cloud techniques below.
 
-![Figure 02: Large-text view of all 31 techniques in the ten proactive threat hunts](diagrams/ten-proactive-hunts-large-text.svg)
+<img src="diagrams/ten-proactive-hunts-large-text.svg" alt="Figure 02: Large-text view of all 31 techniques in the ten proactive threat hunts" width="600">
+
+[Open full-size diagram](diagrams/ten-proactive-hunts-large-text.svg)
 
 **Figure 02:** Large-text view of the final 31 mapped techniques and their scores, ordered highest first. The scores match the [ready-made combined layer](Combined_All_Threat_Hunts.json), which also includes evidence notes and links. [Original Navigator-style matrix preview](02_combined_proactive_hunts_matrix.png).
 
