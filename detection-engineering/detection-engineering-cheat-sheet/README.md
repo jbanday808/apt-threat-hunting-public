@@ -648,13 +648,23 @@ The number describes the type of observable; the letter describes the source of 
 
 **Example:** A program starts unexpectedly and a network connection is recorded shortly afterward. Check whether an approved software update was running. If the records explain the activity, it may be normal. If not, investigate further.
 
-| Example clue | Score | Simple explanation |
+**How to read a score:** In `4K`, the **4** explains what kind of clue it is; the **K** tells you where the clue was recorded.
+
+These simplified examples illustrate the score format. The actual score depends on the behavior and the sensor recording it.
+
+| Score | Example clue | Simple explanation |
 |---|---|---|
-| File fingerprint (hash) | Level 1 | Identifies a particular file. |
-| Specific network address and port | 1H | Identifies a particular connection destination. |
-| Specific domain name requested by a computer | 1P | Identifies the name the computer looked up. |
-| Use of an existing approved program | Level 3 | Relates to software already on the computer. |
-| An activity pattern seen in several versions of a technique | Level 4 | Focuses on recurring behavior, not just one detail. |
+| 4K | A system-level record of a recurring program-start pattern. | Level 4: seen in some versions of a technique. K: recorded at the operating system's core (kernel). |
+| 4U | A recurring software function call recorded by a user-mode sensor. | Level 4: shared by some versions. U: recorded in the part of the system where applications run. |
+| 1K | An exact file fingerprint recorded by a kernel-level sensor. | Level 1: identifies one particular file. K: recorded at the operating system's core. |
+| 3K | A kernel-level record involving an existing Windows utility. | Level 3: relates to software already available on the computer. K: kernel-level evidence. |
+| 2K | A kernel-level record of a recognizable characteristic of an externally supplied tool. | Level 2: relates to a particular tool brought into the environment. K: kernel-level evidence. |
+| 1H | A specific network address and port. | Level 1: identifies one particular connection destination. H: network header information. |
+| 4H | A recognized network protocol operation associated with some versions of a technique. | Level 4: describes recurring behavior. H: protocol header information. |
+| 4P | A recognizable document structure in a network response associated with some versions of a technique. | Level 4: describes a shared pattern. P: the content carried in the network message. |
+| 1P | A specific domain name in a DNS request. | Level 1: identifies one particular name. P: the name is within the DNS question section. |
+
+**Remember:** The number is about the reliability of the clue for detection; the letter is about where the clue is recorded. Neither one alone confirms an attack.
 
 **Evidence check:** Network records show connections but may not name the program that opened them. Compare them with the computer's records. Some website content may be missing or unreadable. PowerShell's script log only describes PowerShell scripts, not every type of script.
 
