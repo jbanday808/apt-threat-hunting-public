@@ -896,6 +896,10 @@ ghidra
 3. Review imported function names and general file information.
 4. Record relevant observations and compare documented memory permissions with the official Windows reference.
 
+![Ghidra Symbol Tree: imported Windows functions, including VirtualProtectEx](screenshots/memory-investigation/10_ghidra_virtualprotectex_import.png)
+
+**Overview:** An import list shows functions a program may use, not proof that they ran.
+
 | Memory permission example | Meaning |
 |---|---|
 | `PAGE_NOACCESS` | Access is blocked. |
@@ -1039,7 +1043,7 @@ The following tables consolidate the documented setup, telemetry and scoring iss
 
 ### Screenshot evidence and publication scope
 
-[View 12 publication-safe screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger errors, dependency repair, a successful debugger connection, and investigation folder setup. Course samples, assessment-specific queries, answers, identifiers and results are intentionally excluded, not merely hidden behind renamed files. Original lab screenshots remain private. The screenshots document tool preparation and troubleshooting only; they are not a walkthrough of the paid module.
+[View 13 publication-safe screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger errors, dependency repair, a successful debugger connection, investigation folder setup, and a general imported-function view. Course samples, assessment-specific queries, answers, identifiers and results are intentionally excluded, not merely hidden behind renamed files. Original lab screenshots remain private. The screenshots document tool preparation and troubleshooting only; they are not a walkthrough of the paid module.
 
 ## References
 
