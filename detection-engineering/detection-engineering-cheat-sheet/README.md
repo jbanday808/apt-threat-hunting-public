@@ -530,9 +530,15 @@ Type `exit` in the Frida prompt to detach after the exercise.
 
 ## 9. Static and dynamic analysis – Verify observed behavior
 
-**Static analysis:** Inspect a file without running it. A file fingerprint, readable text or imported library can suggest capabilities; these alone do not prove execution.
+**What is static analysis?** Examining a file without opening or running the program.
 
-**Dynamic analysis:** Observe a running program or examine its recorded activity. In the practice environment, I compared recorded library-load events in Splunk and native System Monitor, practiced Process Monitor filtering, and restored a working Ghidra debugger session after resolving several dependency issues.
+**Example:** An analyst checks a file's fingerprint (hash) and readable text to learn what it may contain. This does not prove what it does when run.
+
+**What is dynamic analysis?** Observing what a program actually does when it runs in an authorized, isolated practice environment, or reviewing its recorded activity.
+
+**Example:** An analyst reviews records from a harmless program to see which files it opens and which libraries it loads.
+
+**Practice result:** I compared library-load records in Splunk and Sysmon, practiced Process Monitor filtering and restored a working Ghidra debugger session after fixing dependencies.
 
 ### Step 1 – Inspect a known benign Windows program
 
@@ -639,6 +645,8 @@ The number describes the type of observable; the letter describes the source of 
 ### Step 3 – Investigate and validate the evidence
 
 **What does this mean?** Gather clues, check whether they agree and decide whether the computer's activity is normal or needs further investigation.
+
+**Helpful distinction:** [Static analysis and dynamic analysis](#9-static-and-dynamic-analysis--verify-observed-behavior) explain the difference between examining a file and observing its behavior.
 
 1. **Check the records:** Make sure you have records for the right computer and time.
 2. **Check the program:** Find out what started it and whether that is normal.
