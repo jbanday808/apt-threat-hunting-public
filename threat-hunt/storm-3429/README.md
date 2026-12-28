@@ -2,6 +2,30 @@
 
 **Author:** James Banday · **Date:** December 24, 2026 HST · **Status:** Completed scoped training hunt; inconclusive overall.
 
+## Executive Summary
+
+**What I investigated:** Whether publicly reported signs of Storm-3429 appeared in an authorized Microsoft cloud training environment.
+
+**Why it matters:** Stolen application credentials can put cloud services at risk. Threat hunting helps security teams identify evidence of suspicious activity and determine whether further investigation is needed.
+
+**Result:** **INCONCLUSIVE.** No exact matches were found for the published IP indicators and no unauthorized application access was confirmed. Some records lacked important details, so the investigation could not rule out the full hypothesis.
+
+## Measurable Results
+
+| Metric | Result |
+|---|---:|
+| Microsoft Graph records reviewed in the exact indicator search | 17,023 |
+| Application sign-in records reviewed | 150 |
+| Microsoft Entra audit records reviewed at the coverage check | 72 |
+| Published network indicators checked | 26 |
+| Exact matches in the Graph indicator search | 0 |
+| [Reported attacker behaviors mapped to MITRE ATT&CK](mitre-attack/README.md) | 10 |
+| [Incident response workflow](../../incident-response/storm-3429/incident-response.md) | 7 steps |
+
+**What I learned:** Zero matches do not necessarily mean an environment is safe. First confirm that the records contain the details needed to make a reliable decision. This was a training investigation, not a confirmed production incident.
+
+**Start here:** [How the hunt works](#overview-of-proactive-threat-hunting) · [Final determination](#10-determine-the-hypothesis-outcome) · [Incident report](../../incident-response/storm-3429/incident-report.md) · [Screenshots](screenshots/README.md)
+
 ## Overview of Proactive Threat Hunting
 
 **What is proactive threat hunting?** Proactive threat hunting means actively searching security records for possible threats instead of waiting for an alert. For example, an analyst can review unusual sign-ins to determine whether an account may have been accessed without permission. Findings must be supported by evidence.
