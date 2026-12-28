@@ -638,23 +638,27 @@ The number describes the type of observable; the letter describes the source of 
 
 ### Step 3 – Investigate and validate the evidence
 
-1. Confirm the event sources, collection settings and investigation time range.
-2. Review the process tree and compare it with expected administrative or installation activity.
-3. Correlate endpoint and network records using the host, timestamps and connection details. Use process identifiers or GUIDs where available.
-4. Classify each finding using the scoring model. Record the observed evidence, score, rationale and any limitations.
-5. Document whether the activity is explained, requires further investigation or cannot be assessed with the available evidence.
+**What does this mean?** Gather clues, check whether they agree and decide whether the computer's activity is normal or needs further investigation.
 
-| Example observation | Classification | Why |
+1. **Check the records:** Make sure you have records for the right computer and time.
+2. **Check the program:** Find out what started it and whether that is normal.
+3. **Compare the clues:** Match the computer's activity with its network activity at the same time.
+4. **Score the clues:** Use the pyramid to describe how dependable each clue is. Write down why.
+5. **Record your conclusion:** Normal activity, needs investigation or not enough information.
+
+**Example:** A program starts unexpectedly and a network connection is recorded shortly afterward. Check whether an approved software update was running. If the records explain the activity, it may be normal. If not, investigate further.
+
+| Example clue | Score | Simple explanation |
 |---|---|---|
-| Exact known file fingerprint | Level 1 | Identifies one specific file. |
-| Fixed network address and port | 1H | Identifies specific connection metadata. |
-| Exact DNS query name | 1P | Identifies a particular value in the DNS question section. |
-| Existing approved application context | Level 3 | Relates to the known system environment. |
-| Repeated behavior shared by several implementations | Level 4 | Describes behavior rather than a single artifact. |
+| File fingerprint (hash) | Level 1 | Identifies a particular file. |
+| Specific network address and port | 1H | Identifies a particular connection destination. |
+| Specific domain name requested by a computer | 1P | Identifies the name the computer looked up. |
+| Use of an existing approved program | Level 3 | Relates to software already on the computer. |
+| An activity pattern seen in several versions of a technique | Level 4 | Focuses on recurring behavior, not just one detail. |
 
-**Evidence check:** Standard Zeek connection logs do not identify the originating process by themselves. Correlate with endpoint telemetry. Standard HTTP logs do not preserve the complete response body, and encrypted traffic may limit visibility. PowerShell Event ID 4104 is PowerShell script-block logging, not a general JScript or VBScript log.
+**Evidence check:** Network records show connections but may not name the program that opened them. Compare them with the computer's records. Some website content may be missing or unreadable. PowerShell's script log only describes PowerShell scripts, not every type of script.
 
-**What I learned:** The score helps communicate detection robustness, not the probability that an event is malicious. Combine meaningful observations, confirm sensor coverage and investigate the context before making an incident determination. This is a study exercise, not a claim that a new detection was executed or validated.
+**What I learned:** A higher score means the clue is generally more dependable for detection. It does not mean an incident is confirmed. Check several clues together before deciding. This is a study example, not a tested detection or a confirmed incident.
 
 **References:** [MITRE Summiting the Pyramid scoring levels](https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/) · [MITRE Regsvr32 detection strategy](https://attack.mitre.org/detectionstrategies/DET0282/) · [Microsoft Sysmon events](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events) · [Zeek log guidance](https://docs.zeek.org/en/current/reference/zeekscript/log-files.html)
 
