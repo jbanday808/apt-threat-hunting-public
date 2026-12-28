@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="430" viewBox="0 0 800 430" role="img" aria-labelledby="title desc"><title id="title">How to enter a score of 10</title><desc id="desc">Select only the eight mapped APT29 technique IDs. Open Technique Controls, select Score, enter 10, press Enter, confirm and download the layer. Simplified illustration.</desc>
-<rect width="800" height="430" rx="14" fill="#111827"/><g font-family="Arial, Helvetica, sans-serif"><text x="28" y="45" fill="#f9fafb" font-size="30" font-weight="700">Step 3 – Score the selected techniques</text>
-<text x="28" y="82" fill="#cbd5e1" font-size="22">Select only the eight mapped APT29 technique IDs.</text>
+<rect width="800" height="430" rx="14" fill="#111827"/><g font-family="Arial, Helvetica, sans-serif"><text x="28" y="45" fill="#f9fafb" font-size="26" font-weight="700">Step 3 – Score the selected techniques</text>
+<text x="28" y="82" fill="#cbd5e1" font-size="19">Select only the eight mapped APT29 technique IDs.</text>
 <rect x="28" y="112" width="744" height="104" rx="12" fill="#1e293b" stroke="#f4df6c" stroke-width="3"/>
-<text x="48" y="151" fill="#f9fafb" font-size="25" font-weight="700">Technique Controls → Score</text>
-<text x="48" y="190" fill="#d1d5db" font-size="23">Enter the score, then press Enter.</text>
+<text x="48" y="151" fill="#f9fafb" font-size="22" font-weight="700">Technique Controls → Score</text>
+<text x="48" y="190" fill="#d1d5db" font-size="20">Enter the score, then press Enter.</text>
 <rect x="626" y="131" width="112" height="61" rx="8" fill="#f4df6c"/>
-<text x="682" y="173" fill="#111827" font-size="34" text-anchor="middle" font-weight="700">10</text>
-<rect x="28" y="242" width="744" height="60" rx="10" fill="#26354b"/><text x="49" y="280" fill="#f9fafb" font-size="24" font-weight="700">Next: confirm the score on a selected cell.</text>
-<rect x="28" y="318" width="744" height="60" rx="10" fill="#26354b"/><text x="49" y="356" fill="#f9fafb" font-size="24" font-weight="700">Save the layer as a JSON file.</text>
-<text x="28" y="410" font-size="18" fill="#aebed2">Simplified control guide • original Navigator screenshot linked separately</text></g></svg>
+<text x="682" y="173" fill="#111827" font-size="30" text-anchor="middle" font-weight="700">10</text>
+<rect x="28" y="242" width="744" height="60" rx="10" fill="#26354b"/><text x="49" y="280" fill="#f9fafb" font-size="21" font-weight="700">Next: confirm the score on a selected cell.</text>
+<rect x="28" y="318" width="744" height="60" rx="10" fill="#26354b"/><text x="49" y="356" fill="#f9fafb" font-size="21" font-weight="700">Save the layer as a JSON file.</text>
+<text x="28" y="410" font-size="16" fill="#aebed2">Simplified control guide • original Navigator screenshot linked separately</text></g></svg>
