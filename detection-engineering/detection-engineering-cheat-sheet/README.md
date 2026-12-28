@@ -664,21 +664,49 @@ The number describes the type of observable; the letter describes the source of 
 
 ## Troubleshooting
 
-| Issue | Fix |
+The following tables consolidate the documented setup, telemetry and scoring issues from this study reference. Work through them in order for the affected tool; confirm the result before continuing.
+
+### 1. Command line, Python and Frida
+
+| Error / issue | Cause or check | Fix |
+|---|---|---|
+| `Start-Process` not recognized | Command Prompt instead of PowerShell. | Run `powershell` first. See [Start a test process](#step-1--start-your-test-process). |
+| Empty PowerShell file path | The path variable was not initialized or does not refer to an existing file. | Set the variable, then use `Test-Path -LiteralPath $dll`. See [Check a PowerShell file path](#check-a-powershell-file-path). |
+| `dumpbin` not recognized | The tool is not available in a standard terminal. | Use the Visual Studio Developer Command Prompt or the read-only PowerShell alternative. See [Check library function names](#check-library-function-names). |
+| Python package unavailable | Wrong environment or missing package. | Activate the correct environment and verify the package with `python -m pip show PACKAGE`. See [Kali Python commands](#1-kali-linux--command-essentials). |
+| `conda` not recognized | A normal terminal may not have Conda initialized. | Open Anaconda Prompt from Start and run `conda --version`. See [Anaconda environment commands](#check-the-existing-environment). |
+| `frida` not recognized | Frida may be installed in another environment. | Activate the correct environment, run `python -m pip show frida-tools` and check `frida --version`. See [Verify Frida](#check-the-existing-environment). |
+| No Frida output | Check the selected benign process, script path and whether the expected activity occurred. | Verify the process identifier; generate the harmless activity again. See [Attach to the test process](#step-3--attach-to-the-test-process). |
+
+### 2. Windows telemetry and ATT&CK Navigator
+
+| Error / issue | Cause or check | Fix |
+|---|---|---|
+| No event log results | Collection, retention, permissions or time range may be limiting the result. | Check the log channel and event count before widening the time range. See [Check event log availability](#check-event-log-availability). |
+| Process Monitor has no matching results | Filter, capture timing or activity categories may not match the event. | Review filters, enable the relevant activity category and repeat a benign test. See [Process Monitor](#step-3--observe-benign-activity-with-process-monitor). |
+| Navigator Create button disabled | Check layer variables, Enterprise version and the layer limit. | Use matching Enterprise versions, the displayed layer variables and no more than ten layers. See [Navigator troubleshooting](../../threat-hunt/proactive-threat-hunt-correlation/manual-correlation.md#troubleshooting). |
+
+### 3. Ghidra Windows debugger
+
+| Error / issue | Cause or check | Fix |
+|---|---|---|
+| Debugger launch timed out | The terminal error showed that Python could not be located. | Verify the real Python interpreter and set its full path in the launcher. |
+| Python resolves to a Store shortcut | A shortcut is not a functioning interpreter. | Use `Get-Command python` or `where.exe python`, then test the installed interpreter with `--version`. |
+| Bundled Windows Python package is incompatible | The practice environment had Python 3.13, but Ghidra 11.3.2 bundled a Python 3.12 wheel. | Install a separate compatible 64-bit interpreter for the disposable lab; keep the existing Conda environment intact. |
+| Windows debugger engine not found | The launcher is not pointing to a verified compatible engine directory. | Locate `dbgeng.dll` and set the correct engine directory in the launcher. |
+| Missing Python compatibility dependency | Required bundled compatibility package was missing. | Install the bundled `setuptools` and other required packages using the selected interpreter; confirm the debugger imports work. |
+
+**Verified outcome:** The practice debugger connected successfully after the interpreter, engine and dependency issues were resolved. Follow the complete [illustrated debugger setup and troubleshooting guide](debugger-setup.md) for the individual commands and screenshots.
+
+### 4. Summiting the Pyramid – Scoring mistakes corrected
+
+| Error / issue | Fix / lesson |
 |---|---|
-| `Start-Process` not recognized | You're in Command Prompt. Run `powershell` first. See [Start a test process](#step-1--start-your-test-process). |
-| Empty PowerShell file path | Set the path variable before using it and verify the file exists. See [Check a PowerShell file path](#check-a-powershell-file-path). |
-| `dumpbin` not recognized | Use Visual Studio Developer Command Prompt or the read-only PowerShell alternative. See [Check library function names](#check-library-function-names). |
-| Python package unavailable | Activate the correct environment and check the package version. See [Kali Python commands](#1-kali-linux--command-essentials) or [Anaconda environment commands](#check-the-existing-environment). |
-| `conda` not recognized | Open Anaconda Prompt from the Windows Start menu. Run `conda --version`. See [Check the existing environment](#check-the-existing-environment). |
-| `frida` not recognized | Activate the correct Conda environment and run `python -m pip show frida-tools`. See [Verify Frida](#check-the-existing-environment) or [Install Frida if needed](#optional--set-up-a-separate-practice-environment). |
-| No Frida output | Verify the process identifier and script path. See [Attach to the test process](#step-3--attach-to-the-test-process) and [Generate harmless telemetry](#step-4--generate-harmless-telemetry). |
-| No event log results | Check logging configuration, retention, permissions and time range. Do not infer absence of activity. See [Check event log availability](#check-event-log-availability) and [Review Windows event logs](#review-windows-event-logs). |
-| Ghidra launch timed out | Check the actual terminal error and Python interpreter. See [Debugger setup](debugger-setup.md#step-2--check-the-python-interpreter). |
-| Bundled Windows debugger package has no compatible version | Match its wheel to the Python version and architecture. See [Python compatibility](debugger-setup.md#step-3--install-the-matching-python-version). |
-| Windows debugger engine not found or missing compatibility dependency | Check the engine path and install matching bundled packages. See [Dependency setup](debugger-setup.md#step-4--install-the-bundled-dependencies). |
-| Process Monitor has no matching results | Verify categories, capture timing and filters. See [Process Monitor](#step-3--observe-benign-activity-with-process-monitor). |
-| Navigator Create button disabled | Use the same Enterprise version and visible layer variables. Keep within its ten-layer limit. See [Combine layer scores](#combine-layer-scores) and [Navigator troubleshooting](../../threat-hunt/proactive-threat-hunt-correlation/manual-correlation.md#troubleshooting). |
+| Confused an application-level observation with a user-mode API observation. | Identify the actual origin of the recorded evidence before choosing the host-model letter. |
+| Assigned too much robustness to exact HTTP request metadata. | Treat specific literal values as exact indicators rather than established behavior, and use supporting evidence. |
+| Treated the DNS query name as a fixed protocol header field. | Distinguish the DNS question section from its fixed header when selecting the network-model category. |
+
+**What I learned:** Troubleshoot the available evidence before interpreting missing results. Record errors and the resolution, verify fixes using a harmless control, and distinguish a scoring mistake from a tool failure.
 
 ## Summary of Findings
 
