@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="title desc">
+<title id="title">APT29 layer setup: large-text guide</title><desc id="desc">Layer Information panel: name APT29 / Midnight Blizzard, domain Enterprise ATT&amp;CK, version 20. Select the eight case-specific techniques before scoring. Simplified illustration, not a literal interface screenshot.</desc>
+<rect width="800" height="420" rx="14" fill="#111827"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="46" fill="#f9fafb" font-size="26" font-weight="700">Step 2 – Create the first APT29 layer</text>
+<text x="28" y="81" fill="#cbd5e1" font-size="19">Layer Controls → Layer Information</text>
+<rect x="28" y="106" width="744" height="214" rx="12" fill="#1e293b" stroke="#8dbbff" stroke-width="3"/>
+<text x="50" y="148" font-size="19" fill="#b3d4ff" font-weight="700">LAYER NAME</text>
+<text x="50" y="183" font-size="25" fill="#f9fafb" font-weight="700">APT29 / Midnight Blizzard</text>
+<line x1="50" x2="750" y1="201" y2="201" stroke="#46556b"/>
+<text x="50" y="239" font-size="19" fill="#b3d4ff" font-weight="700">DOMAIN</text>
+<text x="50" y="278" font-size="25" fill="#f9fafb" font-weight="700">Enterprise ATT&amp;CK</text>
+<text x="552" y="239" font-size="19" fill="#b3d4ff" font-weight="700">VERSION</text>
+<text x="552" y="278" font-size="25" fill="#f9fafb" font-weight="700">20</text>
+<text x="28" y="352" fill="#f4df6c" font-size="20" font-weight="700">Select only the eight case-specific technique IDs.</text>
+<text x="28" y="384" fill="#d1d5db" font-size="19">Selection outlines do not establish a score.</text>
+<text x="28" y="410" fill="#aebed2" font-size="16">Simplified control guide • original Navigator screenshot linked separately</text></g></svg>
