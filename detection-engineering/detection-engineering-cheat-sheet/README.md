@@ -858,6 +858,8 @@ cd ~/Malware-Analysis/Example_Investigation
 ```
 **Overview:** Opens the investigation folder.
 
+![Kali terminal: creating and opening a dedicated investigation folder](screenshots/memory-investigation/01_create_investigation_folder.png)
+
 ```bash
 pwd
 ```
@@ -1030,7 +1032,7 @@ The following tables consolidate the documented setup, telemetry and scoring iss
 
 ### Screenshot evidence and publication scope
 
-[View 11 sanitized screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger errors, dependency repair and a successful debugger connection. Course samples, assessment-specific queries, answers, identifiers and results are intentionally excluded, not merely hidden behind renamed files. Original lab screenshots remain private. The screenshots document tool preparation and troubleshooting only; they are not a walkthrough of the paid module.
+[View 12 publication-safe screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger errors, dependency repair, a successful debugger connection, and investigation folder setup. Course samples, assessment-specific queries, answers, identifiers and results are intentionally excluded, not merely hidden behind renamed files. Original lab screenshots remain private. The screenshots document tool preparation and troubleshooting only; they are not a walkthrough of the paid module.
 
 ## References
 
