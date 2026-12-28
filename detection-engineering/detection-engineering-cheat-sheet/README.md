@@ -45,6 +45,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | Host and network detection scoring | Classify observable behaviors and the telemetry that records them. |
 | PUA investigation | Review recorded process, network and file activity and compare it with static file information. |
 | Suspicious DLL and registry activity | Compare library-load and registry records with a known-good configuration. |
+| Process injection and memory protection | Compare file evidence, process relationships and memory-related observations. |
 
 **Analysis objective:** Choose a technique, check the records, validate a harmless example and document what the evidence supports.
 
@@ -70,6 +71,8 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | Microsoft Process Monitor | Records live program, file, and registry activity. |
 | Ghidra | Examines executable files and, with a configured debugger, observes running programs. |
 | Windows debugger engine (WinDbg / DbgEng) | Connects Ghidra to Windows processes for runtime observation. |
+| Interactive Disassembler (IDA) | Inspects executable code without running it. |
+| System Informer | Displays process information, loaded libraries and memory permissions. |
 
 ## Step-by-step investigation
 
@@ -77,7 +80,7 @@ Use the sections in order, or jump to the area you need:
 
 - [1–5: Research and threat hunt comparison](#1-kali-linux--command-essentials)
 - [6–10: Windows records and analysis tools](#6-windows--understand-telemetry-and-check-visibility)
-- [11–13: Defensive investigations](#11-regsvr32--classify-defensive-observables-with-summiting-the-pyramid)
+- [11–14: Defensive investigations](#11-regsvr32--classify-defensive-observables-with-summiting-the-pyramid)
 
 ### 1. Kali Linux – Command essentials
 
@@ -827,6 +830,120 @@ cmd /c ftype
 
 **References:** [Microsoft Sysmon event descriptions](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events) · [Windows event message formatting](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-identifiers) · [Windows error codes](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-)
 
+### 14. Process injection and memory protection – Correlate static and recorded evidence
+
+**Objective:** Review a suspicious executable's identity, process relationships and memory-related evidence using an isolated training environment.
+
+**What is process injection?** A technique that places unwanted code inside another running program. An analyst should investigate unexpected interactions between programs.
+
+**What is Asynchronous Procedure Call (APC) injection?** A technique that misuses Windows' task-scheduling mechanism to run unwanted code inside another program.
+
+**What is the Data Protection Application Programming Interface (DPAPI)?** A Windows feature that helps applications protect sensitive information, such as saved credentials. Unusual access to protected data warrants investigation.
+
+**What is VirtualProtectEx?** A Windows function that changes what another program is allowed to do with a portion of its memory.
+
+**Example:** Like changing a document from editable to read-only. Malware can misuse this capability; the function name alone does not prove an attack.
+
+#### Step 1 – Prepare a separate investigation folder
+
+Use an isolated, authorized analysis environment. The following commands use a generic training file name; replace it with your authorized file.
+
+```bash
+mkdir -p ~/Malware-Analysis/Example_Investigation
+```
+**Overview:** Creates the investigation folder.
+
+```bash
+cd ~/Malware-Analysis/Example_Investigation
+```
+**Overview:** Opens the investigation folder.
+
+```bash
+pwd
+```
+**Overview:** Displays the current folder path.
+
+```bash
+ls -lh
+```
+**Overview:** Lists files and readable file sizes.
+
+```bash
+file sample.exe
+```
+**Overview:** Identifies the file type and architecture.
+
+```bash
+sha256sum sample.exe
+```
+**Overview:** Generates the file fingerprint for evidence tracking.
+
+#### Step 2 – Review static file information
+
+```bash
+ghidra
+```
+**Overview:** Opens the static analysis tool.
+
+1. Create a non-shared project and import the authorized file.
+2. Use the default analysis settings; do not execute the sample.
+3. Review imported function names and general file information.
+4. Record relevant observations and compare documented memory permissions with the official Windows reference.
+
+| Memory permission example | Meaning |
+|---|---|
+| `PAGE_NOACCESS` | Access is blocked. |
+| `PAGE_READONLY` (`0x02`) | Memory can be read, not modified. |
+| `PAGE_READWRITE` | Memory can be read and modified. |
+
+**Evidence check:** Imports describe possible capabilities. A static setting describes intended behavior, not necessarily successful execution.
+
+#### Step 3 – Review process relationships in Splunk
+
+Set the incident time range and search authorized System Monitor records.
+
+```spl
+index=* (EventCode=1 OR EventID=1)
+| table _time host Image ParentImage CurrentDirectory
+```
+**Overview:** Finds program starts, their parent programs and working folders.
+
+| Field | Meaning |
+|---|---|
+| `Image` | The executable that started. |
+| `ParentImage` | The program that launched it. |
+| `CurrentDirectory` | The program's working folder at startup. |
+
+```spl
+index=* "sample.exe"
+| stats count by sourcetype EventCode
+```
+**Overview:** Groups recorded activity by log type and event number.
+
+| System Monitor event | Meaning |
+|---|---|
+| Event ID 1 | Program started. |
+| Event ID 7 | Library or image loaded. |
+| Event ID 10 | One program accessed another program. |
+| Event ID 13 | A registry value changed. |
+
+**Evidence check:** Process access records do not directly establish the memory protection applied. A missing record is not proof that activity never occurred.
+
+#### Step 4 – Compare evidence and document limitations
+
+| Evidence | What I learned |
+|---|---|
+| File type and fingerprint | Verified the identity of the file in Kali and Ghidra. |
+| Static analysis | Reviewed imported functions and compared a documented memory permission with Microsoft's reference. |
+| Process creation records | Identified the parent program and working folder. |
+| System Monitor event summary | Identified available event types and gaps in memory-related visibility. |
+| System Informer memory view | Learned to distinguish a program's own memory permissions from evidence of activity in another program. |
+| Interactive Disassembler (IDA) | Imported the executable for additional static inspection. |
+
+**What I learned:** Use static analysis to identify possible behavior and recorded events to validate what actually happened. A memory permission alone does not prove successful injection or access to protected data. Document what is observed, what is inferred, and what remains unverified.
+
+**References:** [Microsoft VirtualProtectEx](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectex) · [Windows memory protection constants](https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection-constants) · [Microsoft data protection](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) · [MITRE ATT&CK Asynchronous Procedure Call Injection](https://attack.mitre.org/techniques/T1055/004/) · [Microsoft Sysmon events](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events)
+
 ## Summary of Findings
 
 - Use the ATT&CK knowledge base to organize behaviors, the Cyber Analytics Repository to find detection examples, the D3FEND framework to research defenses, and Navigator to compare priorities.
@@ -837,6 +954,7 @@ cmd /c ftype
 - Classify host and network observables using Summiting the Pyramid, link them to reliable telemetry and document evidence limitations.
 - Investigate PUA alerts using recorded process, network and file evidence; compare static imports with observed activity.
 - Review library-load and registry-change records in chronological order and verify baseline configurations without changing them.
+- Identify files, review process relationships and compare static memory observations with recorded evidence.
 
 ## Troubleshooting
 
@@ -890,6 +1008,20 @@ The following tables consolidate the documented setup, telemetry and scoring iss
 | Treated the DNS query name as a fixed protocol header field. | Distinguish the DNS question section from its fixed header when selecting the network-model category. |
 
 **What I learned:** Check the evidence first. Record the error, fix and test result; distinguish scoring mistakes from tool failures.
+
+### 5. Static analysis and memory evidence
+
+| Error / issue | Cause or check | Fix |
+|---|---|---|
+| File name differs in capitalization | Linux file names are case-sensitive. | Use the exact name shown by `ls -lh`. |
+| Ghidra cannot find a Program Database (PDB) symbol file | Optional debugging symbols are unavailable. | Continue static analysis; some functions have generated names. |
+| Splunk has no memory protection results | The available event types may not record that field. | Review the event-type summary and document the visibility gap. |
+| Scalar search returns too many matches | The same number can appear in unrelated code. | Verify meaning from context rather than a number alone. |
+| System Informer shows modules instead of permissions | The Modules tab lists loaded libraries. | Use the Memory tab on an approved benign process to learn permission labels. A snapshot is not a history of changes. |
+| System Informer shows an exited process | The displayed memory view may be stale. | Label the snapshot as historical; do not treat it as proof of ongoing activity. |
+| IDA requests debugging symbols | The optional symbol file is not available in the offline lab. | Skip the lookup and continue static inspection. |
+| IDA opens the Edit function dialog | The selected action edits function properties. | Cancel the dialog; do not modify the sample. |
+| Answer formatting is rejected | A label and number were combined. | Use the requested format and retain the supporting evidence separately. |
 
 ## Supporting material
 
