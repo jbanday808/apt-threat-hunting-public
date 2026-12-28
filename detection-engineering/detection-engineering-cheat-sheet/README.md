@@ -897,6 +897,9 @@ ghidra
 | `PAGE_NOACCESS` | Access is blocked. |
 | `PAGE_READONLY` (`0x02`) | Memory can be read, not modified. |
 | `PAGE_READWRITE` | Memory can be read and modified. |
+| `PAGE_EXECUTE_READ` (`0x20`) | Memory can be read and run as code, but not modified. |
+
+**Note:** Older Windows XP and Windows Server 2003 require the relevant service pack for this permission in [file mapping](https://learn.microsoft.com/en-us/windows/desktop/api/WinBase/nf-winbase-createfilemappinga).
 
 **Evidence check:** Imports describe possible capabilities. A static setting describes intended behavior, not necessarily successful execution.
 
