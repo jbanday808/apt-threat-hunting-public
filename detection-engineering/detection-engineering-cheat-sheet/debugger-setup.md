@@ -196,15 +196,45 @@ Confirm an active debugger session appears in the Model panel. Under **Processes
 
 **Figure 11:** Successful Windows debugger connection. Process identifiers, program name and all assessment-specific module results have been removed; the image verifies the connection, not a course answer.
 
-## Summary of Findings
+## Troubleshooting – Errors and fixes
 
-| Issue | Resolution |
-|---|---|
-| Launch timed out | Inspect the actual terminal error and verify the interpreter path. |
-| Python alias instead of real interpreter | Select the installed interpreter by full path. |
-| Incompatible bundled Windows package | Match Python version and architecture to the bundled wheel. |
-| Windows debugger engine not found | Locate a supported engine and configure its directory. |
-| Missing compatibility dependency | Install the bundled `setuptools` package and retest imports. |
+Use these checks if Ghidra or its Windows debugger fails to start.
+
+| Error / issue | Cause | Fix |
+|---|---|---|
+| `ghidra` is not recognized in PowerShell | Its launcher is not on the command path. | [Locate and open Ghidra](#locate-and-open-ghidra). |
+| Launcher path not recognized | A placeholder or incorrect path was entered. | Copy the actual launcher path and verify that it exists before opening it. |
+| Debugger launch timed out | Python could not be located or started. | [Check the Python interpreter](#step-2--check-the-python-interpreter). |
+| Python opens a Store shortcut | The shortcut is not a working interpreter. | Use the full path to the installed Python executable. |
+| Bundled Windows package is incompatible | The Python version or architecture does not match the package. | [Install the matching Python version](#step-3--install-the-matching-python-version). |
+| Windows debugger engine not found | The launcher is not pointing to a supported engine. | Locate the engine and configure its directory. See [Step 4](#step-4--install-the-bundled-dependencies). |
+| Missing compatibility dependency | A required Python package is absent. | Install the bundled dependency and retest the imports. See [Step 4](#step-4--install-the-bundled-dependencies). |
+
+### Locate and open Ghidra
+
+When Ghidra is installed on your Desktop, use PowerShell:
+
+```powershell
+Get-ChildItem "$env:USERPROFILE\Desktop" -Filter ghidraRun.bat -Recurse -ErrorAction SilentlyContinue | Select-Object FullName
+```
+**Overview:** Searches the Desktop and its subfolders for the Ghidra launcher. If it is elsewhere, search your actual installation folder instead.
+
+```powershell
+$launcher = Read-Host "Paste the full path to your verified Ghidra launcher"
+```
+**Overview:** Stores the actual launcher path you paste from the previous command.
+
+```powershell
+Test-Path -LiteralPath $launcher
+```
+**Overview:** Checks whether the selected path exists. Continue only if it returns True and you have verified that it is your trusted Ghidra installation.
+
+```powershell
+& $launcher
+```
+**Overview:** Opens Ghidra using its verified launcher path.
+
+## Summary of Findings
 
 **Outcome:** Fixed the dependency and engine configuration, verified successful Python imports and established a live debugger session. This is a training-environment tool setup result, not an organizational deployment or confirmed security incident.
 
