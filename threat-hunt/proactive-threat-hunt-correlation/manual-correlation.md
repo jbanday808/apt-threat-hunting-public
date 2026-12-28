@@ -40,9 +40,9 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Overview:** Creates the first matrix and names it APT29.
 
-![Figure 01A: First APT29 Enterprise layer in Navigator](screenshots/01_apt29_first_layer.png)
+![Figure 01A: Readable guide to creating the first APT29 Enterprise layer](diagrams/apt29-layer-setup-large-text.svg)
 
-**Figure 01A:** Actual APT29 layer setup in MITRE ATT&CK Navigator. Layer Information confirms the name, Enterprise domain and version 20. The blue outlines show selected cells, not verified scores. Before scoring, clear any selections from the full group profile and select only the eight APT29 technique IDs listed in Step 4.
+**Figure 01A:** Simplified view of the layer information, with the name, Enterprise domain and version 20. [Actual Navigator screenshot](screenshots/01_apt29_first_layer.png). The blue outlines in the actual screenshot show selected cells, not verified scores. Before scoring, clear any selections from the full group profile and select only the eight APT29 technique IDs listed in Step 4.
 
 ### Step 3 – Select and score the mapped techniques
 
