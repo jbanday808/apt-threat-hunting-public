@@ -3,8 +3,9 @@
 **Author:** James Banday  
 **Date:** December 27, 2026 (Hawaii Standard Time)  
 **Status:** Study reference in progress  
+**Outcome:** Research security techniques, review recorded evidence and validate defensive findings.
 
-A beginner-friendly reference for researching attacker behavior, comparing detection coverage, examining Windows activity and preparing a debugger for authorized analysis. These are original, reusable defensive exercises based on public documentation. Use only your own or authorized laboratory systems.
+A beginner-friendly reference for authorized defensive practice. Each step includes commands, short overviews and examples.
 
 > Learning context: Hack The Box Academy's Introduction to Detection Engineering. This is not a course solution or walkthrough. It does not contain assessment questions, flags, lab credentials, proprietary course material or lab-specific answers.
 
@@ -16,13 +17,13 @@ Creating and validating ways to identify suspicious activity. For example, an an
 
 ### What is Summiting the Pyramid?
 
-**Summiting the Pyramid** is a framework from the MITRE Center for Threat-Informed Defense that helps security teams build and evaluate reliable detections. It builds on the Pyramid of Pain by considering both what defenders notice and the quality of the evidence available to them.
+**Summiting the Pyramid** helps analysts rate how dependable detection clues are and where those clues were recorded.
 
 ![Summiting the Pyramid: how security clues relate to behaviors, tools and short-lived details, and five levels of detection strength](diagrams/summiting-the-pyramid-large-text.svg)
 
-**How to read the diagram:** Start on the left with the clues defenders can notice. The middle groups those clues into three types: behaviors, tools, and short-lived details. The right shows how dependable a detection can be, from temporary clues (level 1) to the essential behavior of a technique (level 5).
+**How to read it:** Compare clues, tools and behaviors. Level 1 describes specific details; Level 5 describes behavior essential to a technique.
 
-**Example:** Instead of alerting only when one known suspicious file is found, a security team looks for a recurring suspicious activity pattern, uses trustworthy records to verify it, and tests whether the alert works consistently. This makes detection more useful even when individual clues change.
+**Example:** Look for a recurring suspicious behavior instead of relying on one filename. Test the detection with reliable evidence.
 
 **Key takeaway:** Collect reliable evidence, design alerts around meaningful behavior, and regularly test and improve them.
 
@@ -45,7 +46,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | PUA investigation | Review recorded process, network and file activity and compare it with static file information. |
 | Suspicious DLL and registry activity | Compare library-load and registry records with a known-good configuration. |
 
-**Analysis objective:** Select a technique, choose suitable telemetry, examine the recorded activity, validate a harmless control and document evidence gaps.
+**Analysis objective:** Choose a technique, check the records, validate a harmless example and document what the evidence supports.
 
 ## Tools and software used
 
@@ -70,7 +71,15 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | Ghidra | Examines executable files and, with a configured debugger, observes running programs. |
 | Windows debugger engine (WinDbg / DbgEng) | Connects Ghidra to Windows processes for runtime observation. |
 
-## 1. Kali Linux – Command essentials
+## Step-by-step investigation
+
+Use the sections in order, or jump to the area you need:
+
+- [1–5: Research and threat hunt comparison](#1-kali-linux--command-essentials)
+- [6–10: Windows records and analysis tools](#6-windows--understand-telemetry-and-check-visibility)
+- [11–13: Defensive investigations](#11-regsvr32--classify-defensive-observables-with-summiting-the-pyramid)
+
+### 1. Kali Linux – Command essentials
 
 ```bash
 python3 -m venv ~/attackcti-env
@@ -103,7 +112,7 @@ python -m pip show attackcti
 
 Replace the placeholders with your chosen public reference or authorized file. URL means Uniform Resource Locator (web address).
 
-## 2. MITRE ATT&CK – Research attacker behavior
+### 2. MITRE ATT&CK – Research attacker behavior
 
 Run these commands with the Python environment activated. They retrieve public ATT&CK data; no target system is required.
 
@@ -132,11 +141,11 @@ deactivate
 ```
 **Overview:** Exits the isolated Python environment.
 
-**What I learned:** Structured Threat Information Expression (STIX) is a threat intelligence format. [Trusted Automated Exchange of Intelligence Information (TAXII)](https://wiki.oasis-open.org/cti/) is a way to exchange it. ATT&CK data changes over time. Record the version and distinguish public reporting from local evidence.
+**What I learned:** Structured Threat Information Expression (STIX) describes threat intelligence. [Trusted Automated Exchange of Intelligence Information (TAXII)](https://wiki.oasis-open.org/cti/) exchanges it. Record the ATT&CK version and separate public reports from local evidence.
 
 [ATT&CK Enterprise matrix](https://attack.mitre.org/matrices/enterprise/) · [ATT&CK Python Client](https://attackcti.com/playground/2-Collect_Matrix_Specific_Functions.html)
 
-## 3. MITRE Cyber Analytics Repository – Find detection ideas
+### 3. MITRE Cyber Analytics Repository – Find detection ideas
 
 **What is the Cyber Analytics Repository?** A collection of example analytics that helps analysts understand what activity to look for and which data is required.
 
@@ -165,11 +174,11 @@ grep -nEi 'EventCode|EventID|Event ID' "$CAR_FILE"
 ```
 **Overview:** Searches the selected rule for event identifiers, if present.
 
-**What I learned:** First identify the behavior, then the necessary logs, and then the detection logic. Confirm the log source exists before running an analytic. A rule match requires investigation, not an immediate incident declaration.
+**What I learned:** Identify the behavior, check the available logs and review the detection. A match needs investigation.
 
 [Public Cyber Analytics Repository](https://github.com/mitre-attack/car)
 
-## 4. MITRE D3FEND – Research defensive methods
+### 4. MITRE D3FEND – Research defensive methods
 
 **What is MITRE D3FEND?** A knowledge graph that connects security countermeasures with the behaviors and artifacts they address.
 
@@ -195,11 +204,11 @@ curl -fsSL 'https://d3fend.mitre.org/api/technique/d3f:ProcessSpawnAnalysis.json
 ```
 **Overview:** Lists related artifacts from an example process-monitoring technique, where available.
 
-**What I learned:** The ATT&CK knowledge base describes attacker methods; the Cyber Analytics Repository suggests analytics; the D3FEND framework helps identify defensive approaches. The interface response structure and mappings can change. Empty output does not mean that a defensive method is unavailable.
+**What I learned:** ATT&CK describes behaviors, the Cyber Analytics Repository provides detection ideas and D3FEND identifies defenses. An empty result does not prove a defense is unavailable.
 
 [D3FEND application programming interface documentation](https://next.d3fend.mitre.org/api-docs/)
 
-## 5. ATT&CK Navigator – Compare documented threat hunts
+### 5. ATT&CK Navigator – Compare documented threat hunts
 
 ```bash
 xdg-open https://mitre-attack.github.io/attack-navigator/
@@ -211,7 +220,7 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 3. Assign the same score per mapped technique, such as 10.
 4. Under **Create Layer from Other Layers**, combine the scores.
 
-### Combine layer scores
+#### Combine layer scores
 
 ```text
 a+b
@@ -222,7 +231,7 @@ a+b
 
 [My 10-hunt correlation, ready-made JavaScript Object Notation (JSON) layers and manual guide](../../threat-hunt/proactive-threat-hunt-correlation/README.md)
 
-### Capture a training screenshot in Kali (Xfce)
+#### Capture a training screenshot in Kali (Xfce)
 
 ```bash
 xfce4-screenshooter -f -d 10 -s ~/navigator_example.png
@@ -234,7 +243,7 @@ xdg-open ~/navigator_example.png
 ```
 **Overview:** Opens the saved screenshot. Check it for sensitive information before sharing.
 
-## 6. Windows – Understand telemetry and check visibility
+### 6. Windows – Understand telemetry and check visibility
 
 Use an authorized Windows virtual machine for these read-only checks.
 
@@ -250,7 +259,7 @@ Use an authorized Windows virtual machine for these read-only checks.
 | Antimalware Scan Interface (AMSI) | Allows integrated applications to submit content for malware scanning. |
 | User-mode instrumentation | Can observe inputs to Windows functions without proving all activity is captured. |
 
-### Research operating-system definitions from Kali
+#### Research operating-system definitions from Kali
 
 ```bash
 curl -fsSL 'https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/include/asm/msr-index.h' | grep -w MSR_EFER
@@ -262,7 +271,7 @@ curl -fsSL 'https://learn.microsoft.com/en-us/windows/win32/fwp/' | grep -i 'fil
 ```
 **Overview:** Searches public Windows network-filtering documentation for a keyword.
 
-### Connect to your authorized Windows virtual machine
+#### Connect to your authorized Windows virtual machine
 
 Run from Kali:
 
@@ -271,9 +280,9 @@ xfreerdp3 /v:LAB_WINDOWS_IP /u:LAB_USER /dynamic-resolution
 ```
 **Overview:** Opens a Remote Desktop Protocol connection. Replace the placeholders with the authorized virtual machine’s Internet Protocol address and username. Enter the password when prompted.
 
-### Read Windows logs (PowerShell)
+#### Read Windows logs (PowerShell)
 
-#### Check event log availability
+##### Check event log availability
 
 ```powershell
 Get-WinEvent -ListLog '*Sysmon*' | Select-Object LogName, RecordCount
@@ -286,7 +295,7 @@ Get-WinEvent -ListLog 'Security','Microsoft-Windows-Sysmon/Operational' |
 ```
 **Overview:** Checks if each log is enabled, its record count, retention mode and maximum size. Missing or inaccessible channels may report an error.
 
-#### Review Windows event logs
+##### Review Windows event logs
 
 ```powershell
 Get-WinEvent -FilterHashtable @{
@@ -311,9 +320,9 @@ Get-WinEvent -ListProvider '*Kernel*' | Select-Object Name
 ```
 **Overview:** Lists available kernel-related event providers. A listed provider does not prove that events are collected.
 
-### Inspect Windows defensive components
+#### Inspect Windows defensive components
 
-#### Check a PowerShell file path
+##### Check a PowerShell file path
 
 ```powershell
 $dll = "$env:SystemRoot\System32\amsi.dll"
@@ -335,7 +344,7 @@ Get-AuthenticodeSignature "$env:SystemRoot\System32\amsi.dll"
 ```
 **Overview:** Examines the file's digital signature.
 
-#### Check library function names
+##### Check library function names
 
 ```powershell
 [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$env:SystemRoot\System32\amsi.dll")) -cmatch 'AmsiInitialize'
@@ -357,17 +366,17 @@ Get-NetAdapterBinding | Select-Object Name, DisplayName, Enabled
 ```
 **Overview:** Lists network adapter components and their binding status; this is an inventory, not a detection test.
 
-**What I learned:** Logs, providers and installed components describe different types of visibility. Check the time range, permissions and collection configuration before judging an empty result.
+**What I learned:** Check the time range, permissions and logging settings before treating an empty result as evidence.
 
 [Microsoft Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) · [Windows process auditing](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-process-creation) · [Antimalware Scan Interface documentation](https://learn.microsoft.com/en-us/windows/win32/amsi/antimalware-scan-interface-portal) · [Filter Manager](https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/filter-manager-concepts) · [Windows Filtering Platform](https://learn.microsoft.com/en-us/windows/win32/fwp/)
 
-## 7. Anaconda Prompt – Prepare Python and Frida
+### 7. Anaconda Prompt – Prepare Python and Frida
 
 **What is Anaconda?** A Python distribution that includes Conda, a tool for managing software packages and separate workspaces. Anaconda Prompt is a Windows command-line window configured to use Conda.
 
 **Example:** Keep Frida and its Python requirements in a separate workspace so they do not interfere with other projects.
 
-### Check the existing environment
+#### Check the existing environment
 
 On Windows, open **Start → Anaconda Prompt**. A prompt beginning with `(base)` means the default Conda environment is active. Run these commands separately:
 
@@ -385,7 +394,7 @@ On Windows, open **Start → Anaconda Prompt**. A prompt beginning with `(base)`
 
 If Frida already works in the existing environment, skip the installation below and continue to the Frida exercise.
 
-### Optional – Set up a separate practice environment
+#### Optional – Set up a separate practice environment
 
 Only install software in your own or approved lab virtual machine. Run these commands in order if a new environment is needed:
 
@@ -397,15 +406,15 @@ Only install software in your own or approved lab virtual machine. Run these com
 | `frida --version` | Verifies that Frida is available. |
 | `conda deactivate` | Leaves the environment after you finish using Frida. |
 
-**What I learned:** Use Anaconda Prompt to manage Python tools, PowerShell for PowerShell commands, and a separate Command Prompt window to generate harmless test activity. Keep the environment active while running Frida.
+**What I learned:** Use Anaconda Prompt for Python tools, PowerShell for Windows commands and a separate Command Prompt for benign tests. Keep the Frida environment active.
 
 [Conda getting started](https://docs.conda.io/projects/conda/en/stable/user-guide/getting-started.html) · [Frida installation](https://frida.re/docs/installation/)
 
-## 8. Frida – Observe benign application activity
+### 8. Frida – Observe benign application activity
 
 **What is Frida?** A dynamic instrumentation toolkit that can observe function calls in a running process. This independent practice uses only your own disposable Command Prompt window and a harmless text file. Do not instrument security software, third-party processes or sensitive sessions.
 
-### Step 1 – Start your test process
+#### Step 1 – Start your test process
 
 In Windows PowerShell:
 
@@ -425,7 +434,7 @@ echo detection-engineering-demo>"%TEMP%\telemetry-demo.txt"
 ```
 **Overview:** Creates a harmless text file owned by the lab user.
 
-### Step 2 – Prepare a telemetry script
+#### Step 2 – Prepare a telemetry script
 
 In PowerShell:
 
@@ -496,7 +505,7 @@ Interceptor.attach(findApi('CreateFileW'), {
 ```
 **Overview:** Logs a benign process command and requested access to the demo file. It does not alter the function arguments or disable any security control. The function lookup supports both Frida 16 and newer versions.
 
-### Step 3 – Attach to the test process
+#### Step 3 – Attach to the test process
 
 Open an Anaconda Prompt or Command Prompt with Frida installed:
 
@@ -510,7 +519,7 @@ frida -p PID -l "%USERPROFILE%\telemetry-demo.js"
 ```
 **Overview:** Attaches Frida to the process identifier from Step 1 and loads the monitoring script. Replace `PID` with your own test process identifier.
 
-### Step 4 – Generate harmless telemetry
+#### Step 4 – Generate harmless telemetry
 
 In the monitored Command Prompt window:
 
@@ -530,7 +539,7 @@ Type `exit` in the Frida prompt to detach after the exercise.
 
 [Frida JavaScript application programming interface](https://frida.re/docs/javascript-api/) · [Windows process creation application programming interface](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw) · [Windows file application programming interface](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew)
 
-## 9. Static and dynamic analysis – Verify observed behavior
+### 9. Static and dynamic analysis – Verify observed behavior
 
 **What is static analysis?** Examining a file without opening or running the program.
 
@@ -542,7 +551,7 @@ Type `exit` in the Frida prompt to detach after the exercise.
 
 **Practice result:** I compared library-load records in Splunk and Sysmon, practiced Process Monitor filtering and restored a working Ghidra debugger session after fixing dependencies.
 
-### Step 1 – Inspect a known benign Windows program
+#### Step 1 – Inspect a known benign Windows program
 
 ```powershell
 Get-Item "$env:SystemRoot\System32\notepad.exe" | Select-Object Name, Length, FullName
@@ -556,7 +565,7 @@ Get-FileHash "$env:SystemRoot\System32\notepad.exe" -Algorithm SHA256
 
 For static inspection in Ghidra, import a benign program you control into a non-shared project. Review its file header and imported libraries. A listed import does not prove that the library was loaded during a specific execution.
 
-### Step 2 – Review recorded image-load events
+#### Step 2 – Review recorded image-load events
 
 ```powershell
 Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=7} -MaxEvents 20 | Select-Object TimeCreated, Id, Message
@@ -571,9 +580,9 @@ index=your_windows_index EventCode=7 Image="*notepad.exe"
 ```
 **Overview:** Lists a program's recorded library loads and process identifiers.
 
-**Evidence check:** Verify the source computer, time range, process image and loaded library. Process identifiers may be reused; correlate with the process GUID (Globally Unique Identifier) when available. Splunk may contain the same underlying System Monitor record, not independent evidence. No results may indicate a logging or retention gap.
+**Evidence check:** Match the computer, time, process and library. Use the Globally Unique Identifier (GUID) when available. Splunk may contain the same System Monitor record, not independent evidence. Missing results may reflect a logging gap.
 
-### Step 3 – Observe benign activity with Process Monitor
+#### Step 3 – Observe benign activity with Process Monitor
 
 1. Open [Microsoft Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon).
 2. Stop capture with `Ctrl + E` if active; clear the displayed capture with `Ctrl + X` in the disposable practice session.
@@ -581,15 +590,15 @@ index=your_windows_index EventCode=7 Image="*notepad.exe"
 4. Enable process and thread activity, start capture, and open the benign program.
 5. Stop capture. Review the library path and operation rather than relying on the file name alone.
 
-**What I learned:** An empty filtered screen does not prove a library was never loaded. A file access event is not the same as a library-load event. A matching Process Monitor load was not established during my earlier filtering exercise; the recorded System Monitor evidence and later debugger observation provided the verification instead.
+**What I learned:** File access and library loading are different. My Process Monitor filter did not establish a matching load; System Monitor records and later debugger observations supplied the evidence.
 
-## 10. Ghidra debugger setup and troubleshooting
+### 10. Ghidra debugger setup and troubleshooting
 
 [Open the illustrated Ghidra Windows debugger setup guide](debugger-setup.md) for Python version compatibility, offline dependencies, the Windows debugger engine and connection verification.
 
 **What I accomplished:** Resolved an interpreter shortcut, incompatible Python package, missing debugger engine path and missing compatibility dependency. Verified successful package imports and a connected 64-bit Windows debugger session with a loaded-module view.
 
-## 11. Regsvr32 – Classify defensive observables with Summiting the Pyramid
+### 11. Regsvr32 – Classify defensive observables with Summiting the Pyramid
 
 **Objective:** Evaluate the reliability of host and network evidence before designing a detection for [MITRE ATT&CK T1218.010 – Regsvr32](https://attack.mitre.org/techniques/T1218/010/).
 
@@ -597,7 +606,7 @@ index=your_windows_index EventCode=7 Image="*notepad.exe"
 
 **What is an observable?** A detail recorded by a security sensor, such as a process relationship, a library load, a file fingerprint or a network connection.
 
-### Step 1 – Understand the scoring model
+#### Step 1 – Understand the scoring model
 
 The number describes the type of observable; the letter describes the source of evidence.
 
@@ -619,9 +628,9 @@ The number describes the type of observable; the letter describes the source of 
 
 **Example:** An exact file hash is a Level 1 observable. A general behavior observed across several implementations may be Level 4. The letter depends on the actual sensor that records the evidence.
 
-### Step 2 – Review host and network telemetry
+#### Step 2 – Review host and network telemetry
 
-#### Host-based evidence
+##### Host-based evidence
 
 | Data source | What to review |
 |---|---|
@@ -633,7 +642,7 @@ The number describes the type of observable; the letter describes the source of 
 
 **Example:** A software installer may legitimately register a component. Review its parent process, expected installation activity and supporting records before treating that event as suspicious.
 
-#### Network-based evidence
+##### Network-based evidence
 
 | Zeek log | What to review |
 |---|---|
@@ -644,7 +653,7 @@ The number describes the type of observable; the letter describes the source of 
 
 **Example:** A connection to a known suspicious address is useful intelligence, but it is not enough on its own to identify the originating application or confirm an incident.
 
-### Step 3 – Investigate and validate the evidence
+#### Step 3 – Investigate and validate the evidence
 
 **What does this mean?** Gather clues, check whether they agree and decide whether the computer's activity is normal or needs further investigation.
 
@@ -682,7 +691,7 @@ These simplified examples illustrate the score format. The actual score depends 
 
 **References:** [MITRE Summiting the Pyramid scoring levels](https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/levels/) · [MITRE Regsvr32 detection strategy](https://attack.mitre.org/detectionstrategies/DET0282/) · [Microsoft Sysmon events](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events) · [Zeek log guidance](https://docs.zeek.org/en/current/reference/zeekscript/log-files.html)
 
-## 12. Potentially Unwanted Application (PUA) – Investigate recorded evidence
+### 12. Potentially Unwanted Application (PUA) – Investigate recorded evidence
 
 **Objective:** Use Splunk and Ghidra to examine suspicious software activity without running the sample again.
 
@@ -690,15 +699,15 @@ These simplified examples illustrate the score format. The actual score depends 
 
 **What is CreateRemoteThread?** A Windows function that allows one running program to create a thread (a unit of work) inside another running program.
 
-**Example:** An authorized diagnostic tool may need to inspect another program while it is running. A security analyst should investigate unexpected interaction between programs to determine whether it is approved activity. The function's name alone does not prove process injection occurred.
+**Example:** An approved diagnostic tool may inspect a running program. Investigate unexpected program interactions. A function name alone does not prove injection.
 
 **What is a DLL?** A Dynamic-Link Library is a file containing reusable code that a program can use. For example, multiple Windows applications can use a library to perform common tasks. A newly created DLL is not automatically malicious.
 
-### Step 1 – Set the investigation period
+#### Step 1 – Set the investigation period
 
 Open Splunk Search & Reporting and select the time range relevant to the alert. Start with authorized Windows logs. The following are reusable defensive search examples, not course-specific queries or answers. Use only indexes you are permitted to access and narrow the time range before searching.
 
-### Step 2 – Review process and network records
+#### Step 2 – Review process and network records
 
 ```spl
 index=* (EventCode=1 OR EventID=1)
@@ -714,7 +723,7 @@ index=* (EventCode=3 OR EventID=3)
 
 **Example:** If a program appears in a download folder and has unexpected network connections, review its records together. Frequent connections alone do not establish a malicious callback.
 
-### Step 3 – Review cross-process activity
+#### Step 3 – Review cross-process activity
 
 ```spl
 index=* (EventCode=8 OR EventID=8)
@@ -726,7 +735,7 @@ In Ghidra, open a non-shared project using an authorized static-analysis file. R
 
 **Why it matters:** A Sysmon Event ID 8 record describes remote-thread creation, but does not independently identify the exact API called. Static imports provide additional context, not proof of successful execution.
 
-### Step 4 – Review file activity
+#### Step 4 – Review file activity
 
 ```spl
 index=* (EventCode=11 OR EventID=11)
@@ -737,7 +746,7 @@ index=* (EventCode=11 OR EventID=11)
 
 **Evidence check:** File creation and library loading are different events. Review Sysmon Event ID 7 for recorded library loads if available. A file written to disk does not establish that its code ran.
 
-### Step 5 – Document the findings
+#### Step 5 – Document the findings
 
 | Evidence | What it tells the analyst |
 |---|---|
@@ -747,11 +756,11 @@ index=* (EventCode=11 OR EventID=11)
 | Static imports | Which Windows functions the file may use. |
 | File creation / library load | Which files were created or recorded as loaded. |
 
-**What I learned:** I practiced process and network log analysis in Splunk, reviewed remote-thread records and inspected Windows API imports in Ghidra. Combining the records helps explain suspicious software activity. A detection is not confirmed by an isolated clue; document the evidence, context and limitations. This is an authorized study exercise, not a production incident or independently validated detection rule.
+**What I learned:** I compared process, network and remote-thread records in Splunk with static imports in Ghidra. Use several clues to explain activity. This is a study exercise, not a production incident or independently validated rule.
 
 **References:** [Microsoft Defender PUA guidance](https://learn.microsoft.com/en-us/defender-endpoint/detect-block-potentially-unwanted-apps-microsoft-defender-antivirus) · [Windows CreateRemoteThread documentation](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread) · [Microsoft Sysmon events](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events)
 
-## 13. Suspicious DLL activity – Investigate Windows registry changes
+### 13. Suspicious DLL activity – Investigate Windows registry changes
 
 **Objective:** Use recorded library-load and registry events to understand unexpected software activity without running a suspicious file or changing the registry.
 
@@ -761,7 +770,7 @@ index=* (EventCode=11 OR EventID=11)
 
 **What is Microsoft Management Console (MMC)?** A Windows tool that provides a common interface for administrative tools such as Event Viewer. An unexpected change to an administrative setting warrants investigation.
 
-### Step 1 – Identify the program that loaded a library
+#### Step 1 – Identify the program that loaded a library
 
 Set the investigation time range in Splunk and use authorized Windows logs.
 
@@ -773,7 +782,7 @@ index=* (EventCode=7 OR EventID=7)
 
 **Example:** If an ordinary program loads an unexpected library, verify the library's location and whether the behavior is normal. A library load by itself does not prove malicious intent.
 
-### Step 2 – Review registry change records
+#### Step 2 – Review registry change records
 
 ```spl
 index=* (EventCode=13 OR EventID=13)
@@ -788,9 +797,9 @@ index=* (EventCode=13 OR EventID=13)
 | `TargetObject` | The registry location and value name recorded in the event. |
 | `Details` | The newly recorded value data, when available. |
 
-**Evidence check:** Event ID 13 reports a recorded value change, not necessarily its previous value. Compare related events in time order and with an approved baseline. A later change may be a restoration; do not assume it proves successful remediation.
+**Evidence check:** Event ID 13 records a new value, not necessarily the previous one. Compare events in time order and with an approved baseline. A later change does not prove remediation.
 
-### Step 3 – Verify the original record and known-good configuration
+#### Step 3 – Verify the original record and known-good configuration
 
 ```powershell
 Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; Id=13} -MaxEvents 5 | ForEach-Object { $_.ToXml() }
@@ -804,7 +813,7 @@ cmd /c ftype
 
 **Why check both?** A historical record shows what was observed in the past. The current configuration shows what is configured now. They may differ.
 
-### Step 4 – Document the findings
+#### Step 4 – Document the findings
 
 | Evidence | What I learned |
 |---|---|
@@ -814,13 +823,20 @@ cmd /c ftype
 | File-association check | Verified the current legitimate configuration using a read-only Windows command. |
 | Event message formatting | Text displayed by an event viewer can differ from the original data. |
 
-**What I learned:** Check multiple records before deciding whether suspicious activity occurred. A displayed error message can be a formatting artifact instead of an actual error. Preserve the original evidence, verify with a known-good baseline and document any remaining gaps. This exercise does not establish credential theft or a confirmed production incident.
+**What I learned:** Compare records and a known-good baseline. Displayed error text can be a formatting artifact. Preserve evidence and document gaps; this study did not establish credential theft or a production incident.
 
 **References:** [Microsoft Sysmon event descriptions](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events) · [Windows event message formatting](https://learn.microsoft.com/en-us/windows/win32/eventlog/event-identifiers) · [Windows error codes](https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499-)
 
-## Screenshot evidence and publication scope
+## Summary of Findings
 
-[View 11 sanitized screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger errors, dependency repair and a successful debugger connection. Course samples, assessment-specific queries, answers, identifiers and results are intentionally excluded, not merely hidden behind renamed files. Original lab screenshots remain private. The screenshots document tool preparation and troubleshooting only; they are not a walkthrough of the paid module.
+- Use the ATT&CK knowledge base to organize behaviors, the Cyber Analytics Repository to find detection examples, the D3FEND framework to research defenses, and Navigator to compare priorities.
+- Establish telemetry coverage before interpreting a search result.
+- Test detection logic with known benign activity and document what the evidence actually supports.
+- Preserve privacy and distinguish intelligence, hypotheses, and verified observations.
+- Compare static file information with recorded or live runtime evidence; troubleshoot debugger dependencies before relying on a capture.
+- Classify host and network observables using Summiting the Pyramid, link them to reliable telemetry and document evidence limitations.
+- Investigate PUA alerts using recorded process, network and file evidence; compare static imports with observed activity.
+- Review library-load and registry-change records in chronological order and verify baseline configurations without changing them.
 
 ## Troubleshooting
 
@@ -873,18 +889,16 @@ The following tables consolidate the documented setup, telemetry and scoring iss
 | Assigned too much robustness to exact HTTP request metadata. | Treat specific literal values as exact indicators rather than established behavior, and use supporting evidence. |
 | Treated the DNS query name as a fixed protocol header field. | Distinguish the DNS question section from its fixed header when selecting the network-model category. |
 
-**What I learned:** Troubleshoot the available evidence before interpreting missing results. Record errors and the resolution, verify fixes using a harmless control, and distinguish a scoring mistake from a tool failure.
+**What I learned:** Check the evidence first. Record the error, fix and test result; distinguish scoring mistakes from tool failures.
 
-## Summary of Findings
+## Supporting material
 
-- Use the ATT&CK knowledge base to organize behaviors, the Cyber Analytics Repository to find detection examples, the D3FEND framework to research defenses, and Navigator to compare priorities.
-- Establish telemetry coverage before interpreting a search result.
-- Test detection logic with known benign activity and document what the evidence actually supports.
-- Preserve privacy and distinguish intelligence, hypotheses, and verified observations.
-- Compare static file information with recorded or live runtime evidence; troubleshoot debugger dependencies before relying on a capture.
-- Classify host and network observables using Summiting the Pyramid, link them to reliable telemetry and document evidence limitations.
-- Investigate PUA alerts using recorded process, network and file evidence; compare static imports with observed activity.
-- Review library-load and registry-change records in chronological order and verify baseline configurations without changing them.
+- [Ghidra debugger setup and troubleshooting](debugger-setup.md).
+- [Threat hunt comparison guide](../../threat-hunt/proactive-threat-hunt-correlation/manual-correlation.md).
+
+### Screenshot evidence and publication scope
+
+[View 11 sanitized screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger errors, dependency repair and a successful debugger connection. Course samples, assessment-specific queries, answers, identifiers and results are intentionally excluded, not merely hidden behind renamed files. Original lab screenshots remain private. The screenshots document tool preparation and troubleshooting only; they are not a walkthrough of the paid module.
 
 ## References
 
