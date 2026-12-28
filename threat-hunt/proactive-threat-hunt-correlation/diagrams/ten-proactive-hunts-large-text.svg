@@ -2,166 +2,166 @@
 <title id="title">Combined ten proactive threat hunts</title><desc id="desc">Ten mapped hunts • scores sorted highest first. 31 unique techniques, sorted by score. Scores represent mapped hunts, not confirmed attacks.</desc>
 <rect width="800" height="1811" rx="14" fill="#111827"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<text x="26" y="47" fill="#f9fafb" font-size="32" font-weight="700">Combined ten proactive threat hunts</text>
-<text x="26" y="81" fill="#cbd5e1" font-size="22">Ten mapped hunts • scores sorted highest first</text>
-<text x="26" y="114" fill="#9ca3af" font-size="20">31 unique techniques • ATT&amp;CK v20</text>
+<text x="26" y="47" fill="#f9fafb" font-size="27" font-weight="700">Combined ten proactive threat hunts</text>
+<text x="26" y="81" fill="#cbd5e1" font-size="19">Ten mapped hunts • scores sorted highest first</text>
+<text x="26" y="114" fill="#9ca3af" font-size="18">31 unique techniques • ATT&amp;CK v20</text>
 <rect x="18" y="137" width="764" height="51" rx="8" fill="#26354b"/>
-<text x="30" y="170" fill="#f9fafb" font-size="22" font-weight="700">ATT&amp;CK ID</text><text x="178" y="170" fill="#f9fafb" font-size="22" font-weight="700">Technique</text><text x="701" y="170" fill="#f9fafb" font-size="22" font-weight="700" text-anchor="middle">Score</text>
+<text x="30" y="170" fill="#f9fafb" font-size="19" font-weight="700">ATT&amp;CK ID</text><text x="178" y="170" fill="#f9fafb" font-size="19" font-weight="700">Technique</text><text x="701" y="170" fill="#f9fafb" font-size="19" font-weight="700" text-anchor="middle">Score</text>
 <rect x="18" y="200" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="229" font-size="22" font-weight="700" fill="#b3d4ff">T1071.001</text>
-<text x="178" y="229" font-size="22" fill="#f8fafc">Web Protocols</text>
+<text x="30" y="229" font-size="19" font-weight="700" fill="#b3d4ff">T1071.001</text>
+<text x="178" y="229" font-size="19" fill="#f8fafc">Web Protocols</text>
 <rect x="667" y="207" width="68" height="31" rx="6" fill="#8bd36c"/>
-<text x="701" y="230" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">40</text>
+<text x="701" y="230" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">40</text>
 <rect x="18" y="249" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="278" font-size="22" font-weight="700" fill="#b3d4ff">T1041</text>
-<text x="178" y="278" font-size="22" fill="#f8fafc">Exfiltration Over C2 Channel</text>
+<text x="30" y="278" font-size="19" font-weight="700" fill="#b3d4ff">T1041</text>
+<text x="178" y="278" font-size="19" fill="#f8fafc">Exfiltration Over C2 Channel</text>
 <rect x="667" y="256" width="68" height="31" rx="6" fill="#f4df6c"/>
-<text x="701" y="279" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">30</text>
+<text x="701" y="279" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">30</text>
 <rect x="18" y="298" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="327" font-size="22" font-weight="700" fill="#b3d4ff">T1078.004</text>
-<text x="178" y="327" font-size="22" fill="#f8fafc">Valid Accounts: Cloud Accounts</text>
+<text x="30" y="327" font-size="19" font-weight="700" fill="#b3d4ff">T1078.004</text>
+<text x="178" y="327" font-size="19" fill="#f8fafc">Valid Accounts: Cloud Accounts</text>
 <rect x="667" y="305" width="68" height="31" rx="6" fill="#f4df6c"/>
-<text x="701" y="328" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">30</text>
+<text x="701" y="328" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">30</text>
 <rect x="18" y="347" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="376" font-size="22" font-weight="700" fill="#b3d4ff">T1098.001</text>
-<text x="178" y="376" font-size="22" fill="#f8fafc">Additional Cloud Credentials</text>
+<text x="30" y="376" font-size="19" font-weight="700" fill="#b3d4ff">T1098.001</text>
+<text x="178" y="376" font-size="19" fill="#f8fafc">Additional Cloud Credentials</text>
 <rect x="667" y="354" width="68" height="31" rx="6" fill="#f4df6c"/>
-<text x="701" y="377" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">30</text>
+<text x="701" y="377" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">30</text>
 <rect x="18" y="396" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="425" font-size="22" font-weight="700" fill="#b3d4ff">T1114.002</text>
-<text x="178" y="425" font-size="22" fill="#f8fafc">Remote Email Collection</text>
+<text x="30" y="425" font-size="19" font-weight="700" fill="#b3d4ff">T1114.002</text>
+<text x="178" y="425" font-size="19" fill="#f8fafc">Remote Email Collection</text>
 <rect x="667" y="403" width="68" height="31" rx="6" fill="#f4df6c"/>
-<text x="701" y="426" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">30</text>
+<text x="701" y="426" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">30</text>
 <rect x="18" y="445" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="474" font-size="22" font-weight="700" fill="#b3d4ff">T1204.004</text>
-<text x="178" y="474" font-size="22" fill="#f8fafc">Malicious Copy and Paste</text>
+<text x="30" y="474" font-size="19" font-weight="700" fill="#b3d4ff">T1204.004</text>
+<text x="178" y="474" font-size="19" fill="#f8fafc">Malicious Copy and Paste</text>
 <rect x="667" y="452" width="68" height="31" rx="6" fill="#f4df6c"/>
-<text x="701" y="475" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">30</text>
+<text x="701" y="475" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">30</text>
 <rect x="18" y="494" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="523" font-size="22" font-weight="700" fill="#b3d4ff">T1053.005</text>
-<text x="178" y="523" font-size="22" fill="#f8fafc">Scheduled Task</text>
+<text x="30" y="523" font-size="19" font-weight="700" fill="#b3d4ff">T1053.005</text>
+<text x="178" y="523" font-size="19" fill="#f8fafc">Scheduled Task</text>
 <rect x="667" y="501" width="68" height="31" rx="6" fill="#ffb75f"/>
-<text x="701" y="524" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">20</text>
+<text x="701" y="524" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">20</text>
 <rect x="18" y="543" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="572" font-size="22" font-weight="700" fill="#b3d4ff">T1059.001</text>
-<text x="178" y="572" font-size="22" fill="#f8fafc">PowerShell</text>
+<text x="30" y="572" font-size="19" font-weight="700" fill="#b3d4ff">T1059.001</text>
+<text x="178" y="572" font-size="19" fill="#f8fafc">PowerShell</text>
 <rect x="667" y="550" width="68" height="31" rx="6" fill="#ffb75f"/>
-<text x="701" y="573" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">20</text>
+<text x="701" y="573" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">20</text>
 <rect x="18" y="592" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="621" font-size="22" font-weight="700" fill="#b3d4ff">T1105</text>
-<text x="178" y="621" font-size="22" fill="#f8fafc">Ingress Tool Transfer</text>
+<text x="30" y="621" font-size="19" font-weight="700" fill="#b3d4ff">T1105</text>
+<text x="178" y="621" font-size="19" fill="#f8fafc">Ingress Tool Transfer</text>
 <rect x="667" y="599" width="68" height="31" rx="6" fill="#ffb75f"/>
-<text x="701" y="622" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">20</text>
+<text x="701" y="622" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">20</text>
 <rect x="18" y="641" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="670" font-size="22" font-weight="700" fill="#b3d4ff">T1014</text>
-<text x="178" y="670" font-size="22" fill="#f8fafc">Rootkit</text>
+<text x="30" y="670" font-size="19" font-weight="700" fill="#b3d4ff">T1014</text>
+<text x="178" y="670" font-size="19" fill="#f8fafc">Rootkit</text>
 <rect x="667" y="648" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="671" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="671" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="690" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="719" font-size="22" font-weight="700" fill="#b3d4ff">T1068</text>
-<text x="178" y="719" font-size="22" fill="#f8fafc">Exploitation for Privilege Escalation</text>
+<text x="30" y="719" font-size="19" font-weight="700" fill="#b3d4ff">T1068</text>
+<text x="178" y="719" font-size="19" fill="#f8fafc">Exploitation for Privilege Escalation</text>
 <rect x="667" y="697" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="720" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="720" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="739" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="768" font-size="22" font-weight="700" fill="#b3d4ff">T1069.003</text>
-<text x="178" y="768" font-size="22" fill="#f8fafc">Cloud Groups</text>
+<text x="30" y="768" font-size="19" font-weight="700" fill="#b3d4ff">T1069.003</text>
+<text x="178" y="768" font-size="19" fill="#f8fafc">Cloud Groups</text>
 <rect x="667" y="746" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="769" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="769" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="788" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="817" font-size="22" font-weight="700" fill="#b3d4ff">T1087.004</text>
-<text x="178" y="817" font-size="22" fill="#f8fafc">Cloud Account Discovery</text>
+<text x="30" y="817" font-size="19" font-weight="700" fill="#b3d4ff">T1087.004</text>
+<text x="178" y="817" font-size="19" fill="#f8fafc">Cloud Account Discovery</text>
 <rect x="667" y="795" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="818" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="818" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="837" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="866" font-size="22" font-weight="700" fill="#b3d4ff">T1098.003</text>
-<text x="178" y="866" font-size="22" fill="#f8fafc">Additional Cloud Roles</text>
+<text x="30" y="866" font-size="19" font-weight="700" fill="#b3d4ff">T1098.003</text>
+<text x="178" y="866" font-size="19" fill="#f8fafc">Additional Cloud Roles</text>
 <rect x="667" y="844" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="867" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="867" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="886" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="915" font-size="22" font-weight="700" fill="#b3d4ff">T1098.005</text>
-<text x="178" y="915" font-size="22" fill="#f8fafc">Device Registration</text>
+<text x="30" y="915" font-size="19" font-weight="700" fill="#b3d4ff">T1098.005</text>
+<text x="178" y="915" font-size="19" fill="#f8fafc">Device Registration</text>
 <rect x="667" y="893" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="916" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="916" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="935" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="964" font-size="22" font-weight="700" fill="#b3d4ff">T1102.001</text>
-<text x="178" y="964" font-size="22" fill="#f8fafc">Dead Drop Resolver</text>
+<text x="30" y="964" font-size="19" font-weight="700" fill="#b3d4ff">T1102.001</text>
+<text x="178" y="964" font-size="19" fill="#f8fafc">Dead Drop Resolver</text>
 <rect x="667" y="942" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="965" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="965" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="984" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="1013" font-size="22" font-weight="700" fill="#b3d4ff">T1119</text>
-<text x="178" y="1013" font-size="22" fill="#f8fafc">Automated Collection</text>
+<text x="30" y="1013" font-size="19" font-weight="700" fill="#b3d4ff">T1119</text>
+<text x="178" y="1013" font-size="19" fill="#f8fafc">Automated Collection</text>
 <rect x="667" y="991" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1014" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1014" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1033" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="1062" font-size="22" font-weight="700" fill="#b3d4ff">T1189</text>
-<text x="178" y="1062" font-size="22" fill="#f8fafc">Drive-by Compromise</text>
+<text x="30" y="1062" font-size="19" font-weight="700" fill="#b3d4ff">T1189</text>
+<text x="178" y="1062" font-size="19" fill="#f8fafc">Drive-by Compromise</text>
 <rect x="667" y="1040" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1063" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1063" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1082" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="1111" font-size="22" font-weight="700" fill="#b3d4ff">T1199</text>
-<text x="178" y="1111" font-size="22" fill="#f8fafc">Trusted Relationship</text>
+<text x="30" y="1111" font-size="19" font-weight="700" fill="#b3d4ff">T1199</text>
+<text x="178" y="1111" font-size="19" fill="#f8fafc">Trusted Relationship</text>
 <rect x="667" y="1089" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1112" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1112" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1131" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="1160" font-size="22" font-weight="700" fill="#b3d4ff">T1204.002</text>
-<text x="178" y="1160" font-size="22" fill="#f8fafc">Malicious File</text>
+<text x="30" y="1160" font-size="19" font-weight="700" fill="#b3d4ff">T1204.002</text>
+<text x="178" y="1160" font-size="19" fill="#f8fafc">Malicious File</text>
 <rect x="667" y="1138" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1161" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1161" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1180" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="1209" font-size="22" font-weight="700" fill="#b3d4ff">T1528</text>
-<text x="178" y="1209" font-size="22" fill="#f8fafc">Steal Application Access Token</text>
+<text x="30" y="1209" font-size="19" font-weight="700" fill="#b3d4ff">T1528</text>
+<text x="178" y="1209" font-size="19" fill="#f8fafc">Steal Application Access Token</text>
 <rect x="667" y="1187" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1210" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1210" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1229" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="1258" font-size="22" font-weight="700" fill="#b3d4ff">T1539</text>
-<text x="178" y="1258" font-size="22" fill="#f8fafc">Steal Web Session Cookie</text>
+<text x="30" y="1258" font-size="19" font-weight="700" fill="#b3d4ff">T1539</text>
+<text x="178" y="1258" font-size="19" fill="#f8fafc">Steal Web Session Cookie</text>
 <rect x="667" y="1236" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1259" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1259" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1278" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="1307" font-size="22" font-weight="700" fill="#b3d4ff">T1543.001</text>
-<text x="178" y="1307" font-size="22" fill="#f8fafc">Launch Agent</text>
+<text x="30" y="1307" font-size="19" font-weight="700" fill="#b3d4ff">T1543.001</text>
+<text x="178" y="1307" font-size="19" fill="#f8fafc">Launch Agent</text>
 <rect x="667" y="1285" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1308" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1308" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1327" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="1356" font-size="22" font-weight="700" fill="#b3d4ff">T1543.003</text>
-<text x="178" y="1356" font-size="22" fill="#f8fafc">Windows Service</text>
+<text x="30" y="1356" font-size="19" font-weight="700" fill="#b3d4ff">T1543.003</text>
+<text x="178" y="1356" font-size="19" fill="#f8fafc">Windows Service</text>
 <rect x="667" y="1334" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1357" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1357" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1376" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="1405" font-size="22" font-weight="700" fill="#b3d4ff">T1547.001</text>
-<text x="178" y="1405" font-size="22" fill="#f8fafc">Registry Run Keys / Startup Folder</text>
+<text x="30" y="1405" font-size="19" font-weight="700" fill="#b3d4ff">T1547.001</text>
+<text x="178" y="1405" font-size="19" fill="#f8fafc">Registry Run Keys / Startup Folder</text>
 <rect x="667" y="1383" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1406" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1406" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1425" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="1454" font-size="22" font-weight="700" fill="#b3d4ff">T1550.001</text>
-<text x="178" y="1454" font-size="22" fill="#f8fafc">Application Access Token</text>
+<text x="30" y="1454" font-size="19" font-weight="700" fill="#b3d4ff">T1550.001</text>
+<text x="178" y="1454" font-size="19" fill="#f8fafc">Application Access Token</text>
 <rect x="667" y="1432" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1455" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1455" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1474" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="1503" font-size="22" font-weight="700" fill="#b3d4ff">T1550.004</text>
-<text x="178" y="1503" font-size="22" fill="#f8fafc">Web Session Cookie</text>
+<text x="30" y="1503" font-size="19" font-weight="700" fill="#b3d4ff">T1550.004</text>
+<text x="178" y="1503" font-size="19" fill="#f8fafc">Web Session Cookie</text>
 <rect x="667" y="1481" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1504" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1504" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1523" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="1552" font-size="22" font-weight="700" fill="#b3d4ff">T1552.008</text>
-<text x="178" y="1552" font-size="22" fill="#f8fafc">Chat Messages</text>
+<text x="30" y="1552" font-size="19" font-weight="700" fill="#b3d4ff">T1552.008</text>
+<text x="178" y="1552" font-size="19" fill="#f8fafc">Chat Messages</text>
 <rect x="667" y="1530" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1553" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1553" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1572" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="1601" font-size="22" font-weight="700" fill="#b3d4ff">T1555.006</text>
-<text x="178" y="1601" font-size="22" fill="#f8fafc">Cloud Secrets Management Stores</text>
+<text x="30" y="1601" font-size="19" font-weight="700" fill="#b3d4ff">T1555.006</text>
+<text x="178" y="1601" font-size="19" fill="#f8fafc">Cloud Secrets Management Stores</text>
 <rect x="667" y="1579" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1602" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1602" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1621" width="764" height="45" rx="5" fill="#182334"/>
-<text x="30" y="1650" font-size="22" font-weight="700" fill="#b3d4ff">T1574.001</text>
-<text x="178" y="1650" font-size="22" fill="#f8fafc">Hijack Execution Flow: DLL</text>
+<text x="30" y="1650" font-size="19" font-weight="700" fill="#b3d4ff">T1574.001</text>
+<text x="178" y="1650" font-size="19" fill="#f8fafc">Hijack Execution Flow: DLL</text>
 <rect x="667" y="1628" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1651" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="701" y="1651" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
 <rect x="18" y="1670" width="764" height="45" rx="5" fill="#1d293a"/>
-<text x="30" y="1699" font-size="22" font-weight="700" fill="#b3d4ff">T1580</text>
-<text x="178" y="1699" font-size="22" fill="#f8fafc">Cloud Infrastructure Discovery</text>
+<text x="30" y="1699" font-size="19" font-weight="700" fill="#b3d4ff">T1580</text>
+<text x="178" y="1699" font-size="19" fill="#f8fafc">Cloud Infrastructure Discovery</text>
 <rect x="667" y="1677" width="68" height="31" rx="6" fill="#f16b6b"/>
-<text x="701" y="1700" font-size="22" font-weight="700" fill="#111827" text-anchor="middle">10</text>
-<text x="26" y="1748" font-size="20" fill="#e5e7eb">10 points per mapped hunt. Score ≠ confirmed attack.</text>
-<text x="26" y="1777" font-size="19" fill="#aebed2">Source: repository correlation-matrix.csv • James Banday</text>
+<text x="701" y="1700" font-size="19" font-weight="700" fill="#111827" text-anchor="middle">10</text>
+<text x="26" y="1748" font-size="18" fill="#e5e7eb">10 points per mapped hunt. Score ≠ confirmed attack.</text>
+<text x="26" y="1777" font-size="17" fill="#aebed2">Source: repository correlation-matrix.csv • James Banday</text>
 </g></svg>
