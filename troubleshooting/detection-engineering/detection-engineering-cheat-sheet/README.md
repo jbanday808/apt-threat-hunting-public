@@ -65,4 +65,16 @@ The following tables consolidate the documented setup, telemetry and scoring iss
 | IDA opens the Edit function dialog | The selected action edits function properties. | Cancel the dialog; do not modify the sample. |
 | Answer formatting is rejected | A label and number were combined. | Use the requested format and retain the supporting evidence separately. |
 
+## 6. DLL loading and thread activity
+
+| Error / issue | Cause or check | Fix |
+|---|---|---|
+| `ghidra` is not recognized in Windows PowerShell | The launcher is a batch file rather than a command on PATH. | Locate the installed `ghidraRun.bat` and open it using its verified full path; see Section 3. |
+| Exports only show an entry point; functions appear as `FUN_...` | Original symbol names may not be available. | Treat generated labels as identifiers, not evidence of a routine's original name. |
+| A familiar imported API is mistaken for the main suspicious behavior | Static imports indicate referenced capabilities, not necessarily what happened. | Compare static observations with independent evidence; distinguish thread creation from changes to thread state. |
+| A recorded DLL is confused with the program that loaded it | Sysmon's `Image` and `ImageLoaded` fields describe different objects. | Read both fields and correlate with the process record. |
+| A memory permission is inferred from process access alone | The event does not directly describe memory permissions. | Check available telemetry and document the gap if there is no supporting record. |
+
+**Study reference:** [Suspicious DLL loading and thread activity](../../../detection-engineering/detection-engineering-cheat-sheet/README.md#15-suspicious-dll-loading-and-thread-activity--correlate-static-and-recorded-evidence).
+
 [Back to the detection engineering cheat sheet](../../../detection-engineering/detection-engineering-cheat-sheet/README.md) · [All troubleshooting guides](../../README.md)
