@@ -1,7 +1,7 @@
 # Detection Engineering Cheat Sheet | Defensive Research & Windows Telemetry
 
 **Author:** James Banday  
-**Date:** December 27, 2026 (Hawaii Standard Time)  
+**Date:** December 28, 2026 (Hawaii Standard Time)  
 **Status:** Study reference in progress  
 **Outcome:** Research security techniques, review recorded evidence and validate defensive findings.
 
@@ -46,6 +46,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | PUA investigation | Review recorded process, network and file activity and compare it with static file information. |
 | Suspicious DLL and registry activity | Compare library-load and registry records with a known-good configuration. |
 | Process injection and memory protection | Compare file evidence, process relationships and memory-related observations. |
+| Suspicious DLL loading and thread activity | Distinguish imported capabilities from recorded library loads and thread-related observations. |
 
 **Analysis objective:** Choose a technique, check the records, validate a harmless example and document what the evidence supports.
 
@@ -80,7 +81,8 @@ Use the sections in order, or jump to the area you need:
 
 - [1–5: Research and threat hunt comparison](#1-kali-linux--command-essentials)
 - [6–10: Windows records and analysis tools](#6-windows--understand-telemetry-and-check-visibility)
-- [11–14: Defensive investigations](#11-regsvr32--classify-defensive-observables-with-summiting-the-pyramid)
+- [11–15: Defensive investigations](#11-regsvr32--classify-defensive-observables-with-summiting-the-pyramid)
+- [15: Suspicious DLL loading and thread activity](#15-suspicious-dll-loading-and-thread-activity--correlate-static-and-recorded-evidence)
 
 ### 1. Kali Linux – Command essentials
 
@@ -957,6 +959,73 @@ index=* "sample.exe"
 
 **References:** [Microsoft VirtualProtectEx](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectex) · [Windows memory protection constants](https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection-constants) · [Microsoft data protection](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata) · [MITRE ATT&CK Asynchronous Procedure Call Injection](https://attack.mitre.org/techniques/T1055/004/) · [Microsoft Sysmon events](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events)
 
+### 15. Suspicious DLL loading and thread activity – Correlate static and recorded evidence
+
+**Objective:** Investigate an unexpected Dynamic-Link Library (DLL) using Ghidra and Splunk. Separate static clues, recorded process activity and conclusions that still require evidence.
+
+**What is a thread?** A unit of work inside a running program. A program can have several threads working at the same time.
+
+**What is thread context?** The saved information the operating system uses to keep track of a thread's work. Unexpected changes to this information can warrant investigation, but legitimate debuggers and diagnostic tools may also interact with threads.
+
+**Example:** An ordinary application loads a library that is not expected in its approved configuration. The analyst checks the library's identity and the application's recorded activity before deciding whether to escalate.
+
+#### Step 1 – Examine the DLL without executing it
+
+Use a disposable, authorized analysis VM. Keep the original evidence unchanged.
+
+1. Launch Ghidra, create a non-shared project and import an authorized DLL as a Portable Executable (PE).
+2. Confirm the detected architecture and record the file's SHA-256 fingerprint, format and import summary.
+3. Use CodeBrowser and the default static analysis options; do not run the suspect file.
+4. Review **Symbol Tree → Imports**, **Exports** and **Functions**. Distinguish documented API names from compiler helper routines and automatically generated `FUN_...` labels.
+
+**Evidence check:** An imported API shows that a file references a capability. An export, entry point or generated function name does not by itself identify the suspicious behavior. Even code observed by a decompiler is not proof that it executed. Record the observation in context rather than treating a familiar function name as the conclusion.
+
+#### Step 2 – Identify recorded DLL loads in Splunk
+
+Use an authorized index and the investigation time picker. Sysmon Event ID 7, when collected, records loaded images.
+
+```spl
+index=* (EventCode=7 OR EventID=7)
+| stats count min(_time) as first_seen max(_time) as last_seen by host Image ImageLoaded
+| convert ctime(first_seen) ctime(last_seen)
+```
+**Overview:** Groups recorded image loads by computer, executable and library path. First and last seen refer only to the selected time range and available logs.
+
+| Field | Plain-language meaning |
+|---|---|
+| `Image` | Program that loaded the library. |
+| `ImageLoaded` | Path of the loaded library. |
+| `ProcessGuid` | Process identifier useful for correlating related Sysmon records when present. |
+| `Signed` / `SignatureStatus` | Recorded signature information, if available. |
+
+**Detection idea:** Review unexpected DLL loading by otherwise legitimate applications. Compare the library's location, publisher, signature, frequency and approved software baseline. An unusual load is an investigation lead, not proof of process injection.
+
+#### Step 3 – Review supporting host telemetry
+
+| Sysmon event | Defensive purpose | Limitation |
+|---|---|---|
+| 1 – Process Create | Establish the identity and launch context of the involved process. | Does not show every action a process performs. |
+| 7 – Image Load | Identify recorded library loads and associated processes. | Requires appropriate collection configuration; a load does not prove subsequent malicious behavior. |
+| 8 – CreateRemoteThread | Identify recorded cross-process thread creation. | Does not independently identify the exact API used or prove malicious intent. |
+| 10 – Process Access | Review recorded interactions between processes. | Does not directly establish thread-context changes or memory permissions. |
+
+Compare available events on the same host and within a relevant period. Where available, use process GUIDs and source/target relationships rather than assuming a reused process ID or a similar timestamp identifies the same activity. Inspect the original event fields before building a production detection.
+
+#### Step 4 – Validate the detection hypothesis
+
+| Check | What I learned |
+|---|---|
+| Static file identity and imports | Determine what the file references; distinguish possible capabilities from observed activity. |
+| Library-load records | Identify which program was recorded loading a library. |
+| Thread-related observations | Distinguish creating a thread from changing its saved state; the two are not interchangeable conclusions. |
+| Memory-related evidence | Confirm that a data source actually records memory permissions before making a claim about them. |
+| Benign activity | Review approved diagnostic software and normal application behavior before tuning an alert. |
+| Evidence gap | Record absent telemetry or unresolved details as unverified instead of guessing. |
+
+**What I learned:** Static analysis and historical logs answer different questions. I used Ghidra and Splunk to distinguish file capabilities from recorded library loads and avoid assuming that a single imported function explained the activity. Correlate multiple sources and document confidence, false positives and limitations. This is a study reference, not a validated production rule or a reproduction of the training scenario.
+
+**References:** [Microsoft Sysmon event descriptions](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events) · [MITRE ATT&CK Process Injection](https://attack.mitre.org/techniques/T1055/) · [Ghidra](https://ghidra-sre.org/).
+
 ## Summary of Findings
 
 - Use the ATT&CK knowledge base to organize behaviors, the Cyber Analytics Repository to find detection examples, the D3FEND framework to research defenses, and Navigator to compare priorities.
@@ -968,10 +1037,11 @@ index=* "sample.exe"
 - Investigate PUA alerts using recorded process, network and file evidence; compare static imports with observed activity.
 - Review library-load and registry-change records in chronological order and verify baseline configurations without changing them.
 - Identify files, review process relationships and compare static memory observations with recorded evidence.
+- Distinguish DLL imports, exports and generated function labels from observed library-loading and thread-related telemetry; avoid claiming an unverified behavior.
 
 ## Troubleshooting
 
-[Open the troubleshooting guide](../../troubleshooting/detection-engineering/detection-engineering-cheat-sheet/README.md) for all command, telemetry, debugger, scoring, static analysis and memory-evidence fixes.
+[Open the troubleshooting guide](../../troubleshooting/detection-engineering/detection-engineering-cheat-sheet/README.md) for all command, telemetry, debugger, scoring, static analysis, memory-evidence and DLL-investigation fixes.
 
 ## Supporting material
 
