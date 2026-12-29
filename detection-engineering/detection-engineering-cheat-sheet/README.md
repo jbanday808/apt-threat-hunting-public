@@ -89,7 +89,8 @@ Use the sections in order, or jump to the area you need:
 - [11–15: Defensive investigations](#11-regsvr32--classify-defensive-observables-with-summiting-the-pyramid)
 - [15: Suspicious DLL loading and thread activity](#15-suspicious-dll-loading-and-thread-activity--correlate-static-and-recorded-evidence)
 - [16–18: Credential access, privilege, COM and advanced telemetry](#16-credential-access-investigation--evaluate-the-evidence)
-- [19: Ghidra key terms](#19-ghidra--important-key-terms)
+- [19: Ghidra key terms and Windows API functions](#19-ghidra--important-key-terms)
+  - [First-time reverse engineering function reference](#windows-api-functions--first-time-reverse-engineering-reference)
 - [20: Alert fine-tuning and review model](#20-alert-fine-tuning--from-initial-alert-to-continuous-review)
 - [Module completion and accomplishments](#module-completion-and-accomplishments)
 - [Why it matters](#why-it-matters)
@@ -1242,6 +1243,95 @@ Compare the appropriate records on the same host and time period. Check the raw 
 | Breakpoint | A selected point where a debugger pauses an authorized test program. | Pausing a practice calculator before it displays a result. |
 
 **Evidence check:** Ghidra's generated labels, decompiled logic, imported names, strings and addresses describe static observations and inferred possibilities. Static observations do not prove function execution. Use separate historical records and validated evidence to support incident conclusions.
+
+
+#### Windows API functions – First-time reverse engineering reference
+
+**What is a Windows API function?** A named service a program can request from Windows to perform everyday tasks, such as opening a document, displaying a message or checking a setting.
+
+**Example:** A restaurant menu lists available meals. In Ghidra, an imported API name identifies an available software capability. A menu entry does not prove a customer ordered a meal, just as an import does not prove execution.
+
+##### File and folder activity
+
+| Windows API function | What is it? | Everyday example |
+|---|---|---|
+| `CreateFileW` | Opens or creates a file or another supported resource. | A text editor opens an existing document or creates a new document. |
+| `ReadFile` | Reads information from an open file or supported device. | A text editor reads a document for display. |
+| `WriteFile` | Sends information to a file or supported device. | A user saves changes to a document. |
+| `GetFileAttributesW` | Checks basic file or folder properties. | A file manager checks whether an item is marked read-only. |
+| `DeleteFileW` | Requests removal of a file. | An approved application removes an obsolete temporary file. |
+
+**What to look for:** Review available file names and compare the program's expected purpose with recorded file activity. File access is common in legitimate software.
+
+##### Program and process activity
+
+| Windows API function | What is it? | Everyday example |
+|---|---|---|
+| `CreateProcessW` | Starts another program. | A document manager opens an approved PDF reader. |
+| `GetCurrentProcessId` | Retrieves the running program's own process identification number. | A diagnostic application records its own PID for troubleshooting. |
+| `GetExitCodeProcess` | Checks the status or completion result of a process. | A software installer checks whether an approved helper application finished successfully. |
+| `ExitProcess` | Ends the calling program. | A calculator closes after a user selects Exit. |
+
+**What to look for:** Compare the program's expected launch behavior with historical process creation records, parent-child relationships and software inventory. An import does not establish which program started.
+
+For more terminology related to recorded cross-process interactions, refer to the [Windows API names reference in Section 15](#windows-api-names--static-analysis-reference).
+
+##### Windows registry activity
+
+| Windows API function | What is it? | Everyday example |
+|---|---|---|
+| `RegOpenKeyExW` | Opens a requested section of the Windows settings database (registry). | An application opens its stored preferences. |
+| `RegQueryValueExW` | Reads information from a registry setting. | A desktop application checks a saved display preference. |
+| `RegSetValueExW` | Creates or updates a registry value. | An approved application saves a new display preference. |
+| `RegCloseKey` | Closes access to an opened registry key. | An application finishes checking its preferences. |
+
+**What to look for:** Compare recorded settings activity against approved software behavior and known-good configuration. A read request does not establish a modification, and a modification does not automatically establish malicious intent.
+
+##### Network activity
+
+| Windows API function | What is it? | Everyday example |
+|---|---|---|
+| `WinHttpSendRequest` | Sends a web request. | An approved weather application requests the latest forecast. |
+| `WinHttpReadData` | Reads information received through a web request. | A weather application receives forecast information for display. |
+
+**What to look for:** Compare available network connection records and expected application behavior. A network-related import does not identify a confirmed destination, transmitted content or successful communication.
+
+##### Memory and everyday program behavior
+
+| Windows API function | What is it? | Everyday example |
+|---|---|---|
+| `HeapAlloc` | Reserves working memory from a program's heap (a pool of temporary storage). | A photo viewer reserves space to hold an image. |
+| `HeapFree` | Releases previously reserved heap memory. | A photo viewer releases storage after closing an image. |
+| `MessageBoxW` | Displays a message or question to the user. | An application displays a confirmation prompt. |
+| `GetLastError` | Retrieves the calling thread's most recently recorded error code when relevant. | An application checks why an attempted file operation failed. |
+
+**What to look for:** Distinguish ordinary program activity, error handling and memory management from suspicious observations. Routine function names alone do not confirm unwanted behavior.
+
+##### Common Windows libraries in Ghidra
+
+| Library | Plain-language purpose |
+|---|---|
+| `kernel32.dll` | Core Windows services, including files, processes and memory management. |
+| `advapi32.dll` | Additional Windows services, including registry operations. |
+| `winhttp.dll` | Web communication services for applications. |
+| `user32.dll` | Windows user-interface services, including messages and windows. |
+
+**Name reminder:** Windows function names ending in `W` commonly use Unicode text. Names ending in `A` commonly use Windows code-page text. A suffix describes how text is represented, not an indication of malicious behavior. Library names can vary because Windows may forward functions between components.
+
+##### Beginner analyst checklist
+
+1. **Verify file identity:** Record the file type, fingerprint and approved source before static inspection.
+2. **Review the Symbol Tree:** Use the Imports view to identify recognizable Windows function names and the Functions view to distinguish named program functions from generated labels.
+3. **Organize observations:** Group imported functions by broad purpose, such as files, processes, registry, network, memory or user interface.
+4. **Check the context:** Compare the function's documented purpose with the expected software behavior. Use Ghidra's general file information, readable strings and available code views as supporting observations.
+5. **Correlate evidence:** Review existing authorized endpoint and network records. Check applicable log coverage, process identity and timing.
+6. **Record the conclusion:** Document the observed import, possible capability, supporting records and confidence. Mark unsupported conclusions as inconclusive.
+
+**Example investigation note:** Ghidra lists `CreateFileW` and `ReadFile` for an authorized document viewer. The imports suggest file interaction. Historical file activity from the same program instance provides separate evidence about actual behavior.
+
+**Important:** Imported Windows APIs are common in legitimate applications and suspicious files. Function names are investigation clues, not attack signatures, execution evidence or instructions to recreate a technique. Do not execute an untrusted sample during static analysis.
+
+**Official references:** [Microsoft file management functions](https://learn.microsoft.com/en-us/windows/desktop/FileIO/file-management-functions) · [Process and thread functions](https://learn.microsoft.com/en-us/windows/win32/ProcThread/process-and-thread-functions) · [Registry functions](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-functions) · [WinHTTP functions](https://learn.microsoft.com/en-us/windows/win32/winhttp/winhttp-functions) · [Heap functions](https://learn.microsoft.com/en-us/windows/win32/Memory/heap-functions) · [MessageBoxW](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-messageboxw) · [GetLastError](https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror).
 
 ### 20. Alert fine-tuning – From initial alert to continuous review
 
