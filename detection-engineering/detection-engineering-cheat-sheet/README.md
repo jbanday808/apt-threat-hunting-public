@@ -2,8 +2,8 @@
 
 **Author:** James Banday  
 **Date:** December 28, 2026 (Hawaii Standard Time)  
-**Status:** Study reference in progress  
-**Outcome:** Research security techniques, review recorded evidence and validate defensive findings.
+**Status:** Module completed (29/29 sections); living defensive study reference  
+**Outcome:** Completed authorized detection engineering training; researched security techniques, reviewed recorded evidence and practiced validating defensive findings.
 
 A beginner-friendly reference for authorized defensive practice. Each step includes commands, short overviews and examples.
 
@@ -47,6 +47,11 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | Suspicious DLL and registry activity | Compare library-load and registry records with a known-good configuration. |
 | Process injection and memory protection | Compare file evidence, process relationships and memory-related observations. |
 | Suspicious DLL loading and thread activity | Distinguish imported capabilities from recorded library loads and thread-related observations. |
+| Credential access investigation | Correlate process-access records with other evidence before determining an outcome. |
+| Privilege and COM registration investigation | Compare administrative and shared-component activity against an approved baseline. |
+| ETW-TI and call stack analysis | Examine historical telemetry, verify process identity and document evidence gaps. |
+| Ghidra terminology | Understand static-analysis views, symbols, functions and their limitations. |
+| Alert fine-tuning | Improve alert quality and analyst workflow without losing detection coverage. |
 
 **Analysis objective:** Choose a technique, check the records, validate a harmless example and document what the evidence supports.
 
@@ -83,6 +88,12 @@ Use the sections in order, or jump to the area you need:
 - [6–10: Windows records and analysis tools](#6-windows--understand-telemetry-and-check-visibility)
 - [11–15: Defensive investigations](#11-regsvr32--classify-defensive-observables-with-summiting-the-pyramid)
 - [15: Suspicious DLL loading and thread activity](#15-suspicious-dll-loading-and-thread-activity--correlate-static-and-recorded-evidence)
+- [16–18: Credential access, privilege, COM and advanced telemetry](#16-credential-access-investigation--evaluate-the-evidence)
+- [19: Ghidra key terms](#19-ghidra--important-key-terms)
+- [20: Alert fine-tuning and review model](#20-alert-fine-tuning--from-initial-alert-to-continuous-review)
+- [Module completion and accomplishments](#module-completion-and-accomplishments)
+- [Why it matters](#why-it-matters)
+- [Module review](#module-review)
 
 ### 1. Kali Linux – Command essentials
 
@@ -1042,6 +1053,309 @@ Compare available events on the same host and within a relevant period. Where av
 
 **References:** [Microsoft Sysmon event descriptions](https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events) · [MITRE ATT&CK Process Injection](https://attack.mitre.org/techniques/T1055/) · [Ghidra](https://ghidra-sre.org/).
 
+
+### 16. Credential access investigation – Evaluate the evidence
+
+**What is LSASS?** A Windows process that helps manage sign-ins and authentication.
+
+**Example:** Like a building's security desk, it helps verify who is allowed to enter. An unexpected program interacting with it deserves investigation.
+
+**What is credential dumping?** An attempt to obtain sensitive authentication information from a system.
+
+**Example:** An analyst sees a program accessing a sensitive service and checks related historical records for additional evidence of unauthorized access.
+
+#### Step 1 – Review recorded process access
+
+In an authorized Splunk environment, select the investigation time range and the approved Windows event index. Replace the example index with the appropriate one.
+
+```spl
+index=windows (EventCode=10 OR EventID=10)
+| table _time host SourceImage TargetImage CallTrace
+```
+**Overview:** Displays recorded interactions between programs and available call traces.
+
+#### Step 2 – Correlate supporting evidence
+
+| Evidence | Defensive interpretation |
+|---|---|
+| Process creation | Establish what program started, when and on which computer. |
+| Process access | Review unexpected interactions with sensitive processes. |
+| File creation | Identify related artifacts when captured by the available logging configuration. |
+| Endpoint alerts | Check whether the security product reported a detection or blocking action. |
+
+#### Step 3 – Document the outcome
+
+Classify the evidence as confirmed suspicious activity, confirmed benign activity, or inconclusive. Process access alone does not establish theft. A file's presence does not demonstrate that usable credentials were recovered. Handle potential sensitive artifacts under the organization's evidence-handling policy; do not extract or disclose their contents.
+
+**What I learned:** Correlate process-access events and other recorded evidence before reporting the outcome of a suspected credential access incident.
+
+### 17. Privilege and COM registration investigation – Compare against a trusted baseline
+
+**What is privilege escalation?** Obtaining a higher level of access than an account or program normally has.
+
+**Example:** A regular employee unexpectedly gains administrator-level permissions. An analyst checks whether the change was authorized.
+
+**What is COM?** Component Object Model, a Windows technology that lets software use shared components.
+
+**Example:** Multiple applications can use the same Windows component instead of building that capability separately.
+
+**What is a CLSID?** A Class Identifier is a unique label Windows uses to identify a registered COM component.
+
+**Example:** Like a catalog number, it helps Windows locate the intended component even when several components have similar names.
+
+**What is COM hijacking?** Unauthorized modification of a component registration intended to cause software to use an unexpected component.
+
+**Example:** A security analyst finds that an approved registration differs from the organization's trusted configuration and investigates the discrepancy.
+
+#### Step 1 – Review historical records
+
+```spl
+index=windows (EventCode=13 OR EventID=13)
+| table _time host Image TargetObject Details
+```
+**Overview:** Displays the program associated with recorded registry value changes and the new value, when available.
+
+#### Step 2 – Validate identity and authorization
+
+- Compare recorded registrations with a trusted configuration, approved changes and software inventory.
+- Compare historical image loads, file fingerprints and process relationships.
+- Check timestamps and process GUIDs rather than relying on a filename or process ID alone.
+- Record whether the change was authorized, unexpected, or unresolved.
+
+**What I learned:** Windows' legitimate shared components and administrative mechanisms can appear in suspicious investigations. The name of a legitimate component alone does not establish malicious activity.
+
+### 18. Advanced Windows telemetry – Understand call stacks and process identity
+
+**What is a system call (syscall)?** A request from a program to the operating system for a protected service, such as managing memory or accessing a file.
+
+**Example:** A document editor asks Windows to open a saved document. Windows handles the underlying request.
+
+**What are direct and indirect system calls?** Terms describing different paths that a program may use to request operating-system services. These concepts help defenders understand that one telemetry source may not describe every part of an activity.
+
+**What is a call stack?** A record of the sequence of function calls active at a particular point in time.
+
+**Example:** A receipt system records that a purchase went through the checkout, payment and receipt-printing components. The analyst uses that record to understand which components were involved.
+
+**What is ETW-TI?** Windows Event Tracing for Windows Threat Intelligence, a security-oriented telemetry source available in some authorized collection environments.
+
+**Example:** An investigator compares a recorded process-related observation with Sysmon's process creation and image-load records.
+
+#### Step 1 – Confirm available telemetry
+
+```spl
+index=windows
+| stats count by sourcetype
+```
+**Overview:** Summarizes available log types for the selected period.
+
+#### Step 2 – Review the original records
+
+| Field or concept | What to review |
+|---|---|
+| Event time | Compare timestamps using the same time zone. |
+| Process ID (PID) | A temporary number assigned to a running program; Windows can reuse it. |
+| Process GUID | A process-specific identifier in Sysmon records, useful for correlation. |
+| Process creation time | Helps distinguish separate instances that used the same PID. |
+| Caller and target | Distinguish the program associated with an action from the program affected by it. |
+| Call stack / call trace | Review recorded function or module names if available; names and offsets are observations, not proof of an attack. |
+| File fingerprint | Compare matching hashes when available to distinguish different files with the same name. |
+
+#### Step 3 – Verify findings and limitations
+
+Compare the appropriate records on the same host and time period. Check the raw event and confirm which fields actually exist. An unfamiliar function, incomplete call stack or memory event is not sufficient by itself to establish the cause or success of suspicious activity.
+
+**What I learned:** Combine Sysmon and available ETW-TI telemetry to investigate historical activity. Use process identity and timing to avoid conclusions based on reused process IDs. Document visibility gaps; no source alone guarantees coverage.
+
+### 19. Ghidra – Important key terms
+
+**Objective:** Understand the terminology used when reviewing a program without executing a suspicious sample.
+
+#### Project and file information
+
+| Key term | What is it? | Example |
+|---|---|---|
+| Ghidra | A tool that helps analysts examine compiled software. | Inspect a calculator to understand what it contains without opening the calculator. |
+| Reverse engineering | Studying a finished program to understand its design and behavior. | Examining the parts of a clock to understand how it keeps time. |
+| Static analysis | Examining a file without running it. | Reading a recipe without preparing the meal. |
+| Dynamic analysis | Observing an authorized program while it runs in a controlled environment. | Watching a known-good calculator display the result of an addition. |
+| Project | A workspace containing imported files and analysis notes. | A case folder holding the files, observations and bookmarks for one investigation. |
+| Binary / executable | A file containing instructions in a computer-readable form. | A compiled calculator application. |
+| DLL (Dynamic-Link Library) | A file that contains reusable code or resources used by programs. | Several applications use a shared printing component. |
+| PE (Portable Executable) | A common Windows file format for executables and DLLs. | An EXE or DLL organized in a format Windows understands. |
+| Architecture | The type of processor instructions a program is designed to use. | A 64-bit Windows program compared with a 32-bit program. |
+| Section | A region of a binary containing a particular type of information. | Separate areas for instructions, read-only text and other data. |
+| File hash | A calculated fingerprint of a file's contents. | Compare two documents' fingerprints to determine whether their contents match. A match does not prove the file is safe. |
+| Digital signature | Information that can help verify a file's signer and integrity. | Checking the publisher of a signed installer; a valid signature is not a guarantee of harmless behavior. |
+
+#### Ghidra interface and analysis views
+
+| Key term | What is it? | Example |
+|---|---|---|
+| CodeBrowser | Ghidra's main interface for inspecting program information. | A single workspace with the program listing, symbols and readable analysis views. |
+| Auto Analyze | Ghidra's automated attempt to recognize code, data and useful relationships. | A tool sorts and labels parts of a document; the analyst verifies the labels. |
+| Symbol Tree | An organized view of named program items. | A table of contents listing functions, imports and exports. |
+| Program Tree | A view of how the program's sections or groups are organized. | Chapters that organize a large manual. |
+| Listing | An address-by-address view of instructions and data. | A numbered list of the individual steps a program contains. |
+| Disassembler | Converts computer-readable instructions into assembly language. | Translating numerical machine instructions into readable instruction names. |
+| Assembly | A low-level language representing processor instructions. | An instruction to add two numbers or move a value. |
+| Decompiler | Produces a higher-level approximation of the compiled logic. | Reconstructing a readable version of a simple calculator's addition steps. |
+| Pseudocode | A readable approximation of the program logic, not necessarily its original source code. | A simplified outline showing how a total is calculated. |
+| Defined Strings | A view of recognized text stored in the program. | Finding an ordinary error message such as "File not found." |
+| Function Graph / Control flow | A visual map of possible routes through a function. | A flowchart showing what happens after a yes-or-no decision. |
+| Bookmark / Comment | An analyst's marker or note about an observation. | Marking a relevant error message so it can be reviewed later. |
+
+#### Functions, symbols and evidence
+
+| Key term | What is it? | Example |
+|---|---|---|
+| Function | A reusable group of instructions that performs a task. | A calculator function that adds two numbers. |
+| Symbol / label | A name associated with a location or item in the program. | A label named `calculate_total` for a calculation. |
+| Entry point | The starting location selected when a program or component is initialized. | The opening step in a set of instructions. |
+| Import | A reference to a function or resource supplied by another component. | An application references a shared Windows printing function. |
+| Export | A function or item a module makes available to other components. | A reusable library offers an addition function to its users. |
+| External function | A function defined in another module or library. | A text editor requests a standard Windows service. |
+| `FUN_...` | A name automatically assigned by Ghidra when the original function name is unavailable. | Like labeling an unidentified part "Item 12" until its purpose is understood. |
+| Cross-reference (XREF) | A reference that links a program location to another location or item. | A reference in a manual pointing to a related chapter. |
+| String | Stored text, such as a message or label. | A program contains the words "Save As." That does not prove the message was displayed. |
+| Variable | A named or inferred storage location for information used by a program. | A calculator stores the current total. |
+| Parameter / argument | Information passed to a function so it can perform a task. | Two numbers sent to an addition function. |
+| Return value | Information a function provides after performing its task. | The sum returned by an addition function. |
+| Data type | The kind of information a value represents. | A whole number compared with a text label. |
+| Address | A location in a program's memory view. | A numbered location in a large storage cabinet. |
+| Offset | The distance from a specified starting location. | Shelf 5, position 3, measured from the beginning of the shelf. |
+| Register | A small, fast storage location inside the processor. | A temporary notepad for a value the processor is working on. |
+| Stack | Temporary storage used during program execution, including information associated with function calls. | A stack of work orders, with the current job on top. |
+| Call stack | A record of active function calls at a particular moment. | A list showing checkout called payment, which called receipt printing. |
+| Debugger | A tool for observing a running program in a controlled environment. | Watching a known-good practice application calculate a total. |
+| Breakpoint | A selected point where a debugger pauses an authorized test program. | Pausing a practice calculator before it displays a result. |
+
+**Evidence check:** Ghidra's generated labels, decompiled logic, imported names, strings and addresses describe static observations and inferred possibilities. They do not prove that a function executed. Use separate historical records and validated evidence to support incident conclusions.
+
+### 20. Alert fine-tuning – From initial alert to continuous review
+
+**What is fine-tuning?** Improving an existing security alert so that it produces useful, actionable information without overwhelming analysts with unnecessary notifications or losing important events.
+
+**Example:** A monitoring system sends six notifications about the same unexpected service stop. The SOC groups those related notifications into one case while preserving every original record and keeping unrelated incidents visible.
+
+The following is a fictional, defensive training example. It uses a sample index and illustrative counts, not production measurements or course data.
+
+#### Step 1 – Define the detection objective
+
+Identify unexpected service stops that require SOC review. Document the alert owner, data source, expected coverage and the response procedure. Do not change the detection's underlying criteria merely to reduce alert volume.
+
+#### Step 2 – Establish the baseline
+
+Review seven days of historical alerts in the fictional training index. In this example, the original detector already produced the alert records.
+
+```spl
+index=training_alerts alert_name="Unexpected service stop"
+| table _time host service incident_id severity
+```
+**Overview:** Displays each alert notification and the affected service. An individual event might be a repeat notification for an existing case.
+
+#### Step 3 – Investigate the noise
+
+Compare notifications with their original event records and case history. In the illustrative dataset, 120 notifications refer to 20 separate incidents. Verify that `incident_id` is an authoritative correlation identifier assigned by the monitoring or case management system, not an arbitrary value originating from an untrusted source. Review missing identifiers individually.
+
+#### Step 4 – Refine presentation without removing detection coverage
+
+Test a case summary that groups notifications about the same confirmed incident, preserving the underlying alerts. The example assumes verified, populated grouping fields; separately retain and review records with missing fields.
+
+```spl
+index=training_alerts alert_name="Unexpected service stop"
+| stats count as notifications min(_time) as first_seen max(_time) as last_seen values(severity) as severities by host service incident_id
+| convert ctime(first_seen) ctime(last_seen)
+```
+**Overview:** Groups repeated notifications into a reviewable case summary, showing counts, times and severity. Original records remain available. Use this summary as a case view, not as a substitute for the original detector.
+
+#### Step 5 – Validate before release
+
+| Test | Expected result |
+|---|---|
+| Multiple notifications for one confirmed incident | One case summary plus the original notifications. |
+| Two separate incidents involving the same service | Two separate cases. |
+| Missing or unverified grouping identifier | Retain original alerts for individual review. |
+| New severity information | Preserve and surface it to the analyst. |
+| Delayed or missing telemetry | Detect the collection gap and keep the original alert workflow available. |
+
+Compare the old and proposed outputs side by side using approved historical and synthetic evidence. Do not deploy if a known incident disappears.
+
+#### Step 6 – Measure the improvement
+
+| Metric | Before | After (illustrative) |
+|---|---:|---:|
+| Analyst review items | 120 notifications | 20 case summaries |
+| Distinct documented incidents represented | 20 | 20 |
+| Original alert records retained | 120 | 120 |
+| Reduction in duplicate review workload | Baseline | 83.3% |
+
+**Overview:** The example reduces review items by 100, or approximately 83.3%, while preserving all original alert records and all 20 known incidents. This is a duplicate-work reduction, not an 83.3% reduction in false positives or proof that every real incident would be detected.
+
+#### Step 7 – Review, approve and deploy
+
+Save the previous version, record the proposed change and have the detection owner or a second analyst review coverage. Test the summary in parallel before switching the analyst view. Establish a rollback plan and confirm the original detection continues to run.
+
+#### Step 8 – Monitor and repeat
+
+Review alert volume, missed incidents, confirmed true positives, false positives, telemetry coverage and analyst feedback. Re-evaluate after software or environmental changes. Revert the change if evidence of lost visibility appears.
+
+<details>
+<summary><strong>Alert review model – expand checklist</strong></summary>
+
+| Review item | Decision / evidence to record |
+|---|---|
+| Detection purpose | What behavior or condition is the alert intended to identify? |
+| Data quality | Are required records and fields available? |
+| Disposition | True positive (confirmed relevant activity), false positive (alert condition incorrectly identifies the intended behavior), benign true positive (correct observation of authorized activity), or inconclusive. |
+| Proposed change | What changes, and why? |
+| Coverage | Do distinct incidents and high-priority notifications remain visible? |
+| Test results | What historical and synthetic cases were checked? |
+| Approval | Who reviewed and approved the change? |
+| Rollback | How can the previous version be restored? |
+| Follow-up | When will alert quality and coverage be reviewed again? |
+
+</details>
+
+**What I learned:** Fine-tuning should improve alert quality and analyst efficiency while protecting detection coverage, preserving evidence and tracking measurable outcomes.
+
+## Module completion and accomplishments
+
+**HTB Academy:** Introduction to Detection Engineering  
+**Completion:** 29 of 29 sections completed on December 28, 2026 (HST).  
+**Learning milestone:** +200 cubes awarded for module completion, as shown by the Academy completion notification.
+
+- Applied the Summiting the Pyramid framework and MITRE ATT&CK, CAR, D3FEND and Navigator to organize defensive research.
+- Practiced Windows telemetry analysis with Splunk, Sysmon, ETW-TI and other available logs.
+- Reviewed static file information, imports, functions, strings and evidence identity with Ghidra and related tools.
+- Investigated recorded suspicious program relationships, DLL loads, registry changes, memory-related activity, credential access indicators and call stacks.
+- Practiced correlating process IDs, process GUIDs, file fingerprints and timestamps; resolved misleading results caused by PID reuse and incomplete telemetry.
+- Documented investigation workflows, troubleshooting, evidence limitations and reusable defensive lessons.
+
+These accomplishments reflect authorized training and historical evidence analysis; they do not imply a production incident or a proven production detection.
+
+## Why it matters
+
+| Skill | Why it matters to a SOC |
+|---|---|
+| Behavioral detection | Helps identify suspicious activity even when individual filenames or indicators change. |
+| Telemetry validation | Prevents missing records or incomplete collection from being mistaken for evidence that nothing happened. |
+| Static and recorded evidence correlation | Improves confidence in findings and prevents a possible capability from being reported as a confirmed action. |
+| Process identity and timeline analysis | Helps avoid associating events with the wrong program or reused PID. |
+| Alert fine-tuning | Reduces duplicate analyst effort while maintaining visibility of important events. |
+| Evidence-based reporting | Produces defensible findings, clearer handoffs and better prioritization for incident response. |
+
+**Overall takeaway:** Detection engineering is an ongoing cycle: research, identify reliable evidence, design a detection, validate it, review the outcome and improve it without sacrificing coverage.
+
+## Module review
+
+<details>
+<summary><strong>HTB Academy course review (5/5 draft)</strong></summary>
+
+Excellent hands-on module covering detection engineering, Splunk, Windows telemetry, MITRE ATT&CK and Ghidra. It strengthened my ability to correlate evidence and refine alerts. More examples of alert tuning would make it even better.
+
+</details>
+
+
 ## Summary of Findings
 
 - Use the ATT&CK knowledge base to organize behaviors, the Cyber Analytics Repository to find detection examples, the D3FEND framework to research defenses, and Navigator to compare priorities.
@@ -1054,6 +1368,10 @@ Compare available events on the same host and within a relevant period. Where av
 - Review library-load and registry-change records in chronological order and verify baseline configurations without changing them.
 - Identify files, review process relationships and compare static memory observations with recorded evidence.
 - Distinguish DLL imports, exports and generated function labels from observed library-loading and thread-related telemetry; avoid claiming an unverified behavior.
+
+- Evaluate credential-access findings with supporting evidence; distinguish suspicious behavior from confirmed outcomes.
+- Use trusted baselines, process creation times and available call traces to correlate historical activity.
+- Fine-tune alerts through measured, reversible changes, independent review and coverage validation.
 
 ## Troubleshooting
 
