@@ -1011,11 +1011,17 @@ index=* (EventCode=7 OR EventID=7)
 
 ##### Windows API names – static-analysis reference
 
-| Windows API | Plain-language purpose | Everyday example |
-|---|---|---|
-| `CreateRemoteThread` | Starts a new unit of work (thread) inside another running program. | Like asking another department to take on an additional task. The work happens in that department. |
-| `OpenProcess` | Requests permission to access another running program. The permission determines what interaction is allowed. | Like receiving a visitor badge that lets you enter an office for an approved purpose. The badge alone does not mean any work was done. |
-| `SetThreadContext` | Changes a thread's saved state, such as information it uses to keep track of its work. | Like updating a bookmark in a paused training lesson. The saved place changes, but the lesson does not automatically resume. |
+**What is CreateRemoteThread?** A Windows function that starts a new task inside another running program. The task is called a thread.
+
+**Example:** An approved diagnostic tool may start a diagnostic task inside a test application to collect information while the application is running.
+
+**What is OpenProcess?** A Windows function that requests access to a running program. The granted permissions determine what the requesting program is allowed to do.
+
+**Example:** A system-monitoring application may request access to another program to inspect its status. Obtaining permission does not mean the program has been changed.
+
+**What is SetThreadContext?** A Windows function that changes saved information about a program's thread, such as its current working state. It does not restart the thread by itself.
+
+**Example:** A developer investigating an error in an approved test application may adjust the saved state of a paused task while debugging. The change alone does not mean the task resumed.
 
 **Important:** These are documented API names for general defensive interpretation, not an event-to-API mapping, a complete sample import list, or evidence that any API ran. Sysmon event names and imported function names are different kinds of evidence.
 
