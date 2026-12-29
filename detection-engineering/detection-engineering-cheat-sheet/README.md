@@ -1002,12 +1002,22 @@ index=* (EventCode=7 OR EventID=7)
 
 #### Step 3 – Review supporting host telemetry
 
-| Sysmon event | Defensive purpose | Limitation |
-|---|---|---|
-| 1 – Process Create | Establish the identity and launch context of the involved process. | Does not show every action a process performs. |
-| 7 – Image Load | Identify recorded library loads and associated processes. | Requires appropriate collection configuration; a load does not prove subsequent malicious behavior. |
-| 8 – CreateRemoteThread | Identify recorded cross-process thread creation. | Does not independently identify the exact API used or prove malicious intent. |
-| 10 – Process Access | Review recorded interactions between processes. | Does not directly establish thread-context changes or memory permissions. |
+| Event ID | Sysmon event name | Defensive purpose | Limitation |
+|:---:|---|---|---|
+| **1** | Process Create | Identify the process and launch context. | Does not record every action. |
+| **7** | Image Load | Identify the loading process and library. | Requires collection; a load is not proof of malicious behavior. |
+| **8** | CreateRemoteThread | Review recorded thread creation across processes. | Does not identify the exact called API or establish malicious intent. |
+| **10** | Process Access | Review recorded process interactions. | Does not directly establish thread-context changes or memory permissions. |
+
+##### Windows API names – static-analysis reference
+
+| Windows API | Plain-language purpose |
+|---|---|
+| `CreateRemoteThread` | Creates a thread in another process. |
+| `OpenProcess` | Obtains a handle to a process. |
+| `SetThreadContext` | Changes a thread's saved processor context. |
+
+**Important:** These are documented API names for general defensive interpretation, not an event-to-API mapping, a complete sample import list, or evidence that any API ran. Sysmon event names and imported function names are different kinds of evidence.
 
 Compare available events on the same host and within a relevant period. Where available, use process GUIDs and source/target relationships rather than assuming a reused process ID or a similar timestamp identifies the same activity. Inspect the original event fields before building a production detection.
 
