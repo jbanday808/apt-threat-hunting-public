@@ -17,7 +17,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 
 ### What is Summiting the Pyramid?
 
-**Summiting the Pyramid** helps analysts rate how dependable detection clues are and where those clues were recorded.
+**Summiting the Pyramid** helps analysts rate the reliability and recording source of each detection clue.
 
 ![Summiting the Pyramid: how security clues relate to behaviors, tools and short-lived details, and five levels of detection strength](diagrams/summiting-the-pyramid-large-text.svg)
 
@@ -25,7 +25,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 
 **Example:** Look for a recurring suspicious behavior instead of relying on one filename. Test the detection with reliable evidence.
 
-**Key takeaway:** Collect reliable evidence, design alerts around meaningful behavior, and regularly test and improve them.
+**Key takeaway:** Collect reliable evidence, design alerts around meaningful behavior, and regularly test and improve each alert.
 
 **Source:** [MITRE CTID — Summiting the Pyramid](https://center-for-threat-informed-defense.github.io/summiting-the-pyramid/).
 
@@ -36,13 +36,13 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | Summiting the Pyramid | Build stronger detections using meaningful behaviors, reliable evidence, and ongoing validation. |
 | [MITRE ATT&CK](https://capec.mitre.org/about/attack_comparison.html) | Adversarial Tactics, Techniques, and Common Knowledge. A common vocabulary for attacker goals (tactics), methods (techniques) and individual implementations (procedures). |
 | [MITRE Cyber Analytics Repository (CAR)](https://car.mitre.org/) | Example detection analytics and their required evidence sources. |
-| [MITRE D3FEND](https://d3fend.mitre.org/faq/) | Detection, Denial, and Disruption Framework Empowering Network Defense. Documents defensive methods and the system artifacts they examine. |
+| [MITRE D3FEND](https://d3fend.mitre.org/faq/) | Detection, Denial, and Disruption Framework Empowering Network Defense. Documents defensive methods and the related system artifacts. |
 | ATT&CK Navigator | Color-coded visual comparison of techniques across hunts. |
 | Windows telemetry | Records and observations that describe activity on a computer. |
 | Windows application programming interface and Frida | Windows functions and a tool for observing their arguments in an authorized test process. |
 | Static and dynamic analysis | Inspect what a program may do, then verify what was observed during execution. |
 | Debugger troubleshooting | Resolve interpreter and library compatibility issues before collecting runtime evidence. |
-| Host and network detection scoring | Classify observable behaviors and the telemetry that records them. |
+| Host and network detection scoring | Classify observable behaviors and the telemetry that records each behavior. |
 | PUA investigation | Review recorded process, network and file activity and compare it with static file information. |
 | Suspicious DLL and registry activity | Compare library-load and registry records with a known-good configuration. |
 | Process injection and memory protection | Compare file evidence, process relationships and memory-related observations. |
@@ -70,7 +70,7 @@ Creating and validating ways to identify suspicious activity. For example, an an
 | Windows Command Prompt | Runs Windows commands and starts simple programs for testing. |
 | Anaconda | Provides Python and tools for managing software in one place. |
 | Conda | Creates separate workspaces and manages the software installed in each. |
-| Frida | Shows what functions a running program calls and the information it passes to them. |
+| Frida | Shows function calls and information passed during program activity. |
 | Microsoft Sysmon (System Monitor) | Records selected program, network and file activity for security investigations when configured. |
 | Splunk Enterprise | Searches and organizes collected security records. |
 | Zeek | Records network protocol and connection metadata for investigation. |
@@ -130,7 +130,7 @@ Replace the placeholders with your chosen public reference or authorized file. U
 
 ### 2. MITRE ATT&CK – Research attacker behavior
 
-Run these commands with the Python environment activated. They retrieve public ATT&CK data; no target system is required.
+Activate the Python environment before running the commands below. Each command retrieves public ATT&CK data without requiring a target system.
 
 ```bash
 python3 -c "from attackcti import attack_client; c=attack_client(); print(sorted(c.get_enterprise().keys()))"
@@ -196,7 +196,7 @@ grep -nEi 'EventCode|EventID|Event ID' "$CAR_FILE"
 
 ### 4. MITRE D3FEND – Research defensive methods
 
-**What is MITRE D3FEND?** A knowledge graph that connects security countermeasures with the behaviors and artifacts they address.
+**What is MITRE D3FEND?** A knowledge graph that connects security countermeasures with relevant behaviors and artifacts.
 
 ```bash
 xdg-open https://d3fend.mitre.org/
@@ -261,7 +261,7 @@ xdg-open ~/navigator_example.png
 
 ### 6. Windows – Understand telemetry and check visibility
 
-Use an authorized Windows virtual machine for these read-only checks.
+Use an authorized Windows virtual machine for the following read-only checks.
 
 | Source | What I learned |
 |---|---|
@@ -390,11 +390,11 @@ Get-NetAdapterBinding | Select-Object Name, DisplayName, Enabled
 
 **What is Anaconda?** A Python distribution that includes Conda, a tool for managing software packages and separate workspaces. Anaconda Prompt is a Windows command-line window configured to use Conda.
 
-**Example:** Keep Frida and its Python requirements in a separate workspace so they do not interfere with other projects.
+**Example:** Keep Frida and its Python requirements in a separate workspace to prevent conflicts with other projects.
 
 #### Check the existing environment
 
-On Windows, open **Start → Anaconda Prompt**. A prompt beginning with `(base)` means the default Conda environment is active. Run these commands separately:
+On Windows, open **Start → Anaconda Prompt**. A prompt beginning with `(base)` means the default Conda environment is active. Run each command separately:
 
 | Command | Overview |
 |---|---|
@@ -412,7 +412,7 @@ If Frida already works in the existing environment, skip the installation below 
 
 #### Optional – Set up a separate practice environment
 
-Only install software in your own or approved lab virtual machine. Run these commands in order if a new environment is needed:
+Only install software in your own or approved lab virtual machine. Run the following commands in order if a new environment is needed:
 
 | Command | Overview |
 |---|---|
@@ -462,7 +462,7 @@ notepad "$env:USERPROFILE\telemetry-demo.js"
 Paste and save the code below, or download the [ready-to-use demo script](scripts/telemetry-demo.js):
 
 ```javascript
-// Monitor harmless process and file requests without changing them.
+// Monitor harmless process and file requests without modification.
 // Find a Windows function using the installed Frida version.
 function findApi(name) {
     // Defines a helper that accepts a Windows function name.
@@ -551,7 +551,7 @@ type "%TEMP%\telemetry-demo.txt"
 
 Type `exit` in the Frida prompt to detach after the exercise.
 
-**What I learned:** Process creation and file activity use different function inputs. A recorded request describes requested activity, not necessarily a successful operation. Corroborate with Sysmon or Windows event logs if they are enabled.
+**What I learned:** Process creation and file activity use different function inputs. A recorded request describes requested activity, not necessarily a successful operation. Corroborate with Sysmon or other enabled Windows event logs.
 
 [Frida JavaScript application programming interface](https://frida.re/docs/javascript-api/) · [Windows process creation application programming interface](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw) · [Windows file application programming interface](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew)
 
@@ -671,7 +671,7 @@ The number describes the type of observable; the letter describes the source of 
 
 #### Step 3 – Investigate and validate the evidence
 
-**What does this mean?** Gather clues, check whether they agree and decide whether the computer's activity is normal or needs further investigation.
+**What does this mean?** Gather clues, compare the collected evidence and decide whether the computer's activity is normal or needs further investigation.
 
 **Helpful distinction:** [Static analysis and dynamic analysis](#9-static-and-dynamic-analysis--verify-observed-behavior) explain the difference between examining a file and observing its behavior.
 
@@ -685,7 +685,7 @@ The number describes the type of observable; the letter describes the source of 
 
 **How to read a score:** In `4K`, the **4** explains what kind of clue it is; the **K** tells you where the clue was recorded.
 
-These simplified examples illustrate the score format. The actual score depends on the behavior and the sensor recording it.
+The following simplified examples illustrate the score format. The actual score depends on the behavior and the sensor recording it.
 
 | Score | Example clue | Simple explanation |
 |---|---|---|
@@ -701,7 +701,7 @@ These simplified examples illustrate the score format. The actual score depends 
 
 **Remember:** The number is about the reliability of the clue for detection; the letter is about where the clue is recorded. Neither one alone confirms an attack.
 
-**Evidence check:** Network records show connections but may not name the program that opened them. Compare them with the computer's records. Some website content may be missing or unreadable. PowerShell's script log only describes PowerShell scripts, not every type of script.
+**Evidence check:** Network records show connections but may not name the originating program. Compare network records with the computer's records. Some website content may be missing or unreadable. PowerShell's script log only describes PowerShell scripts, not every type of script.
 
 **What I learned:** A higher score means the clue is generally more dependable for detection. It does not mean an incident is confirmed. Check several clues together before deciding. This is a study example, not a tested detection or a confirmed incident.
 
@@ -804,7 +804,7 @@ index=* (EventCode=7 OR EventID=7)
 index=* (EventCode=13 OR EventID=13)
 | stats count by Image TargetObject
 ```
-**Overview:** Groups recorded registry value changes by program and registry location. Narrow the time range to the relevant activity if there are too many results.
+**Overview:** Groups recorded registry value changes by program and registry location. Narrow the time range to the relevant activity if the search returns too many results.
 
 | Field | Simple explanation |
 |---|---|
@@ -825,9 +825,9 @@ Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; 
 ```powershell
 cmd /c ftype
 ```
-**Overview:** Lists the current Windows file-type associations without changing them. Compare an authorized known-good configuration with the recorded evidence, not with a guessed value.
+**Overview:** Lists the current Windows file-type associations without modifying the associations. Compare an authorized known-good configuration with the recorded evidence, not with a guessed value.
 
-**Why check both?** A historical record shows what was observed in the past. The current configuration shows what is configured now. They may differ.
+**Why check both?** A historical record shows what was observed in the past. The current configuration shows what is configured now. Historical and current configurations may differ.
 
 #### Step 4 – Document the findings
 
@@ -892,10 +892,18 @@ file sample.exe
 ```
 **Overview:** Identifies the file type and architecture.
 
+![File type identification command with sample details withheld](screenshots/memory-investigation/03_file_type_workflow.png)
+
+**Screenshot:** File format identification; sample details withheld.
+
 ```bash
 sha256sum sample.exe
 ```
 **Overview:** Generates the file fingerprint for evidence tracking.
+
+![SHA-256 command with identifying fingerprint withheld](screenshots/memory-investigation/04_sha256_workflow.png)
+
+**Screenshot:** Fingerprint generation; original fingerprint withheld.
 
 #### Step 2 – Review static file information
 
@@ -911,7 +919,7 @@ ghidra
 
 ![Ghidra Symbol Tree: imported Windows functions, including VirtualProtectEx](screenshots/memory-investigation/10_ghidra_virtualprotectex_import.png)
 
-**Overview:** An import list shows functions a program may use, not proof that they ran.
+**Overview:** An import list shows functions a program may use, not proof of execution.
 
 | Memory permission example | Meaning |
 |---|---|
@@ -1034,7 +1042,7 @@ index=* (EventCode=7 OR EventID=7)
 
 **Example:** A developer investigating an error in an approved test application may adjust the saved state of a paused task while debugging. The change alone does not mean the task resumed.
 
-**Important:** These are documented API names for general defensive interpretation, not an event-to-API mapping, a complete sample import list, or evidence that any API ran. Sysmon event names and imported function names are different kinds of evidence.
+**Important:** The documented API names support general defensive interpretation and do not represent an event-to-API mapping, a complete sample import list, or evidence of execution. Sysmon event names and imported function names are different kinds of evidence.
 
 Compare available events on the same host and within a relevant period. Where available, use process GUIDs and source/target relationships rather than assuming a reused process ID or a similar timestamp identifies the same activity. Inspect the original event fields before building a production detection.
 
@@ -1045,7 +1053,7 @@ Compare available events on the same host and within a relevant period. Where av
 | Static file identity and imports | Determine what the file references; distinguish possible capabilities from observed activity. |
 | Library-load records | Identify which program was recorded loading a library. |
 | Thread-related observations | Distinguish creating a thread from changing its saved state; the two are not interchangeable conclusions. |
-| Memory-related evidence | Confirm that a data source actually records memory permissions before making a claim about them. |
+| Memory-related evidence | Confirm that a data source actually records memory permissions before making a claim about memory protection. |
 | Benign activity | Review approved diagnostic software and normal application behavior before tuning an alert. |
 | Evidence gap | Record absent telemetry or unresolved details as unverified instead of guessing. |
 
@@ -1130,7 +1138,7 @@ index=windows (EventCode=13 OR EventID=13)
 
 **Example:** A document editor asks Windows to open a saved document. Windows handles the underlying request.
 
-**What are direct and indirect system calls?** Terms describing different paths that a program may use to request operating-system services. These concepts help defenders understand that one telemetry source may not describe every part of an activity.
+**What are direct and indirect system calls?** Terms describing different paths that a program may use to request operating-system services. Understanding system-call concepts helps defenders recognize potential telemetry gaps.
 
 **What is a call stack?** A record of the sequence of function calls active at a particular point in time.
 
@@ -1171,6 +1179,10 @@ Compare the appropriate records on the same host and time period. Check the raw 
 **Objective:** Understand the terminology used when reviewing a program without executing a suspicious sample.
 
 #### Project and file information
+
+![Ghidra import results summary field labels; sample-specific values withheld](screenshots/memory-investigation/05_ghidra_import_fields.png)
+
+**Screenshot:** Ghidra's Import Results Summary displays useful categories for documenting file metadata; original file-specific values withheld.
 
 | Key term | What is it? | Example |
 |---|---|---|
@@ -1229,13 +1241,13 @@ Compare the appropriate records on the same host and time period. Check the raw 
 | Debugger | A tool for observing a running program in a controlled environment. | Watching a known-good practice application calculate a total. |
 | Breakpoint | A selected point where a debugger pauses an authorized test program. | Pausing a practice calculator before it displays a result. |
 
-**Evidence check:** Ghidra's generated labels, decompiled logic, imported names, strings and addresses describe static observations and inferred possibilities. They do not prove that a function executed. Use separate historical records and validated evidence to support incident conclusions.
+**Evidence check:** Ghidra's generated labels, decompiled logic, imported names, strings and addresses describe static observations and inferred possibilities. Static observations do not prove function execution. Use separate historical records and validated evidence to support incident conclusions.
 
 ### 20. Alert fine-tuning – From initial alert to continuous review
 
 **What is fine-tuning?** Improving an existing security alert so that it produces useful, actionable information without overwhelming analysts with unnecessary notifications or losing important events.
 
-**Example:** A monitoring system sends six notifications about the same unexpected service stop. The SOC groups those related notifications into one case while preserving every original record and keeping unrelated incidents visible.
+**Example:** A monitoring system sends six notifications about the same unexpected service stop. The SOC groups related notifications into one case while preserving every original record and keeping unrelated incidents visible.
 
 The following is a fictional, defensive training example. It uses a sample index and illustrative counts, not production measurements or course data.
 
@@ -1331,7 +1343,7 @@ Review alert volume, missed incidents, confirmed true positives, false positives
 - Practiced correlating process IDs, process GUIDs, file fingerprints and timestamps; resolved misleading results caused by PID reuse and incomplete telemetry.
 - Documented investigation workflows, troubleshooting, evidence limitations and reusable defensive lessons.
 
-These accomplishments reflect authorized training and historical evidence analysis; they do not imply a production incident or a proven production detection.
+The accomplishments reflect authorized training and historical evidence analysis, not a production incident or a proven production detection.
 
 ## Why it matters
 
@@ -1363,9 +1375,9 @@ Excellent hands-on module covering detection engineering, Splunk, Windows teleme
 - Test detection logic with known benign activity and document what the evidence actually supports.
 - Preserve privacy and distinguish intelligence, hypotheses, and verified observations.
 - Compare static file information with recorded or live runtime evidence; troubleshoot debugger dependencies before relying on a capture.
-- Classify host and network observables using Summiting the Pyramid, link them to reliable telemetry and document evidence limitations.
+- Classify host and network observables using Summiting the Pyramid, link observables to reliable telemetry and document evidence limitations.
 - Investigate PUA alerts using recorded process, network and file evidence; compare static imports with observed activity.
-- Review library-load and registry-change records in chronological order and verify baseline configurations without changing them.
+- Review library-load and registry-change records in chronological order and verify baseline configurations without modification.
 - Identify files, review process relationships and compare static memory observations with recorded evidence.
 - Distinguish DLL imports, exports and generated function labels from observed library-loading and thread-related telemetry; avoid claiming an unverified behavior.
 
@@ -1384,7 +1396,7 @@ Excellent hands-on module covering detection engineering, Splunk, Windows teleme
 
 ### Screenshot evidence and publication scope
 
-[View 13 publication-safe screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger errors, dependency repair, a successful debugger connection, investigation folder setup, and a general imported-function view. Course samples, assessment-specific queries, answers, identifiers and results are intentionally excluded, not merely hidden behind renamed files. Original lab screenshots remain private. The screenshots document tool preparation and troubleshooting only; they are not a walkthrough of the paid module.
+[View 16 publication-safe screenshots](screenshots/) covering a harmless test-process launch, Ghidra setup, Python installer verification, debugger troubleshooting, investigation folder setup, general imported-function views, file format identification and fingerprint generation. Only generic tool interfaces and workflows appear in the additional screenshots; sample identifiers, paths, hashes, assessment-specific results and private lab information are withheld. Original screenshots remain private. The public images document tool usage, not a walkthrough of the paid module.
 
 ## References
 
