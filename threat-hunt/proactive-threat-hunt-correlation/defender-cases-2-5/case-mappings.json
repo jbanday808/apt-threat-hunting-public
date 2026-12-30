@@ -1,0 +1,98 @@
+{
+  "description": "Sanitized analyst-reviewed lab case findings. No confirmed adversary technique execution.",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.3.2",
+    "layer": "4.5"
+  },
+  "techniques": {
+    "T1204.002": {
+      "name": "User Execution: Malicious File",
+      "tactic": "Execution",
+      "reference": "https://attack.mitre.org/techniques/T1204/002/"
+    },
+    "T1486": {
+      "name": "Data Encrypted for Impact",
+      "tactic": "Impact",
+      "reference": "https://attack.mitre.org/techniques/T1486/"
+    },
+    "T1059.001": {
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "tactic": "Execution",
+      "reference": "https://attack.mitre.org/techniques/T1059/001/"
+    }
+  },
+  "cases": [
+    {
+      "case_id": 2,
+      "incident_id": 126,
+      "date_hst": "2026-12-25",
+      "severity": "Medium",
+      "priority": 61,
+      "alerts": 1,
+      "disposition": "Closed; Benign Positive – Security Testing",
+      "report": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/wannacry/incident-report.md",
+      "finding": "Matching ransomware-associated file detected; removal reported; four evidence entries remained Active.",
+      "mappings": [
+        {
+          "technique_id": "T1204.002",
+          "status": "training_analogy",
+          "evidence": "Reported authorized launch attempt failed; Windows displayed a compatibility message.",
+          "reference": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/wannacry/mitre-attack/README.md"
+        },
+        {
+          "technique_id": "T1486",
+          "status": "review_lead",
+          "evidence": "WannaCry-associated file detection; no encryption established."
+        }
+      ]
+    },
+    {
+      "case_id": 3,
+      "incident_id": 129,
+      "date_hst": "2026-12-25",
+      "severity": "High",
+      "priority": 89,
+      "alerts": 40,
+      "disposition": "Closure reported; final classification field unverified",
+      "report": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/defender-lab-alert-triage/incident-report.md",
+      "finding": "69 file evidence records marked Prevented; one completed quarantine verified.",
+      "mappings": [
+        {
+          "technique_id": "T1486",
+          "status": "review_lead",
+          "evidence": "Ransomware category in grouped detections; no encryption established."
+        },
+        {
+          "technique_id": "T1059.001",
+          "status": "review_lead",
+          "evidence": "PowerSploit tool detection in supplied alert list; no PowerShell execution established."
+        }
+      ]
+    },
+    {
+      "case_id": 4,
+      "incident_id": 146,
+      "date_hst": "2026-12-29",
+      "severity": "High",
+      "priority": 59,
+      "alerts": 2,
+      "disposition": "Automatically closed; classification Not Set",
+      "report": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/defender-attack-disruption/incident-report.md",
+      "finding": "Automatic device isolation completed. No reported ATT&CK tactics or evidence entries; trigger unverified.",
+      "mappings": []
+    },
+    {
+      "case_id": 5,
+      "incident_id": 147,
+      "date_hst": "2026-12-29",
+      "severity": "High",
+      "priority": 48,
+      "alerts": 2,
+      "disposition": "Closed; Benign Positive – Security Testing",
+      "report": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/defender-suspicious-endpoint-activity/incident-report.md",
+      "finding": "Two high-severity alerts resolved. No reported ATT&CK tactics or evidence entries; trigger unverified.",
+      "mappings": []
+    }
+  ]
+}

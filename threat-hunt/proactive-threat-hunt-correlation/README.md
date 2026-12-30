@@ -122,6 +122,16 @@ Review the evidence before declaring an incident. For example, the Storm-3429 se
 
 **Troubleshooting:** If no colors appear, confirm you uploaded the combined JSON instead of creating a blank layer. If a technique is hidden, expand the annotated sub-techniques.
 
+## Defender incident correlation (Cases 2–5)
+
+[Separate Defender case correlation](defender-cases-2-5/README.md) compares four lab incidents without changing the original 10-hunt matrix. The review identifies three ATT&CK reference techniques and zero confirmed adversary executions; Cases 4 and 5 remain unmapped.
+
+```bash
+python3 correlate_hunts.py --defender-cases
+```
+
+**Overview:** Generates a separate [Navigator review layer](defender-cases-2-5/Combined_Defender_Review.generated.json) using sanitized case summaries. Scores measure case-reference frequency, not confirmed attacks.
+
 ## Automated correlation for future hunts
 
 [Python correlation script](correlate_hunts.py) automatically scores and combines completed hunt mappings into one Enterprise Navigator layer, without manually creating or merging tabs. No additional Python packages are required.

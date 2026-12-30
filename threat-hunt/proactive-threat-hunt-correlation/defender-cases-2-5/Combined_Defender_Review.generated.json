@@ -1,0 +1,141 @@
+{
+  "name": "Defender Cases 2–5 — review leads and training analogies",
+  "domain": "enterprise-attack",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.3.2",
+    "layer": "4.5"
+  },
+  "description": "10 points per case reference. No confirmed adversary executions. Scores are review frequency, not risk, severity or detection coverage.",
+  "sorting": 3,
+  "techniques": [
+    {
+      "techniqueID": "T1059.001",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "Case 3 [review_lead]: PowerSploit tool detection in supplied alert list; no PowerShell execution established.",
+      "metadata": [
+        {
+          "name": "Case references (not executions)",
+          "value": "1"
+        },
+        {
+          "name": "Evidence status",
+          "value": "Unconfirmed; review only"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        },
+        {
+          "label": "Case 3 report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/defender-lab-alert-triage/incident-report.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1204.002",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "Case 2 [training_analogy]: Reported authorized launch attempt failed; Windows displayed a compatibility message.",
+      "metadata": [
+        {
+          "name": "Case references (not executions)",
+          "value": "1"
+        },
+        {
+          "name": "Evidence status",
+          "value": "Unconfirmed; review only"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1204/002/"
+        },
+        {
+          "label": "Case 2 report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/wannacry/incident-report.md"
+        },
+        {
+          "label": "Training mapping",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/wannacry/mitre-attack/README.md"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1486",
+      "score": 20,
+      "enabled": true,
+      "color": "#ffb75f",
+      "comment": "Case 2 [review_lead]: WannaCry-associated file detection; no encryption established.\nCase 3 [review_lead]: Ransomware category in grouped detections; no encryption established.",
+      "metadata": [
+        {
+          "name": "Case references (not executions)",
+          "value": "2"
+        },
+        {
+          "name": "Evidence status",
+          "value": "Unconfirmed; review only"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1486/"
+        },
+        {
+          "label": "Case 2 report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/wannacry/incident-report.md"
+        },
+        {
+          "label": "Case 3 report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/defender-lab-alert-triage/incident-report.md"
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true,
+    "expandedSubtechniques": "annotated",
+    "showAggregateScores": false
+  },
+  "legendItems": [
+    {
+      "label": "10: 1 case reference(s)",
+      "color": "#f16b6b"
+    },
+    {
+      "label": "20: 2 case reference(s)",
+      "color": "#ffb75f"
+    },
+    {
+      "label": "30: 3 case reference(s)",
+      "color": "#f4df6c"
+    },
+    {
+      "label": "40+: 4 or more case references",
+      "color": "#8bd36c"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Reviewed cases",
+      "value": "2, 3, 4, 5"
+    },
+    {
+      "name": "Unmapped cases",
+      "value": "4, 5"
+    },
+    {
+      "name": "Confirmed adversary executions",
+      "value": "0"
+    }
+  ]
+}

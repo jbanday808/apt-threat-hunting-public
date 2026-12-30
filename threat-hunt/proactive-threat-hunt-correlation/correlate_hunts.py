@@ -41,6 +41,77 @@ def save(path, data):
     temp.replace(path)
 
 
+# Optional workflow: correlate reviewed Defender training cases separately.
+def correlate_defender_cases():
+    """Summarize reviewed case references, not observed attacker executions."""
+    folder = ROOT / "defender-cases-2-5"
+    data = json.loads((folder / "case-mappings.json").read_text(encoding="utf-8"))
+    catalog = data["techniques"]
+    cases = data["cases"]
+    seen = set()
+    matches = defaultdict(list)
+    unmapped = []
+    for case in cases:
+        case_id = case["case_id"]
+        if case_id in seen:
+            raise ValueError(f"Duplicate case ID: {case_id}")
+        seen.add(case_id)
+        mapped = set()
+        for item in case["mappings"]:
+            tid = item["technique_id"]
+            if tid not in catalog or not re.fullmatch(r"T\d{4}(?:\.\d{3})?", tid):
+                raise ValueError(f"Unreviewed technique ID: {tid}")
+            if item["status"] not in {"review_lead", "training_analogy"}:
+                raise ValueError("This lab review accepts only non-confirmed mappings.")
+            if tid in mapped:
+                raise ValueError(f"Duplicate technique in Case {case_id}: {tid}")
+            mapped.add(tid)
+            matches[tid].append((case, item))
+        if not mapped:
+            unmapped.append(str(case_id))
+
+    techniques = []
+    for tid, entries in sorted(matches.items()):
+        links = [{"label": "MITRE ATT&CK reference", "url": catalog[tid]["reference"]}]
+        notes = []
+        for case, item in entries:
+            notes.append(f"Case {case['case_id']} [{item['status']}]: {item['evidence']}")
+            links.append({"label": f"Case {case['case_id']} report", "url": case["report"]})
+            if item.get("reference"):
+                links.append({"label": "Training mapping", "url": item["reference"]})
+        count = len(entries)
+        techniques.append({
+            "techniqueID": tid, "score": count * 10, "enabled": True,
+            "color": COLORS[min(count, 4) - 1], "comment": "\n".join(notes),
+            "metadata": [{"name": "Case references (not executions)", "value": str(count)},
+                         {"name": "Evidence status", "value": "Unconfirmed; review only"}],
+            "links": links,
+        })
+    layer = {
+        "name": "Defender Cases 2–5 — review leads and training analogies",
+        "domain": "enterprise-attack", "versions": data["versions"],
+        "description": "10 points per case reference. No confirmed adversary executions. "
+                       "Scores are review frequency, not risk, severity or detection coverage.",
+        "sorting": 3, "techniques": techniques,
+        "layout": {"layout": "side", "showID": True, "showName": True,
+                   "expandedSubtechniques": "annotated", "showAggregateScores": False},
+        "legendItems": [{"label": f"{i * 10}: {i} case reference(s)" if i < 4
+                         else "40+: 4 or more case references", "color": color}
+                        for i, color in enumerate(COLORS, 1)],
+        "metadata": [
+            {"name": "Reviewed cases", "value": ", ".join(str(i) for i in sorted(seen))},
+            {"name": "Unmapped cases", "value": ", ".join(unmapped) or "None"},
+            {"name": "Confirmed adversary executions", "value": "0"},
+        ],
+    }
+    output = folder / "Combined_Defender_Review.generated.json"
+    save(output, layer)
+    print(f"{len(cases)} cases | {len(techniques)} review techniques | 0 confirmed executions")
+    print("Highest review overlap:", max((len(entries) for entries in matches.values()), default=0), "cases")
+    print("Unmapped cases:", ", ".join(unmapped) or "None")
+    print(f"Navigator layer: {output}")
+
+
 def main():
     # Step 4: Read the analyst's command-line inputs.
     # Accept a new hunt name, technique identifiers and an optional report link.
@@ -48,7 +119,17 @@ def main():
     parser.add_argument("--add", nargs="+", metavar="VALUE",
                         help='New hunt name followed by mapped technique IDs')
     parser.add_argument("--reference", help="Optional public hunt report URL")
+    parser.add_argument("--defender-cases", action="store_true",
+                        help="Generate a separate offline Defender case review layer")
     args = parser.parse_args()
+    if args.defender_cases:
+        if args.add or args.reference:
+            parser.error("--defender-cases cannot be combined with --add or --reference.")
+        try:
+            correlate_defender_cases()
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
+        return
 
     # Step 5: Load the completed hunt layers.
     # Exclude the two training-only controls; keep combined files outside layers/.
