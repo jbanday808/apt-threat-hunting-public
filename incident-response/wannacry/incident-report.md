@@ -2,22 +2,52 @@
 
 **Category:** [CAT 3 – Unsuccessful Activity Attempt](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) (simulated lab label only). This was authorized training, not a formal reportable intrusion.
 
-**Defender case:** [Case ID 2](https://security.microsoft.com/casesv2/incident/2) | Incident ID 126 · Ransomware category · Closed · Benign Positive · Medium severity · 0 active alerts. Authorized portal access is required.
+**Defender case:** [Case ID 2](https://security.microsoft.com/casesv2/incident/2) | Incident ID 126 · Ransomware category · Closed · Benign Positive – Security Testing · Medium severity · 0 active alerts. Authorized portal access is required.
 
 **Summary:** On December 25, 2026 HST, the Cyber Threat Hunter analyzed `sghvvx2mz.exe`, a WannaCry-associated 64-bit Windows DLL. Using Kali Linux, Ghidra, Sysmon, Noriben, YARA and Autopsy, the analyst verified 16 evidence files and recovered four training-image files. Microsoft Defender confirmed the matching malicious file. The analyst reported manual removal, verified completion of a full antivirus scan and closed the case. No successful ransomware execution, encryption or production compromise was confirmed.
 
 ## Microsoft Defender case details – Supporting evidence
 
-The December 25 case details screenshot confirms Case ID 2, Incident ID 126 and the Ransomware category. Saved closing notes document the matching file hash, manual file removal, checks for remaining known copies and active threats, and a completed antivirus scan. The raw screenshot is retained privately because it contains an account identifier.
+The nine-page Case 2 report exported December 29, 2026 at 7:00 PM HST confirms Microsoft Defender Case ID 2, Incident ID 126, the Ransomware category and closure as Benign Positive – Security Testing. The original screenshot and PDF are retained privately because both contain account or tenant-specific information.
 
-| Event | Date and time (HST) |
+| Case evidence | Recorded result |
 |---|---|
-| First recorded activity | Dec 25, 2026, 8:15 AM |
-| Last recorded activity | Dec 25, 2026, 8:18 PM |
-| Case created | Dec 25, 2026, 8:18 PM |
-| Case last updated | Dec 25, 2026, 10:39 PM |
+| Affected assets | One Windows lab endpoint |
+| Alert | One Medium severity Antivirus alert, resolved |
+| Active alerts | 0/1 |
+| File evidence entries | Four entries marked Malicious, with remediation status Active |
+| MITRE ATT&CK tactics | None listed in the case report |
+| Initial / latest recorded priority score | 49 / 61 (Medium priority) |
+| Closing notes | Hash match, reported manual file deletion, no remaining known copies in checked locations, no active threats in the scoped check, completed full antivirus scan; quarantine not verified |
+| Recorded classification | Benign Positive – Security Testing |
 
-**Evidence limitation:** Last updated time is not necessarily the exact closure time. Ransomware detection does not establish ransomware execution, encryption or compromise.
+**Important distinction:** Although the alert was resolved and the case was closed, the exported evidence table still lists all four file evidence entries as Active. The status of each artifact was not independently reconciled. Manual removal of the known sample and a completed scan do not prove complete eradication.
+
+## Timeline of events
+
+All times use Hawaii Standard Time (HST, UTC−10).
+
+| Date | Time | Event | Evidence |
+|---|---|---|---|
+| Dec 25, 2026 | 8:15 AM | First recorded alert and file evidence. | Case report. |
+| Dec 25, 2026 | 8:34 AM | Two additional file evidence entries first recorded; duplicate name does not establish separate files. | Evidence table. |
+| Dec 25, 2026 | 8:18 PM | Last recorded activity and fourth file evidence entry. | Case report. |
+| Dec 25, 2026 | 8:18:02 PM | Defender created Case 2. | Activity log. |
+| Dec 25, 2026 | 8:18:18 PM | Initial priority score set to 49. | Activity log. |
+| Dec 25, 2026 | 8:18:52 PM | Priority score increased from 49 to 51. | Activity log. |
+| Dec 25, 2026 | 8:19:50 PM | Priority score changed from 51 to 49. | Activity log. |
+| Dec 25, 2026 | 8:29:25 PM | Priority score increased from 49 to 61. | Activity log. |
+| Dec 25, 2026 | 8:57:36–9:30:34 PM | Full antivirus scan completed. | Previous documented scan record. |
+| Dec 25, 2026 | 10:11:51 PM | Classification set to Benign Positive; determination set to Security Testing. | Activity log (two entries). |
+| Dec 25, 2026 | 10:37:58 PM | Case assigned for investigation. | Activity log. |
+| Dec 25, 2026 | 10:39:27 PM | Closing notes recorded and case status changed from New to Closed. | Activity log (two entries). |
+| Dec 29, 2026 | 7:00 PM | Final report exported showing zero active alerts and four Active file evidence records. | Nine-page case report. |
+
+**Timeline summary:** All 10 management activity entries are accounted for. The case closed 2 hours, 21 minutes and 25 seconds after creation; elapsed time is not analyst work time.
+
+**Priority score example:** The last score of 61 falls within Microsoft's Medium priority range (15–85). Severity is also Medium for the single alert, but priority and severity are independent measures. A score of 61 is not a 61% probability of compromise. [Microsoft incident prioritization guidance](https://learn.microsoft.com/en-us/defender-xdr/prioritize-incident-cases).
+
+**Why It Matters:** A closed case and a resolved alert do not necessarily mean all evidence artifacts have been remediated. Compare case status, file remediation records and recovery evidence before reporting complete cleanup.
 
 ## The 5 Ws
 
@@ -56,7 +86,7 @@ The December 25 case details screenshot confirms Case ID 2, Incident ID 126 and 
 | Impact | No confirmed ransomware execution, encryption, spread or production compromise. |
 | Historical vulnerability | WannaCry historically exploited unpatched Windows SMB systems (MS17-010); exploitation was not established in this lab. |
 
-**Disposition:** Case closed as **Benign Positive**, reflecting authorized security testing. CAT 3 remains an illustrative lab label. No local malicious ATT&CK technique execution was confirmed; see [the ATT&CK mapping](../../malware/wannacry/mitre-attack/README.md).
+**Disposition:** Case closed as **Benign Positive – Security Testing**, reflecting the recorded authorized lab disposition. Four file evidence entries remained marked Active in the exported report; complete artifact remediation was not independently verified. CAT 3 remains an illustrative lab label. No local malicious ATT&CK technique execution was confirmed; see [the ATT&CK mapping](../../malware/wannacry/mitre-attack/README.md).
 
 **Next action:** Preserve evidence and use a verified clean snapshot or fresh VM for future training.
 
