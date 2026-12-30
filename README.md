@@ -8,6 +8,7 @@ A collection of practical, step-by-step cybersecurity investigations using autho
 
 | Investigation | What was accomplished |
 |---|---|
+| [Defender XDR suspicious endpoint activity](incident-response/defender-suspicious-endpoint-activity/incident-report.md) | Documented two high-severity alerts, verified case closure status, recorded evidence limitations and reported VM decommissioning. |
 | [Defender XDR endpoint lab alert triage](incident-response/defender-lab-alert-triage/incident-report.md) | Reviewed 40 alerts and 69/69 prevented file evidence records; verified separate endpoint isolation and documented pending closure checks. |
 | [Cross-APT Threat Hunt Correlation](threat-hunt/proactive-threat-hunt-correlation/README.md) | MITRE ATT&CK Navigator comparison of four named actor/cluster hunts and ten proactive threat cases, 31 mapped techniques, scored JSON layers and 20 evidence screenshots. |
 | [Patchwork / QuasarRAT](threat-hunt/patchwork/README.md) | Ghidra, Sysmon, Noriben, YARA and eight Defender KQL searches. Verified the completed recovery scan; cloud hunt inconclusive. [Incident report](incident-response/patchwork/incident-report.md) · 48 evidence figures. |
