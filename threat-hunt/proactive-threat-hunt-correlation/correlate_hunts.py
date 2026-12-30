@@ -27,7 +27,7 @@ from pathlib import Path
 # Step 2: Configure the input folder, output file and score colors.
 ROOT = Path(__file__).resolve().parent
 LAYERS = ROOT / "layers"
-OUTPUT = ROOT / "Combined_Threat_Hunts.generated.json"
+OUTPUT = ROOT / "navigator-layers" / "Combined_Threat_Hunts.generated.json"
 # These two portfolio exercises are training controls, not threat hunts.
 EXCLUDE = {"defender-email-awareness.json", "soc-escalation.json"}
 COLORS = ["#f16b6b", "#ffb75f", "#f4df6c", "#8bd36c"]
@@ -237,6 +237,7 @@ def main():
     # The original published combined layer remains unchanged.
     if new:
         save(*new)
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     save(OUTPUT, combined)
     print(f"{len(cases)} hunts | {len(techniques)} unique techniques")
     print("Highest overlap:", max(t["score"] for t in techniques) // 10, "hunts")

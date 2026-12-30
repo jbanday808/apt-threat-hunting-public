@@ -1,26 +1,26 @@
 # Detailed correlation | MITRE ATT&CK Navigator
 
-[Return to the simplified correlation walkthrough](README.md)
+[Return to the simplified correlation walkthrough](../README.md)
 **Prepared for:** James Banday  |  **Snapshot:** December 27, 2026 HST  |  Enterprise ATT&CK v20
 
 > Scope: Repository-mapped technique overlap, not a claim of production compromise or full group-profile attribution. Scores reflect documented hunt relevance, including reported behavior, hypotheses and gaps.
 
-[Threat Hunt index](../README.md) · [Repository home](../../README.md) · [Detection Engineering](../../detection-engineering/README.md)
+[Threat Hunt index](../../README.md) · [Repository home](../../../README.md) · [Detection Engineering](../../../detection-engineering/README.md)
 
 ## Download or open the Navigator layers
 
 | Comparison | Navigator JSON |
 |---|---|
-| All ten individual pre-scored hunt layers | [All_10_Individual_Layers.json](All_10_Individual_Layers.json) |
-| Four individual named actor / cluster layers (all scored 10) | [APT_4_Individual_Layers.json](APT_4_Individual_Layers.json) |
-| Four named actor / cluster combined | [Combined_APT_Hunts.json](Combined_APT_Hunts.json) |
-| All 10 proactive threat cases combined | [Combined_All_Threat_Hunts.json](Combined_All_Threat_Hunts.json) |
-| Six campaign / malware cases | [Campaign_Malware_6_Individual_Layers.json](Campaign_Malware_6_Individual_Layers.json) |
-| Four sources with their combined layer | [APT_4_plus_Combined.json](APT_4_plus_Combined.json) |
-| Both batch totals and their combined result | [Combined_Two_Batches.json](Combined_Two_Batches.json) |
-| Optional portfolio view including two training controls | [Combined_Portfolio_Including_Controls.json](Combined_Portfolio_Including_Controls.json) |
+| All ten individual pre-scored hunt layers | [All_10_Individual_Layers.json](../navigator-layers/All_10_Individual_Layers.json) |
+| Four individual named actor / cluster layers (all scored 10) | [APT_4_Individual_Layers.json](../navigator-layers/APT_4_Individual_Layers.json) |
+| Four named actor / cluster combined | [Combined_APT_Hunts.json](../navigator-layers/Combined_APT_Hunts.json) |
+| All 10 proactive threat cases combined | [Combined_All_Threat_Hunts.json](../navigator-layers/Combined_All_Threat_Hunts.json) |
+| Six campaign / malware cases | [Campaign_Malware_6_Individual_Layers.json](../navigator-layers/Campaign_Malware_6_Individual_Layers.json) |
+| Four sources with their combined layer | [APT_4_plus_Combined.json](../navigator-layers/APT_4_plus_Combined.json) |
+| Both batch totals and their combined result | [Combined_Two_Batches.json](../navigator-layers/Combined_Two_Batches.json) |
+| Optional portfolio view including two training controls | [Combined_Portfolio_Including_Controls.json](../navigator-layers/Combined_Portfolio_Including_Controls.json) |
 
-**How to load:** Open each JSON file in GitHub and select **Download raw file**, then upload it in Navigator using **Open Existing Layer → Upload from local**. Individual case JSON files are in [layers/](layers/). The [correlation CSV](correlation-matrix.csv) and [evidence manifest](evidence-manifest.csv) provide case-level scoring and image provenance.
+**How to load:** Open each JSON file in GitHub and select **Download raw file**, then upload it in Navigator using **Open Existing Layer → Upload from local**. Individual case JSON files are in [layers/](../layers/). The [correlation CSV](../data/correlation-matrix.csv) and [evidence manifest](../data/evidence-manifest.csv) provide case-level scoring and image provenance.
 
 ## 1. Open the four named actor layers
 Run from Kali:
@@ -38,7 +38,7 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Screenshot:** `01_combined_apt_groups_matrix.png` is a static preview, not a screenshot captured from Navigator. Capture your own native matrix after importing.
 
-![Combined named actor matrix](01_combined_apt_groups_matrix.png)
+![Combined named actor matrix](../screenshots/01_combined_apt_groups_matrix.png)
 
 ## 2. Correlation results — four named actor cases
 | Technique | Score | Contributing hunts |
@@ -56,7 +56,7 @@ Open `Combined_All_Threat_Hunts.json` directly to see the correlation across the
 - Open only the named-actor combined and six-case combined layers. Create Layer from Other Layers with `a+b` (or their actual displayed variables). Navigator has a ten-active-layer limit, so do not try to open ten sources plus another combined tab.
 - Or upload `Combined_Two_Batches.json` to open both subtotals and the combined result.
 
-![Combined all threat matrix](02_combined_proactive_hunts_matrix.png)
+![Combined all threat matrix](../screenshots/02_combined_proactive_hunts_matrix.png)
 
 | Technique | Score | Contributing hunts |
 |---|---:|---|
@@ -89,7 +89,7 @@ Open `Combined_All_Threat_Hunts.json` directly to see the correlation across the
 **Two ancillary training controls:** Defender Email and Synthetic SOC Escalation are supplied separately in `layers/`. The optional `Combined_Portfolio_Including_Controls.json` includes them, but does not imply they are APT groups.
 
 ## 5. Evidence screenshots
-Twenty selected original public repo screenshots are included with source links and SHA-256 checksums. See `evidence-manifest.csv` for provenance. For all figures, follow the individual hunt README links. Synthetic SOC has no screenshot claimed here.
+Twenty selected original public repo screenshots are included with source links and SHA-256 checksums. See the [evidence manifest](../data/evidence-manifest.csv) for provenance. For all figures, follow the individual hunt README links. Synthetic SOC has no screenshot claimed here.
 
 ### APT29 / Midnight Blizzard
 **Outcome:** 18 Poisoned Source IOCs reportedly entered; one AndroSnitch intelligence record verified; Windows DNS and manual handset controls passed. Historical mobile logs missing; CaptiveCrunch identity visibility pending.
@@ -98,10 +98,10 @@ Twenty selected original public repo screenshots are included with source links 
 
 [Technique source](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/reference/mitre-attack-mapping.md)
 
-![Intelligence record for AndroSnitch; not a device detection.](evidence/01_APT29_32_sentinel-androsnitch-indicator-query.png)
+![Intelligence record for AndroSnitch; not a device detection.](../evidence/01_APT29_32_sentinel-androsnitch-indicator-query.png)
 **Evidence:** Intelligence record for AndroSnitch; not a device detection. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png)
 
-![Three-row hostname control passed; not historical mobile telemetry.](evidence/02_APT29_24_galaxy-dns-exact-match-test.png)
+![Three-row hostname control passed; not historical mobile telemetry.](../evidence/02_APT29_24_galaxy-dns-exact-match-test.png)
 **Evidence:** Three-row hostname control passed; not historical mobile telemetry. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/24_galaxy-dns-exact-match-test.png)
 
 ### O-UNC-103 / ARTEX
@@ -111,10 +111,10 @@ Twenty selected original public repo screenshots are included with source links 
 
 [Technique source](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/mitre-attack/README.md)
 
-![Grouped sign-ins; unauthorized access not confirmed.](evidence/13_o-unc-103_06_sign_in_result_counts.png)
+![Grouped sign-ins; unauthorized access not confirmed.](../evidence/13_o-unc-103_06_sign_in_result_counts.png)
 **Evidence:** Grouped sign-ins; unauthorized access not confirmed. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/06_sign_in_result_counts.png)
 
-![Zero Office activity records; mailbox collection not assessed.](evidence/14_o-unc-103_11_office_activity_coverage.png)
+![Zero Office activity records; mailbox collection not assessed.](../evidence/14_o-unc-103_11_office_activity_coverage.png)
 **Evidence:** Zero Office activity records; mailbox collection not assessed. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/11_office_activity_coverage.png)
 
 ### Storm-3429 / Ivanti ITSM
@@ -124,10 +124,10 @@ Twenty selected original public repo screenshots are included with source links 
 
 [Technique source](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/mitre-attack/README.md)
 
-![No exact matches for 26 IP IOCs in the reviewed Graph records.](evidence/15_storm-3429_16_graph_ioc_results.png)
+![No exact matches for 26 IP IOCs in the reviewed Graph records.](../evidence/15_storm-3429_16_graph_ioc_results.png)
 **Evidence:** No exact matches for 26 IP IOCs in the reviewed Graph records. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/16_graph_ioc_results.png)
 
-![Application sign-in IP coverage gap.](evidence/16_storm-3429_12_application_ip_coverage.png)
+![Application sign-in IP coverage gap.](../evidence/16_storm-3429_12_application_ip_coverage.png)
 **Evidence:** Application sign-in IP coverage gap. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/12_application_ip_coverage.png)
 
 ### Patchwork / QuasarRAT
@@ -137,10 +137,10 @@ Twenty selected original public repo screenshots are included with source links 
 
 [Technique source](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/mitre-attack/README.md)
 
-![Authorized sample launch and related file activity.](evidence/17_patchwork_27_noriben_quasarrat_execution_timeline.png)
+![Authorized sample launch and related file activity.](../evidence/17_patchwork_27_noriben_quasarrat_execution_timeline.png)
 **Evidence:** Authorized sample launch and related file activity. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/screenshots/27_noriben_quasarrat_execution_timeline.png)
 
-![Defender-reported threat removal; persistence execution unverified.](evidence/18_patchwork_31_defender_backdoor_persistence_removed.png)
+![Defender-reported threat removal; persistence execution unverified.](../evidence/18_patchwork_31_defender_backdoor_persistence_removed.png)
 **Evidence:** Defender-reported threat removal; persistence execution unverified. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/screenshots/31_defender_backdoor_persistence_removed.png)
 
 ### ClearFake ClickFix / ACR-Amatera
@@ -150,10 +150,10 @@ Twenty selected original public repo screenshots are included with source links 
 
 [Technique source](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md)
 
-![Six TLS sessions to five reported hostnames; no C2 content confirmation.](evidence/03_clearfake-amatera_11_follow_on_tls_matches.png)
+![Six TLS sessions to five reported hostnames; no C2 content confirmation.](../evidence/03_clearfake-amatera_11_follow_on_tls_matches.png)
 **Evidence:** Six TLS sessions to five reported hostnames; no C2 content confirmation. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png)
 
-![Seven positive replay alerts; matches case-specific network indicators.](evidence/04_clearfake-amatera_17_suricata_positive_alert_counts.png)
+![Seven positive replay alerts; matches case-specific network indicators.](../evidence/04_clearfake-amatera_17_suricata_positive_alert_counts.png)
 **Evidence:** Seven positive replay alerts; matches case-specific network indicators. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png)
 
 ### MacFinger / DownTheDRAIN
@@ -163,10 +163,10 @@ Twenty selected original public repo screenshots are included with source links 
 
 [Technique source](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/README.md)
 
-![Correlated file and WebSocket metadata; execution not shown.](evidence/05_macfinger-down-the-drain_08_file_and_websocket_metadata.png)
+![Correlated file and WebSocket metadata; execution not shown.](../evidence/05_macfinger-down-the-drain_08_file_and_websocket_metadata.png)
 **Evidence:** Correlated file and WebSocket metadata; execution not shown. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/screenshots/08_file_and_websocket_metadata.png)
 
-![HTTP 101 confirms protocol upgrade, not external control.](evidence/06_macfinger-down-the-drain_10_websocket_upgrade_response.png)
+![HTTP 101 confirms protocol upgrade, not external control.](../evidence/06_macfinger-down-the-drain_10_websocket_upgrade_response.png)
 **Evidence:** HTTP 101 confirms protocol upgrade, not external control. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/screenshots/10_websocket_upgrade_response.png)
 
 ### RandApp / DotNetAgent
@@ -176,7 +176,7 @@ Twenty selected original public repo screenshots are included with source links 
 
 [Technique source](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/randapp/README.md)
 
-![Published file reputation reference; not a local detection.](evidence/07_randapp_06_virustotal_randapp_arm64.png)
+![Published file reputation reference; not a local detection.](../evidence/07_randapp_06_virustotal_randapp_arm64.png)
 **Evidence:** Published file reputation reference; not a local detection. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/randapp/screenshots/06_virustotal_randapp_arm64.png)
 
 ### HashWhisker
@@ -186,10 +186,10 @@ Twenty selected original public repo screenshots are included with source links 
 
 [Technique source](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/hashwhisker/README.md)
 
-![Exact hash search: zero matches in reviewed process starts.](evidence/08_hashwhisker_43_splunk_exact_hash_search.png)
+![Exact hash search: zero matches in reviewed process starts.](../evidence/08_hashwhisker_43_splunk_exact_hash_search.png)
 **Evidence:** Exact hash search: zero matches in reviewed process starts. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/hashwhisker/screenshots/43_splunk_exact_hash_search.png)
 
-![Network-coverage gap; historical connections not assessed.](evidence/09_hashwhisker_46_splunk_event3_coverage.png)
+![Network-coverage gap; historical connections not assessed.](../evidence/09_hashwhisker_46_splunk_event3_coverage.png)
 **Evidence:** Network-coverage gap; historical connections not assessed. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/hashwhisker/screenshots/46_splunk_event3_coverage.png)
 
 ### RKPRootkit
@@ -199,10 +199,10 @@ Twenty selected original public repo screenshots are included with source links 
 
 [Technique source](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/mitre-attack.md)
 
-![Defender reported detection and quarantine of the Downloads copy.](evidence/10_rkprootkit_32_defender_detection_and_quarantine.png)
+![Defender reported detection and quarantine of the Downloads copy.](../evidence/10_rkprootkit_32_defender_detection_and_quarantine.png)
 **Evidence:** Defender reported detection and quarantine of the Downloads copy. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/screenshots/32_defender_detection_and_quarantine.png)
 
-![Exact native Defender records absent from indexed results.](evidence/11_rkprootkit_44_splunk_defender_records_not_found.png)
+![Exact native Defender records absent from indexed results.](../evidence/11_rkprootkit_44_splunk_defender_records_not_found.png)
 **Evidence:** Exact native Defender records absent from indexed results. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/screenshots/44_splunk_defender_records_not_found.png)
 
 ### njRAT
@@ -212,10 +212,10 @@ Twenty selected original public repo screenshots are included with source links 
 
 [Technique source](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/mitre-attack.md)
 
-![No exact sample match in 11,540 SHA-256-bearing process records.](evidence/19_njrat_10_splunk_sha256_hunt_redacted.png)
+![No exact sample match in 11,540 SHA-256-bearing process records.](../evidence/19_njrat_10_splunk_sha256_hunt_redacted.png)
 **Evidence:** No exact sample match in 11,540 SHA-256-bearing process records. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/10_splunk_sha256_hunt_redacted.png)
 
-![One benign Event 3 delivery validated; not historical network coverage.](evidence/20_njrat_14_splunk_event3_delivery_verified_redacted.png)
+![One benign Event 3 delivery validated; not historical network coverage.](../evidence/20_njrat_14_splunk_event3_delivery_verified_redacted.png)
 **Evidence:** One benign Event 3 delivery validated; not historical network coverage. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/14_splunk_event3_delivery_verified_redacted.png)
 
 ### Defender Email Awareness
@@ -225,7 +225,7 @@ Twenty selected original public repo screenshots are included with source links 
 
 [Technique source](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/defender-email-awareness/mitre-attack.md)
 
-![One benign inbound delivered record; no phishing execution.](evidence/12_defender-email-awareness_02_splunk_delivery_table.png)
+![One benign inbound delivered record; no phishing execution.](../evidence/12_defender-email-awareness_02_splunk_delivery_table.png)
 **Evidence:** One benign inbound delivered record; no phishing execution. [Original screenshot](https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/defender-email-awareness/screenshots/02_splunk_delivery_table.png)
 
 ### Synthetic SOC Escalation

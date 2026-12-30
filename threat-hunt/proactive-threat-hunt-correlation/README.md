@@ -20,6 +20,17 @@ An interactive, color-coded map of known attacker behaviors. For example, if fou
 
 Combine all 10 threat hunts into one matrix and identify shared techniques.
 
+## Project folders
+
+| Folder | Purpose |
+|---|---|
+| [Navigator layers](navigator-layers/) | Downloadable combined and batch JSON files. |
+| [Individual layers](layers/) | Original case mappings used by Python. |
+| [Guides](guides/) | Detailed evidence and manual correlation walkthroughs. |
+| [Data](data/) | Correlation matrix and evidence manifest. |
+| [Screenshots](screenshots/) | Matrix previews and practice screenshots. |
+| [Defender Cases 2–5](defender-cases-2-5/) | Separate incident review and Navigator layer. |
+
 ## Tools and software used
 
 | Tool | Purpose |
@@ -36,7 +47,7 @@ The combined layer includes four named actor or cluster hunts: [APT29](../APT29/
 
 ### Step 2 – Download the ready-made layer
 
-1. Open [Combined_All_Threat_Hunts.json](Combined_All_Threat_Hunts.json).
+1. Open [Combined_All_Threat_Hunts.json](navigator-layers/Combined_All_Threat_Hunts.json).
 2. Click GitHub's **Download raw file** button (download icon).
 3. Save the `.json` file in your Downloads folder.
 
@@ -63,13 +74,13 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 #### Easiest method: Create all 10 individual layers at once
 
-1. Download [All_10_Individual_Layers.json](All_10_Individual_Layers.json) using GitHub's **Download raw file** button.
+1. Download [All_10_Individual_Layers.json](navigator-layers/All_10_Individual_Layers.json) using GitHub's **Download raw file** button.
 2. Close any existing layers in Navigator, then select **Open Existing Layer → Upload from local**.
 3. Open the downloaded file. All ten individual hunt tabs open with their technique scores already set to 10.
 
-**Overview:** One import replaces creating and scoring ten separate layers manually. To view the final correlation, close the source tabs and upload [Combined_All_Threat_Hunts.json](Combined_All_Threat_Hunts.json).
+**Overview:** One import replaces creating and scoring ten separate layers manually. To view the final correlation, close the source tabs and upload [Combined_All_Threat_Hunts.json](navigator-layers/Combined_All_Threat_Hunts.json).
 
-**Want to combine the layers yourself?** Import the [four actor layers](APT_4_Individual_Layers.json) first and the [six campaign/malware layers](Campaign_Malware_6_Individual_Layers.json) second. Combine each batch, save and close its tabs, then combine the two saved totals. This avoids Navigator's ten-active-layer limit. Follow the [manual ten-layer walkthrough](manual-correlation.md#step-5--combine-the-first-four-layers).
+**Want to combine the layers yourself?** Import the [four actor layers](navigator-layers/APT_4_Individual_Layers.json) first and the [six campaign/malware layers](navigator-layers/Campaign_Malware_6_Individual_Layers.json) second. Combine each batch, save and close its tabs, then combine the two saved totals. This avoids Navigator's ten-active-layer limit. Follow the [manual ten-layer walkthrough](guides/manual-correlation.md#step-5--combine-the-first-four-layers).
 
 #### Optional: Creating and scoring the first APT29 layer
 
@@ -85,7 +96,7 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Figure 01B:** The yellow outline and red arrow identify the Score field set to 10. The colored cells show the scored techniques. [Original screenshot](screenshots/02_apt29_scored_techniques_original.png).
 
-**Note:** These screenshots demonstrate the controls using a broader APT29 profile. To reproduce the portfolio correlation, score only the eight case-specific APT29 technique IDs in the [manual guide](manual-correlation.md#step-4--create-the-remaining-nine-layers).
+**Note:** These screenshots demonstrate the controls using a broader APT29 profile. To reproduce the portfolio correlation, score only the eight case-specific APT29 technique IDs in the [manual guide](guides/manual-correlation.md#step-4--create-the-remaining-nine-layers).
 
 ### Step 5 – Read and verify the correlation
 
@@ -102,7 +113,7 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 4. Under **Command and Control**, locate **T1071.001 – Web Protocols**. Hover over the cell to verify its score of **40** and read the case notes. Right-click it for evidence links.
 
-![Figure 02: Combined proactive threat hunts](02_combined_proactive_hunts_matrix.png)
+![Figure 02: Combined proactive threat hunts](screenshots/02_combined_proactive_hunts_matrix.png)
 
 **Figure 02:** Matrix preview of all 10 hunts. Web Protocols has the highest score, appearing in four hunts.
 
@@ -118,7 +129,7 @@ Review the evidence before declaring an incident. For example, the Storm-3429 se
 
 **Figure 03:** The reviewed indicator search did not confirm suspicious activity.
 
-[View all 20 supporting screenshots](detailed-correlation.md#5-evidence-screenshots)
+[View all 20 supporting screenshots](guides/detailed-correlation.md#5-evidence-screenshots)
 
 **Troubleshooting:** If no colors appear, confirm you uploaded the combined JSON instead of creating a blank layer. If a technique is hidden, expand the annotated sub-techniques.
 
@@ -212,7 +223,7 @@ ls -l correlate_hunts.py
 python3 correlate_hunts.py
 ```
 
-**Overview:** Reads the completed hunts in `layers/` and regenerates `Combined_Threat_Hunts.generated.json`. The existing published snapshot remains unchanged.
+**Overview:** Reads the completed hunts in `layers/` and regenerates `navigator-layers/Combined_Threat_Hunts.generated.json`. The existing published snapshot remains unchanged.
 
 **Expected baseline output:**
 
@@ -226,14 +237,14 @@ Highest overlap: 4 hunts
 **Figure 09:** Live Kali test confirms 10 hunts, 31 unique techniques and a highest overlap of four hunts.
 
 ```bash
-ls -lh Combined_Threat_Hunts.generated.json
+ls -lh navigator-layers/Combined_Threat_Hunts.generated.json
 ```
 
 **Overview:** Confirms the combined Navigator layer was created.
 
 ![Figure 10: Generated Navigator file](screenshots/09_automation_verify_generated_layer.png)
 
-**Figure 10:** The generated layer exists (61 KB as displayed in Kali). Local username and file owner/group names are redacted.
+**Figure 10:** The historical test showed the generated layer (61 KB). Current versions save the file in `navigator-layers/`. Local username and file owner/group names are redacted.
 
 ### Step 3 – Add a completed hunt
 
@@ -265,7 +276,7 @@ python3 correlate_hunts.py --add "Example Future Hunt" T1071.001 T1059.001
 
 1. Open [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
 2. Select **Open Existing Layer → Upload from local**.
-3. Open `Combined_Threat_Hunts.generated.json` and sort by descending score.
+3. Open `navigator-layers/Combined_Threat_Hunts.generated.json` and sort by descending score.
 
 **Overview:** Green indicates a technique mapped in four or more hunts. The exact score divided by 10 is the number of hunts. Scores indicate overlap, not attack severity, detection coverage or confirmed compromise.
 
@@ -282,7 +293,7 @@ python3 correlate_hunts.py --add "Example Future Hunt" T1071.001 T1059.001
 Optional terminal verification (requires `jq`):
 
 ```bash
-jq '.techniques[] | select(.score == 50) | {techniqueID, score}' Combined_Threat_Hunts.generated.json
+jq '.techniques[] | select(.score == 50) | {techniqueID, score}' navigator-layers/Combined_Threat_Hunts.generated.json
 ```
 
 **Overview:** Displays only techniques scored 50 in the generated file; the test returned `T1071.001`.
@@ -303,11 +314,11 @@ jq '.techniques[] | select(.score == 50) | {techniqueID, score}' Combined_Threat
 ## Supporting material
 
 - [Automated correlation script](correlate_hunts.py) · [Automation instructions](#automated-correlation-for-future-hunts).
-- [Ready-to-use combined layer](Combined_All_Threat_Hunts.json) · [All 10 individual layers in one file](All_10_Individual_Layers.json) · [Separate layer files](layers/).
-- [Manual ten-layer correlation walkthrough](manual-correlation.md) — create and combine individual layers from scratch.
-- [20 evidence screenshots](detailed-correlation.md#5-evidence-screenshots).
-- [CSV correlation matrix](correlation-matrix.csv) · [Evidence manifest](evidence-manifest.csv).
-- [All 12 portfolio cases, including two training-only exercises](Combined_Portfolio_Including_Controls.json).
+- [Ready-to-use combined layer](navigator-layers/Combined_All_Threat_Hunts.json) · [All 10 individual layers in one file](navigator-layers/All_10_Individual_Layers.json) · [Separate layer files](layers/).
+- [Manual ten-layer correlation walkthrough](guides/manual-correlation.md) — create and combine individual layers from scratch.
+- [20 evidence screenshots](guides/detailed-correlation.md#5-evidence-screenshots).
+- [CSV correlation matrix](data/correlation-matrix.csv) · [Evidence manifest](data/evidence-manifest.csv).
+- [All 12 portfolio cases, including two training-only exercises](navigator-layers/Combined_Portfolio_Including_Controls.json).
 
 ## References
 

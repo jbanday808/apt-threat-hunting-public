@@ -1482,7 +1482,7 @@ Excellent hands-on module covering detection engineering, Splunk, Windows teleme
 ## Supporting material
 
 - [Ghidra debugger setup and troubleshooting](../../troubleshooting/detection-engineering/detection-engineering-cheat-sheet/debugger-setup.md).
-- [Threat hunt comparison guide](../../threat-hunt/proactive-threat-hunt-correlation/manual-correlation.md).
+- [Threat hunt comparison guide](../../threat-hunt/proactive-threat-hunt-correlation/guides/manual-correlation.md).
 
 ### Screenshot evidence and publication scope
 

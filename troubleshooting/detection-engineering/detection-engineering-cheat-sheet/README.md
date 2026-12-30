@@ -25,7 +25,7 @@ The following tables consolidate the documented setup, telemetry and scoring iss
 | Historical event not found in the local Windows log | The event may have been archived, collected elsewhere or aged out. | Review the authorized historical Splunk evidence; do not assume the activity never occurred. |
 | Event displays an unexpected error message within a recorded value | Event formatting may substitute a message for a literal token. | Compare the original structured evidence with a known-good configuration rather than guessing. |
 | Process Monitor has no matching results | Filter, capture timing or activity categories may not match the event. | Review filters, enable the relevant activity category and repeat a benign test. See [Process Monitor](../../../detection-engineering/detection-engineering-cheat-sheet/README.md#step-3--observe-benign-activity-with-process-monitor). |
-| Navigator Create button disabled | Check layer variables, Enterprise version and the layer limit. | Use matching Enterprise versions, the displayed layer variables and no more than ten layers. See [Navigator troubleshooting](../../../threat-hunt/proactive-threat-hunt-correlation/manual-correlation.md#troubleshooting). |
+| Navigator Create button disabled | Check layer variables, Enterprise version and the layer limit. | Use matching Enterprise versions, the displayed layer variables and no more than ten layers. See [Navigator troubleshooting](../../../threat-hunt/proactive-threat-hunt-correlation/guides/manual-correlation.md#troubleshooting). |
 
 ## 3. Ghidra Windows debugger
 

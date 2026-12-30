@@ -4,7 +4,7 @@
 **Date:** December 27, 2026 (HST)  
 **Outcome:** Recreate the correlation across 10 threat hunts and compare 31 unique techniques.
 
-This optional walkthrough teaches analysts to create individual layers and combine their scores. For the quickest method, use the [ready-made combined layer and beginner guide](README.md).
+This optional walkthrough teaches analysts to create individual layers and combine their scores. For the quickest method, use the [ready-made combined layer and beginner guide](../README.md).
 
 ## Overview
 
@@ -40,11 +40,11 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Overview:** Creates the first matrix and names it APT29.
 
-<img src="diagrams/apt29-layer-setup-large-text.svg" alt="Figure 01A: Readable guide to creating the first APT29 Enterprise layer" width="600">
+<img src="../diagrams/apt29-layer-setup-large-text.svg" alt="Figure 01A: Readable guide to creating the first APT29 Enterprise layer" width="600">
 
-[Open full-size diagram](diagrams/apt29-layer-setup-large-text.svg)
+[Open full-size diagram](../diagrams/apt29-layer-setup-large-text.svg)
 
-**Figure 01A:** Simplified view of the layer information, with the name, Enterprise domain and version 20. [Actual Navigator screenshot](screenshots/01_apt29_first_layer.png). The blue outlines in the actual screenshot show selected cells, not verified scores. Before scoring, clear any selections from the full group profile and select only the eight APT29 technique IDs listed in Step 4.
+**Figure 01A:** Simplified view of the layer information, with the name, Enterprise domain and version 20. [Actual Navigator screenshot](../screenshots/01_apt29_first_layer.png). The blue outlines in the actual screenshot show selected cells, not verified scores. Before scoring, clear any selections from the full group profile and select only the eight APT29 technique IDs listed in Step 4.
 
 ### Step 3 – Select and score the mapped techniques
 
@@ -58,11 +58,11 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 
 **Overview:** Assigns 10 points to each of the eight techniques mapped to APT29.
 
-<img src="diagrams/score-control-large-text.svg" alt="Figure 01B: Large-text guide to entering a score of 10" width="600">
+<img src="../diagrams/score-control-large-text.svg" alt="Figure 01B: Large-text guide to entering a score of 10" width="600">
 
-[Open full-size diagram](diagrams/score-control-large-text.svg)
+[Open full-size diagram](../diagrams/score-control-large-text.svg)
 
-**Figure 01B:** Simplified, large-text illustration of the scoring control. [Annotated Navigator screenshot](screenshots/02_apt29_scored_techniques.png) · [Original screenshot](screenshots/02_apt29_scored_techniques_original.png). The actual screenshot demonstrates the control using a broader APT29 profile. To reproduce this correlation, score only the eight case-specific IDs in Step 4. If the broader profile has already been scored, start with a blank layer or clear the unwanted annotations before continuing.
+**Figure 01B:** Simplified, large-text illustration of the scoring control. [Annotated Navigator screenshot](../screenshots/02_apt29_scored_techniques.png) · [Original screenshot](../screenshots/02_apt29_scored_techniques_original.png). The actual screenshot demonstrates the control using a broader APT29 profile. To reproduce this correlation, score only the eight case-specific IDs in Step 4. If the broader profile has already been scored, start with a blank layer or clear the unwanted annotations before continuing.
 
 ### Step 4 – Create the remaining nine layers
 
@@ -70,20 +70,20 @@ Click the **+** tab, select **Create New Layer → Enterprise ATT&CK v20**, then
 
 | No. | Threat hunt | ATT&CK IDs to select | Mapped IDs |
 |---:|---|---|---:|
-| 1 | [APT29 / Midnight Blizzard](../APT29/README.md) | `T1078.004`, `T1098.001`, `T1098.005`, `T1114.002`, `T1189`, `T1528`, `T1539`, `T1550.004` | 8 |
-| 2 | [O-UNC-103 / ARTEX](../o-unc-103/README.md) | `T1078.004`, `T1098.001`, `T1098.003`, `T1114.002`, `T1550.001` | 5 |
-| 3 | [Storm-3429 / Ivanti ITSM](../storm-3429/README.md) | `T1069.003`, `T1078.004`, `T1087.004`, `T1098.001`, `T1114.002`, `T1119`, `T1199`, `T1552.008`, `T1555.006`, `T1580` | 10 |
-| 4 | [Patchwork / QuasarRAT](../patchwork/README.md) | `T1053.005`, `T1204.002` | 2 |
-| 5 | [ClearFake ClickFix / ACR-Amatera](../clearfake-amatera/README.md) | `T1041`, `T1059.001`, `T1071.001`, `T1102.001`, `T1105`, `T1204.004` | 6 |
-| 6 | [MacFinger / DownTheDRAIN](../macfinger-down-the-drain/README.md) | `T1041`, `T1071.001`, `T1105`, `T1204.004` | 4 |
-| 7 | [RandApp / DotNetAgent](../randapp/README.md) | `T1053.005`, `T1204.004`, `T1543.001`, `T1574.001` | 4 |
-| 8 | [HashWhisker](../hashwhisker/README.md) | `T1071.001` | 1 |
-| 9 | [RKPRootkit](../rkprootkit/README.md) | `T1014`, `T1068`, `T1543.003` | 3 |
-| 10 | [njRAT](../njrat/README.md) | `T1041`, `T1059.001`, `T1071.001`, `T1547.001` | 4 |
+| 1 | [APT29 / Midnight Blizzard](../../APT29/README.md) | `T1078.004`, `T1098.001`, `T1098.005`, `T1114.002`, `T1189`, `T1528`, `T1539`, `T1550.004` | 8 |
+| 2 | [O-UNC-103 / ARTEX](../../o-unc-103/README.md) | `T1078.004`, `T1098.001`, `T1098.003`, `T1114.002`, `T1550.001` | 5 |
+| 3 | [Storm-3429 / Ivanti ITSM](../../storm-3429/README.md) | `T1069.003`, `T1078.004`, `T1087.004`, `T1098.001`, `T1114.002`, `T1119`, `T1199`, `T1552.008`, `T1555.006`, `T1580` | 10 |
+| 4 | [Patchwork / QuasarRAT](../../patchwork/README.md) | `T1053.005`, `T1204.002` | 2 |
+| 5 | [ClearFake ClickFix / ACR-Amatera](../../clearfake-amatera/README.md) | `T1041`, `T1059.001`, `T1071.001`, `T1102.001`, `T1105`, `T1204.004` | 6 |
+| 6 | [MacFinger / DownTheDRAIN](../../macfinger-down-the-drain/README.md) | `T1041`, `T1071.001`, `T1105`, `T1204.004` | 4 |
+| 7 | [RandApp / DotNetAgent](../../randapp/README.md) | `T1053.005`, `T1204.004`, `T1543.001`, `T1574.001` | 4 |
+| 8 | [HashWhisker](../../hashwhisker/README.md) | `T1071.001` | 1 |
+| 9 | [RKPRootkit](../../rkprootkit/README.md) | `T1014`, `T1068`, `T1543.003` | 3 |
+| 10 | [njRAT](../../njrat/README.md) | `T1041`, `T1059.001`, `T1071.001`, `T1547.001` | 4 |
 
-**Important:** Score only the IDs in each row at 10. Do not score the same technique's parent unless it is listed. The [CSV matrix](correlation-matrix.csv) provides the evidence status for each ID.
+**Important:** Score only the IDs in each row at 10. Do not score the same technique's parent unless it is listed. The [CSV matrix](../data/correlation-matrix.csv) provides the evidence status for each ID.
 
-**Easiest method:** Open [All_10_Individual_Layers.json](All_10_Individual_Layers.json) using **Open Existing Layer → Upload from local** with no other layers open. All ten pre-scored layer tabs load in one import. For manual combining, close the source tabs and import the [four pre-scored actor layers](APT_4_Individual_Layers.json) and [six pre-scored campaign/malware layers](Campaign_Malware_6_Individual_Layers.json) in separate batches. Then continue to Step 5.
+**Easiest method:** Open [All_10_Individual_Layers.json](../navigator-layers/All_10_Individual_Layers.json) using **Open Existing Layer → Upload from local** with no other layers open. All ten pre-scored layer tabs load in one import. For manual combining, close the source tabs and import the [four pre-scored actor layers](../navigator-layers/APT_4_Individual_Layers.json) and [six pre-scored campaign/malware layers](../navigator-layers/Campaign_Malware_6_Individual_Layers.json) in separate batches. Then continue to Step 5.
 
 ### Step 5 – Combine the first four layers
 
@@ -102,11 +102,11 @@ a+b+c+d
 
 **Overview:** Adds the scores from the four named actor or cluster hunts. A technique contained in three hunts scores 30.
 
-<img src="diagrams/four-actor-hunts-large-text.svg" alt="Figure 01: Large-text view of all 19 techniques in the four named actor hunts" width="600">
+<img src="../diagrams/four-actor-hunts-large-text.svg" alt="Figure 01: Large-text view of all 19 techniques in the four named actor hunts" width="600">
 
-[Open full-size diagram](diagrams/four-actor-hunts-large-text.svg)
+[Open full-size diagram](../diagrams/four-actor-hunts-large-text.svg)
 
-**Figure 01:** Large-text view of the same 19 mapped techniques and their scores, ordered highest first. The top shared score is 30. [Original Navigator-style matrix preview](01_combined_apt_groups_matrix.png).
+**Figure 01:** Large-text view of the same 19 mapped techniques and their scores, ordered highest first. The top shared score is 30. [Original Navigator-style matrix preview](../screenshots/01_combined_apt_groups_matrix.png).
 
 ### Step 6 – Combine the other six layers
 
@@ -148,11 +148,11 @@ a+b
 3. Under **Command and Control**, find **T1071.001 – Web Protocols** and hover over it. Its expected score is **40**.
 4. Under **Initial Access**, **Persistence** or **Collection**, verify the three shared cloud techniques below.
 
-<img src="diagrams/ten-proactive-hunts-large-text.svg" alt="Figure 02: Large-text view of all 31 techniques in the ten proactive threat hunts" width="600">
+<img src="../diagrams/ten-proactive-hunts-large-text.svg" alt="Figure 02: Large-text view of all 31 techniques in the ten proactive threat hunts" width="600">
 
-[Open full-size diagram](diagrams/ten-proactive-hunts-large-text.svg)
+[Open full-size diagram](../diagrams/ten-proactive-hunts-large-text.svg)
 
-**Figure 02:** Large-text view of the final 31 mapped techniques and their scores, ordered highest first. The scores match the [ready-made combined layer](Combined_All_Threat_Hunts.json), which also includes evidence notes and links. [Original Navigator-style matrix preview](02_combined_proactive_hunts_matrix.png).
+**Figure 02:** Large-text view of the final 31 mapped techniques and their scores, ordered highest first. The scores match the [ready-made combined layer](../navigator-layers/Combined_All_Threat_Hunts.json), which also includes evidence notes and links. [Original Navigator-style matrix preview](../screenshots/02_combined_proactive_hunts_matrix.png).
 
 ## Summary of Findings
 
@@ -191,12 +191,12 @@ Save the final layer as `combined_10_proactive_threat_hunts.json`. Capture these
 
 ## Supporting material
 
-- [Ready-made beginner walkthrough](README.md) · [Individual layer JSON files](layers/).
-- [Correlation matrix](correlation-matrix.csv) · [Detailed evidence](detailed-correlation.md#5-evidence-screenshots).
-- [Combined layer for all ten hunts](Combined_All_Threat_Hunts.json).
+- [Ready-made beginner walkthrough](../README.md) · [Individual layer JSON files](../layers/).
+- [Correlation matrix](../data/correlation-matrix.csv) · [Detailed evidence](detailed-correlation.md#5-evidence-screenshots).
+- [Combined layer for all ten hunts](../navigator-layers/Combined_All_Threat_Hunts.json).
 
 ## References
 
 - [Official MITRE ATT&CK Navigator usage guide](https://github.com/mitre-attack/attack-navigator/blob/main/USAGE.md)
 
-[Threat Hunt index](../README.md) · [Return to the main correlation guide](README.md)
+[Threat Hunt index](../../README.md) · [Return to the main correlation guide](../README.md)

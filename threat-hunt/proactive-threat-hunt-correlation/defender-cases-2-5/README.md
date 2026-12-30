@@ -6,7 +6,13 @@
 
 ## Overview
 
-MITRE ATT&CK describes common attacker behaviors. Correlation compares case evidence for similar patterns and helps analysts decide what to investigate next.
+### What is MITRE ATT&CK?
+
+[MITRE ATT&CK](https://attack.mitre.org/) is a cybersecurity reference that organizes common attacker behaviors. A **tactic** describes the goal of an attack, and a **technique** describes a method used to pursue that goal.
+
+**Example:** Ransomware can make files inaccessible by encrypting data. MITRE identifies this behavior as [T1486 – Data Encrypted for Impact](https://attack.mitre.org/techniques/T1486/). Cases 2 and 3 contained ransomware-related detections, making T1486 a shared review lead; no encryption was confirmed.
+
+**Correlation:** Compares case evidence for similar patterns and helps analysts decide what to investigate next.
 
 ## Incident review
 
