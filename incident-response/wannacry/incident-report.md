@@ -23,6 +23,27 @@ The nine-page Case 2 report exported December 29, 2026 at 7:00 PM HST confirms M
 
 **Important distinction:** Although the alert was resolved and the case was closed, the exported evidence table still lists all four file evidence entries as Active. The status of each artifact was not independently reconciled. Manual removal of the known sample and a completed scan do not prove complete eradication.
 
+## What is Attack Disruption?
+
+Attack Disruption is a built-in Microsoft Defender XDR security feature that automatically takes protective action when available security signals indicate an active cyberattack with high confidence. The feature helps limit potential damage while security analysts investigate.
+
+**Example:** If Defender detects behavior consistent with ransomware spreading from a workstation, it can automatically isolate the workstation from most network communication while maintaining required security-management connectivity. Isolation helps protect other computers from potential harm.
+
+### How it works
+
+1. **Detect:** Defender correlates related security warnings to identify a possible attack.
+2. **Contain:** Defender can automatically isolate an affected computer or restrict a suspected compromised account.
+3. **Investigate:** A security analyst reviews the alerts, available evidence and completed response actions.
+4. **Recover:** An authorized security team verifies remediation and recovery before returning affected systems to normal operation.
+
+**[Case 4 example](../defender-attack-disruption/incident-report.md):** Defender completed automatic isolation of the lab endpoint on December 29, 2026. Subsequent connection problems were consistent with isolation. The case was automatically resolved after both alerts were resolved; the exact detection trigger was not conclusively established.
+
+**Case 2 context:** The WannaCry case was handled separately. The verified automatic isolation belongs to Case 4, not Case 2.
+
+**Why It Matters:** Attack Disruption reduces the time between detection and containment and helps limit the possible spread of an attack. Automatic isolation does not prove compromise, and automatic case closure does not verify complete recovery.
+
+**Reference:** [Microsoft Learn – Automatic attack disruption in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption).
+
 ## Timeline of events
 
 All times use Hawaii Standard Time (HST, UTC−10).
