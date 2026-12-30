@@ -10,6 +10,10 @@
 
 **Scope:** Authorized training and defensive analysis. Public examples use benign software or fictional data. Lab assessments, answers, addresses, credentials, recordings and proprietary screenshots remain private.
 
+## WinDbg command reference
+
+[View the complete beginner-friendly command and terminology reference](commands.md), organized into 10 categories with short overviews of commands, options, expressions and API names used during training. Lab-specific assessment details remain private.
+
 ## Tools and software used
 
 | Tool | What it does | How it supported my learning |
