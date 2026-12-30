@@ -6,9 +6,9 @@
 
 ## Incident Response Summary
 
-On December 29, 2026 HST, Microsoft Defender reported suspicious activity on one Windows training endpoint during preparation for an authorized Hack The Box Academy WinDbg lab. The case contained two high-severity alerts. The operator reported decommissioning the lab VM after an earlier, separate device isolation action. Case 5 was subsequently shown as **Closed**, with its classification **Not set**.
+On December 29, 2026 HST, Microsoft Defender reported suspicious activity on one Windows training endpoint during preparation for an authorized Hack The Box Academy WinDbg lab. The case contained two high-severity alerts. The operator reported decommissioning the lab VM after an earlier, separate device isolation action. Case 5 was subsequently shown as **Closed**, classified **Benign Positive – Security Testing**, with both alerts resolved and zero active alerts.
 
-**Outcome:** Inconclusive. The affected guest was reported removed from use, but the exact detection trigger and complete post-detection recovery were not established. The closure status is verified from the case screenshot, not evidence of a benign-positive determination.
+**Outcome:** Recorded case disposition: Benign Positive – Security Testing. The affected guest was reported removed from use; the specific detection trigger and complete post-detection recovery remain unverified. The portal classification records the operator's disposition, not independent proof of root cause.
 
 ## Key findings
 
@@ -21,7 +21,7 @@ On December 29, 2026 HST, Microsoft Defender reported suspicious activity on one
 | Activity window | December 29, 4:44:46–4:50:50 PM HST |
 | Case creation | December 29, approximately 5:28 PM HST |
 | Response context | Earlier isolation verified on the same endpoint under a separate incident, not a confirmed second action for Case 5 |
-| Final case status | Closed; classification Not set |
+| Final case status | Closed; Benign Positive – Security Testing; 0 active alerts |
 
 ## Incident response – Step by step
 
@@ -31,7 +31,7 @@ Review the case title, alert severity, and first and last activity. The case con
 
 ### Step 2 – Analysis
 
-Compare the alert time with the authorized training timeline. The operator reported WinDbg lab preparation and network troubleshooting during the detection period. The alert details do not establish the specific triggering process or successful malicious execution.
+Compare the alert time with the authorized training timeline. The operator reported WinDbg lab preparation and network troubleshooting during the detection period. A historical activity screenshot shows an outbound DNS request to the lab's local resolver. The record is consistent with the reported connectivity troubleshooting, but does not identify the initiating process or establish the trigger for the two EDR alerts. Successful malicious execution was not established.
 
 ### Step 3 – Scope
 
@@ -47,7 +47,7 @@ The operator reported deleting the lab VM. This removes the guest from use as re
 
 ### Step 6 – Closure
 
-The case screenshot shows Closed and classification Not set. Record the disposition as inconclusive unless the triggering evidence supports a different determination. Case closure does not independently establish eradication, recovery or authorization.
+The final case screenshots show Closed, Benign Positive – Security Testing, and zero active alerts. The recorded disposition is distinct from an independently verified determination. Case closure does not independently establish eradication or recovery.
 
 ### Step 7 – Lessons learned
 
