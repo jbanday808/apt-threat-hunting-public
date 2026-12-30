@@ -8,9 +8,21 @@
 
 ## Incident Response Summary
 
-On December 29, 2026 HST, Microsoft Defender detected suspicious activity during authorized HTB Academy WinDbg lab preparation. Case 5 (Incident 147) was **Closed** at 6:02:39 PM HST, with both High severity alerts resolved and zero active alerts.
+**Category:** Suspicious Activity (Microsoft Defender), High severity. [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) describes the authorized training context, not proof of the exact alert trigger.
 
-**Outcome:** Benign Positive – Security Testing. The lab VM was reportedly decommissioned; the exact detection trigger and complete recovery remain unverified.
+**Summary:** On **December 29, 2026 HST**, Microsoft Defender detected suspicious activity during authorized HTB Academy WinDbg lab preparation. Case 5 (Incident 147) was **Closed at 6:02:39 PM HST**, with two High severity alerts resolved and zero active alerts. The recorded disposition was Benign Positive – Security Testing. The operator reported VM decommissioning; the exact detection trigger and complete recovery remain unverified.
+
+**What is an incident report?** A written record of a security investigation, including findings, evidence, response actions and next steps. Training reports must not be presented as confirmed production incidents.
+
+**How to read the results:** Findings describe observed evidence; limitations identify what could not be verified. A detection does not prove successful execution, and closure does not prove complete recovery.
+
+## The 5 Ws
+
+- **Who:** The Cyber Threat Hunter reviewed the training case; no attacker was identified.
+- **What:** Reviewed two EDR alerts, the case timeline and the documented classification.
+- **When:** December 29, 4:44:46–4:50:50 PM HST; case closed at 6:02:39 PM HST.
+- **Where:** One authorized Windows training endpoint and Defender case records.
+- **Why:** Assess suspicious activity in the lab context and document closure and evidence limits.
 
 ## Key findings
 
