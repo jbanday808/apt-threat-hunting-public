@@ -1,14 +1,24 @@
 # TheHive-style malware analysis and forensic training report: WannaCry
 
-**Category:** [CAT 3 – Unsuccessful Activity Attempt](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) (simulated lab label only). This was authorized training, not a formal reportable intrusion.
-
 **Defender case:** [Case ID 2](https://security.microsoft.com/casesv2/incident/2) | Incident ID 126 · Ransomware category · Closed · Benign Positive – Security Testing · Medium severity · 0 active alerts. Authorized portal access is required.
 
 ## Incident Response Summary
 
-On December 25, 2026 HST, Microsoft Defender detected a WannaCry-associated file during authorized malware-analysis training. The analyst verified the file hash, reported manual removal and confirmed a completed scan. Case 2 (Incident 126) was **Closed** at 10:39:27 PM HST with zero active alerts.
+**Category:** Ransomware (Microsoft Defender), Medium severity. [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) describes the authorized lab context. [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) remains an illustrative prevention label, not a formal intrusion designation.
 
-**Outcome:** Benign Positive – Security Testing. No successful ransomware execution or encryption was confirmed; four evidence entries remained marked Active, and complete remediation was unverified.
+**Summary:** On **December 25, 2026 HST**, Microsoft Defender detected a WannaCry-associated file on one Windows lab endpoint. The Cyber Threat Hunter verified the matching hash, reported manual removal and confirmed a completed full scan. Case 2 (Incident 126) closed at **10:39:27 PM HST**, with zero active alerts and a Benign Positive – Security Testing classification. Four file evidence entries remained Active; no successful ransomware execution or complete eradication was established.
+
+**What is an incident report?** A written record of a security investigation, including findings, evidence, response actions and next steps. Training reports must not be presented as confirmed production incidents.
+
+**How to read the results:** Findings describe observed evidence; limitations identify what could not be verified. A detection does not prove successful execution, and closure does not prove complete recovery.
+
+## The 5 Ws
+
+- **Who:** The Cyber Threat Hunter reviewed authorized lab evidence; no attacker was identified.
+- **What:** Investigated one ransomware alert, verified the file identity and reviewed removal and scan results.
+- **When:** December 25, 8:15 AM–8:18 PM HST (recorded activity); case closed at 10:39:27 PM HST.
+- **Where:** One authorized Windows training endpoint; Kali and Windows forensic records.
+- **Why:** Confirm the detection, review remediation and assess potential impact.
 
 ## Microsoft Defender case details – Supporting evidence
 
@@ -73,14 +83,6 @@ All times use Hawaii Standard Time (HST, UTC−10).
 **Priority score example:** The last score of 61 falls within Microsoft's Medium priority range (15–85). Severity is also Medium for the single alert, but priority and severity are independent measures. A score of 61 is not a 61% probability of compromise. [Microsoft incident prioritization guidance](https://learn.microsoft.com/en-us/defender-xdr/prioritize-incident-cases).
 
 **Why It Matters:** A closed case and a resolved alert do not necessarily mean all evidence artifacts have been remediated. Compare case status, file remediation records and recovery evidence before reporting complete cleanup.
-
-## The 5 Ws
-
-- **Who:** Cyber Threat Hunter conducting authorized lab training.
-- **What:** WannaCry file analysis, reverse engineering, Windows monitoring, detection engineering and digital forensics.
-- **When:** December 25, 2026 HST.
-- **Where:** Authorized Kali Linux and Windows 11 lab environments.
-- **Why:** Determine the file's identity, investigate the alert and verify the response.
 
 ## Evidence and limitations
 
