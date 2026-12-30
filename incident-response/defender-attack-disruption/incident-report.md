@@ -8,9 +8,21 @@
 
 ## Incident Response Summary
 
-On December 29, 2026 HST, Microsoft Defender isolated one Windows training endpoint through Attack Disruption. Case 4 (Incident 146) contained two High severity alerts and was automatically **Closed**, with the resolution note recorded at 5:05:18 PM HST and zero active alerts.
+**Category:** Suspicious Activity (Microsoft Defender), High severity. The endpoint belonged to an authorized training lab; the exact detection trigger and formal incident classification remain unverified.
 
-**Outcome:** Classification remains Not Set. Containment was verified; the exact detection trigger and complete recovery remain unverified.
+**Summary:** On **December 29, 2026 HST**, Microsoft Defender automatically isolated one Windows training endpoint through Attack Disruption. Case 4 (Incident 146) contained **two High severity alerts** and was automatically closed, with the resolution note recorded at **5:05:18 PM HST** and zero active alerts. Classification remains Not Set; the exact trigger and complete recovery remain unverified.
+
+**What is an incident report?** A written record of a security investigation, including findings, evidence, response actions and next steps. Training reports must not be presented as confirmed production incidents.
+
+**How to read the results:** Findings describe observed evidence; limitations identify what could not be verified. A detection does not prove successful execution, and closure does not prove complete recovery.
+
+## The 5 Ws
+
+- **Who:** The Cyber Threat Hunter reviewed Defender records; no attacker was identified.
+- **What:** Confirmed the completed automatic isolation and reviewed both resolved EDR alerts.
+- **When:** December 29, 4:23:50–4:27:51 PM HST; automatic resolution note recorded at 5:05:18 PM HST.
+- **Where:** One Windows training endpoint and its Microsoft Defender case records.
+- **Why:** Verify containment and distinguish automatic closure from a confirmed investigation outcome.
 
 ## Key findings
 
