@@ -8,7 +8,7 @@
 
 | Investigation | What the analyst did |
 |---|---|
-| [ID 5 – Suspicious activity incident on one endpoint](defender-suspicious-endpoint-activity/incident-report.md) | Two high-severity EDR alerts; case shown closed with classification not set; decommissioning reported and cause inconclusive. |
+| [ID 5 – Suspicious activity incident on one endpoint](defender-suspicious-endpoint-activity/incident-report.md) | Two high-severity EDR alerts; case closed as Benign Positive – Security Testing; both alerts resolved; root cause unverified. |
 | [ID 3 – Multiple threat families detected including Ransomware](defender-lab-alert-triage/incident-report.md) | Reviewed 40 alerts, 69 evidence records, prevention and quarantine status, separate isolation, and closure criteria. |
 | [Patchwork / QuasarRAT](patchwork/incident-report.md) | Local evidence, Defender removal, root cause and cloud-hunt limitations. |
 | [WannaCry](wannacry/incident-report.md) | Unsuccessful launch, evidence review and case disposition. |
