@@ -197,25 +197,25 @@ Use the **WinDbg Command** window in an authorized benign debugging session.
 
 ## Selected commands practiced during the module
 
-The following command patterns come from my training notes, with lab-specific values replaced by neutral examples. Use a known harmless program for live inspection or an authorized recorded session for TTD.
+The following command patterns come from my training notes, with lab-specific values replaced by neutral examples. Use a known harmless program for live inspection or an authorized recorded session for TTD. Section numbers come from the recorded training notes; supplemental examples without an explicit lesson number are labeled separately.
 
-| Command | Short overview |
-|---|---|
-| `lm m notepad` | Confirms the selected program is loaded and shows its memory range. |
-| `lmvm notepad` | Displays detailed module and image-size information. |
-| `!dh -h` | Checks which image-header options the installed debugger supports. |
-| `!dh -i MODULE_ADDRESS` | Lists imported functions, when supported. |
-| `!dh -e MODULE_ADDRESS` | Lists exported functions, when supported. |
-| `x MODULE!PATTERN` | Searches symbols using a selected module and name pattern. |
-| `dx -r1 Debugger.LastEvent` | Reviews the most recent recorded debugger event. |
-| `dx @$curprocess.Name` | Confirms the selected process name. |
-| `dx -r1 @$curprocess.Attributes.CurrentDirectory` | Displays the current working folder. |
-| `dx @$curprocess.Threads.Count(),d` | Counts threads and displays the result in decimal. |
-| `dx -r2 @$curthread.Stack` | Displays the selected thread's call trail. |
-| `dx @$curprocess.Modules.Last().Contents.Exports` | Displays the exports of the final listed module, if available. |
-| `dx @$cursession.TTD` | Opens analysis objects for an existing Time Travel Debugging recording. |
-| `!tt POSITION` | Moves to a selected position in an authorized recording. |
-| `.scriptload SCRIPT_PATH` | Loads a reviewed debugger script from an approved location. |
+| Command | Module section(s) | Topic | Short overview |
+|---|---|---|---|
+| `lm m notepad` | 2, 3 | Modules and image identification | Confirms the selected program is loaded and shows its memory range. |
+| `lmvm notepad` | 2 | Detailed module information | Displays detailed module and image-size information. |
+| `!dh -h` | 2 | Image-header help | Checks which image-header options the installed debugger supports. |
+| `!dh -i MODULE_ADDRESS` | 2 | Imported functions | Lists imported functions, when supported. |
+| `!dh -e MODULE_ADDRESS` | 2 | Exported functions | Lists exported functions, when supported. |
+| `x MODULE!PATTERN` | 2; supplemental reference | Symbol and function searches | Searches symbols using a selected module and name pattern. |
+| `dx -r1 Debugger.LastEvent` | 5 | Debugger data model | Reviews the most recent recorded debugger event. |
+| `dx @$curprocess.Name` | 5 | Current process | Confirms the selected process name. |
+| `dx -r1 @$curprocess.Attributes.CurrentDirectory` | 5 | Process attributes | Displays the current working folder. |
+| `dx @$curprocess.Threads.Count(),d` | Supplemental reference (related to 5) | Thread count | Counts threads and displays the result in decimal. |
+| `dx -r2 @$curthread.Stack` | 5 | Thread stack | Displays the selected thread's call trail. |
+| `dx @$curprocess.Modules.Last().Contents.Exports` | Supplemental reference (related to 5–6) | Module exports | Displays the exports of the final listed module, if available. |
+| `dx @$cursession.TTD` | 7 | Time Travel Debugging | Opens analysis objects for an existing Time Travel Debugging recording. |
+| `!tt POSITION` | 7, 8 | Recorded-session navigation | Moves to a selected position in an authorized recording. |
+| `.scriptload SCRIPT_PATH` | 12 | JavaScript debugger scripting | Loads a reviewed debugger script from an approved location. |
 
 **Why it matters:** The command examples demonstrate how to validate a module, review its structure, organize session information and interpret recorded evidence. Verify current-session addresses and supported options before drawing conclusions.
 
