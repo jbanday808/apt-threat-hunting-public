@@ -32,6 +32,31 @@ The separate 40-row alert CSV corroborated the case report's severity distributi
 
 Alert-level category labels provide additional context but do not establish successful execution or confirmed MITRE ATT&CK technique activity. The raw CSV remains private.
 
+## Timeline of events
+
+All times use Hawaii Standard Time (HST, UTC−10). Activity timestamps describe when events occurred; case timestamps describe when Defender grouped and reviewed the alerts.
+
+| Date | Time (HST) | Event | Evidence |
+|---|---|---|---|
+| Dec 25, 2026 | 9:30:34 PM | Earlier full antivirus scan completed. | Prior scan record; before the detection cluster. |
+| Dec 25, 2026 | 9:30:55 PM | First case alert activity; one completed file quarantine recorded. | Alert export and file action details. |
+| Dec 25, 2026 | 9:31:49 PM | Last case alert activity; 40 alerts recorded over approximately 54 seconds. | Alert export. |
+| Dec 29, 2026 | 4:24:26 PM | Defender created Case 3; severity increased from Informational to Low. | Case activity log. |
+| Dec 29, 2026 | 4:24:27 PM | Automated correlation raised severity from Low to Medium, then High. | Case activity log. |
+| Dec 29, 2026 | 4:24:29 PM | Initial priority score set to 87. | Case activity log. |
+| Dec 29, 2026 | 4:24:39 PM | Priority score changed from 87 to 86, then to 88. | Case activity log. |
+| Dec 29, 2026 | 4:24:48 PM | Priority score changed from 88 to 87. | Case activity log. |
+| Dec 29, 2026 | 4:24:52 PM | Priority score changed from 87 to 86. | Case activity log. |
+| Dec 29, 2026 | 4:24:59 PM | Priority score changed from 86 to 87. | Case activity log. |
+| Dec 29, 2026 | 4:33 PM | Automatic device isolation completed under a separate EDR incident. | Defender Action Center; not a Case 3 action. |
+| Dec 29, 2026 | 5:15:35 PM | Case assigned for investigation. | Case activity log. |
+| Dec 29, 2026 | 5:15:40 PM | Priority score increased from 87 to 89. | Case activity log. |
+| Dec 29, 2026 | 5:28 PM | Case report exported with 40 active alerts and 69 prevented file evidence entries. | 19-page report, including activity log on pages 18–19. |
+| Dec 29, 2026 | Approximately 5:48 PM | Case closure reported by the lab operator. | Operator report; exact portal closure time unverified. |
+| Dec 29, 2026 | By approximately 5:53 PM | Lab operator reported deleting the affected VM. | Operator report; exact deletion time unverified. |
+
+**Timeline summary:** Defender recorded the initial alert activity on December 25 and created the case on December 29. Automated severity changes, analyst assignment, evidence review and reported closure provide a clear record of the response. Case creation and priority changes do not indicate additional malware execution.
+
 ## Seven-step incident response
 
 ### Step 1 – Preparation
