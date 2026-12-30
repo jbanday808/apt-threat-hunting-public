@@ -2,9 +2,22 @@
 
 **Category:** [CAT 3 – Unsuccessful Activity Attempt](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) (simulated lab label only). This was authorized training, not a formal reportable intrusion.
 
-**Defender case:** Closed · Benign Positive · Medium severity · 0 active alerts.
+**Defender case:** [Case ID 2](https://security.microsoft.com/casesv2/incident/2) | Incident ID 126 · Ransomware category · Closed · Benign Positive · Medium severity · 0 active alerts. Authorized portal access is required.
 
 **Summary:** On December 25, 2026 HST, the Cyber Threat Hunter analyzed `sghvvx2mz.exe`, a WannaCry-associated 64-bit Windows DLL. Using Kali Linux, Ghidra, Sysmon, Noriben, YARA and Autopsy, the analyst verified 16 evidence files and recovered four training-image files. Microsoft Defender confirmed the matching malicious file. The analyst reported manual removal, verified completion of a full antivirus scan and closed the case. No successful ransomware execution, encryption or production compromise was confirmed.
+
+## Microsoft Defender case details – Supporting evidence
+
+The December 25 case details screenshot confirms Case ID 2, Incident ID 126 and the Ransomware category. Saved closing notes document the matching file hash, manual file removal, checks for remaining known copies and active threats, and a completed antivirus scan. The raw screenshot is retained privately because it contains an account identifier.
+
+| Event | Date and time (HST) |
+|---|---|
+| First recorded activity | Dec 25, 2026, 8:15 AM |
+| Last recorded activity | Dec 25, 2026, 8:18 PM |
+| Case created | Dec 25, 2026, 8:18 PM |
+| Case last updated | Dec 25, 2026, 10:39 PM |
+
+**Evidence limitation:** Last updated time is not necessarily the exact closure time. Ransomware detection does not establish ransomware execution, encryption or compromise.
 
 ## The 5 Ws
 
