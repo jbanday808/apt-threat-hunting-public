@@ -1,0 +1,81 @@
+# ID 3: Multiple threat families detected including Ransomware on one endpoint
+
+[Incident Response](../README.md) · [Detection Engineering](../../detection-engineering/README.md) · [Repository home](../../README.md)
+
+**Author:** James Banday | **Environment:** Authorized cybersecurity training | **Tool:** Microsoft Defender XDR / Defender for Endpoint
+
+**Status:** Investigation documented; final closure pending verification of complete remediation and post-detection recovery evidence.
+
+## Overview
+
+On December 25, 2026 HST, Microsoft Defender Antivirus detected multiple suspicious and malicious training-related files on one Windows 11 lab endpoint. A case generated on December 29 grouped activity from the earlier investigation. I reviewed the 19-page case report, compared alert and evidence records, examined response actions, and separated the earlier case from a later endpoint isolation incident.
+
+## Key findings
+
+| Evidence | Verified result | Meaning |
+|---|---:|---|
+| Alerts | 40/40 active at report generation | Alert status requires analyst review. |
+| Severity | 24 informational, 12 low, 3 medium, 1 high | Prioritize higher-severity findings without ignoring lower-severity evidence. |
+| Categories | 5 | Exploit, malware, ransomware, suspicious activity and unwanted software. |
+| Impacted assets | 1 lab endpoint | No additional asset was listed in the reviewed case. |
+| File evidence records | 69 | Report counts reflect evidence entries, not necessarily unique files. |
+| Prevention status | 69/69 prevented | Defender reported prevention for every listed file evidence entry. |
+| File verdicts | 68 malicious, 1 suspicious | Verdicts reflect Defender's assessment, not proof of execution. |
+| Activity period | 54 seconds | A concentrated cluster of detection activity on December 25. |
+| MITRE ATT&CK tactics | 0 mapped in the report | No runtime technique execution established by the case report. |
+
+**Important:** The case report establishes prevention, not successful ransomware execution or proof of complete endpoint cleanup. Multiple threat families were detected; attribution of every detection to WannaCry is not established. The separately documented [WannaCry investigation](../wannacry/incident-report.md) remains a distinct case.
+
+## Seven-step incident response
+
+| Step | Action | Finding or status |
+|---|---|---|
+| 1. Preparation | Identify the authorized training scope and preserve original evidence. | One Windows lab endpoint; original private report retained. |
+| 2. Identification | Review the case overview, chronology and alert severity. | 40 active alerts across five categories. |
+| 3. Analysis | Correlate alert records with file evidence and training context. | 69 prevented records; operator reported that detected tools belonged to authorized training. Exact file provenance requires verification. |
+| 4. Containment | Review endpoint response actions and preserve isolation. | A separate December 29 EDR incident recorded completed automatic device isolation on the matching lab endpoint. |
+| 5. Eradication | Check artifact remediation and Action Center history. | Completed quarantine verified for one reported artifact. All 69 entries show prevention; complete remediation history remains to be reconciled. |
+| 6. Recovery | Review antivirus scan timing, subsequent telemetry and clean-state evidence. | Operator reported a clean full scan. The previously documented December 25 scan ended shortly before the later detection cluster, so a post-detection scan result and time require confirmation. |
+| 7. Lessons learned | Document scope, evidence limitations and closure criteria. | Avoid alert suppression and automatic closure. Retain the case until required checks are complete. |
+
+## Separate finding: Automatic attack disruption
+
+During preparation for additional WinDbg training on December 29, DNS resolution succeeded while HTTPS connections failed. Endpoint records subsequently confirmed that Microsoft Defender had completed a device isolation action under a separate high-priority EDR incident. The matching endpoint identity and completed action support isolation as the explanation for the restricted network connection.
+
+**What is device isolation?** A security response that restricts network communication from an affected computer while retaining necessary security-management communication.
+
+**Why it matters:** Isolation helps limit potential spread while an analyst investigates. The later EDR incident requires independent review; prevention records from the December 25 case do not establish the cause or resolution of the December 29 incident. No isolation-release action, disabled protection or network bypass was performed as part of this report.
+
+## Alert fine-tuning and validation
+
+The objective is to reduce duplicated analyst effort without reducing meaningful security coverage.
+
+- Review the full alert list and group related records by authorized lab scope and activity period.
+- Confirm evidence provenance, prevention results, response action status and scan timing.
+- Record an evidence-backed disposition for each alert; preserve visibility of genuine malware detections.
+- Test proposed tuning in harmless, synthetic data and review the effect on detection coverage, with human approval.
+- Do not suppress malware alerts or automatically resolve unresolved incidents.
+
+## Closure review
+
+- [x] Reviewed 40 case alerts and five categories in the exported case report.
+- [x] Reconciled 69 listed file evidence entries and prevention verdicts.
+- [x] Confirmed one completed quarantine action and separate endpoint isolation.
+- [ ] Confirm file provenance and remediation status for relevant artifacts.
+- [ ] Confirm a clean scan and recovery evidence after the relevant detections.
+- [ ] Confirm authorized security-testing disposition with the responsible security owner.
+
+**Provisional disposition:** Reported authorized security training, with prevention documented; closure pending. Accurate detections of training artifacts should not automatically be classified as false positives.
+
+## Why It Matters
+
+This investigation demonstrates practical endpoint alert triage, evidence correlation, containment verification and incident response documentation. A reliable analyst distinguishes a detection from execution, prevention from verified remediation, and case closure from endpoint recovery. Clear findings and limitations support better decisions without compromising alert coverage.
+
+## References
+
+- [Microsoft Defender XDR: Investigate alerts](https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts)
+- [Microsoft Defender XDR: Manage incident cases](https://learn.microsoft.com/defender-xdr/manage-incident-cases)
+- [Microsoft Defender: Action Center remediation history](https://learn.microsoft.com/en-us/defender-endpoint/auto-investigation-action-center)
+- [Microsoft Defender XDR: Automatic attack disruption](https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption)
+
+**Evidence handling:** Public summary contains aggregate counts and sanitized findings only. Private case reports, tenant and endpoint identifiers, account details, addresses, full file paths, and raw detection evidence are not included.
