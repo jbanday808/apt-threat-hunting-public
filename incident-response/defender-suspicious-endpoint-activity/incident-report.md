@@ -8,9 +8,9 @@
 
 ## Incident Response Summary
 
-**Category:** Suspicious Activity; High severity. [CAT 0: Training and Exercises](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) describes the authorized lab context only.
+**Category:** Suspicious Activity, High severity; [CAT 0: Training and Exercises](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) describes the authorized lab context only.
 
-**Summary:** On **December 29, 2026 HST**, Defender detected suspicious activity during authorized HTB Academy WinDbg lab preparation. Case 5 was **closed as Benign Positive – Security Testing** with both High severity alerts resolved and zero active alerts.
+**Summary:** On **December 29, 2026 HST**, Defender detected suspicious activity during authorized HTB Academy WinDbg lab preparation and Case 5 was **closed as Benign Positive – Security Testing**, with both High alerts resolved and zero active alerts.
 
 **What is an incident report?** A written record of a security investigation and its findings.
 

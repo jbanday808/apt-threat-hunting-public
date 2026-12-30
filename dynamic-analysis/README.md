@@ -2,15 +2,15 @@
 
 [Repository home](../README.md)
 
-**What is dynamic analysis?** Dynamic analysis means observing software activity while it is running. For example, analysts can examine existing monitoring records to determine whether a process started or accessed a file. The following guides use preserved observations and harmless monitoring controls, not instructions to execute malware.
+**What is dynamic analysis?** Observing program activity through recorded behavior or harmless lab exercises.
 
 ## Step-by-step guides
 
-| Investigation | What the analyst did |
+| Guide | Focus |
 |---|---|
-| [WinDbg – Introduction to Dynamic Analysis](windbg/README.md) | Professional development in progress: modules, memory, RPC evidence, data-model filtering, TTD and scripting. |
-| [Patchwork / QuasarRAT](patchwork/README.md) | Noriben, Sysmon and Defender: review recorded process and file activity. |
-| [WannaCry](wannacry/README.md) | Review the unsuccessful launch attempt and harmless monitoring records. |
-| [RKPRootkit](rkprootkit/README.md) | Review Windows monitoring evidence and benign controls. |
+| [WinDbg – Introduction to Dynamic Analysis](windbg/README.md) | Debugger modules, structures, TTD; training in progress |
+| [Patchwork / QuasarRAT](patchwork/README.md) | Recorded process and file activity |
+| [WannaCry](wannacry/README.md) | Recorded activity and unsuccessful launch |
+| [RKPRootkit](rkprootkit/README.md) | Windows monitoring evidence |
 
-**How to use this section:** Open a guide to find its commands, evidence, findings and limitations. Detailed guides are organized by discipline; shared evidence and case overviews remain available in the original case folders.
+Review preserved observations; use only authorized lab evidence.

@@ -8,9 +8,9 @@
 
 ## Incident Response Summary
 
-**Category:** Suspicious Activity; High severity. Authorized lab endpoint; the detection trigger is unconfirmed.
+**Category:** Suspicious Activity, High severity; the detection trigger remains unverified.
 
-**Summary:** On **December 29, 2026 HST**, Defender automatically isolated one Windows training endpoint. Case 4 contained **two High severity EDR alerts** and automatically closed with both alerts resolved.
+**Summary:** On **December 29, 2026 HST**, Defender confirmed automatic isolation of one lab endpoint and closed Case 4 automatically with **two High alerts resolved**, zero active alerts and classification Not Set.
 
 **What is an incident report?** A written record of a security investigation and its findings.
 

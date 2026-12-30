@@ -8,9 +8,9 @@
 
 ## Incident Response Summary
 
-**Category:** Exploit, Malware, Ransomware, Suspicious Activity and Unwanted Software; High severity. [CAT 0: Training and Exercises](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) (reported training context); [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) is illustrative only.
+**Category:** High severity across five threat categories; [CAT 0: Training and Exercises](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) describes the reported lab context and [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) is illustrative only.
 
-**Summary:** On **December 25, 2026 HST**, Defender detected suspicious training files. The Cyber Threat Hunter reviewed **40 alerts and 69 prevented file evidence entries**. Case 3 was reported closed on December 29; saved closing notes record Benign Positive – Security Testing.
+**Summary:** On **December 25, 2026 HST**, Defender detected suspicious training files; the analyst reviewed **40 alerts and 69 prevented evidence entries**, verified one quarantine and reported Case 3 closed on December 29.
 
 **What is an incident report?** A written record of a security investigation and its findings.
 

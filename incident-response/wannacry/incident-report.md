@@ -8,9 +8,9 @@
 
 ## Incident Response Summary
 
-**Category:** Ransomware; Medium severity. [CAT 0: Training and Exercises](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) (authorized lab); [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) is an illustrative label, not a formal intrusion designation.
+**Category:** Ransomware, Medium severity; [CAT 0: Training and Exercises](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) applies to the authorized lab and [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) is illustrative only.
 
-**Summary:** On **December 25, 2026 HST**, Defender detected one WannaCry-associated file. A matching SHA-256, reported manual removal and completed antivirus scan supported the investigation. **Case 2 closed as Benign Positive – Security Testing** with zero active alerts.
+**Summary:** On **December 25, 2026 HST**, Defender detected a WannaCry-associated file; the analyst verified the hash, reported removal, confirmed a full scan and closed Case 2 as **Benign Positive – Security Testing**, with zero active alerts.
 
 **What is an incident report?** A written record of a security investigation and its findings.
 
