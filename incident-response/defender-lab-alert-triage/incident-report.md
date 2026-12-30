@@ -36,15 +36,47 @@ Alert-level category labels provide additional context but do not establish succ
 
 ## Seven-step incident response
 
-| Step | Action | Finding or status |
-|---|---|---|
-| 1. Preparation | Identify the authorized training scope and preserve original evidence. | One Windows lab endpoint; original private report retained. |
-| 2. Identification | Review the case overview, chronology and alert severity. | 40 active alerts across five categories. |
-| 3. Analysis | Correlate alert records with file evidence and training context. | 69 prevented records; operator reported that detected tools belonged to authorized training. Exact file provenance requires verification. |
-| 4. Containment | Review endpoint response actions and preserve isolation. | A separate December 29 EDR incident recorded completed automatic device isolation on the matching lab endpoint. |
-| 5. Eradication | Check artifact remediation and Action Center history. | Completed quarantine verified for one reported artifact. All 69 entries show prevention; complete remediation history remains to be reconciled. |
-| 6. Recovery | Review antivirus scan timing, subsequent telemetry and clean-state evidence. | Operator reported a clean full scan. The previously documented December 25 scan ended shortly before the later detection cluster, so a post-detection scan result and time require confirmation. |
-| 7. Lessons learned | Document scope, evidence limitations and closure criteria. | Avoid alert suppression and automatic closure. Retain the case until required checks are complete. |
+### Step 1 – Preparation
+
+**Action:** Identify the authorized training scope and preserve original evidence.
+
+**Finding:** One Windows lab endpoint; original private report retained.
+
+### Step 2 – Identification
+
+**Action:** Review the case, timeline and alert severity.
+
+**Finding:** 40 active alerts across five threat categories.
+
+### Step 3 – Analysis
+
+**Action:** Compare alert records with file evidence and the training context.
+
+**Finding:** 69 file evidence records were marked Prevented. The operator reported authorized training activity; exact file provenance still requires verification.
+
+### Step 4 – Containment
+
+**Action:** Review endpoint response actions and preserve isolation.
+
+**Finding:** A separate December 29 EDR incident confirmed completed device isolation on the same lab endpoint.
+
+### Step 5 – Eradication
+
+**Action:** Review file remediation and Action Center history.
+
+**Finding:** Completed quarantine was verified for one artifact. All 69 evidence entries showed prevention, but complete remediation history still requires review.
+
+### Step 6 – Recovery
+
+**Action:** Confirm a clean scan after the detections and review follow-up activity.
+
+**Finding:** The operator reported a clean full scan. The previously documented December 25 scan ended before the detection cluster; post-detection scan timing and results require confirmation.
+
+### Step 7 – Lessons Learned
+
+**Action:** Document evidence, limitations and closure criteria.
+
+**Finding:** Keep alerts visible and retain the case until required checks are complete.
 
 ## Separate finding: Automatic attack disruption
 
