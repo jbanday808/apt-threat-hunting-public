@@ -43,6 +43,7 @@
 
 | Investigation | What the analyst did |
 |---|---|
+| [Defender XDR lab alert triage](../incident-response/defender-lab-alert-triage/incident-report.md) | Reviewed 40 alerts and 69/69 prevented file evidence records; documented evidence-led tuning and containment validation. |
 | [Patchwork / QuasarRAT](patchwork/README.md) | Exact-sample YARA rule and Microsoft Defender KQL. |
 | [WannaCry](wannacry/README.md) | YARA and SPL detection examples. |
 | [BLINDINGCAN research analyzer](blindingcan/README.md) | Published-research indicators and defensive query guidance. |
