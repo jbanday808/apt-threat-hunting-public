@@ -6,9 +6,7 @@
 
 ## Incident Response Summary
 
-On December 25, 2026 HST, Microsoft Defender Antivirus detected training-related suspicious and malicious files on one Windows 11 lab endpoint. I reviewed the 19-page case report and reconciled 40 alerts and 69 prevented file evidence records. The lab operator reported closing Case 3 on December 29 following authorized HTB Academy training; final portal status and post-detection recovery evidence have not been independently verified. The separate December 29 device isolation incident remains under investigation.
-
-**Training classification:** [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) is an illustrative prevention reference. CAT 0 – Training and Exercises more accurately describes the authorized lab context. Prevention alone does not establish unauthorized access attempts or a formal CAT 3 event.
+On December 25, 2026 HST, Microsoft Defender Antivirus detected training-related suspicious and malicious files on one Windows 11 lab endpoint. I reviewed the 19-page case report and reconciled 40 alerts and 69 prevented file evidence records, documenting [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) as an illustrative training reference for prevented activity, not a formal incident designation. The lab operator reported closing Case 3 on December 29 following authorized HTB Academy training; final portal status and post-detection recovery evidence have not been independently verified. The separate December 29 device isolation incident remains under investigation.
 
 **Status:** Closed (operator-reported, December 29, 2026); residual recovery verification documented below.
 
