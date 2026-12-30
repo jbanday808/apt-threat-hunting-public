@@ -4,13 +4,13 @@
 
 **Author:** James Banday | **Environment:** Authorized cybersecurity training | **Tool:** Microsoft Defender XDR / Defender for Endpoint
 
-**Training classification reference:** [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52), illustrative only. CAT 3 describes an unauthorized access attempt stopped by defenses. This authorized lab exercise is more accurately described as CAT 0 – Training and Exercises under the same historical reference. Antivirus prevention alone does not establish a formal CAT 3 event or reportable intrusion.
+## Incident Response Summary
 
-**Status:** Investigation documented; final closure pending verification of complete remediation and post-detection recovery evidence.
+On December 25, 2026 HST, Microsoft Defender Antivirus detected training-related suspicious and malicious files on one Windows 11 lab endpoint. I reviewed the 19-page case report and reconciled 40 alerts and 69 prevented file evidence records. The lab operator reported closing Case 3 on December 29 following authorized HTB Academy training; final portal status and post-detection recovery evidence have not been independently verified. The separate December 29 device isolation incident remains under investigation.
 
-## Overview
+**Training classification:** [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) is an illustrative prevention reference. CAT 0 – Training and Exercises more accurately describes the authorized lab context. Prevention alone does not establish unauthorized access attempts or a formal CAT 3 event.
 
-On December 25, 2026 HST, Microsoft Defender Antivirus detected multiple suspicious and malicious training-related files on one Windows 11 lab endpoint. A case generated on December 29 grouped activity from the earlier investigation. I reviewed the 19-page case report, compared alert and evidence records, examined response actions, and separated the earlier case from a later endpoint isolation incident.
+**Status:** Closed (operator-reported, December 29, 2026); residual recovery verification documented below.
 
 ## Key findings
 
@@ -76,7 +76,7 @@ Alert-level category labels provide additional context but do not establish succ
 
 **Action:** Document evidence, limitations and closure criteria.
 
-**Finding:** Keep alerts visible and retain the case until required checks are complete.
+**Finding:** The operator reported case closure. Preserve the original case history, confirm residual recovery checks and keep detection coverage intact.
 
 ## Separate finding: Automatic attack disruption
 
@@ -120,16 +120,17 @@ Use Microsoft Defender from a known-clean, authorized management device. Work wi
 
 **What is Benign Positive?** An accurate security detection associated with verified, authorized activity rather than an unauthorized attack. For example, a security-testing artifact can trigger a valid warning during a controlled lab exercise. Not every alert in a lab is automatically benign; verify each finding before classification.
 
-## Closure review
+## Closure and recovery review
 
 - [x] Reviewed 40 case alerts and five categories in the exported case report.
 - [x] Reconciled 69 listed file evidence entries and prevention verdicts.
 - [x] Confirmed one completed quarantine action and separate endpoint isolation.
+- [x] Recorded operator-reported case closure on December 29, 2026.
 - [ ] Confirm file provenance and remediation status for relevant artifacts.
 - [ ] Confirm a clean scan and recovery evidence after the relevant detections.
 - [ ] Confirm authorized security-testing disposition with the responsible security owner.
 
-**Provisional disposition:** Reported authorized security training, with prevention documented; closure pending. Accurate detections of training artifacts should not automatically be classified as false positives.
+**Disposition:** Closed as reported by the lab operator. Authorized security training and file prevention were documented; final portal status, determination and complete post-detection recovery evidence remain unverified. Do not infer endpoint recovery or release of isolation from the reported closure.
 
 ## Why It Matters
 
