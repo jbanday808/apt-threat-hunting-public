@@ -4,9 +4,11 @@
 
 **Author:** James Banday | **Environment:** Authorized cybersecurity training lab | **Tool:** Microsoft Defender XDR
 
+**Microsoft Defender reference:** [Case ID 4](https://security.microsoft.com/casesv2/incident/4) | Incident ID 146. Authorized portal access is required.
+
 ## Incident Response Summary
 
-Microsoft Defender automatically isolated one lab endpoint on December 29, 2026. Case 4 (Incident 146) concerns the earlier isolation event, distinct from Cases 3 and 5. The case details show automatic resolution after all associated alerts were resolved. The specific detection trigger and complete recovery remain unverified.
+Microsoft Defender automatically isolated one lab endpoint on December 29, 2026. Case 4 (Incident 146) concerns the earlier isolation event, distinct from Cases 3 and 5. The ten-page report exported December 29 at 7:01 PM HST confirms automatic resolution after both High severity alerts were resolved. The specific detection trigger and complete recovery remain unverified.
 
 | Evidence | Recorded finding |
 |---|---|
@@ -14,11 +16,15 @@ Microsoft Defender automatically isolated one lab endpoint on December 29, 2026.
 | Incident ID | 146 |
 | Incident category | SuspiciousActivity (Suspicious Activity) |
 | Severity | High |
-| Priority score | 59 (Medium priority), observed in the case screenshot |
+| Priority score | Initial 26; last recorded 59 (Medium priority) |
+| Alerts | Two High severity EDR alerts, both resolved; 0/2 active |
+| Alert titles | Potential human-operated malicious activity; Compromised device (attack disruption) |
+| Evidence records and MITRE ATT&CK tactics | None listed in the exported report |
 | Status | Closed |
-| Classification | Not Set |
+| Classification | Not Set (Unknown in report) |
+| Determination | Unknown |
 | Containment | Device isolation completed by automatic attack disruption |
-| Closure | Automatically resolved when all associated alerts were resolved |
+| Closure | Automatically resolved; closing note recorded 5:05:18 PM HST |
 
 **Category vs. classification:** The category describes suspicious behavior reported by Defender. The classification records the investigation outcome. The menu contains Not Set, True Positive, Benign Positive and False Positive; SuspiciousActivity is a separate category, not a classification choice.
 
@@ -26,17 +32,39 @@ Microsoft Defender automatically isolated one lab endpoint on December 29, 2026.
 
 All times use Hawaii Standard Time (HST, UTC−10).
 
-| Date | Time | Recorded event |
-|---|---|---|
-| Dec 29, 2026 | 4:23:50–4:27:51 PM | First and last activity in the incident action details. |
-| Dec 29, 2026 | 4:33 PM | Case created; automated endpoint isolation submitted and recorded as completed. |
-| Dec 29, 2026 | 5:07 PM | Latest update displayed in case details. Closing notes report automatic resolution after all alerts were resolved; exact closure timestamp is not established by the screenshot. |
-| Dec 29, 2026 | Later that evening | Closed status, High severity and Not Set classification observed. The operator previously reported removing the lab VM. |
+| Date | Time | Recorded event | Evidence |
+|---|---|---|---|
+| Dec 29, 2026 | 4:23:50–4:27:51 PM | First and last activity in the incident action details. | Action details. |
+| Dec 29, 2026 | 4:33:40 PM | Defender created Case 4. | Activity log. |
+| Dec 29, 2026 | 4:33 PM | Automated endpoint isolation submitted and recorded as Completed. | Action Center. |
+| Dec 29, 2026 | 4:33:43 PM | Initial priority score set to 26. | Activity log. |
+| Dec 29, 2026 | 4:33:52 PM | Priority changed from 26 to 21; case renamed to Suspicious activity incident on one endpoint; Attack Disruption tag added. | Activity log (three entries). |
+| Dec 29, 2026 | 4:33:53 PM | Priority score changed from 21 to 39. | Activity log. |
+| Dec 29, 2026 | 4:33:57 PM | Priority score changed from 39 to 33. | Activity log. |
+| Dec 29, 2026 | 4:34:05 PM | Priority score changed from 33 to 39. | Activity log. |
+| Dec 29, 2026 | 4:34:09 PM | Priority score changed from 39 to 33. | Activity log. |
+| Dec 29, 2026 | 4:34:25 PM | Case renamed to Compromised device (attack disruption). | Activity log. |
+| Dec 29, 2026 | 4:34:28 PM | Priority score changed from 33 to 55. | Activity log. |
+| Dec 29, 2026 | 4:39:27 PM | Priority score changed from 55 to 62. | Activity log. |
+| Dec 29, 2026 | 4:39:30 PM | Priority score changed from 62 to 55. | Activity log. |
+| Dec 29, 2026 | 4:39:39 PM | Priority score changed from 55 to 60. | Activity log. |
+| Dec 29, 2026 | 4:39:50 PM | Priority score changed from 60 to 55. | Activity log. |
+| Dec 29, 2026 | 5:04:09 PM | Priority score changed from 55 to 60. | Activity log. |
+| Dec 29, 2026 | 5:05:18 PM | System updated case properties and recorded closing notes confirming automatic resolution after all alerts were resolved. | Activity log (two entries). |
+| Dec 29, 2026 | 5:07:03 PM | Priority score changed from 60 to 55. | Activity log. |
+| Dec 29, 2026 | 5:07:34 PM | Priority score changed from 55 to 59. | Activity log. |
+| Dec 29, 2026 | By approximately 5:53 PM | Operator reported deleting the lab VM. | Operator report; exact deletion time unverified. |
+| Dec 29, 2026 | 6:56:38 PM | Case assigned for review after automatic resolution. | Activity log. |
+| Dec 29, 2026 | 7:01 PM | Ten-page report exported: Closed, two resolved High severity alerts, 0 active alerts; classification and determination Unknown. | Case report. |
+
+**Timeline summary:** All 21 case-management activity records are accounted for. The automatic resolution note was recorded 31 minutes and 38 seconds after case creation; no separate status-change timestamp is shown. Elapsed time is not analyst work time.
+
+**Priority score example:** Defender assigned an initial score of 26 and last recorded a score of 59, which is Medium priority (15–85). The two alerts remain High severity. Priority score helps order investigations; severity describes possible impact. Neither value proves compromise. [Microsoft priority scoring guidance](https://learn.microsoft.com/en-us/defender-xdr/prioritize-incident-cases).
 
 ## Findings and response
 
 - Confirmed device isolation in the Defender action record.
-- Reviewed the case details and automatic resolution note.
+- Reviewed the ten-page export, all 21 case-management activities and the automatic resolution note. No file or other evidence records were listed in the case; absence of listed evidence does not independently prove harmless activity.
 - Preserved the distinction between case status, incident category and investigation classification.
 - Recorded operator-reported VM decommissioning. No live recovery validation remains available.
 - The case does not establish an unauthorized attack, the precise detection trigger, or complete remediation. Keep historical evidence available for review.
@@ -45,4 +73,4 @@ All times use Hawaii Standard Time (HST, UTC−10).
 
 [Microsoft Learn – Automatic attack disruption](https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption) · [Microsoft Learn – Manage incident cases](https://learn.microsoft.com/en-us/defender-xdr/manage-incident-cases)
 
-**Evidence handling:** Private endpoint, tenant, account and individual alert identifiers are excluded from the public report.
+**Evidence handling:** The original screenshots and PDF remain private. Endpoint, tenant, account and individual alert identifiers are excluded from the public report.
