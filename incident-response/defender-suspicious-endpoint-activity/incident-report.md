@@ -23,6 +23,22 @@ On December 29, 2026 HST, Microsoft Defender reported suspicious activity on one
 | Response context | Earlier isolation verified on the same endpoint under a separate incident, not a confirmed second action for Case 5 |
 | Final case status | Closed; Benign Positive – Security Testing; 0 active alerts |
 
+## Timeline of events
+
+All times use Hawaii Standard Time (HST, UTC−10). Earlier endpoint isolation is included for context only; a separate isolation action for Case 5 was not confirmed.
+
+| Date | Time (HST) | Event | Evidence |
+|---|---|---|---|
+| Dec 29, 2026 | 4:23:50–4:27:51 PM | Suspicious activity recorded in a separate EDR incident on the same endpoint. | Earlier incident action details. |
+| Dec 29, 2026 | 4:33 PM | Defender attack disruption submitted and completed endpoint isolation. | Completed Action Center record for the earlier incident. |
+| Dec 29, 2026 | 4:44:46 PM | First activity recorded for Case 5 during reported WinDbg lab preparation and connection troubleshooting. | Case activity window and operator report. |
+| Dec 29, 2026 | 4:50:50 PM | Last activity recorded for Case 5. | Case activity window. |
+| Dec 29, 2026 | Approximately 5:28 PM | Defender created Case 5 with two high-severity EDR alerts on one endpoint. | Case overview and alert chain. |
+| Dec 29, 2026 | By approximately 5:53 PM | Operator reported deleting the lab VM. | Operator report; exact deletion time unverified. |
+| Dec 29, 2026 | Later that evening | Analyst reviewed the case and recorded closure as Benign Positive – Security Testing; both alerts resolved, zero active alerts. | Final case screenshots; exact closure time unverified. |
+
+**Timeline summary:** Case 5 recorded approximately six minutes of suspicious activity after an earlier isolation action. The security-testing classification and closed status were verified in Defender; the precise detection trigger and complete recovery remain unverified. 
+
 ## Incident response – Step by step
 
 ### Step 1 – Identification
