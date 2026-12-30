@@ -62,6 +62,30 @@ The objective is to reduce duplicated analyst effort without reducing meaningful
 - Test proposed tuning in harmless, synthetic data and review the effect on detection coverage, with human approval.
 - Do not suppress malware alerts or automatically resolve unresolved incidents.
 
+## Analyst walkthrough – From alert review to case closure
+
+Use Microsoft Defender from a known-clean, authorized management device. Work within the assigned incident scope.
+
+| Step | Where to go | What to review | Expected result |
+|---|---|---|---|
+| 1. Open case | Defender portal → Cases → relevant case | Case title, severity, first and last activity | Correct investigation selected. |
+| 2. Review scope | Artifacts → Assets | Affected devices and accounts | Confirm the lab endpoint is in scope; escalate unexpected assets. |
+| 3. Review alerts | Artifacts → Alerts | Severity, timestamp, detection source and outcome | Prioritize high-severity alerts; group related evidence. |
+| 4. Review evidence | Open each alert → Evidence | File details, provenance, verdict and prevention result | Distinguish detection from execution; verify the training origin. |
+| 5. Verify actions | Action Center → History and Pending | Relevant action type, status and time; filter by affected endpoint and date | Confirm completed remediation; investigate failed or pending actions. |
+| 6. Validate recovery | Endpoint security and investigation records | Post-detection scan result, time and follow-up activity | Confirm recovery evidence; retain isolation until authorized recovery. |
+| 7. Document disposition | Case → management and closing-notes review | Findings, authorized activity, residual risk and closure criteria | Prepare a concise closure record for human approval; leave the case open if checks are incomplete. |
+
+### Figure 01 – Draft closing notes
+
+![Figure 01: Draft closing notes prepared for analyst review](screenshots/01_case_closing_notes_draft.png)
+
+**Overview:** The screenshot shows the proposed closing notes entered in Microsoft Defender. The text summarizes the 40 alerts, 69 prevented file evidence entries and reported training context.
+
+**What to look for:** Confirm the proposed classification and remediation claims are supported by evidence. The open dialog does not prove the case was saved, closed or recovered. The later attack-disruption incident requires a separate investigation.
+
+**What is Benign Positive?** An accurate security detection associated with verified, authorized activity rather than an unauthorized attack. For example, a security-testing artifact can trigger a valid warning during a controlled lab exercise. Not every alert in a lab is automatically benign; verify each finding before classification.
+
 ## Closure review
 
 - [x] Reviewed 40 case alerts and five categories in the exported case report.
