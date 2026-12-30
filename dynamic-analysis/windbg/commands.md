@@ -195,6 +195,30 @@ Use the **WinDbg Command** window in an authorized benign debugging session.
 
 **Note:** Replace a placeholder with an address from the current benign session only. Use a recorded trace for replay. Never assume a missing result or an incomplete recording proves that an event did not occur.
 
+## Selected commands practiced during the module
+
+The following command patterns come from my training notes, with lab-specific values replaced by neutral examples. Use a known harmless program for live inspection or an authorized recorded session for TTD.
+
+| Command | Short overview |
+|---|---|
+| `lm m notepad` | Confirms the selected program is loaded and shows its memory range. |
+| `lmvm notepad` | Displays detailed module and image-size information. |
+| `!dh -h` | Checks which image-header options the installed debugger supports. |
+| `!dh -i MODULE_ADDRESS` | Lists imported functions, when supported. |
+| `!dh -e MODULE_ADDRESS` | Lists exported functions, when supported. |
+| `x MODULE!PATTERN` | Searches symbols using a selected module and name pattern. |
+| `dx -r1 Debugger.LastEvent` | Reviews the most recent recorded debugger event. |
+| `dx @$curprocess.Name` | Confirms the selected process name. |
+| `dx -r1 @$curprocess.Attributes.CurrentDirectory` | Displays the current working folder. |
+| `dx @$curprocess.Threads.Count(),d` | Counts threads and displays the result in decimal. |
+| `dx -r2 @$curthread.Stack` | Displays the selected thread's call trail. |
+| `dx @$curprocess.Modules.Last().Contents.Exports` | Displays the exports of the final listed module, if available. |
+| `dx @$cursession.TTD` | Opens analysis objects for an existing Time Travel Debugging recording. |
+| `!tt POSITION` | Moves to a selected position in an authorized recording. |
+| `.scriptload SCRIPT_PATH` | Loads a reviewed debugger script from an approved location. |
+
+**Why it matters:** The command examples demonstrate how to validate a module, review its structure, organize session information and interpret recorded evidence. Verify current-session addresses and supported options before drawing conclusions.
+
 ## Why it matters
 
 Commands help an analyst gather and organize technical evidence, understand recorded behavior and document investigation findings. A function import, a loaded module, a symbol name, a breakpoint and an observed call represent different evidence. No single indicator establishes malicious activity by itself.
