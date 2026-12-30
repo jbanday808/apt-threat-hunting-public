@@ -6,7 +6,7 @@
 
 ## Incident Response Summary
 
-On December 29, 2026 HST, Microsoft Defender reported suspicious activity on one Windows training endpoint during preparation for an authorized Hack The Box Academy WinDbg lab. The case contained two high-severity alerts. The operator reported decommissioning the lab VM after an earlier, separate device isolation action. Case 5 was subsequently shown as **Closed**, classified **Benign Positive – Security Testing**, with both alerts resolved and zero active alerts.
+On December 29, 2026 HST, Microsoft Defender reported suspicious activity on one Windows training endpoint during preparation for an authorized Hack The Box Academy WinDbg lab. The case contained two high-severity alerts. The operator reported decommissioning the lab VM after an earlier, separate device isolation action. The nine-page Defender report confirms that Case 5 (Incident 147) was **Closed** at 6:02:39 PM HST and classified **Benign Positive – Security Testing** at 6:15:51 PM HST, with both alerts resolved and zero active alerts.
 
 **Outcome:** Recorded case disposition: Benign Positive – Security Testing. The affected guest was reported removed from use; the specific detection trigger and complete post-detection recovery remain unverified. The portal classification records the operator's disposition, not independent proof of root cause.
 
@@ -19,9 +19,13 @@ On December 29, 2026 HST, Microsoft Defender reported suspicious activity on one
 | Alerts | Two high-severity EDR alerts marked Detected during review |
 | Detection names | Potential human-operated malicious activity; Compromised device (attack disruption) |
 | Activity window | December 29, 4:44:46–4:50:50 PM HST |
-| Case creation | December 29, approximately 5:28 PM HST |
+| Case creation | December 29, 5:28:01 PM HST |
+| Linked incident | Incident 147, confirmed in exported report |
+| Evidence entries and MITRE ATT&CK tactics | No evidence entries or tactics listed in the case report |
 | Response context | Earlier isolation verified on the same endpoint under a separate incident, not a confirmed second action for Case 5 |
 | Final case status | Closed; Benign Positive – Security Testing; 0 active alerts |
+| Closure time | December 29, 6:02:39 PM HST |
+| Classification and determination time | December 29, 6:15:51 PM HST |
 
 ## Timeline of events
 
@@ -33,11 +37,20 @@ All times use Hawaii Standard Time (HST, UTC−10). Earlier endpoint isolation i
 | Dec 29, 2026 | 4:33 PM | Defender attack disruption submitted and completed endpoint isolation. | Completed Action Center record for the earlier incident. |
 | Dec 29, 2026 | 4:44:46 PM | First activity recorded for Case 5 during reported WinDbg lab preparation and connection troubleshooting. | Case activity window and operator report. |
 | Dec 29, 2026 | 4:50:50 PM | Last activity recorded for Case 5. | Case activity window. |
-| Dec 29, 2026 | Approximately 5:28 PM | Defender created Case 5 with two high-severity EDR alerts on one endpoint. | Case overview and alert chain. |
+| Dec 29, 2026 | 5:28:01 PM | Defender created Case 5 (Incident 147). | Case activity log. |
+| Dec 29, 2026 | 5:28:03 PM | Initial priority score set to 26. | Case activity log. |
+| Dec 29, 2026 | 5:28:11 PM | Priority score changed from 26 to 21. | Case activity log. |
+| Dec 29, 2026 | 5:28:15 PM | Case renamed from Potential human-operated malicious activity to Suspicious activity incident on one endpoint. | Case activity log. |
+| Dec 29, 2026 | 5:28:16 PM | Priority score changed from 21 to 39. | Case activity log. |
+| Dec 29, 2026 | 5:30:59 PM | Priority score changed from 39 to 52. | Case activity log. |
+| Dec 29, 2026 | 5:31:01 PM | Priority score changed from 52 to 48. | Case activity log. |
 | Dec 29, 2026 | By approximately 5:53 PM | Operator reported deleting the lab VM. | Operator report; exact deletion time unverified. |
-| Dec 29, 2026 | Later that evening | Analyst reviewed the case and recorded closure as Benign Positive – Security Testing; both alerts resolved, zero active alerts. | Final case screenshots; exact closure time unverified. |
+| Dec 29, 2026 | 6:01:22 PM | Case assigned for investigation. | Case activity log. |
+| Dec 29, 2026 | 6:02:39 PM | Closing notes recorded; status changed from New to Closed. | Case activity log (two entries). |
+| Dec 29, 2026 | 6:15:51 PM | Classification changed to Benign Positive; determination changed to Security Testing. | Case activity log (two entries). |
+| Dec 29, 2026 | 6:43 PM | Nine-page report exported; both high-severity alerts resolved, zero active alerts, one affected endpoint. | Exported case report, pages 1–9. |
 
-**Timeline summary:** Case 5 recorded approximately six minutes of suspicious activity after an earlier isolation action. The security-testing classification and closed status were verified in Defender; the precise detection trigger and complete recovery remain unverified. 
+**Timeline summary:** Case 5 recorded approximately six minutes of suspicious activity after an earlier isolation action. Defender closed the case 34 minutes and 38 seconds after creation and recorded the classification 13 minutes and 12 seconds after closure. Elapsed time is not analyst work time. All 12 case-management activities are accounted for in the timeline. The precise detection trigger and complete recovery remain unverified.
 
 ## Incident response – Step by step
 
@@ -47,7 +60,7 @@ Review the case title, alert severity, and first and last activity. The case con
 
 ### Step 2 – Analysis
 
-Compare the alert time with the authorized training timeline. The operator reported WinDbg lab preparation and network troubleshooting during the detection period. A historical activity screenshot shows an outbound DNS request to the lab's local resolver. The record is consistent with the reported connectivity troubleshooting, but does not identify the initiating process or establish the trigger for the two EDR alerts. Successful malicious execution was not established.
+Compare the alert time with the authorized training timeline. The operator reported WinDbg lab preparation and network troubleshooting during the detection period. A historical activity screenshot shows an outbound DNS request to the lab's local resolver. The record is consistent with the reported connectivity troubleshooting, but does not identify the initiating process or establish the trigger for the two EDR alerts. Successful malicious execution was not established. The final case report lists no evidence entries or mapped MITRE ATT&CK tactics; the absence of listed evidence does not prove the absence of malicious activity.
 
 ### Step 3 – Scope
 
@@ -63,7 +76,7 @@ The operator reported deleting the lab VM. This removes the guest from use as re
 
 ### Step 6 – Closure
 
-The final case screenshots show Closed, Benign Positive – Security Testing, and zero active alerts. The recorded disposition is distinct from an independently verified determination. Case closure does not independently establish eradication or recovery.
+The final case screenshots and exported nine-page case report confirm Closed, Benign Positive – Security Testing, and zero active alerts. The report records closure at 6:02:39 PM and classification at 6:15:51 PM HST. Closing notes document earlier device isolation, reported VM decommissioning, retention of historical evidence and the unconfirmed detection trigger. The recorded disposition is distinct from an independently verified determination. Case closure does not independently establish eradication or recovery.
 
 ### Step 7 – Lessons learned
 
