@@ -179,6 +179,22 @@
 | `RpcStringBindingComposeA` | Prepares RPC connection information; does not establish a connection itself. |
 | `connect` | Requests a connection using a networking socket. |
 
+## General examples – known harmless software
+
+Use the **WinDbg Command** window in an authorized benign debugging session.
+
+| Example | Short overview |
+|---|---|
+| `lm m notepad` | Lists the matching loaded module. |
+| `x notepad!*` | Lists matching symbols when available. |
+| `!dh -f notepad` | Displays file headers for the selected module. |
+| `db ADDRESS L8` | Displays eight bytes from a known harmless memory location. |
+| `? 0x10 + 0x20` | Demonstrates hexadecimal arithmetic using fictional values. |
+| `dx @$curprocess.Modules.Select(m=>m.Name)` | Displays module names without other fields. |
+| `dx @$curprocess.Modules.Count(),d` | Counts loaded modules in decimal. |
+
+**Note:** Replace a placeholder with an address from the current benign session only. Use a recorded trace for replay. Never assume a missing result or an incomplete recording proves that an event did not occur.
+
 ## Why it matters
 
 Commands help an analyst gather and organize technical evidence, understand recorded behavior and document investigation findings. A function import, a loaded module, a symbol name, a breakpoint and an observed call represent different evidence. No single indicator establishes malicious activity by itself.
