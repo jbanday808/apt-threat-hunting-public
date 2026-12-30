@@ -8,9 +8,21 @@
 
 ## Incident Response Summary
 
-On December 25, 2026 HST, Microsoft Defender detected suspicious training files on one Windows endpoint. The investigation reviewed 40 alerts and 69 prevented file evidence entries, including one verified quarantine. Case 3 (Incident 129) was reported **Closed** on December 29.
+**Category:** Exploit, Malware, Ransomware, Suspicious Activity and Unwanted Software (Microsoft Defender), High case severity. [**CAT 0: Training and Exercises**](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=51) describes the reported training context; [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) is an illustrative prevention reference only.
 
-**Outcome:** Benign Positive – Security Testing was recorded in the closing notes. [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) is an illustrative training reference only. Complete recovery and final classification field remain unverified.
+**Summary:** On **December 25, 2026 HST**, Microsoft Defender detected suspicious training files on one Windows endpoint. The Cyber Threat Hunter reviewed **40 alerts and 69 prevented file evidence entries**, verifying one quarantine action. Case 3 (Incident 129) was reported closed on December 29; saved notes record Benign Positive – Security Testing. Final classification field and complete recovery remain unverified.
+
+**What is an incident report?** A written record of a security investigation, including findings, evidence, response actions and next steps. Training reports must not be presented as confirmed production incidents.
+
+**How to read the results:** Findings describe observed evidence; limitations identify what could not be verified. A detection does not prove successful execution, and closure does not prove complete recovery.
+
+## The 5 Ws
+
+- **Who:** The Cyber Threat Hunter reviewed the training case; no attacker was identified.
+- **What:** Reconciled the alert export, file verdicts and verified response action.
+- **When:** December 25, 9:30:55–9:31:49 PM HST; case created and reportedly closed December 29.
+- **Where:** One authorized Windows training endpoint and Microsoft Defender records.
+- **Why:** Distinguish prevention from execution and verify response outcomes.
 
 ## Key findings
 
