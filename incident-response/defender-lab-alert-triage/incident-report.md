@@ -118,6 +118,30 @@ Use Microsoft Defender from a known-clean, authorized management device. Work wi
 
 **What is Benign Positive?** An accurate security detection associated with verified, authorized activity rather than an unauthorized attack. For example, a security-testing artifact can trigger a valid warning during a controlled lab exercise. Not every alert in a lab is automatically benign; verify each finding before classification.
 
+## Defender dashboard review – Additional evidence
+
+The following cropped dashboard views provide aggregate context. Dashboard metrics may cover a broader time range or asset population than Case 3, so case-specific findings remain based on the exported case report and alert records.
+
+### Figure 02 – Phishing and ransomware protection
+
+![Figure 02: Cropped protection trend dashboard](screenshots/02_phishing_ransomware_protection_dashboard.png)
+
+**Overview:** The dashboard tracks changes in protection scores over time. A falling score signals an opportunity to review recommended security improvements; protection scores are not attack success rates or proof of an incident.
+
+### Figure 03 – Detection and alert correlation
+
+![Figure 03: Cropped detection and alert correlation dashboard](screenshots/03_detection_alert_correlation_dashboard.png)
+
+**Overview:** Defender consolidated 46 alerts into five incidents in the displayed dashboard view. Correlation helps analysts organize related warnings and investigate a smaller number of cases while retaining individual alert evidence.
+
+### Figure 04 – Investigation and response
+
+![Figure 04: Cropped investigation and response dashboard](screenshots/04_investigation_response_dashboard.png)
+
+**Overview:** The dashboard displays resolved and active alerts and incidents, including a resolved incident with the same title as Case 3. This supports the reported closure, but individual case IDs and recovery results are not visible in the screenshot.
+
+**Why it matters:** Reviewing dashboard trends, alert grouping and closure status helps analysts prioritize work and communicate outcomes. A resolved status does not independently verify complete eradication or recovery. Review the specific incident record and response history before making a final determination.
+
 ## Closure and recovery review
 
 - [x] Reviewed 40 case alerts and five categories in the exported case report.
