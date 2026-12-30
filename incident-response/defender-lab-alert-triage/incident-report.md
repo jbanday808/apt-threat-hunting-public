@@ -8,9 +8,9 @@
 
 ## Incident Response Summary
 
-On December 25, 2026 HST, Microsoft Defender Antivirus detected training-related suspicious and malicious files on one Windows 11 lab endpoint. I reviewed the 19-page case report and reconciled 40 alerts and 69 prevented file evidence records, documenting [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) as an illustrative training reference for prevented activity, not a formal incident designation. The lab operator reported closing Case 3 on December 29 following authorized HTB Academy training; final portal status and post-detection recovery evidence have not been independently verified. The separate December 29 [Case 4 device isolation incident](../defender-attack-disruption/incident-report.md) was subsequently shown as automatically closed; the detection trigger remains unverified.
+On December 25, 2026 HST, Microsoft Defender Antivirus detected multiple suspicious and malicious files on one Windows training endpoint during authorized Hack The Box Academy training. The nineteen-page Defender report documented 40 alerts across five threat categories and 69 prevented file evidence entries. One completed quarantine action was verified. The lab operator reported that Case 3 (Incident 129) was **Closed** on December 29. Saved closing notes record **Benign Positive – Security Testing**; the exact portal closure time and classification field were not independently verified.
 
-**Status:** Closed (operator-reported, December 29, 2026); residual recovery verification documented below.
+**Outcome:** Reported disposition: Benign Positive – Security Testing, with [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) documented as an illustrative training reference for prevention, not a formal incident designation. No successful ransomware execution or wider compromise was established. Complete artifact remediation and post-detection recovery remain unverified. The confirmed automatic isolation belongs to the separate December 29 [Case 4](../defender-attack-disruption/incident-report.md).
 
 ## Key findings
 
