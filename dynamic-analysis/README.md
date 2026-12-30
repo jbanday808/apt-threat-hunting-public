@@ -8,6 +8,7 @@
 
 | Investigation | What the analyst did |
 |---|---|
+| [WinDbg – Introduction to Dynamic Analysis](windbg/README.md) | Professional development in progress: modules, memory, RPC evidence, data-model filtering, TTD and scripting. |
 | [Patchwork / QuasarRAT](patchwork/README.md) | Noriben, Sysmon and Defender: review recorded process and file activity. |
 | [WannaCry](wannacry/README.md) | Review the unsuccessful launch attempt and harmless monitoring records. |
 | [RKPRootkit](rkprootkit/README.md) | Review Windows monitoring evidence and benign controls. |
