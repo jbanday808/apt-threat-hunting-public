@@ -4,7 +4,11 @@
 
 **Defender case:** [Case ID 2](https://security.microsoft.com/casesv2/incident/2) | Incident ID 126 · Ransomware category · Closed · Benign Positive – Security Testing · Medium severity · 0 active alerts. Authorized portal access is required.
 
-**Summary:** On December 25, 2026 HST, the Cyber Threat Hunter analyzed `sghvvx2mz.exe`, a WannaCry-associated 64-bit Windows DLL. Using Kali Linux, Ghidra, Sysmon, Noriben, YARA and Autopsy, the analyst verified 16 evidence files and recovered four training-image files. Microsoft Defender confirmed the matching malicious file. The analyst reported manual removal, verified completion of a full antivirus scan and closed the case. No successful ransomware execution, encryption or production compromise was confirmed.
+## Incident Response Summary
+
+On December 25, 2026 HST, Microsoft Defender detected a WannaCry-associated file on one Windows training endpoint during authorized malware-analysis training. The case contained one Medium severity alert. The analyst verified the matching file hash, reported manual removal and confirmed completion of a full antivirus scan. The nine-page Defender report confirms that Case 2 (Incident 126) was classified **Benign Positive – Security Testing** at 10:11:51 PM HST and **Closed** at 10:39:27 PM HST, with the alert resolved and zero active alerts.
+
+**Outcome:** Recorded case disposition: Benign Positive – Security Testing. The analyst verified 16 evidence files and recovered four files from a forensic training image using Kali Linux, Ghidra, Sysmon, Noriben, YARA and Autopsy. No successful ransomware execution, encryption or production compromise was confirmed. Defender quarantine was not verified, and four file evidence entries remained marked Active in the export; complete eradication remains unverified.
 
 ## Microsoft Defender case details – Supporting evidence
 
