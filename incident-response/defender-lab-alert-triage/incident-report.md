@@ -32,6 +32,46 @@ The separate 40-row alert CSV corroborated the case report's severity distributi
 
 Alert-level category labels provide additional context but do not establish successful execution or confirmed MITRE ATT&CK technique activity. The raw CSV remains private.
 
+## Microsoft Defender incident scoring and severity
+
+### What is a priority score?
+
+Microsoft Defender uses machine learning to assign an incident a score from 0 to 100. A higher score helps analysts decide which case needs attention first. The calculation considers the seriousness of alerts, importance of affected assets, threat intelligence, unusual activity and attack-disruption signals. Microsoft does not provide a fixed point-by-point formula in its public guidance.
+
+| Priority | Score range | Simple explanation |
+|---|---:|---|
+| 🔴 Top | 86–100 | Review first. |
+| 🟠 Medium | 15–85 | Investigate according to urgency and impact. |
+| ⚪ Low | 0–14 | Review through normal triage procedures. |
+
+**Source:** [Microsoft Learn – Prioritize incident cases](https://learn.microsoft.com/en-us/defender-xdr/prioritize-incident-cases) and [Microsoft Learn – Incident priority scoring](https://learn.microsoft.com/en-us/defender-xdr/incident-queue).
+
+### What is severity?
+
+Severity describes the potential harm of a detected threat. Priority score helps determine the order of investigation. A high-severity alert can belong to a medium-priority incident.
+
+| Severity | Plain-language explanation | Practical example |
+|---|---|---|
+| 🔴 **High** | Serious potential harm to a device or wider organization. | Defender detects activity consistent with ransomware. An analyst investigates immediately to assess possible damage. |
+| 🟠 **Medium** | Suspicious behavior that may indicate a security incident. | An unexpected program changes important Windows settings. An analyst checks whether the change was authorized. |
+| 🟡 **Low** | A security concern with a potentially limited impact. | Antivirus stops and remediates common malware on one computer. An analyst verifies the scope and response result. |
+| ⚪ **Informational** | A security observation useful for awareness and investigation. | Antivirus blocks a malicious download before infection. An analyst checks the prevention record for context. |
+
+**Source:** [Microsoft Learn – Defender for Endpoint alert severity](https://learn.microsoft.com/en-us/defender-endpoint/alerts-queue#severity). Examples illustrate potential classifications; actual severity depends on observed behavior and organizational risk.
+
+### Example from Case 3
+
+| Case detail | Recorded result |
+|---|---|
+| Initial priority score | 87 |
+| Most recent score in exported activity log | 89 (Top priority) |
+| Case severity | High |
+| Alert severity breakdown | 1 High, 3 Medium, 12 Low, 24 Informational |
+
+**Overview:** Defender raised the incident severity from Informational to High as alerts were correlated. The priority score changed during case processing, reaching 89 at 5:15:40 PM HST on December 29. The score represents investigation urgency, not an 89% probability of compromise. The report does not establish the exact contribution of each signal.
+
+**Why it matters:** Examine high-risk alerts promptly, validate prevention and response outcomes, and avoid dismissing lower-severity alerts without review. A score alone does not determine whether an incident is malicious or resolved.
+
 ## Timeline of events
 
 All times use Hawaii Standard Time (HST, UTC−10). Activity timestamps describe when events occurred; case timestamps describe when Defender grouped and reviewed the alerts.
