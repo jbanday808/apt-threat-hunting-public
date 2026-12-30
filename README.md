@@ -8,6 +8,7 @@ A collection of practical, step-by-step cybersecurity investigations using autho
 
 | Investigation | What was accomplished |
 |---|---|
+| [Defender XDR endpoint lab alert triage](incident-response/defender-lab-alert-triage/incident-report.md) | Reviewed 40 alerts and 69/69 prevented file evidence records; verified separate endpoint isolation and documented pending closure checks. |
 | [Cross-APT Threat Hunt Correlation](threat-hunt/proactive-threat-hunt-correlation/README.md) | MITRE ATT&CK Navigator comparison of four named actor/cluster hunts and ten proactive threat cases, 31 mapped techniques, scored JSON layers and 20 evidence screenshots. |
 | [Patchwork / QuasarRAT](threat-hunt/patchwork/README.md) | Ghidra, Sysmon, Noriben, YARA and eight Defender KQL searches. Verified the completed recovery scan; cloud hunt inconclusive. [Incident report](incident-response/patchwork/incident-report.md) · 48 evidence figures. |
 | [WannaCry ransomware](malware/wannacry/README.md) | Malware analysis, YARA, SPL, Autopsy and The Sleuth Kit. Verified 16 evidence files and recovered four training files; no successful ransomware execution confirmed. [Incident report](incident-response/wannacry/incident-report.md) · 56 figures. |
