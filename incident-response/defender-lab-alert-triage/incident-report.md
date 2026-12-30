@@ -68,7 +68,7 @@ Alert-level category labels provide additional context but do not establish succ
 
 **Action:** Confirm a clean scan after the detections and review follow-up activity.
 
-**Finding:** The operator reported a clean full scan. The previously documented December 25 scan ended before the detection cluster; post-detection scan timing and results require confirmation.
+**Finding:** The operator reported a clean full scan and subsequent VM decommissioning on December 29. The previously documented December 25 scan ended before the detection cluster. Post-detection scan results are unverified; live endpoint validation is no longer available following the reported removal.
 
 ### Step 7 – Lessons Learned
 
@@ -83,6 +83,21 @@ During preparation for additional WinDbg training on December 29, DNS resolution
 **What is device isolation?** A security response that restricts network communication from an affected computer while retaining necessary security-management communication.
 
 **Why it matters:** Isolation helps limit potential spread while an analyst investigates. The later EDR incident requires independent review; prevention records from the December 25 case do not establish the cause or resolution of the December 29 incident. No isolation-release action, disabled protection or network bypass was performed as part of this report.
+
+## Remediation actions completed
+
+The following record separates actions confirmed by Defender from actions reported by the lab operator. Each action has a distinct purpose and evidence boundary.
+
+| Response action | Outcome | Verification |
+|---|---|---|
+| Antivirus prevention | 69 of 69 listed file evidence entries marked Prevented | Verified in the December 25 case report; counts are evidence entries, not individual quarantine actions. |
+| File quarantine | One completed quarantine action verified | Defender artifact details confirm the file was quarantined before investigation. Completion of additional quarantine actions was not independently verified. |
+| Device isolation | Completed by automatic attack disruption on December 29 | Verified in Action Center for the separate EDR incident on the same lab endpoint. Network communication was restricted to help prevent further spread. |
+| Antivirus scanning | Clean full scan reported | A documented December 25 full scan finished before the later detection cluster. A separate post-detection scan remains unverified. |
+| VM decommissioning | Lab operator reported deleting the affected virtual machine on December 29 | The affected guest was reported removed from use. Live validation is unavailable; historical evidence is retained. |
+| Incident documentation | Alert export and case report reviewed; Case 3 closure reported | 40 alert records reconciled, scope documented, and stakeholder notification example prepared. Closure does not establish complete eradication or recovery. |
+
+**Why it matters:** Prevention blocks detected activity, quarantine restricts access to a detected file, and isolation limits network communication from an affected device. Decommissioning removes the guest from use. An analyst should verify each response action before claiming the entire incident was remediated.
 
 ## Alert fine-tuning and validation
 
