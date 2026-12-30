@@ -8,9 +8,9 @@
 
 ## Incident Response Summary
 
-On December 29, 2026 HST, Microsoft Defender reported suspicious activity on one Windows training endpoint during preparation for an authorized Hack The Box Academy WinDbg lab. The case contained two high-severity alerts. The operator reported decommissioning the lab VM after an earlier, separate device isolation action. The nine-page Defender report confirms that Case 5 (Incident 147) was **Closed** at 6:02:39 PM HST and classified **Benign Positive – Security Testing** at 6:15:51 PM HST, with both alerts resolved and zero active alerts.
+On December 29, 2026 HST, Microsoft Defender detected suspicious activity during authorized HTB Academy WinDbg lab preparation. Case 5 (Incident 147) was **Closed** at 6:02:39 PM HST, with both High severity alerts resolved and zero active alerts.
 
-**Outcome:** Recorded case disposition: Benign Positive – Security Testing. The affected guest was reported removed from use; the specific detection trigger and complete post-detection recovery remain unverified. The portal classification records the operator's disposition, not independent proof of root cause.
+**Outcome:** Benign Positive – Security Testing. The lab VM was reportedly decommissioned; the exact detection trigger and complete recovery remain unverified.
 
 ## Key findings
 
