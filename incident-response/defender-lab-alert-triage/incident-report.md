@@ -26,6 +26,12 @@ On December 25, 2026 HST, Microsoft Defender Antivirus detected multiple suspici
 
 **Important:** The case report establishes prevention, not successful ransomware execution or proof of complete endpoint cleanup. Multiple threat families were detected; attribution of every detection to WannaCry is not established. The separately documented [WannaCry investigation](../wannacry/incident-report.md) remains a distinct case.
 
+## Alert export reconciliation
+
+The separate 40-row alert CSV corroborated the case report's severity distribution, single-device scope and 54.139-second activity window. All 40 rows were sourced from Antivirus, correlated by the same endpoint and marked New with no determination set. Thirty-eight alert titles explicitly reported prevention; two post-exploitation-tool alerts require individual outcome review rather than an assumption based on title alone. The case report separately documented prevention for all 69 file evidence records.
+
+Alert-level category labels provide additional context but do not establish successful execution or confirmed MITRE ATT&CK technique activity. The raw CSV remains private.
+
 ## Seven-step incident response
 
 | Step | Action | Finding or status |
