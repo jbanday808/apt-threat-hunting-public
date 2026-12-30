@@ -1,0 +1,13 @@
+event_id,timestamp_utc,host,event_type,outcome,domain,ip,note
+E01,2026-12-30T14:00:00Z,LAB-WS01,email,delivered,notice.example.test,192.0.2.10,Simulated message metadata
+E02,2026-12-30T14:01:00Z,LAB-WS01,dns,observed,notice.example.test,192.0.2.10,Synthetic DNS observation
+E03,2026-12-30T14:02:00Z,LAB-WS01,http,blocked,notice.example.test,192.0.2.10,Simulated web block
+E04,2026-12-30T14:03:00Z,LAB-WS02,email,blocked,notice.example.test,192.0.2.10,Simulated mail block
+E05,2026-12-30T14:04:00Z,LAB-WS02,dns,observed,review.example.test,198.51.100.20,Synthetic DNS observation
+E06,2026-12-30T14:05:00Z,LAB-WS02,http,blocked,review.example.test,198.51.100.20,Simulated web block
+E07,2026-12-30T14:06:00Z,LAB-WS03,dns,observed,updates.example.test,203.0.113.30,Benign control
+E08,2026-12-30T14:07:00Z,LAB-WS03,http,allowed,updates.example.test,203.0.113.30,Benign control
+E09,2026-12-30T14:08:00Z,LAB-WS01,edr,observed,,,No execution evidence in training record
+E10,2026-12-30T14:09:00Z,LAB-WS02,edr,observed,,,No execution evidence in training record
+E11,2026-12-30T14:10:00Z,LAB-WS01,analyst_note,review,,,Review notice.example.test and 192.0.2.10
+E12,2026-12-30T14:11:00Z,LAB-WS03,analyst_note,review,,,Approved control updates.example.test and 203.0.113.30
