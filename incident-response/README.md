@@ -8,6 +8,7 @@
 
 | Investigation | What the analyst did |
 |---|---|
+| [ID 3 – Multiple threat families detected including Ransomware](defender-lab-alert-triage/incident-report.md) | Reviewed 40 alerts, 69 evidence records, prevention and quarantine status, separate isolation, and closure criteria. |
 | [Patchwork / QuasarRAT](patchwork/incident-report.md) | Local evidence, Defender removal, root cause and cloud-hunt limitations. |
 | [WannaCry](wannacry/incident-report.md) | Unsuccessful launch, evidence review and case disposition. |
 | [BLINDINGCAN research analyzer](blindingcan/incident-report.md) | Benign published-research training report. |
