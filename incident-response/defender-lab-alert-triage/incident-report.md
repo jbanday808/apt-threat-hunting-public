@@ -130,6 +130,29 @@ Use Microsoft Defender from a known-clean, authorized management device. Work wi
 
 **Disposition:** Closed as reported by the lab operator. Authorized security training and file prevention were documented; final portal status, determination and complete post-detection recovery evidence remain unverified. Do not infer endpoint recovery or release of isolation from the reported closure.
 
+## Stakeholder email notification – Incident closure
+
+**Example only:** A sample stakeholder communication for an authorized lab investigation. No email was sent as part of this portfolio report.
+
+**To:** SOC leadership, IT security team and incident owner
+
+**Subject:** Incident Response Update | Case 3 – Multiple Threat Families Detected | Closed
+
+Good afternoon, Team,
+
+On December 25, 2026, Microsoft Defender detected suspicious and malicious files on one Windows lab endpoint during authorized security training. The investigation reviewed 40 alerts across five threat categories and confirmed prevention for all 69 listed file evidence records.
+
+**Key findings:** No successful ransomware execution or additional affected asset was established by the reviewed case report. A completed quarantine action was verified for one artifact.
+
+**Status:** Case 3 was reported closed on December 29 following the lab investigation. Complete post-detection recovery evidence remains unverified. A separate December 29 attack-disruption incident remains under review; existing containment controls remain unchanged.
+
+**Next steps:** Preserve the investigation report and alert records, verify outstanding recovery evidence, and route additional suspicious activity to the incident owner.
+
+Respectfully,
+
+James Banday  
+Cybersecurity Analyst – Authorized Lab Exercise
+
 ## Why It Matters
 
 This investigation demonstrates practical endpoint alert triage, evidence correlation, containment verification and incident response documentation. A reliable analyst distinguishes a detection from execution, prevention from verified remediation, and case closure from endpoint recovery. Clear findings and limitations support better decisions without compromising alert coverage.
