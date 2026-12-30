@@ -10,6 +10,14 @@
 
 **Scope:** Authorized training and defensive analysis. Public examples use benign software or fictional data. Lab assessments, answers, addresses, credentials, recordings and proprietary screenshots remain private.
 
+## Completed local practice – December 29, 2026
+
+- Installed and verified WinDbg offline (version 1.2612.1001.0).
+- Confirmed training file fingerprints, inspected a harmless Windows program and reviewed a saved TTD recording.
+- Documented 22 recorded events, two threads and an evidence-backed learning workflow.
+
+[Offline setup and TTD practice](offline-practice.md) · [34 annotated screenshots](screenshots/README.md)
+
 ## WinDbg command reference
 
 [View the complete beginner-friendly command and terminology reference](commands.md), organized into 10 categories with short overviews of commands, options, expressions and API names used during training. Lab-specific assessment details remain private.
