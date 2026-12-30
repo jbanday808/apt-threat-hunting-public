@@ -80,6 +80,8 @@ Alert-level category labels provide additional context but do not establish succ
 
 During preparation for additional WinDbg training on December 29, DNS resolution succeeded while HTTPS connections failed. Endpoint records subsequently confirmed that Microsoft Defender had completed a device isolation action under a separate high-priority EDR incident. The matching endpoint identity and completed action support isolation as the explanation for the restricted network connection.
 
+**Related case:** [ID 5 – Suspicious activity incident on one endpoint](../defender-suspicious-endpoint-activity/incident-report.md). Case 5 was subsequently shown as Closed with classification Not set; linkage to the earlier isolation incident and the triggering activity remain unconfirmed.
+
 **What is device isolation?** A security response that restricts network communication from an affected computer while retaining necessary security-management communication.
 
 **Why it matters:** Isolation helps limit potential spread while an analyst investigates. The later EDR incident requires independent review; prevention records from the December 25 case do not establish the cause or resolution of the December 29 incident. No isolation-release action, disabled protection or network bypass was performed as part of this report.
