@@ -25,6 +25,17 @@
 | LINQ | A way to filter, organize and count information. | Organized debugger results for easier interpretation. |
 | JavaScript | A scripting language supported by WinDbg. | Learned how scripts can automate repetitive analysis and reporting tasks. |
 
+## Step 0 – Prepare the analysis environment
+
+- Work only in an authorized, isolated training environment. Use a known harmless program or a previously recorded trace.
+- Use the Kali or Parrot terminal for Remote Desktop; enter the lab credentials only in the authorized session.
+- Open **View → Command** in WinDbg. Enter one command at a time; omit the debugger prompt.
+- Check the selected process and current session before interpreting results.
+
+**Ghidra vs. WinDbg:** Ghidra helps inspect a file without running it. WinDbg helps examine the state of a running program or recorded execution. In Ghidra, the Imports, Functions and Defined Strings views provide useful static evidence.
+
+**Why it matters:** Static clues and observed behavior complement one another. A static reference does not establish execution.
+
 ## Step 1 – Identify the program and its supporting libraries
 
 **What are imports and exports?** An import is a function a program references in another library. An export is a function or other named entry a module makes available to outside code.
@@ -40,7 +51,16 @@ Use the **WinDbg Command** window in an authorized, benign Notepad session. A pr
 
 **Example:** A document editor may load a Windows library to display its interface.
 
-**Why it matters:** A loaded library and an imported function are useful investigation clues, but neither confirms that a specific function executed.
+| Key term | Short overview |
+|---|---|
+| PE header | Describes how a Windows executable or DLL is organized. |
+| Section | A named part of a file that contains code, data or other information. |
+| Import Name Table | Identifies external functions referenced by the program. |
+| Import Address Table | Holds addresses used for imported functions in the loaded image. |
+| Symbol | A readable label that helps identify a function or data location. |
+| Base address | The starting memory location of a loaded module. |
+
+**Why it matters:** A loaded library and an imported function are useful investigation clues, but neither confirms that a specific function executed. An exported function is available to other code, not proof of a call.
 
 ## Step 2 – Understand memory, threads and execution
 
@@ -63,7 +83,16 @@ In the **WinDbg Command** window, with a benign program paused:
 | `r` | Displays processor registers. |
 | `!address -summary` | Summarizes memory regions. |
 
-**Why it matters:** Understanding memory and execution helps analysts distinguish normal behavior from unusual activity. An executable memory region alone does not establish malicious intent.
+| Additional term | Short overview |
+|---|---|
+| PID | The number identifying a running process during its lifetime. |
+| RIP / instruction pointer | Identifies the current instruction on an x64 processor. |
+| RSP / stack pointer | Identifies the current stack position on an x64 processor. |
+| TEB | Stores Windows information about an individual thread. |
+| XMM registers | Hold vector or floating-point data used in calculations. |
+| Read, write, execute permissions | Describe allowed actions on a memory region. |
+
+**Why it matters:** Understanding memory and execution helps analysts distinguish normal behavior from unusual activity. An executable memory region alone does not establish malicious intent. An observed breakpoint hit describes only the selected run.
 
 ## Step 3 – Interpret program communication
 
@@ -77,7 +106,11 @@ In the **WinDbg Command** window, with a benign program paused:
 | Port | Identifies a communication endpoint on a device. |
 | Connection attempt | A program requests communication with another endpoint. |
 
-**What I learned:** Recognize intended network destinations and distinguish a requested connection from a successful connection. Compare recorded network activity with independent endpoint or network evidence before reaching a conclusion.
+**What I learned:** Recognize intended network destinations and distinguish a requested connection from a successful connection. IPv4 and IPv6 are different address formats. Port values may be displayed in hexadecimal; use the correct format when reading evidence.
+
+**Example:** A harmless local test service accepts connections on port 8080. A recorded request to that port identifies the intended endpoint, not proof of a successful exchange.
+
+Compare recorded activity with independent endpoint or network evidence before reaching a conclusion.
 
 **Why it matters:** A destination found in memory or supplied to a function does not independently establish that data was transferred.
 
@@ -101,7 +134,17 @@ In the **WinDbg Command** window, using a benign program:
 | GroupBy | Organizes related records into groups. |
 | OrderBy | Sorts records. |
 
-**Example:** Organize a fictional list of program activity by its category to identify the most common event.
+**How it works:** The debugger data model behaves like a collection of nested folders. Expand the process or thread object to view more detail. Recursion depth controls how far the display expands. A grid makes collections easier to review.
+
+**Example:** In a benign debugging session, display the names of loaded modules in the **WinDbg Command** window:
+
+```text
+dx @$curprocess.Modules.Select(m=>m.Name)
+```
+
+**Overview:** Selects only the module names, making a long list easier to read. Use the command reference for other filtering and counting options.
+
+**Important:** Process environment values, command-line arguments and memory can contain private information. Do not publish raw output.
 
 **Why it matters:** Filtering reduces unnecessary information and helps analysts focus on relevant evidence.
 
@@ -111,11 +154,25 @@ In the **WinDbg Command** window, using a benign program:
 
 **What I learned:**
 
-- Review timelines and recorded function calls.
-- Interpret recorded reads, writes and memory allocations.
-- Compare the order of recorded events.
-- Distinguish a filename or memory marker from confirmed program execution.
+- Use the trace timeline to review and navigate recorded events.
+- Interpret recorded reads, writes and heap allocations. Count events rather than confusing a list index with a count.
+- Distinguish total calls from the number of unique function names, and reported success from an attempted operation.
+- Review event sequence and time positions. In TTD memory records, an instruction pointer represents a code location, not a network IP address.
+- Recognize file-format clues such as a PE header or .NET metadata without assuming a complete, valid executable or confirmed execution.
+- Treat readable filenames as clues; a filename is not proof of the program's identity.
 - Preserve relevant evidence and document uncertainty.
+
+| Term | Short overview |
+|---|---|
+| Memory read | A recorded operation that retrieves data from memory. |
+| Memory write | A recorded operation that changes stored data. |
+| Heap allocation | A recorded request for working memory. |
+| Return value | The value reported after a function finishes. |
+| Timestamp / trace position | Identifies when an event occurred in a recording. |
+| File signature | A recognizable marker that suggests a file format. |
+| .NET metadata | Structured information about a managed program, such as types and assembly details. |
+
+**Navigation:** In a benign trace, the Timelines view can display recorded function calls or memory activity. Use the [command reference](commands.md#5-breakpoints-and-navigation) for general navigation.
 
 **Example:** Review a recording of a harmless document editor to understand the order of opening, editing and saving a document.
 
@@ -132,7 +189,11 @@ In the **WinDbg Command** window, using a benign program:
 | Script execution | Runs a reviewed script's intended actions. |
 | Script unloading | Removes script extensions from the debugger. |
 
-**Example:** A reviewed read-only script summarizes the names of loaded modules in a harmless test application.
+**What I learned:** JavaScript can extend the debugger data model with additional display fields, organize repeated checks and capture observations for analyst review. A command-line field is text describing how a program was started; it may be stored through a pointer to text.
+
+**Example:** A reviewed read-only script summarizes the names of loaded modules in a harmless test application, rather than requiring the analyst to repeat the same inspection manually.
+
+**Validation:** Confirm the selected process and check the script's output against an independent debugger or event-log observation. A script flag or configured breakpoint alone is not proof of execution.
 
 **Why it matters:** Repeatable checks save time and improve consistency. Script results still require human review; an unusual observation is a clue, not a confirmed threat. Review scripts before execution.
 
@@ -144,6 +205,10 @@ In the **WinDbg Command** window, using a benign program:
 | Module address changes. | Check the current session's module listing rather than relying on an earlier address. |
 | A command option is unavailable. | Use the installed debugger's help and verify supported syntax. |
 | Results are missing or incomplete. | Check the selected session, available symbols and recording coverage; document limitations. |
+| Memory is unavailable. | Confirm the selected session and recording position; report missing evidence rather than guessing. |
+| No runnable debuggees. | Confirm the benign process has not exited; a recorded trace can be reopened without relaunching the original program. |
+| A filter reports an unsupported method or missing property. | Inspect the object's available fields first and use a simpler view. |
+| A library breakpoint is pending. | A pending symbolic breakpoint has not yet resolved; distinguish the configured stop from an observed hit. |
 
 ## Key accomplishments and skills developed
 
