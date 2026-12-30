@@ -1,0 +1,4 @@
+domain,label,source
+notice.example.test,review,fictional-training
+review.example.test,review,fictional-training
+updates.example.test,benign-control,fictional-training
