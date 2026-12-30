@@ -4,6 +4,8 @@
 
 **Author:** James Banday | **Environment:** Authorized cybersecurity training | **Tool:** Microsoft Defender XDR / Defender for Endpoint
 
+**Training classification reference:** [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52), illustrative only. CAT 3 describes an unauthorized access attempt stopped by defenses. This authorized lab exercise is more accurately described as CAT 0 – Training and Exercises under the same historical reference. Antivirus prevention alone does not establish a formal CAT 3 event or reportable intrusion.
+
 **Status:** Investigation documented; final closure pending verification of complete remediation and post-detection recovery evidence.
 
 ## Overview
