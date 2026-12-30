@@ -4,6 +4,8 @@
 
 **Author:** James Banday | **Environment:** Authorized cybersecurity training | **Tool:** Microsoft Defender XDR
 
+**Microsoft Defender reference:** Case ID 5 | Incident ID 147 ([Open Case 5 in Microsoft Defender](https://security.microsoft.com/casesv2/incident/5)). Authorized portal access is required.
+
 ## Incident Response Summary
 
 On December 29, 2026 HST, Microsoft Defender reported suspicious activity on one Windows training endpoint during preparation for an authorized Hack The Box Academy WinDbg lab. The case contained two high-severity alerts. The operator reported decommissioning the lab VM after an earlier, separate device isolation action. The nine-page Defender report confirms that Case 5 (Incident 147) was **Closed** at 6:02:39 PM HST and classified **Benign Positive – Security Testing** at 6:15:51 PM HST, with both alerts resolved and zero active alerts.
