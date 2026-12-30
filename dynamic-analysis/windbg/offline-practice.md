@@ -18,8 +18,6 @@ I installed Microsoft WinDbg offline, verified file integrity, inspected a harml
 
 **Example:** After installing the verified package, `Get-AppxPackage -Name Microsoft.WinDbg` confirmed the installed version.
 
-![Figure 14: WinDbg installation verified](screenshots/14_windbg_installation_verified.png)
-
 **Why it matters:** Offline installation avoids unnecessary exposure of the analysis VM. A matching hash confirms that the checked copies contain identical bytes.
 
 [Figures 01–15](screenshots/README.md#offline-installation-and-lab-preparation)
@@ -30,8 +28,6 @@ I installed Microsoft WinDbg offline, verified file integrity, inspected a harml
 - Checked the digital signature of one executable. Windows reported `NotSigned`, which alone does not establish malware.
 
 **Example:** Two executables shared the same filename but produced different SHA-256 fingerprints. The analyst must treat each file as separate evidence.
-
-![Figure 17: Comparing two file fingerprints](screenshots/17_todebug_hash_comparison.png)
 
 **Why it matters:** File verification identifies the evidence before analysis and helps prevent mixing results from different files.
 
@@ -51,8 +47,6 @@ Used the Windows Command Processor (`cmd.exe`) in a benign live debugging sessio
 
 **Example:** Open a known harmless program such as `cmd.exe` in WinDbg, wait for the initial pause and run `lmvm cmd` in the Command window. The output displays the program's version and mapped image size.
 
-![Figure 20: Command Processor module details](screenshots/20_windbg_module_details.png)
-
 **Finding:** Six modules were visible at the selected pause. The Command Processor's mapped image size was `0x6F000` (444 KiB), not its total process memory.
 
 [Figures 19–23](screenshots/README.md#harmless-live-debugger-validation)
@@ -66,8 +60,6 @@ Used the Windows Command Processor (`cmd.exe`) in a benign live debugging sessio
 3. Opened a working copy in WinDbg; the recorded executable was a separate training program, not either static sample.
 
 **Example:** Compare the SHA-256 fingerprint of the recording on Kali with the fingerprint of its Windows copy. A match confirms the transferred bytes are identical.
-
-![Figure 27: Recording fingerprint on Windows](screenshots/27_ttd_recording_hash_verification.png)
 
 Compare with [Figure 24: Original Kali fingerprint](screenshots/24_ttd_recording_sha256.png). In WinDbg, use **File → Open trace file** to open the working copy of the recording, not the original executable.
 
@@ -92,10 +84,6 @@ Compare with [Figure 24: Original Kali fingerprint](screenshots/24_ttd_recording
 | Recorded threads | 2 |
 
 **Example:** The TTD event table showed which libraries loaded or unloaded and when threads began or ended. The recorded thread view showed two units of work.
-
-![Figure 33: Recorded event timeline](screenshots/33_ttd_event_timeline.png)
-
-![Figure 34: Recorded thread activity](screenshots/34_ttd_thread_analysis.png)
 
 A trace position is a location in the recording, not a clock time. Deferred symbols indicate that readable debugger labels may be loaded when needed. Recorded events describe the captured session only; a matching fingerprint does not establish publisher authenticity or prove a file is safe.
 
