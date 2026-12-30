@@ -110,7 +110,7 @@ Check the affected asset and related alerts. The endpoint's identity matched the
 
 ### Step 4 – Containment
 
-The earlier December 29 device isolation was confirmed completed in Defender Action Center. Isolation restricted network communication while retaining required security-management connectivity. No second isolation action was confirmed for Case 5.
+The earlier December 29 device isolation under [Case 4 (Incident 146)](../defender-attack-disruption/incident-report.md) was confirmed completed in Defender Action Center. Case 4 was subsequently shown as automatically closed; its classification remains Not Set. Isolation restricted network communication while retaining required security-management connectivity. No second isolation action was confirmed for Case 5.
 
 ### Step 5 – Eradication and recovery
 
@@ -123,6 +123,20 @@ The final case screenshots and exported nine-page case report confirm Closed, Be
 ### Step 7 – Lessons learned
 
 Preserve alert visibility and review related cases independently until a common trigger is verified. A detection is not proof of attack execution, and resolving a case is not equivalent to verifying the endpoint's clean state.
+
+## Case details – Supporting screenshots
+
+### Figure 01 – Case identification and closure notes
+
+![Figure 01: Case 5 details](screenshots/01_case_details.png)
+
+**Overview:** The case details show Case ID 5, Incident ID 147, the SuspiciousActivity category and saved closing notes. The notes document containment, reported VM decommissioning and the unconfirmed detection trigger.
+
+### Figure 02 – Alternate case details capture
+
+![Figure 02: Case 5 closing notes](screenshots/02_case_closing_notes.png)
+
+**Overview:** A second capture corroborates the case details. Both screenshots represent the same case, not separate alerts or response actions.
 
 ## Why It Matters
 
