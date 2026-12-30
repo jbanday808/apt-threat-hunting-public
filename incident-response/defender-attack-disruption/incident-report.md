@@ -8,7 +8,11 @@
 
 ## Incident Response Summary
 
-Microsoft Defender automatically isolated one lab endpoint on December 29, 2026. Case 4 (Incident 146) concerns the earlier isolation event, distinct from Cases 3 and 5. The ten-page report exported December 29 at 7:01 PM HST confirms automatic resolution after both High severity alerts were resolved. The specific detection trigger and complete recovery remain unverified.
+On December 29, 2026 HST, Microsoft Defender reported suspicious activity on one Windows training endpoint and automatically isolated the device through Attack Disruption. The case contained two High severity alerts. The ten-page Defender report confirms that Case 4 (Incident 146) was **Closed** automatically after both alerts were resolved, with the system recording the resolution note at 5:05:18 PM HST and zero active alerts in the final report. Classification and determination remained **Unknown (Not Set)**.
+
+**Outcome:** Verified containment and automated case resolution. The operator reported decommissioning the lab VM. The specific detection trigger and complete post-detection recovery remain unverified. Automatic closure does not independently establish a benign or malicious disposition.
+
+## Key findings
 
 | Evidence | Recorded finding |
 |---|---|
