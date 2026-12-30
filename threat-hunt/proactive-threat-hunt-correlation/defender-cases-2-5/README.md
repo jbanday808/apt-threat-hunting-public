@@ -33,7 +33,51 @@ MITRE ATT&CK describes common attacker behaviors. Correlation compares case evid
 
 ## Python automation
 
-Run from the existing `proactive-threat-hunt-correlation` folder:
+### Step 1 – Download the repository to Kali Linux
+
+Run each command individually.
+
+```bash
+cd ~
+```
+
+**Overview:** Opens the home directory to start the setup.
+
+```bash
+find ~ /tmp -name correlate_hunts.py 2>/dev/null
+```
+
+**Overview:** Searches for an existing copy of the Python script. If no results appear, download the repository.
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/jbanday808/apt-threat-hunting-public.git
+```
+
+**Overview:** Downloads a lightweight repository copy into the home directory. If a checkout already exists, use the existing local repository instead of cloning again.
+
+```bash
+cd ~/apt-threat-hunting-public
+```
+
+**Overview:** Opens the downloaded GitHub repository.
+
+```bash
+git sparse-checkout set threat-hunt/proactive-threat-hunt-correlation
+```
+
+**Overview:** Retrieves only the correlation project and required files.
+
+```bash
+cd threat-hunt/proactive-threat-hunt-correlation
+```
+
+**Overview:** Opens the folder containing the Python script.
+
+**Troubleshooting:** `python3: can't open file` means the script is missing from the current directory. `cd: no such file or directory` means the folder is missing or the command was run from the wrong directory. Follow the setup commands in order.
+
+### Step 2 – Run the automation
+
+From the correlation project folder:
 
 ```bash
 python3 correlate_hunts.py --defender-cases
@@ -49,12 +93,24 @@ Highest review overlap: 2 cases
 Unmapped cases: 4, 5
 ```
 
-1. Download [Combined_Defender_Review.generated.json](Combined_Defender_Review.generated.json).
-2. Open [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
-3. Select **Open Existing Layer → Upload from local** and choose the JSON file.
-4. Select a colored technique to review its evidence notes and source links.
+### Step 3 – Open and verify the Navigator layer
 
-**Validation:** Python test reproduced the original 10-hunt baseline (31 unique techniques, highest overlap 4), verified all three review scores and rejected conflicting command modes. The original hunt dataset remains unchanged.
+```bash
+xdg-open https://mitre-attack.github.io/attack-navigator/
+```
+
+**Overview:** Opens MITRE ATT&CK Navigator in the default browser.
+
+1. Select **Open Existing Layer → Upload from local**.
+2. Open `~/apt-threat-hunting-public/threat-hunt/proactive-threat-hunt-correlation/defender-cases-2-5/Combined_Defender_Review.generated.json` (or [download the ready-made layer](Combined_Defender_Review.generated.json)).
+3. Under **Impact**, select the orange **T1486 – Data Encrypted for Impact** cell.
+4. Open **Technique Controls → Score** (bar-chart icon) and verify the value **20**.
+
+![Figure 01: T1486 review score 20 highlighted in red](screenshots/01_navigator_score_20.png)
+
+**Figure 01:** The red outline identifies the score field. T1486 references two cases (10 points each); no encryption or adversary execution was confirmed. [Original screenshot](screenshots/01_navigator_score_20_original.png).
+
+**Validation:** The Kali run on December 30, 2026 reproduced four reviewed cases, three review techniques and zero confirmed executions. Python testing also reproduced the original 10-hunt baseline (31 unique techniques, highest overlap 4), verified all three review scores and rejected conflicting command modes. The original hunt dataset remains unchanged.
 
 ## Related proactive hunts
 
