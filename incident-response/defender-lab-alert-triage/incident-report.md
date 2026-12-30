@@ -4,6 +4,8 @@
 
 **Author:** James Banday | **Environment:** Authorized cybersecurity training | **Tool:** Microsoft Defender XDR / Defender for Endpoint
 
+**Microsoft Defender reference:** Case ID 3 | Incident ID 129 ([Open Case 3 in Microsoft Defender](https://security.microsoft.com/casesv2/incident/3)). Authorized portal access is required.
+
 ## Incident Response Summary
 
 On December 25, 2026 HST, Microsoft Defender Antivirus detected training-related suspicious and malicious files on one Windows 11 lab endpoint. I reviewed the 19-page case report and reconciled 40 alerts and 69 prevented file evidence records, documenting [CAT 3 – Unsuccessful Activity Attempt (Event)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf#page=52) as an illustrative training reference for prevented activity, not a formal incident designation. The lab operator reported closing Case 3 on December 29 following authorized HTB Academy training; final portal status and post-detection recovery evidence have not been independently verified. The separate December 29 device isolation incident remains under investigation.
@@ -242,15 +244,19 @@ The following cropped dashboard views provide aggregate context. Dashboard metri
 
 **To:** SOC leadership, IT security team and incident owner
 
-**Subject:** Incident Response Update | Case 3 – Multiple Threat Families Detected | Closed
+**Subject:** Incident Response Update | Case ID 3 / Incident ID 129 | Multiple Threat Families Detected | Closed
 
 Good afternoon, Team,
+
+**Microsoft Defender case reference:** [Case ID 3](https://security.microsoft.com/casesv2/incident/3) | Incident ID 129
 
 On December 25, 2026, Microsoft Defender detected suspicious and malicious files on one Windows lab endpoint during authorized security training. The investigation reviewed 40 alerts across five threat categories and confirmed prevention for all 69 listed file evidence records.
 
 **Key findings:** No successful ransomware execution or additional affected asset was established by the reviewed case report. A completed quarantine action was verified for one artifact.
 
-**Status:** Case 3 was reported closed on December 29 following the lab investigation. Complete post-detection recovery evidence remains unverified. A separate December 29 attack-disruption incident remains under review; existing containment controls remain unchanged.
+**Status:** Case 3 was reported closed on December 29 following the lab investigation. Complete post-detection recovery evidence remains unverified. A separate December 29 endpoint isolation was recorded; no isolation-release action was performed as part of this investigation.
+
+**Management reference:** [Case ID 5](https://security.microsoft.com/casesv2/incident/5) | Incident ID 147 concerns separate suspicious endpoint activity on December 29 and was closed as Benign Positive – Security Testing. Authorized reviewers can locate either case in the Microsoft Defender portal under Cases → Incident using the Case ID. Case 5's detection trigger remains unconfirmed.
 
 **Next steps:** Preserve the investigation report and alert records, verify outstanding recovery evidence, and route additional suspicious activity to the incident owner.
 
