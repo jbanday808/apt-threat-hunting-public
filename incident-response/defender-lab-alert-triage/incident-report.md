@@ -153,6 +153,27 @@ During preparation for additional WinDbg training on December 29, DNS resolution
 
 **Why it matters:** Isolation helps limit potential spread while an analyst investigates. The later EDR incident requires independent review; prevention records from the December 25 case do not establish the cause or resolution of the December 29 incident. No isolation-release action, disabled protection or network bypass was performed as part of this report.
 
+## What is Attack Disruption?
+
+Attack Disruption is a built-in Microsoft Defender XDR security feature that automatically takes protective action when available security signals indicate an active cyberattack with high confidence. The feature helps limit potential damage while security analysts investigate.
+
+**Example:** If Defender detects behavior consistent with ransomware spreading from a workstation, it can automatically isolate the workstation from most network communication while maintaining required security-management connectivity. Isolation helps protect other computers from potential harm.
+
+### How it works
+
+1. **Detect:** Defender correlates related security warnings to identify a possible attack.
+2. **Contain:** Defender can automatically isolate an affected computer or restrict a suspected compromised account.
+3. **Investigate:** A security analyst reviews the alerts, available evidence and completed response actions.
+4. **Recover:** An authorized security team verifies remediation and recovery before returning affected systems to normal operation.
+
+**[Case 4 example](../defender-attack-disruption/incident-report.md):** Defender completed automatic isolation of the lab endpoint on December 29, 2026. Subsequent connection problems were consistent with isolation. The case was automatically resolved after both alerts were resolved; the exact detection trigger was not conclusively established.
+
+**Case 3 context:** The verified isolation belongs to Case 4, not the December 25 Antivirus case.
+
+**Why It Matters:** Attack Disruption reduces the time between detection and containment and helps limit the possible spread of an attack. Automatic isolation does not prove compromise, and automatic case closure does not verify complete recovery.
+
+**Reference:** [Microsoft Learn – Automatic attack disruption in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/automatic-attack-disruption).
+
 ## Remediation actions completed
 
 The following record separates actions confirmed by Defender from actions reported by the lab operator. Each action has a distinct purpose and evidence boundary.
