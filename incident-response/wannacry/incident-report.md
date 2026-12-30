@@ -6,9 +6,9 @@
 
 ## Incident Response Summary
 
-On December 25, 2026 HST, Microsoft Defender detected a WannaCry-associated file on one Windows training endpoint during authorized malware-analysis training. The case contained one Medium severity alert. The analyst verified the matching file hash, reported manual removal and confirmed completion of a full antivirus scan. The nine-page Defender report confirms that Case 2 (Incident 126) was classified **Benign Positive – Security Testing** at 10:11:51 PM HST and **Closed** at 10:39:27 PM HST, with the alert resolved and zero active alerts.
+On December 25, 2026 HST, Microsoft Defender detected a WannaCry-associated file during authorized malware-analysis training. The analyst verified the file hash, reported manual removal and confirmed a completed scan. Case 2 (Incident 126) was **Closed** at 10:39:27 PM HST with zero active alerts.
 
-**Outcome:** Recorded case disposition: Benign Positive – Security Testing. The analyst verified 16 evidence files and recovered four files from a forensic training image using Kali Linux, Ghidra, Sysmon, Noriben, YARA and Autopsy. No successful ransomware execution, encryption or production compromise was confirmed. Defender quarantine was not verified, and four file evidence entries remained marked Active in the export; complete eradication remains unverified.
+**Outcome:** Benign Positive – Security Testing. No successful ransomware execution or encryption was confirmed; four evidence entries remained marked Active, and complete remediation was unverified.
 
 ## Microsoft Defender case details – Supporting evidence
 
