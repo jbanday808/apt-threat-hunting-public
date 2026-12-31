@@ -138,8 +138,6 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 
 #### APC Injection – Complete Step-by-Step Explanation
 
-**What is APC Injection?** APC injection abuses a normal Windows scheduling feature to make an existing program perform unauthorized tasks.
-
 **Malicious Intent Overview:** Malware behavior → Misuse of Windows scheduling → Potential unauthorized code execution.
 
 1. **Normal Windows Application:** A legitimate program is running. Its worker thread performs everyday tasks, such as responding to user requests.
