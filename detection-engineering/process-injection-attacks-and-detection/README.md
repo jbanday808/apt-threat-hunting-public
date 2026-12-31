@@ -147,6 +147,10 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
    - **What is a task queue?** A list of tasks waiting to be handled. **Example:** When you send three documents to a printer, the print queue organizes them so the printer can handle each document when ready.
 3. **Unexpected Task:** Malicious activity can misuse this feature, causing an existing program to perform work it was never intended to do.
 4. **Observe Warning Signs:** Security tools monitor unusual program access, suspicious memory activity, and unexpected thread behavior. These may indicate that a program is being misused.
+   - **Unusual program access:** An unfamiliar program unexpectedly tries to access a running application.
+   - **Suspicious memory activity:** A normally predictable program shows an unexplained change in its memory activity.
+   - **Unexpected thread behavior:** A word processor suddenly performs activity unrelated to editing documents.
+   - **Example interpretation:** Security tools flag these unusual events for review; they do not automatically prove that malware is present.
 5. **Correlate and Investigate:** A security analyst reviews process, memory, and thread evidence together to determine whether the activity is legitimate or malicious.
    - **What is legitimate activity?** Normal, authorized activity that serves an intended purpose. **Example:** An approved antivirus program scans files to protect a computer.
    - **What is malicious activity?** Unauthorized activity intended to cause harm, steal information, or compromise security. **Example:** Malware secretly collects a person's private files.
