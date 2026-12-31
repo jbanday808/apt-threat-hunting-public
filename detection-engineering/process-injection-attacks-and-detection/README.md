@@ -132,6 +132,12 @@ Get-WinEvent -ListLog * -ErrorAction SilentlyContinue |
 
 Normal scheduling is part of legitimate Windows operation. If that behavior is misused, unauthorized work may execute inside an existing program.
 
+![APC Injection: A Defender's View](./diagrams/01_apc_injection_defenders_view.png)
+
+*Figure 01 — APC injection conceptual overview and defensive warning signs.*
+
+**Defensive investigation workflow:**
+
 ```mermaid
 flowchart TD
     A[Recorded unexpected program behavior] --> B[Review process and thread evidence]
