@@ -54,7 +54,8 @@ Do not equate an individual warning sign with confirmed compromise or attributio
 ## 3. Prepare the scope, time range and tools
 
 - Obtain approved scope and read-only access to relevant records.
-- Start with December 28–30, 2026 (HST); extend to December 1–30 when retention permits. Record exact UTC bounds for reproducibility.
+- Primary hunt: December 28–30, 2026 (HST), corresponding to `2026-12-28 10:00 UTC` inclusive through `2026-12-31 10:00 UTC` exclusive. Run the full interval after the end time; interim results must be marked partial.
+- Optional expanded hunt: December 1–30, 2026 (HST), corresponding to `2026-12-01 10:00 UTC` inclusive through `2026-12-31 10:00 UTC` exclusive. Record expanded results separately rather than combining counts. [Microsoft Defender hunting uses UTC](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview).
 - Inventory authorized Windows endpoints, Office versions, cloud services and any on-premises Exchange environment. Do not assume Exchange Online and Exchange Server share the same exposure or telemetry.
 - Identify approved change records for software installations, file access, identity activity and mailbox administration.
 
@@ -79,14 +80,15 @@ For government cloud environments, confirm the correct portal using [Microsoft's
 
 ```kusto
 DeviceProcessEvents
-| where Timestamp >= ago(7d)
+| where Timestamp >= datetime(2026-12-28T10:00:00Z)
+    and Timestamp < datetime(2026-12-31T10:00:00Z)
 | summarize Records=count(), Devices=dcount(DeviceId),
     FirstSeen=min(Timestamp), LastSeen=max(Timestamp)
 ```
 
 **Explanation:** Counts available process records and devices, showing the first and last timestamps.
 
-Check email attachment, identity and mailbox audit table availability separately. For any inaccessible table, document the missing data source, access limitation and impact.
+Check email attachment, identity and mailbox audit table availability separately. Record each dataset's requested UTC interval, available first and last timestamps, record count, and partial or missing coverage. For any inaccessible table, document the missing data source, access limitation and impact. An aggregate count does not prove full-period coverage.
 
 ## 5. Review suspicious Office document delivery
 
@@ -96,7 +98,8 @@ Check email attachment, identity and mailbox audit table availability separately
 
 ```kusto
 EmailAttachmentInfo
-| where Timestamp >= ago(30d)
+| where Timestamp >= datetime(2026-12-28T10:00:00Z)
+    and Timestamp < datetime(2026-12-31T10:00:00Z)
 | where FileName endswith '.docm'
     or FileName endswith '.xlsm'
     or FileName endswith '.pptm'
@@ -117,7 +120,8 @@ Public reporting described an unexpected process relationship involving Word. Hu
 
 ```kusto
 DeviceProcessEvents
-| where Timestamp >= ago(30d)
+| where Timestamp >= datetime(2026-12-28T10:00:00Z)
+    and Timestamp < datetime(2026-12-31T10:00:00Z)
 | where InitiatingProcessFileName in~
     ('winword.exe','excel.exe','powerpnt.exe','outlook.exe')
 | summarize EventCount=count(), Devices=dcount(DeviceId)
@@ -137,7 +141,8 @@ DeviceProcessEvents
 
 ```kusto
 SigninLogs
-| where TimeGenerated >= ago(30d)
+| where TimeGenerated >= datetime(2026-12-28T10:00:00Z)
+    and TimeGenerated < datetime(2026-12-31T10:00:00Z)
 | summarize Successful=countif(ResultType == '0'),
     Failed=countif(ResultType != '0')
     by bin(TimeGenerated, 1d), AppDisplayName
@@ -152,7 +157,8 @@ SigninLogs
 
 ```kusto
 OfficeActivity
-| where TimeGenerated >= ago(30d)
+| where TimeGenerated >= datetime(2026-12-28T10:00:00Z)
+    and TimeGenerated < datetime(2026-12-31T10:00:00Z)
 | summarize Events=count() by Operation
 | order by Events desc
 ```
@@ -163,7 +169,7 @@ If an on-premises Exchange Server is in scope, coordinate approved review of exi
 
 **Schema references:** [Defender hunting schema](https://learn.microsoft.com/defender-xdr/advanced-hunting-schema-tables) · [EmailAttachmentInfo](https://learn.microsoft.com/defender-xdr/advanced-hunting-emailattachmentinfo-table) · [DeviceProcessEvents](https://learn.microsoft.com/defender-xdr/advanced-hunting-deviceprocessevents-table) · [SigninLogs](https://learn.microsoft.com/azure/azure-monitor/reference/tables/signinlogs) · [OfficeActivity](https://learn.microsoft.com/azure/azure-monitor/reference/tables/officeactivity)
 
-Queries are proposed read-only examples and have not been validated in a tenant. Adjust the date range and fields to the approved schema and available retention. Never export restricted data to a public repository.
+Queries are proposed read-only examples and have not been validated in a tenant. Use the fixed primary interval throughout the dated hunt; change only the start to the documented expanded interval when performing a separate expanded run. Adjust fields to the approved schema and available retention. Never export restricted data to a public repository.
 
 ## 8. Correlate findings and determine the outcome
 
