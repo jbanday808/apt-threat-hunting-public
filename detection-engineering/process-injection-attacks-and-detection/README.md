@@ -140,7 +140,9 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 
 **Malicious Intent Overview:** Malware behavior → Misuse of Windows scheduling → Potential unauthorized code execution.
 
-1. **Normal Windows Application:** A legitimate program is running. Its worker thread performs everyday tasks, such as responding to user requests.
+1. **Normal Windows Application:** A legitimate program is running. Its threads carry out its everyday work.
+   - **What is a thread?** A thread is a sequence of instructions that carries out work inside a program. **Example:** A word processor's main thread responds when you type or click a button.
+   - **What is a worker thread?** A worker thread is a type of thread that often handles background tasks so the program remains responsive. **Example:** A word processor can save your document automatically while you continue typing.
 2. **APC Task Queue:** Windows uses a task queue to organize work for threads. This is a normal and legitimate feature.
 3. **Unexpected Task:** Malicious activity can misuse this feature, causing an existing program to perform work it was never intended to do.
 4. **Observe Warning Signs:** Security tools monitor unusual program access, suspicious memory activity, and unexpected thread behavior. These may indicate that a program is being misused.
