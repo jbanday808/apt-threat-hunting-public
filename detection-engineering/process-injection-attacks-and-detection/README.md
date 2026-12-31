@@ -148,6 +148,8 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 3. **Unexpected Task:** Malicious activity can misuse this feature, causing an existing program to perform work it was never intended to do.
 4. **Observe Warning Signs:** Security tools monitor unusual program access, suspicious memory activity, and unexpected thread behavior. These may indicate that a program is being misused.
 5. **Correlate and Investigate:** A security analyst reviews process, memory, and thread evidence together to determine whether the activity is legitimate or malicious.
+   - **What is legitimate activity?** Normal, authorized activity that serves an intended purpose. **Example:** An approved antivirus program scans files to protect a computer.
+   - **What is malicious activity?** Unauthorized activity intended to cause harm, steal information, or compromise security. **Example:** Malware secretly collects a person's private files.
 
 **Key takeaway:** APC injection misuses a legitimate Windows feature. One warning sign alone is not proof of an attack.
 
