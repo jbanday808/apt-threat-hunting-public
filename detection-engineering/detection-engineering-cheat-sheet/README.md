@@ -2,8 +2,12 @@
 
 **Author:** James Banday  
 **Date:** December 28, 2026 (Hawaii Standard Time)  
-**Status:** Module completed (29/29 sections); living defensive study reference  
+**Status:** Module completed (29/29 sections; 94/94 exercises); living defensive study reference  
 **Outcome:** Completed authorized detection engineering training; researched security techniques, reviewed recorded evidence and practiced validating defensive findings.
+
+[HTB Academy completion achievement](https://academy.hackthebox.com/achievement/865385/558) · [Completion screenshot](screenshots/12_htb_detection_engineering_completion.png)
+
+![HTB Academy Introduction to Detection Engineering completed: 94 of 94 exercises, 29 Dec 2026](screenshots/12_htb_detection_engineering_completion.png)
 
 A beginner-friendly reference for authorized defensive practice. Each step includes commands, short overviews and examples.
 
