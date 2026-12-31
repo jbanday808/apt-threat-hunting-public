@@ -28,6 +28,7 @@ Validate telemetry → choose a detection → review results → document limita
 
 | Guide | Focus |
 |---|---|
+| [Intro to Dynamic Analysis with WinDbg (HTB)](intro-to-dynamic-analysis-windbg/README.md) | Windows debugging, TTD replay, memory investigation, and evidence correlation |
 | [Patchwork / QuasarRAT](patchwork/README.md) | YARA and Defender KQL |
 | [WannaCry](wannacry/README.md) | YARA and SPL |
 | [BLINDINGCAN](blindingcan/README.md) | Published-research indicators |
