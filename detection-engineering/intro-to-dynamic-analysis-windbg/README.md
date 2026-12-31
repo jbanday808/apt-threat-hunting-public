@@ -38,7 +38,18 @@ This is a public, defensive learning guide, not an HTB answer key. It summarizes
 xfreerdp /v:<LAB_IP> /u:<LAB_USER> /dynamic-resolution
 ```
 
-**Explanation:** Opens the remote Windows desktop. Replace the placeholders; enter the authorized lab password at the prompt. Do not include the password in notes or a command.
+**Explanation:** Opens the remote Windows desktop. Replace the placeholders; entering the authorized lab password at the prompt is recommended.
+
+Optional syntax for the isolated HTB lab, when specifically required:
+
+```bash
+xfreerdp /v:'<LAB_IP>' /u:'<LAB_USER>' /p:'<LAB_PASSWORD>' /cert:ignore /dynamic-resolution
+```
+
+- `/p:` supplies the lab password. Prefer the password prompt because command-line secrets can appear in shell history or process information.
+- `/cert:ignore` skips server certificate verification. Use only for the known, isolated training target when necessary; never as a default for production connections.
+
+Do not publish actual lab connection details or credentials. See [FreeRDP command-line options](https://github.com/FreeRDP/FreeRDP/blob/master/client/common/cmdline.h).
 
 4. Open WinDbg on the Windows lab.
 5. Select **View > Command** if the command window is hidden.
