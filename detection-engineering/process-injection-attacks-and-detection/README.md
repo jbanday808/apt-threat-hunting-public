@@ -136,20 +136,6 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 
 *Figure 01 — APC injection conceptual overview and defensive warning signs.*
 
-**Defensive investigation workflow:**
-
-```mermaid
-flowchart TD
-    A[Recorded unexpected program behavior] --> B[Review process and thread evidence]
-    B --> C[Correlate memory and endpoint telemetry]
-    C --> D[Check approved activity and normal behavior]
-    D --> E[Document findings and confidence]
-```
-
-**What to investigate:** Unusual process interactions, unexpected memory activity, thread behavior that differs from the baseline, and related security/account events. These indicators warrant investigation, not an automatic conclusion of compromise.
-
-**Status:** Conceptual study underway; APC practical exercises are not marked complete.
-
 ## 5. Evidence and results
 
 | Evidence | Recorded observation | Interpretation |
