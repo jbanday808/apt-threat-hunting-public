@@ -18,6 +18,7 @@
 | [Defender email](defender-email-awareness/README.md) | Training email records |
 | [O-UNC-103 / ARTEX](o-unc-103/README.md) | Cloud identity investigation |
 | [Storm-3429](storm-3429/README.md) | Cloud identity hunt; 26 IPs, zero matches within available records |
+| [Caspian Raven](caspian-raven/README.md) | Planned Office and Exchange espionage hunt; local evidence pending |
 | [Patchwork / QuasarRAT](patchwork/README.md) | Scoped Defender investigation |
 | [njRAT](njrat/README.md) | Indicator and telemetry review |
 
