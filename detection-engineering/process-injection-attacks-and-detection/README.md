@@ -141,20 +141,29 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 **Malicious Intent Overview:** Malware behavior → Misuse of Windows scheduling → Potential unauthorized code execution.
 
 1. **Normal Windows Application:** A legitimate program is running. Its threads carry out its everyday work.
-   - **What is a thread?** A thread is a sequence of instructions that carries out work inside a program. **Example:** A word processor's main thread responds when you type or click a button.
-   - **What is a worker thread?** A worker thread is a type of thread that often handles background tasks so the program remains responsive. **Example:** A word processor can save your document automatically while you continue typing.
+   - **What is a thread?** A thread is a sequence of instructions that carries out work inside a program.
+     - **Example:** A word processor's main thread responds when you type or click a button.
+   - **What is a worker thread?** A worker thread is a type of thread that often handles background tasks so the program remains responsive.
+     - **Example:** A word processor can save your document automatically while you continue typing.
 2. **APC Task Queue:** Windows uses a task queue to organize work for threads. This is a normal and legitimate feature.
-   - **What is a task queue?** A list of tasks waiting to be handled. **Example:** When you send three documents to a printer, the print queue organizes them so the printer can handle each document when ready.
+   - **What is a task queue?** A list of tasks waiting to be handled.
+     - **Example:** When you send three documents to a printer, the print queue organizes the print jobs so the printer can handle each document when ready.
 3. **Unexpected Task:** Malicious activity can misuse Windows scheduling, causing a legitimate program to perform unauthorized work.
-   - **Example:** A calculator application suddenly attempts to access private documents instead of performing calculations.
+   -
+     - **Example:** A calculator application suddenly attempts to access private documents instead of performing calculations.
 4. **Observe Warning Signs:** Security tools monitor unusual program access, suspicious memory activity, and unexpected thread behavior. Unusual activity may indicate program misuse.
-   - **Unusual program access:** An unfamiliar program unexpectedly tries to access a running application.
-   - **Suspicious memory activity:** A normally predictable program shows an unexplained change in its memory activity.
-   - **Unexpected thread behavior:** A word processor suddenly performs an activity unrelated to editing documents.
+   - **Unusual program access**
+     - **Example:** An unfamiliar program unexpectedly tries to access a running application.
+   - **Suspicious memory activity**
+     - **Example:** A normally predictable program shows an unexplained change in its memory activity.
+   - **Unexpected thread behavior**
+     - **Example:** A word processor suddenly performs an activity unrelated to editing documents.
    - **Example interpretation:** Security tools flag unusual events for investigation. A warning sign alone does not prove malware is present.
 5. **Correlate and Investigate:** A security analyst reviews process, memory, and thread evidence together to determine whether the activity is legitimate or malicious.
-   - **What is legitimate activity?** Normal, authorized activity that serves an intended purpose. **Example:** An approved antivirus program scans files to protect a computer.
-   - **What is malicious activity?** Unauthorized activity intended to cause harm, steal information, or compromise security. **Example:** Malware secretly collects a person's private files.
+   - **What is legitimate activity?** Normal, authorized activity that serves an intended purpose.
+     - **Example:** An approved antivirus program scans files to protect a computer.
+   - **What is malicious activity?** Unauthorized activity intended to cause harm, steal information, or compromise security.
+     - **Example:** Malware secretly collects a person's private files.
 
 **Key takeaway:** APC injection misuses a legitimate Windows feature. One warning sign alone is not proof of an attack.
 
