@@ -1,0 +1,198 @@
+# HTB Academy – Process Injection Attacks and Detection (Defensive)
+
+[Detection Engineering](../README.md) | [Portfolio home](../../README.md)
+
+**Status: In progress**  
+**Training:** Hack The Box Academy, Detection Engineer learning path  
+**Professional development:** 8 hours on December 30, 2026 (HST)  
+**Environment:** Authorized HTB Windows lab, accessed from a Kali Linux VM  
+**Current section:** Intro to APC Injection
+
+## 1. What is process injection?
+
+Process injection is a technique that causes an existing program to run unwanted code. A security analyst looks for unusual activity involving running programs, their memory, or their threads, and compares that activity with other evidence.
+
+**Thread execution hijacking (TEH):** Abuse of a running program's existing thread (a worker inside a program).
+
+**Asynchronous Procedure Call (APC) injection:** Abuse of a normal Windows task-scheduling feature to make an existing program perform unauthorized tasks.
+
+This guide documents my defensive investigation and training progress. It does not provide injection implementations, payloads, credentials, or lab answer keys.
+
+## 2. My progress so far
+
+| HTB section | Status | Accomplishment |
+|---|---|---|
+| TEH – Implementation and Debugging | Completed | Examined lab artifacts and correlated recorded Windows account, group, and process evidence. |
+| TEH – Detection Opportunities | In progress | Identified the Sealighter log and reviewed a memory-related event; the first detection exercise was verified. |
+| Intro to APC Injection | Studying | Learned how misuse of Windows scheduling can lead to unexpected program behavior and what defenders should investigate. |
+
+Overall module completion has not yet been claimed.
+
+## 3. Tools and evidence sources
+
+| Tool or source | Purpose |
+|---|---|
+| Kali Linux VM | Access the authorized lab environment. |
+| Windows PowerShell | Read recorded events and inspect the existing system state. |
+| Windows Security log | Review account creation and local group membership changes. |
+| Sysmon | Review recorded process activity. |
+| Sealighter / Windows threat-intelligence telemetry | Examine recorded memory-related activity. |
+| MITRE ATT&CK | Classify the behavior for defensive reporting. |
+
+## 4. Step-by-step defensive investigation
+
+All examples below are read-only. Use them only on a system you are authorized to inspect.
+
+### Step 1 – Identify the lab artifacts
+
+```powershell
+Get-ChildItem
+```
+
+**What it does:** Lists files and folders in the current location.
+
+**What I learned:** Identify the available lab material and understand its purpose before interpreting the evidence. A file name alone does not prove malicious behavior.
+
+### Step 2 – Review the process inventory
+
+```powershell
+Get-Process | Select-Object ProcessName, Id
+```
+
+**What it does:** Lists running programs and their process IDs.
+
+**What I learned:** A process ID identifies a currently running process. Take a baseline and use recorded evidence when reconstructing earlier activity; processes may have exited and IDs can be reused.
+
+### Step 3 – Review account creation records
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4720} -MaxEvents 20 |
+    Select-Object TimeCreated, Id
+```
+
+**What it does:** Finds recent Windows audit records of new user accounts. Review the relevant event in Event Viewer with sensitive details protected.
+
+**Result:** One relevant account-creation event was observed in the lab. Its account identifier was used to correlate other records.
+
+### Step 4 – Review local group membership changes
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4732,4733,4735} -MaxEvents 20 |
+    Select-Object TimeCreated, Id
+```
+
+**What it does:** Finds recorded additions, removals, or changes involving local security groups.
+
+**Result:** Two Event ID 4732 records showed that the same new lab account was added to the local Users and Administrators groups. The records shared a timestamp with the account-creation event and the member identifier matched.
+
+**Why it matters:** Unexpected administrator membership can indicate an unauthorized privilege change. Legitimate administrators also create accounts, so verify the approved change and the surrounding context.
+
+### Step 5 – Verify account state
+
+```powershell
+Get-LocalUser | Select-Object Name, Enabled, PasswordLastSet
+```
+
+**What it does:** Shows existing local accounts, whether they are enabled, and when passwords were last set.
+
+**Result:** The new lab account was later confirmed enabled, and its password-set timestamp was recorded. This is an account-state check, not a password recovery procedure. No credentials are collected or published.
+
+### Step 6 – Correlate recorded process activity
+
+```powershell
+Get-WinEvent -FilterHashtable @{
+    LogName='Microsoft-Windows-Sysmon/Operational'
+    Id=1
+} -MaxEvents 20 | Select-Object TimeCreated, Id
+```
+
+**What it does:** Lists recent process-creation event timestamps from Sysmon.
+
+**What I learned:** Compare Security and Sysmon records around the same event time. Use stable process identifiers and corroborating records when available. A timestamp match alone does not establish that one event caused another. Redact sensitive command-line details before sharing evidence.
+
+### Step 7 – Locate Sealighter telemetry
+
+```powershell
+Get-WinEvent -ListLog * -ErrorAction SilentlyContinue |
+    Where-Object { $_.LogName -match 'Sealighter|Threat.Intelligence' } |
+    Select-Object LogName, RecordCount
+```
+
+**What it does:** Finds available threat-intelligence event logs and shows the number of records.
+
+**Observed result:** Sealighter/Operational was present with 2,071 records at the time of the check.
+
+### Step 8 – Interpret existing memory evidence
+
+**What I did:** Reviewed recorded Sealighter threat-intelligence telemetry for memory-related activity and identified a memory commitment-size field.
+
+**What I learned:** A memory measurement is a clue, not standalone proof of injection. Compare it to the process context, expected software behavior, and other available telemetry. The first detection question was verified in the lab.
+
+### Step 9 – Understand APC injection from a defender's perspective
+
+Normal scheduling is part of legitimate Windows operation. If that behavior is misused, unauthorized work may execute inside an existing program.
+
+```mermaid
+flowchart TD
+    A[Recorded unexpected program behavior] --> B[Review process and thread evidence]
+    B --> C[Correlate memory and endpoint telemetry]
+    C --> D[Check approved activity and normal behavior]
+    D --> E[Document findings and confidence]
+```
+
+**What to investigate:** Unusual process interactions, unexpected memory activity, thread behavior that differs from the baseline, and related security/account events. These indicators warrant investigation, not an automatic conclusion of compromise.
+
+**Status:** Conceptual study underway; APC practical exercises are not marked complete.
+
+## 5. Evidence and results
+
+| Evidence | Recorded observation | Interpretation |
+|---|---|---|
+| Security 4720 | One relevant account creation | A new local account existed. |
+| Security 4732 | Two relevant membership additions | Same account added to Users and Administrators. |
+| Local account inventory | Enabled account; password-set timestamp recorded | Confirmed later account state. |
+| Sysmon Event 1 | Process-creation evidence reviewed as a correlation source | Helps build a timeline. |
+| Sealighter/Operational | 2,071 records at inventory time | Threat-intelligence telemetry was available. |
+| Memory-related event | Commitment-size field identified | Relevant memory clue, not independent proof of injection. |
+
+**Evidence limitations:** This is a controlled training environment. Findings reflect the specific lab evidence reviewed, not proof of a real-world incident, validated production detection rules, or live production monitoring.
+
+## 6. Detection opportunities and MITRE ATT&CK
+
+| Behavior | Defensive interpretation | ATT&CK reference |
+|---|---|---|
+| Unexpected code execution within an existing process | Correlate process and memory evidence | [T1055 – Process Injection](https://attack.mitre.org/techniques/T1055/) |
+| Suspicious existing-thread behavior | Compare with expected program activity | T1055 (technique context) |
+| Misuse of APC scheduling | Correlate unusual thread and endpoint telemetry | [T1055.004 – Asynchronous Procedure Call](https://attack.mitre.org/techniques/T1055/004/) |
+| Unexpected local administrator group membership | Verify account ownership and approved change | Windows Security auditing |
+
+## 7. Evidence-handling checklist
+
+- Capture relevant event type, timestamp, log source, and a concise explanation.
+- Use consistent time zones when comparing records.
+- Remove host addresses, account identifiers, passwords, session details, and other sensitive information before publishing.
+- Share sanitized observations rather than course answers, raw logs, or exploit artifacts.
+- Distinguish verified evidence, inferred behavior, and open questions.
+
+## 8. Skills practiced
+
+- Windows event log analysis and process inventory.
+- Account creation and privileged group membership correlation.
+- Sysmon process telemetry and timeline review.
+- Sealighter threat-intelligence log discovery and memory evidence interpretation.
+- Thread execution hijacking and APC injection concepts from a defensive perspective.
+- Evidence documentation, attack-technique classification, and detection coverage assessment.
+
+## 9. Next steps
+
+- Continue Intro to APC Injection and the remaining defensive detection exercises.
+- Record additional verified findings and sanitized evidence.
+- Update this guide and its status after completing the module.
+
+## References
+
+- [Microsoft Learn – Event 4720: A user account was created](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720)
+- [Microsoft Learn – Event 4732: A member was added to a security-enabled local group](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4732)
+- [Microsoft Sysinternals – Sysmon](https://learn.microsoft.com/sysinternals/downloads/sysmon)
+- [MITRE ATT&CK – Process Injection](https://attack.mitre.org/techniques/T1055/)
+- [HTB Academy](https://academy.hackthebox.com/)
