@@ -4,9 +4,13 @@
 
 **Training provider:** Hack The Box (HTB) Academy  
 **Module:** Introduction to Dynamic Analysis with WinDbg  
-**Status:** Completed ✅  
+**Status:** Completed ✅ (30/30 exercises)  
 **Completion reported:** December 30, 2026 (Hawaiʻi time)  
 **Academy reward:** +200 points, as shown on the module completion screen
+
+[HTB Academy completion achievement](https://academy.hackthebox.com/achievement/865385/300) · [Completion screenshot](screenshots/01_windbg_module_completion.png)
+
+![HTB Academy WinDbg module completion: 30 of 30 exercises, completed December 30, 2026](screenshots/01_windbg_module_completion.png)
 
 ## 1. Overview
 
@@ -300,7 +304,7 @@ Suggested documentation naming convention:
 | `03_windbg_ttd_session.png` | Sanitized recorded timeline. |
 | `04_windbg_evidence_correlation.png` | Redacted investigation result. |
 
-These are suggested filenames; no raw screenshots or traces are included in this public directory.
+The module completion screenshot is included as public achievement evidence. The other filenames are suggested; no raw analysis screenshots or traces are included in this public directory.
 
 ## 16. Key takeaways
 
