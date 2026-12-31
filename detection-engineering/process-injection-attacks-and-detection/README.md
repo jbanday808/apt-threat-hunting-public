@@ -145,11 +145,14 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
      - **Example:** A word processor's main thread responds when you type or click a button.
    - **What is a worker thread?** A worker thread is a type of thread that often handles background tasks so the program remains responsive.
      - **Example:** A word processor can save your document automatically while you continue typing.
+   - **What to look for:** The expected application name, trusted publisher, and normal activity for the program.
 2. **APC Task Queue:** Windows uses a task queue to organize work for threads. This is a normal and legitimate feature.
    - **What is a task queue?** A list of tasks waiting to be handled.
      - **Example:** When you send three documents to a printer, the print queue organizes the print jobs so the printer can handle each document when ready.
+   - **What to look for:** Recorded scheduling or thread activity that differs from normal application behavior. Normal APC activity alone is not suspicious.
 3. **Unexpected Task:** Malicious activity can misuse Windows scheduling, causing a legitimate program to perform unauthorized work.
    - **Example:** A calculator application suddenly attempts to access private documents instead of performing calculations.
+   - **What to look for:** A program accessing sensitive files or performing actions outside its normal purpose.
 4. **Observe Warning Signs:** Security tools monitor unusual program access, suspicious memory activity, and unexpected thread behavior. Unusual activity may indicate program misuse.
    - **Unusual program access**
      - **Example:** An unfamiliar program unexpectedly tries to access a running application.
@@ -158,11 +161,13 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
    - **Unexpected thread behavior**
      - **Example:** A word processor suddenly performs an activity unrelated to editing documents.
    - **Example interpretation:** Security tools flag unusual events for investigation. A warning sign alone does not prove malware is present.
+   - **What to look for:** Security alerts or recorded evidence of unusual access, memory activity, or thread behavior occurring together.
 5. **Correlate and Investigate:** A security analyst reviews process, memory, and thread evidence together to determine whether the activity is legitimate or malicious.
    - **What is legitimate activity?** Normal, authorized activity that serves an intended purpose.
      - **Example:** An approved antivirus program scans files to protect a computer.
    - **What is malicious activity?** Unauthorized activity intended to cause harm, steal information, or compromise security.
      - **Example:** Malware secretly collects a person's private files.
+   - **What to look for:** Matching timestamps and related evidence across security logs, endpoint alerts, and approved activity records.
 
 **Key takeaway:** APC injection misuses a legitimate Windows feature. One warning sign alone is not proof of an attack.
 
