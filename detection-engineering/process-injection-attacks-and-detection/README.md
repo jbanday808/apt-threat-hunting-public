@@ -149,8 +149,7 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
    - **What is a task queue?** A list of tasks waiting to be handled.
      - **Example:** When you send three documents to a printer, the print queue organizes the print jobs so the printer can handle each document when ready.
 3. **Unexpected Task:** Malicious activity can misuse Windows scheduling, causing a legitimate program to perform unauthorized work.
-   -
-     - **Example:** A calculator application suddenly attempts to access private documents instead of performing calculations.
+   - **Example:** A calculator application suddenly attempts to access private documents instead of performing calculations.
 4. **Observe Warning Signs:** Security tools monitor unusual program access, suspicious memory activity, and unexpected thread behavior. Unusual activity may indicate program misuse.
    - **Unusual program access**
      - **Example:** An unfamiliar program unexpectedly tries to access a running application.
