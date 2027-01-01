@@ -19,11 +19,21 @@
 | Confirmed response | Email deleted; endpoint contained |
 | Final simulator results (reopened investigation) | 100% success rate; score 25; reported investigation time 25 minutes |
 
+## Overview – Who are Lazarus Group and APT38?
+
+[Lazarus Group](https://attack.mitre.org/groups/G0032/) is a name used for North Korean state-linked cyber operations. [APT38](https://attack.mitre.org/groups/G0082/) is a related group tracked for financially motivated cyber operations, including attacks against banks and cryptocurrency businesses; reporting on the groups sometimes overlaps.
+
+**Example:** SOC337 simulates a fake Coinbase job assessment intended to lure a recipient to a malicious website. The alert names Lazarus/APT38, but the lab evidence does not independently prove who conducted the attack.
+
 ## Incident response summary
 
 **Summary:** On December 31, 2026 HST, the Cyber Threat Hunter investigated SOC337 using Email Security, Exchange, Windows Security logs, Sysmon, PowerShell and VirusTotal. Browser and endpoint evidence confirmed phishing link access, download activity and archive extraction. The archive’s hashes were verified, five files were identified, and VirusTotal flagged the archive as malicious (17/68 vendors). The phishing email was deleted, the endpoint isolated, and the alert classified as a True Positive. **CAT 7 – Malicious Logic (simulated training label).**
 
 **What this means:** The recipient received and opened a deceptive recruitment message, and malicious files were subsequently present on the workstation. Isolation limited further exposure while the incident was investigated. Subsequent script execution, credential theft, driver installation, persistence and data exfiltration were not independently established.
+
+**What is CAT 7 – Malicious Logic?** In the [DoD incident reporting framework (CJCSM 6510.01B, Table B-A-2)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf), Category 7 refers to unauthorized malicious software installation without remote interactive control of the affected system.
+
+**Example:** In this exercise, a malicious archive was recovered and extracted. CAT 7 is an illustrative training label; actual malware installation and interactive compromise were not independently established, and the investigation itself remains Training and Exercises (CAT 0).
 
 ## The 5 Ws
 
@@ -48,7 +58,9 @@
 
 ## Investigation hypothesis
 
-A malicious recruitment message induced the recipient to visit a phishing website, followed by suspicious download and archive-extraction activity. The investigation confirmed delivery, user interaction, process activity and malicious archive presence. Whether the phishing page directly caused every subsequent process and whether additional compromise occurred remain open questions.
+**What is a hypothesis?** A possible explanation that an analyst tests using evidence.
+
+**Hypothesis (example):** A fake Coinbase recruitment email may have led to malicious file downloads and archive extraction on Ellen's workstation.
 
 ## Timeline of events
 
@@ -68,6 +80,10 @@ A malicious recruitment message induced the recipient to visit a phishing websit
 
 ## Selected evidence and indicators
 
+**What are indicators of compromise (IOCs)?** [IOCs](https://csrc.nist.gov/glossary/term/indicator_of_compromise) are digital clues that can help identify suspicious or malicious activity.
+
+**Example:** The suspicious domain blockchainjobhub[.]com and the recovered archive's unique file hash can be searched in other authorized security records to identify possible related activity.
+
 | Indicator | Observation |
 |---|---|
 | External SMTP source | 152[.]89[.]61[.]96 |
@@ -85,9 +101,19 @@ VirusTotal counts reflect the time of review and are not historical verdicts for
 
 ### File-system and static analysis
 
+**What is static analysis?** Examining a suspicious file's contents and characteristics without running it.
+
+**Example:** Reading the recovered scripts as text revealed fake driver-update themes and conditional download logic without executing the scripts.
+
 The existing archive and extracted directory were inspected without executing any files. Five components were identified: `gobatch.bat`, `minictadriver.cat`, `MiniCtaDriver.inf`, `MiniCtaDriver.sys` and `update.vbs`. The batch and VBScript files use NVIDIA driver-update language and conditional downloader logic, with unresolved parameters in the recovered text. No driver installation or downstream script execution was established.
 
 ## MITRE ATT&CK mapping
+
+**What is MITRE ATT&CK mapping?** It matches observed or suspected behavior to a common set of names and technique IDs, allowing security teams to compare investigations.
+
+**Example:** A malicious link delivered by email maps to [T1566.002 – Spearphishing Link](https://attack.mitre.org/techniques/T1566/002/).
+
+[View the SOC337 Navigator correlation and evidence status](../../threat-hunt/proactive-threat-hunt-correlation/soc-range/README.md).
 
 | Technique | Evidence / assessment |
 |---|---|
@@ -107,6 +133,10 @@ Mapping documents observed behavior and assessed technique relationships; it doe
 - **Root cause:** Initial exposure was a recruitment-themed message allowed by the email-security workflow. User interaction and subsequent activity were observed; the causal relationship between all processes and the full impact remain unverified.
 
 ## Incident response and recommended mitigation
+
+**What is the 7-step incident response process?** A practical sequence for preparing, identifying, analyzing, containing, removing, recovering from and learning from a security incident; organizations may group these activities differently.
+
+**Example:** Here, the analyst identified and investigated a phishing email, isolated the affected computer, and recommended cleanup and recovery after validating the evidence.
 
 | Step / Phase | Action / status |
 |---|---|
