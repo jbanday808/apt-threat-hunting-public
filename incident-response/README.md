@@ -13,6 +13,12 @@
 | [ID 4 – Attack disruption](defender-attack-disruption/incident-report.md) | Confirmed isolation; two resolved High alerts; Not Set classification. |
 | [ID 5 – Suspicious activity](defender-suspicious-endpoint-activity/incident-report.md) | Two resolved High alerts; Benign Positive – Security Testing. |
 
+## HTB SOC Range case reports
+
+| Case | Key outcome |
+|---|---|
+| [SOC337 – Lazarus phishing investigation](soc337-lazarus-phishing/incident-report.md) | 100% simulator success; True Positive; malicious archive verified; email deleted and endpoint contained. |
+
 ## Step-by-step guides
 
 | Report | Focus |
