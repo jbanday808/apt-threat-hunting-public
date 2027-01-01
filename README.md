@@ -6,7 +6,7 @@ Practical cybersecurity investigations, detection validation and evidence-based 
 
 | Case | Key finding |
 |---|---|
-| [SOC220 – Big Head ransomware investigation](incident-response/soc220-big-head-ransomware/incident-report.md) | HTB SOC Range; Critical True Positive; 86% simulator success, score 30; targeted Startup remediation verified, full scan pending. |
+| [SOC220 – Big Head ransomware investigation](incident-response/soc220-big-head-ransomware/incident-report.md) | HTB SOC Range; Critical True Positive; 100% simulator success; targeted Startup remediation verified, full scan pending. |
 | [SOC343 – WinRAR zero-day investigation](incident-response/soc343-winrar-zero-day/incident-report.md) | HTB SOC Range; Critical True Positive; 100% simulator success, score 40; endpoint contained and targeted eradication verified. |
 | [SOC337 – Lazarus phishing investigation](incident-response/soc337-lazarus-phishing/incident-report.md) | HTB SOC Range; True Positive, 100% simulator success, malicious archive verified; email deleted and endpoint contained. |
 | [Case 5 – Suspicious Activity](incident-response/defender-suspicious-endpoint-activity/incident-report.md) | Two High alerts resolved; Benign Positive – Security Testing. |
