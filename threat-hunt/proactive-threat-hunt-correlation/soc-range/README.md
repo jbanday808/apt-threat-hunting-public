@@ -89,6 +89,9 @@ Scores represent **mapping frequency**: each reviewed investigation contributes 
 
 ## Python automation
 
+**What is Python automation?** Using a Python script to perform repetitive tasks automatically instead of doing them manually.  
+**Example:** In this project, Python combines the 12 investigations, counts 39 unique techniques and calculates their scores for MITRE ATT&CK Navigator.
+
 **What is JSON?** JavaScript Object Notation is a text format that stores structured information so different programs can read it.  
 **Example:** A Navigator JSON file stores technique IDs, scores and evidence comments. In this project, Python generates the combined file and Navigator displays its scores as colored cells.
 
