@@ -30,6 +30,7 @@ Combine all 10 threat hunts into one matrix and identify shared techniques.
 | [Data](data/) | Correlation matrix and evidence manifest. |
 | [Screenshots](screenshots/) | Matrix previews and practice screenshots. |
 | [Defender Cases 2–5](defender-cases-2-5/) | Separate incident review and Navigator layer. |
+| [SOC Range incidents](soc-range/README.md) | Reviewed SOC337 mappings and optional combined 11-investigation layer. |
 
 ## Tools and software used
 
@@ -142,6 +143,20 @@ python3 correlate_hunts.py --defender-cases
 ```
 
 **Overview:** Generates a separate [Navigator review layer](defender-cases-2-5/Combined_Defender_Review.generated.json) using sanitized case summaries. Scores measure case-reference frequency, not confirmed attacks.
+
+## SOC Range incident correlation (SOC337)
+
+[Separate SOC Range case review](soc-range/README.md) documents six mappings from the completed SOC337 phishing investigation. Use the [individual SOC337 layer](soc-range/layers/soc337.json) for case-specific evidence, or generate a separate combined comparison with the ten proactive hunts:
+
+```bash
+python3 correlate_hunts.py --soc-cases
+```
+
+**Expected output:** 11 investigations, 35 unique techniques, highest overlap four investigations. PowerShell (T1059.001) and Ingress Tool Transfer (T1105) each increase from 20 to 30 points. [Download the combined Navigator JSON](navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json).
+
+The original ten-hunt layer and Defender case review remain unchanged. The new layer mixes proactive hunt references with one explicitly labelled simulated incident; scores represent investigation mapping frequency, not confirmed adversary execution, severity or detection coverage.
+
+**Validation:** Python tests reproduced the original ten-hunt scores and exact Defender review before generating the 11-investigation output, verified all six SOC337 contributions, and rejected conflicting command modes.
 
 ## Automated correlation for future hunts
 
