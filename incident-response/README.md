@@ -17,6 +17,7 @@
 
 | Case | Key outcome |
 |---|---|
+| [SOC343 – WinRAR zero-day investigation](soc343-winrar-zero-day/incident-report.md) | 100% simulator success, score 40; Critical True Positive; targeted eradication and containment verified. |
 | [SOC337 – Lazarus phishing investigation](soc337-lazarus-phishing/incident-report.md) | 100% simulator success; True Positive; malicious archive verified; email deleted and endpoint contained. |
 
 ## Step-by-step guides
