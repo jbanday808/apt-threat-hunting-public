@@ -21,7 +21,7 @@
 
 ## Incident response summary
 
-**Summary:** On December 31, 2026 HST, the Cyber Threat Hunter investigated SOC337 using Email Security, Exchange logs, Windows Security logs, Sysmon, PowerShell and VirusTotal. Browser history confirmed access to a malicious phishing link, and endpoint telemetry recorded download and archive-extraction activity. The recovered archive’s hashes were verified, VirusTotal flagged it as malicious (17/68 vendors), and five extracted files were identified. The phishing email was deleted and the affected endpoint was isolated; the alert was classified as a True Positive. **CAT 7 – Malicious Logic (simulated training label).**
+**Summary:** On December 31, 2026 HST, the Cyber Threat Hunter investigated SOC337 using Email Security, Exchange, Windows Security logs, Sysmon, PowerShell and VirusTotal. Browser and endpoint evidence confirmed phishing link access, download activity and archive extraction. The archive’s hashes were verified, five files were identified, and VirusTotal flagged the archive as malicious (17/68 vendors). The phishing email was deleted, the endpoint isolated, and the alert classified as a True Positive. **CAT 7 – Malicious Logic (simulated training label).**
 
 **What this means:** The recipient received and opened a deceptive recruitment message, and malicious files were subsequently present on the workstation. Isolation limited further exposure while the incident was investigated. Subsequent script execution, credential theft, driver installation, persistence and data exfiltration were not independently established.
 
