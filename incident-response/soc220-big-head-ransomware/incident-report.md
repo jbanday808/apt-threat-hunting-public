@@ -18,7 +18,7 @@
 | Investigation date | January 1, 2027 (HST) |
 | Disposition | True Positive |
 | Confirmed response | Evidence staged and hashed; identified Startup folder artifacts absent after remediation |
-| Final simulator results | 86% success rate (six of seven playbook answers correct); score 30; 1 hour 54 minutes recorded investigation time |
+| Final simulator results | 100% success rate (analyst-reported final result) |
 | Recovery | Pending final scan verification |
 
 ## Overview – What is Big Head ransomware?
@@ -161,7 +161,7 @@ Additional mitigation: Search authorized endpoint records for verified file hash
 
 ## Disposition and handoff
 
-**True Positive, Critical severity.** Simulator results recorded **86% success, score 30 and 1 hour 54 minutes**. Six of seven playbook questions were correct; the simulator's accepted file-type answer was No.
+**True Positive, Critical severity.** Final simulator result: **100% success**, as reported by the analyst.
 
 Maintain containment pending approved recovery validation. The absence of identified Startup files does not establish full eradication. The ransom note's data-leakage claim remains unverified.
 
