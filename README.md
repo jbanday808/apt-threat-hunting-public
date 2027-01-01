@@ -1,6 +1,6 @@
 # Cybersecurity Portfolio | Threat Hunting, DFIR & Malware Analysis
 
-**James Banday** · Detection Engineering | Threat Hunting | Incident Response | Digital Forensics | Malware Analysis
+**James Banday** · Detection Engineer | Senior SOC Analyst | Threat Hunter | Incident Response Analyst | Cloud Security | Reverse Engineer
 
 Practical cybersecurity investigations, detection validation and evidence-based reporting using authorized labs and public research.
 
@@ -48,4 +48,4 @@ Choose a section, review the findings and follow the linked evidence. Lab and pu
 
 [Full portfolio references](portfolio-reference.md#reference)
 
-**Author:** [James Banday](https://github.com/jbanday808)
+**Author:** [James Banday](https://github.com/jbanday808) : Detection Engineer | Senior SOC Analyst | Threat Hunter | Incident Response Analyst | Cloud Security | Reverse Engineer
