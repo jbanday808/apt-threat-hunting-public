@@ -163,6 +163,10 @@ Maintain containment pending comprehensive malware validation and approved recov
 
 [**Complete step-by-step investigation and remediation commands (40 commands)**](investigation-commands.md) — individually numbered PowerShell and Windows commands, short explanations, observed results and lab-specific remediation notes. Sensitive paths, process identifiers and registry keys are represented by redacted placeholders.
 
+## Troubleshooting errors and fixes
+
+[**SOC343 troubleshooting guide**](troubleshooting.md) — wrong VM, missing Sysmon and DLL records, Defender scan error, eradication checks, artifact hash input and corrected playbook answer.
+
 ## Evidence screenshots (redacted)
 
 Seventeen analyst-captured screenshots are provided below. Opaque pixel redactions conceal account names, hostnames, private IP addresses, lab connection details, file paths, registry identifiers, GUIDs, and personal names embedded in the résumé-themed filenames. The original images remain private and unchanged. Hashes, event IDs, dates, detection counts and non-sensitive forensic results remain visible. The figure descriptions reflect the actual image content; the original filenames of figures 08–12 and 16 did not always describe the event shown.

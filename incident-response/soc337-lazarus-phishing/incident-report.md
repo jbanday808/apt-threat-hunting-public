@@ -184,6 +184,10 @@ Additional defensive controls:
 
 [**Complete SOC337 step-by-step investigation commands (8 commands)**](investigation-commands.md) — individually numbered read-only PowerShell checks, short explanations and evidence-verification steps.
 
+## Troubleshooting errors and fixes
+
+[**SOC337 troubleshooting guide**](troubleshooting.md) — endpoint access, incident-window filtering, truncated log messages, hash/reputation correlation and evidence limitations.
+
 ## References
 
 - [HTB SOC Range guide](https://help.hackthebox.com/en/articles/19011605-how-to-access-and-use-soc-range-on-htb-labs)
