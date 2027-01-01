@@ -55,13 +55,33 @@ Scores represent **mapping frequency**: each reviewed investigation contributes 
 
 ## Python automation
 
-From the repository's correlation project directory, run:
+Run each command individually in Kali Linux:
+
+### Step 1 – Open the correlation project directory
+
+```bash
+cd ~/apt-threat-hunting-public/threat-hunt/proactive-threat-hunt-correlation
+```
+
+**What it does:** Changes to the folder containing the correlation script and Navigator layers.
+
+### Step 2 – Pull the latest repository updates
+
+```bash
+git pull --ff-only
+```
+
+**What it does:** Downloads the latest portfolio updates, including SOC343, without automatically creating a merge commit.
+
+### Step 3 – Generate the combined SOC Range Navigator layer
 
 ```bash
 python3 correlate_hunts.py --soc-cases
 ```
 
-Expected result for the current dataset:
+**What it does:** Combines the ten proactive hunts with SOC337 and SOC343, calculates mapping-frequency scores and saves the updated Navigator JSON. The original baseline and separate Defender review are unchanged.
+
+**Verified Kali output (December 31, 2026 HST):**
 
 ```text
 12 investigations | 39 unique techniques
