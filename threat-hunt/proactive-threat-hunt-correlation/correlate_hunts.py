@@ -28,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 LAYERS = ROOT / "layers"
 OUTPUT = ROOT / "navigator-layers" / "Combined_Threat_Hunts.generated.json"
+SOC_LAYERS = ROOT / "soc-range" / "layers"
+SOC_OUTPUT = ROOT / "navigator-layers" / "Combined_Threat_Hunts_and_SOC_Range.generated.json"
 # These two portfolio exercises are training controls, not threat hunts.
 EXCLUDE = {"defender-email-awareness.json", "soc-escalation.json"}
 COLORS = ["#f16b6b", "#ffb75f", "#f4df6c", "#8bd36c"]
@@ -121,7 +123,14 @@ def main():
     parser.add_argument("--reference", help="Optional public hunt report URL")
     parser.add_argument("--defender-cases", action="store_true",
                         help="Generate a separate offline Defender case review layer")
+    parser.add_argument("--soc-cases", "--include-soc-range", dest="soc_cases",
+                        action="store_true",
+                        help="Generate a separate combined view of proactive hunts and SOC Range incident cases")
     args = parser.parse_args()
+    if args.defender_cases and args.soc_cases:
+        parser.error("--defender-cases and --soc-cases are separate review modes.")
+    if args.soc_cases and (args.add or args.reference):
+        parser.error("--soc-cases cannot be combined with --add or --reference.")
     if args.defender_cases:
         if args.add or args.reference:
             parser.error("--defender-cases cannot be combined with --add or --reference.")
@@ -139,6 +148,24 @@ def main():
         parser.error("No completed hunt layers found in layers/.")
 
     versions = cases[0][1]["versions"]
+    proactive_count = len(cases)
+    soc_names = []
+    if args.soc_cases:
+        soc_files = sorted(SOC_LAYERS.glob("*.json"))
+        if not soc_files:
+            parser.error("No reviewed SOC Range case layers found in soc-range/layers/.")
+        try:
+            for path in soc_files:
+                case = json.loads(path.read_text(encoding="utf-8-sig"))
+                # Keep the lab evidence status explicit on every scored technique.
+                if any(not row.get("comment") or not row.get("links")
+                       for row in case["techniques"] if row.get("enabled", True)):
+                    raise ValueError(f"Missing SOC Range evidence comment or reference: {path.name}")
+                soc_names.append(case["name"])
+                cases.append((path, case))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            parser.error(str(exc))
+
     if args.reference and (not args.add or not args.reference.startswith("https://")):
         parser.error("--reference requires --add and an HTTPS report URL.")
 
@@ -212,36 +239,53 @@ def main():
         techniques.append({
             "techniqueID": tid, "score": count * 10, "enabled": True,
             "color": COLORS[min(count, 4) - 1], "comment": "\n".join(notes),
-            "metadata": [{"name": "Mapped hunts", "value": str(count)}],
+            "metadata": [{"name": "Mapped investigations" if args.soc_cases else "Mapped hunts",
+                          "value": str(count)}],
             "links": links,
         })
 
     # Step 9: Build one color-coded Enterprise Navigator layer.
     # Include the legend, technique labels and all included hunt names.
+    unit = "case" if args.soc_cases else "hunt"
     combined = {
-        "name": f"Combined proactive threat hunts — {len(cases)} threat cases",
+        "name": (f"Combined threat hunts and SOC Range — {len(cases)} investigations"
+                 if args.soc_cases else f"Combined proactive threat hunts — {len(cases)} threat cases"),
         "domain": "enterprise-attack", "versions": versions,
-        "description": "10 points per mapped hunt. Frequency is not severity or proof of compromise.",
+        "description": ("10 points per mapped investigation. SOC Range is simulated incident response; "
+                        "read the evidence status in each case comment. Frequency is not severity, "
+                        "detection coverage, or proof of compromise."
+                        if args.soc_cases else
+                        "10 points per mapped hunt. Frequency is not severity or proof of compromise."),
         "sorting": 3, "techniques": techniques,
         "layout": {"layout": "side", "showID": True, "showName": True,
                    "expandedSubtechniques": "annotated", "showAggregateScores": False},
         "legendItems": [
             {"label": label, "color": color}
             for label, color in zip(
-                ["10: 1 hunt", "20: 2 hunts", "30: 3 hunts", "40+: 4 or more hunts"], COLORS)
+                [f"10: 1 {unit}", f"20: 2 {unit}s", f"30: 3 {unit}s",
+                 f"40+: 4 or more {unit}s"], COLORS)
         ],
-        "metadata": [{"name": "Included hunts", "value": ", ".join(c["name"] for _, c in cases)}],
+        "metadata": [{"name": "Included investigations" if args.soc_cases else "Included hunts",
+                      "value": ", ".join(c["name"] for _, c in cases)}],
     }
 
     # Step 10: Save the updated layers and print the results.
     # The original published combined layer remains unchanged.
     if new:
         save(*new)
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    save(OUTPUT, combined)
-    print(f"{len(cases)} hunts | {len(techniques)} unique techniques")
-    print("Highest overlap:", max(t["score"] for t in techniques) // 10, "hunts")
-    print(f"Navigator layer: {OUTPUT}")
+    output = SOC_OUTPUT if args.soc_cases else OUTPUT
+    if args.soc_cases:
+        combined["metadata"].extend([
+            {"name": "Proactive hunts", "value": str(proactive_count)},
+            {"name": "SOC Range case(s)", "value": ", ".join(soc_names)},
+            {"name": "Scope", "value": "Simulated response mappings and proactive hunt references; no production compromise claim"},
+        ])
+    output.parent.mkdir(parents=True, exist_ok=True)
+    save(output, combined)
+    plural = "investigations" if args.soc_cases else "hunts"
+    print(f"{len(cases)} {plural} | {len(techniques)} unique techniques")
+    print("Highest overlap:", max(t["score"] for t in techniques) // 10, plural)
+    print(f"Navigator layer: {output}")
 
 
 # Step 11: Run the workflow when the script is executed directly.
