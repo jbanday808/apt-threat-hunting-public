@@ -95,6 +95,9 @@ Scores represent **mapping frequency**: each reviewed investigation contributes 
 **What is JSON?** JavaScript Object Notation is a text format that stores structured information so different programs can read it.  
 **Example:** A Navigator JSON file stores technique IDs, scores and evidence comments. In this project, Python generates the combined file and Navigator displays its scores as colored cells.
 
+**What is Kali Linux?** A Linux operating system that includes tools for cybersecurity analysis, digital forensics and authorized security testing.  
+**Example:** In this project, the analyst used Kali Linux to run the Python correlation script and view the results in MITRE ATT&CK Navigator.
+
 Run each command individually in Kali Linux:
 
 ### Step 1 – Open the correlation project directory
