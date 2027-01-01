@@ -1,5 +1,5 @@
 {
-  "name": "Combined threat hunts and SOC Range — 11 investigations",
+  "name": "Combined threat hunts and SOC Range — 12 investigations",
   "domain": "enterprise-attack",
   "versions": {
     "attack": "20",
@@ -229,6 +229,29 @@
         {
           "label": "MITRE ATT&CK reference",
           "url": "https://attack.mitre.org/techniques/T1059/001/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.003",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "SOC343 – WinRAR zero-day (HTB SOC Range): [Observed] Sysmon Event ID 1 recorded a Windows command shell associated with suspicious registry-modification activity; DLL loading was not independently confirmed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC343 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc343-winrar-zero-day/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1059/003/"
         }
       ]
     },
@@ -707,6 +730,29 @@
       ]
     },
     {
+      "techniqueID": "T1112",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "SOC343 – WinRAR zero-day (HTB SOC Range): [Observed] Sysmon Event ID 13 confirmed successful suspicious registry-value modification at 20:36:26 UTC; the value was subsequently cleared during targeted remediation.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC343 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc343-winrar-zero-day/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1112/"
+        }
+      ]
+    },
+    {
       "techniqueID": "T1114.002",
       "score": 30,
       "enabled": true,
@@ -926,14 +972,14 @@
     },
     {
       "techniqueID": "T1204.002",
-      "score": 10,
+      "score": 20,
       "enabled": true,
-      "color": "#f16b6b",
-      "comment": "Patchwork / QuasarRAT: Patchwork / QuasarRAT — Observed authorized lab behavior, not a production intrusion: Authorized lab launch recorded in Noriben; not an unauthorized intrusion.",
+      "color": "#ffb75f",
+      "comment": "Patchwork / QuasarRAT: Patchwork / QuasarRAT — Observed authorized lab behavior, not a production intrusion: Authorized lab launch recorded in Noriben; not an unauthorized intrusion.\nSOC343 – WinRAR zero-day (HTB SOC Range): [Observed] Sysmon Event ID 1 recorded WinRAR 7.11.0 opening the malicious archive; User Execution was the accepted HTB playbook answer.",
       "metadata": [
         {
           "name": "Mapped investigations",
-          "value": "1"
+          "value": "2"
         }
       ],
       "links": [
@@ -956,6 +1002,14 @@
         {
           "label": "Evidence: Defender-reported threat removal; persistence execution unverified.",
           "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/screenshots/31_defender_backdoor_persistence_removed.png"
+        },
+        {
+          "label": "SOC343 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc343-winrar-zero-day/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1204/002/"
         }
       ]
     },
@@ -1147,15 +1201,38 @@
       ]
     },
     {
-      "techniqueID": "T1547.001",
+      "techniqueID": "T1546.015",
       "score": 10,
       "enabled": true,
       "color": "#f16b6b",
-      "comment": "njRAT: njRAT — Reported context / capability, not confirmed locally: Family context; no linked complete startup path or registry write established.",
+      "comment": "SOC343 – WinRAR zero-day (HTB SOC Range): [Assessed] Suspicious per-user registry modification referenced a DLL in a temporary directory. Evidence supports suspected COM-based persistence; DLL loading and hijack execution were not independently confirmed.",
       "metadata": [
         {
           "name": "Mapped investigations",
           "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC343 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc343-winrar-zero-day/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1546/015/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 20,
+      "enabled": true,
+      "color": "#ffb75f",
+      "comment": "njRAT: njRAT — Reported context / capability, not confirmed locally: Family context; no linked complete startup path or registry write established.\nSOC343 – WinRAR zero-day (HTB SOC Range): [Observed] Sysmon Event ID 11 recorded WinRAR creating a malicious Startup shortcut; actual shortcut launch was not independently established.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "2"
         }
       ],
       "links": [
@@ -1178,6 +1255,14 @@
         {
           "label": "Evidence: One benign Event 3 delivery validated; not historical network coverage.",
           "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/14_splunk_event3_delivery_verified_redacted.png"
+        },
+        {
+          "label": "SOC343 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc343-winrar-zero-day/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1547/001/"
         }
       ]
     },
@@ -1322,6 +1407,29 @@
       ]
     },
     {
+      "techniqueID": "T1566.001",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "SOC343 – WinRAR zero-day (HTB SOC Range): [Supported] Phishing attachment was the accepted HTB initial-access answer and the scenario describes email attachment execution. Original email delivery and sender were not independently verified.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC343 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc343-winrar-zero-day/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1566/001/"
+        }
+      ]
+    },
+    {
       "techniqueID": "T1566.002",
       "score": 10,
       "enabled": true,
@@ -1435,7 +1543,7 @@
   "metadata": [
     {
       "name": "Included investigations",
-      "value": "APT29 / Midnight Blizzard, ClearFake ClickFix / ACR-Amatera, HashWhisker, MacFinger / DownTheDRAIN, njRAT, O-UNC-103 / ARTEX, Patchwork / QuasarRAT, RandApp / DotNetAgent, RKPRootkit, Storm-3429 / Ivanti ITSM, SOC337 – Recruitment-themed phishing (HTB SOC Range)"
+      "value": "APT29 / Midnight Blizzard, ClearFake ClickFix / ACR-Amatera, HashWhisker, MacFinger / DownTheDRAIN, njRAT, O-UNC-103 / ARTEX, Patchwork / QuasarRAT, RandApp / DotNetAgent, RKPRootkit, Storm-3429 / Ivanti ITSM, SOC337 – Recruitment-themed phishing (HTB SOC Range), SOC343 – WinRAR zero-day (HTB SOC Range)"
     },
     {
       "name": "Proactive hunts",
@@ -1443,7 +1551,7 @@
     },
     {
       "name": "SOC Range case(s)",
-      "value": "SOC337 – Recruitment-themed phishing (HTB SOC Range)"
+      "value": "SOC337 – Recruitment-themed phishing (HTB SOC Range), SOC343 – WinRAR zero-day (HTB SOC Range)"
     },
     {
       "name": "Scope",

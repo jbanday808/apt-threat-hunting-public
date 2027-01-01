@@ -110,6 +110,8 @@ Sysmon Event ID 11 linked all three extracted files to WinRAR process ID 4804. E
 
 ## MITRE ATT&CK mapping
 
+[View the SOC343 Navigator correlation and evidence status](../../threat-hunt/proactive-threat-hunt-correlation/soc-range/README.md#soc343-technique-mapping) · [Individual case layer](../../threat-hunt/proactive-threat-hunt-correlation/soc-range/layers/soc343.json).
+
 **What is MITRE ATT&CK mapping?** Matching security evidence to standardized descriptions of attacker behavior.
 
 **Example:** Opening a malicious archive is [User Execution: Malicious File (T1204.002)](https://attack.mitre.org/techniques/T1204/002/), which helps security teams recognize user-driven malware delivery.

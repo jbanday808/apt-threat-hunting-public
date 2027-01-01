@@ -1,6 +1,6 @@
 # SOC Range Incident Correlation | MITRE ATT&CK Navigator
 
-[Correlation project](../README.md) · [SOC337 incident report](../../../incident-response/soc337-lazarus-phishing/incident-report.md)
+[Correlation project](../README.md) · [SOC337 incident report](../../../incident-response/soc337-lazarus-phishing/incident-report.md) · [SOC343 incident report](../../../incident-response/soc343-winrar-zero-day/incident-report.md)
 
 **Author:** James Banday  
 **Investigation date:** December 31, 2026 (HST)  
@@ -23,16 +23,33 @@ The SOC337 case was investigated using Email Security, Exchange, Windows Securit
 
 **Observed** means the described activity was recorded in lab telemetry. **Supported** means multiple artifacts support the mapping but limitations remain. **Assessed** means a defensive hypothesis based on the recovered artifacts. These labels do not prove a named actor, a production compromise, or that downstream scripts or drivers executed.
 
+## SOC343 technique mapping
+
+SOC343 was validated using Sysmon, Windows PowerShell, HTB Log Management and VirusTotal. WinRAR opened the malicious archive; suspicious file creation and registry modification were corroborated, and targeted eradication and containment were verified. The reopened simulator reported 100% success, score 40. DLL loading and C2 communication were not independently confirmed.
+
+| Technique | Status | Supporting evidence |
+|---|---|---|
+| [T1566.001 – Spearphishing Attachment](https://attack.mitre.org/techniques/T1566/001/) | Supported | Phishing is the accepted simulator initial-access answer; original email delivery independently unverified. |
+| [T1204.002 – Malicious File](https://attack.mitre.org/techniques/T1204/002/) | Observed | WinRAR opened the malicious archive; User Execution was the accepted playbook answer. |
+| [T1059.003 – Windows Command Shell](https://attack.mitre.org/techniques/T1059/003/) | Observed | Sysmon Event ID 1 recorded suspicious shell activity. |
+| [T1547.001 – Registry Run Keys / Startup Folder](https://attack.mitre.org/techniques/T1547/001/) | Observed | Event ID 11 recorded creation of a malicious Startup shortcut. |
+| [T1112 – Modify Registry](https://attack.mitre.org/techniques/T1112/) | Observed | Event ID 13 recorded successful suspicious registry-value modification. |
+| [T1546.015 – Component Object Model Hijacking](https://attack.mitre.org/techniques/T1546/015/) | Assessed | Registry evidence supports suspected COM-based persistence; successful DLL loading not confirmed. |
+
 ## Ready-to-use Navigator layers
 
 - [SOC337 individual layer](layers/soc337.json) — six techniques.
-- [Combined proactive hunts + SOC Range](../navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json) — 11 mapped investigations, 35 unique techniques.
+- [SOC343 individual layer](layers/soc343.json) — six techniques.
+- [Combined proactive hunts + SOC Range](../navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json) — 12 mapped investigations, 39 unique techniques.
 
-| Shared technique | Original proactive score | With SOC337 |
-|---|---:|---:|
-| T1059.001 – PowerShell | 20 | 30 |
-| T1105 – Ingress Tool Transfer | 20 | 30 |
-| T1566.002, T1204.001, T1140, T1036 | Not mapped | 10 each |
+| Shared technique | Original proactive score | With SOC337 | With SOC337 + SOC343 |
+|---|---:|---:|---:|
+| T1059.001 – PowerShell | 20 | 30 | 30 |
+| T1105 – Ingress Tool Transfer | 20 | 30 | 30 |
+| T1566.002, T1204.001, T1140, T1036 | Not mapped | 10 each | 10 each |
+| T1204.002 – Malicious File | 10 | 10 | 20 |
+| T1547.001 – Registry Run Keys / Startup Folder | 10 | 10 | 20 |
+| T1566.001, T1059.003, T1112, T1546.015 | Not mapped | Not mapped | 10 each |
 
 Scores represent **mapping frequency**: each reviewed investigation contributes ten points per technique. A score of 30 means three cases map the technique; it does not measure severity, detection coverage or confirmed execution. The highest overlap remains four investigations.
 
@@ -47,7 +64,7 @@ python3 correlate_hunts.py --soc-cases
 Expected result for the current dataset:
 
 ```text
-11 investigations | 35 unique techniques
+12 investigations | 39 unique techniques
 Highest overlap: 4 investigations
 ```
 
@@ -55,6 +72,6 @@ The optional mode reads the original proactive layers and the separately stored 
 
 ### View the matrix
 
-Open [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/), choose **Open Existing Layer → Upload from local**, and select the combined JSON file. Use cell comments and links to inspect the evidence behind each mapping. The standalone SOC337 layer can also be imported on its own.
+Open [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/), choose **Open Existing Layer → Upload from local**, and select the combined JSON file. Use cell comments and links to inspect the evidence behind each mapping. The standalone SOC337 and SOC343 layers can also be imported individually.
 
-**Validation (Python):** Reproduced the ten-hunt baseline (31 techniques, maximum overlap four) and exact Defender review output. The SOC mode generated 11 investigations, 35 techniques, increased the PowerShell and Ingress Tool Transfer scores to 30, and rejected conflicting command modes. Navigator browser rendering was not independently tested.
+**Validation (Python):** Reproduced the ten-hunt baseline scores and exact Defender review JSON, generated 12 investigations and 39 techniques, verified all six SOC343 contributions and unchanged scores elsewhere, and rejected conflicting command modes. Navigator browser rendering of the updated layer was not independently tested.
