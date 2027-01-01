@@ -2,7 +2,7 @@
 
 [Incident response index](../README.md) · [Portfolio home](../../README.md) · [Incident report template](../../templates/incident-report.md)
 
-> **Training environment:** HTB SOC Range / LetsDefend. This report describes a simulated security incident, not a production compromise. Evidence is summarized; no credentials, raw logs, malware samples, live malicious URLs or malware-execution commands are published.
+> **Training environment:** HTB SOC Range / LetsDefend. This report describes a simulated security incident, not a production compromise. Evidence is summarized and screenshots are redacted. No credentials, unredacted raw logs, malware samples, live malicious URLs or malware-execution commands are published. Lab-specific user, host, network, path, registry and session identifiers are masked in the current report; descriptive artifact names and defensive hashes are retained.
 
 ## Case details
 
@@ -13,7 +13,7 @@
 | Incident type | Malware |
 | Severity | Critical |
 | Category | Training and Exercises |
-| Affected endpoint | Stewart |
+| Affected endpoint | Windows lab workstation (identifier redacted) |
 | Simulated incident date | August 15, 2025 (UTC) |
 | Investigation date | December 31, 2026 (HST) |
 | Disposition | True Positive |
@@ -28,7 +28,7 @@ CVE-2025-8088 is a security vulnerability in Windows WinRAR that allows a malici
 
 ## Incident response summary
 
-**Summary:** On December 31, 2026 HST, the Cyber Threat Hunter investigated SOC343 using Sysmon, PowerShell, Log Management, Endpoint Security and VirusTotal. Evidence confirmed malicious archive extraction, suspicious file creation and a successful registry modification on Stewart. Three malicious file hashes were verified, the workstation was contained, and targeted file and registry remediation was completed. The alert was classified as a True Positive; full recovery and C2 communication were not independently established. **CAT 7 – Malicious Logic (simulated training label).**
+**Summary:** On December 31, 2026 HST, the Cyber Threat Hunter investigated SOC343 using Sysmon, PowerShell, Log Management, Endpoint Security and VirusTotal. Evidence confirmed malicious archive extraction, suspicious file creation and a successful registry modification on the affected workstation. Three malicious file hashes were verified, the workstation was contained, and targeted file and registry remediation was completed. The alert was classified as a True Positive; full recovery and C2 communication were not independently established. **CAT 7 – Malicious Logic (simulated training label).**
 
 **What this means:** A deceptive archive caused a vulnerable application to place malicious files on a workstation. The analyst isolated the affected system and remediated identified threats.
 
@@ -40,10 +40,10 @@ CVE-2025-8088 is a security vulnerability in Windows WinRAR that allows a malici
 
 | Question | Answer |
 |---|---|
-| Who | James Banday, Incident Responder; affected lab user LetsDefend. |
+| Who | James Banday, Incident Responder; affected lab user (redacted). |
 | What | Malicious WinRAR archive extraction and persistence-related activity. |
 | When | August 15, 2025 UTC; investigated December 31, 2026 HST. |
-| Where | Stewart, a Windows lab workstation (172.16.17.183). |
+| Where | An affected Windows lab workstation (hostname and IP redacted). |
 | Why | Validate the malware alert, determine impact, contain the threat and remediate identified artifacts. |
 
 ## Tools and evidence sources
@@ -61,7 +61,7 @@ CVE-2025-8088 is a security vulnerability in Windows WinRAR that allows a malici
 
 **What is a hypothesis?** A testable explanation for suspicious activity.
 
-**Hypothesis:** A malicious résumé-themed archive exploited vulnerable WinRAR software to place malicious files and establish persistence on Stewart.
+**Hypothesis:** A malicious résumé-themed archive exploited vulnerable WinRAR software to place malicious files and establish persistence on the affected workstation.
 
 ## Timeline of events
 
@@ -76,7 +76,7 @@ Original incident timestamps are UTC.
 | 20:31:28.355 | Malicious Startup shortcut created. |
 | 20:36:25.602 | Suspicious Windows command shell activity recorded. |
 | 20:36:26.573 | Sysmon Event ID 13 confirmed registry modification. |
-| Dec 31, 2026 HST | Analyst verified evidence, contained Stewart and completed targeted eradication. |
+| Dec 31, 2026 HST | Analyst verified evidence, contained the affected workstation and completed targeted eradication. |
 
 Later registry-related process activity was also observed in June 2026 and January 2027 UTC. Its relationship to the original incident was not independently established.
 
@@ -88,7 +88,7 @@ Later registry-related process activity was also observed in June 2026 and Janua
 
 | Artifact | Size | VirusTotal reputation |
 |---|---:|---:|
-| eli-rosenfeld-cv2-copy-10.rar | 3,631,539 bytes | 40/63 |
+| [résumé-themed archive filename redacted].rar | 3,631,539 bytes | 40/63 |
 | msedge.dll | 723,136 bytes | 50/63 |
 | Updater.lnk | 2,034 bytes | 31/63 |
 
@@ -139,14 +139,14 @@ CVE-2025-8088 is the vulnerability involved; exploitation is consistent with the
 
 **What is the 7-Step Incident Response process?** A structured approach to preparing for, identifying, analyzing, containing, removing, recovering from and learning from a security incident.
 
-**Example:** The analyst validated the suspicious archive, isolated Stewart, removed identified malicious artifacts and recommended further recovery checks.
+**Example:** The analyst validated the suspicious archive, isolated the affected workstation, removed identified malicious artifacts and recommended further recovery checks.
 
 | Step / Phase | Action / status |
 |---|---|
 | Step 1 – Preparation | Reviewed the alert and established authorized lab access. |
 | Step 2 – Identification | Verified the affected endpoint, vulnerable software and suspicious files. |
 | Step 3 – Analysis | Correlated Sysmon and Log Management evidence; verified three file hashes and VirusTotal reputation. |
-| Step 4 – Containment | **Completed:** Stewart isolated and containment status verified. |
+| Step 4 – Containment | **Completed:** Affected workstation isolated and containment status verified. |
 | Step 5 – Eradication | **Completed for identified artifacts:** Removed archive and shortcut, verified original DLL path absent and cleared the malicious registry value. |
 | Step 6 – Recovery | **Recommended:** Patch WinRAR, restore approved endpoint protection, conduct comprehensive scans and validate endpoint integrity before releasing containment. |
 | Step 7 – Lessons learned | Improve attachment screening, patch management, endpoint monitoring and detection of unexpected Startup and registry changes. |
@@ -161,7 +161,7 @@ Maintain containment pending comprehensive malware validation and approved recov
 
 ## Commands used during the investigation
 
-The following individual PowerShell and Windows commands were recorded during SOC343. Repeated checks are consolidated except where they demonstrate before-and-after verification. Commands are for the authorized HTB lab only; no malicious code or archives were executed by the analyst. Early log-coverage checks were performed on the previous lab VM and identified a connection mismatch. The correct Stewart VM was subsequently connected and its evidence verified.
+The following individual PowerShell and Windows commands were recorded during SOC343. Repeated checks are consolidated except where they demonstrate before-and-after verification. Commands are for the authorized HTB lab only; no malicious code or archives were executed by the analyst. Redacted placeholders are not literal paths or keys; substitute only independently verified values in an authorized environment. Early log-coverage checks were performed on the previous lab VM and identified a connection mismatch. The correct lab VM was subsequently connected and its evidence verified.
 
 ### Evidence collection and analysis
 
@@ -216,7 +216,7 @@ Get-WinEvent -FilterHashtable @{
     StartTime=$start
     EndTime=$end
 } | Where-Object {
-    $_.Message -match 'WinRAR\.exe|a584806d-990f-689f-1002-000000006401'
+    $_.Message -match 'WinRAR\.exe|<REDACTED_PROCESS_GUID>'
 } | Format-List TimeCreated,Id,Message
 ```
 
@@ -245,23 +245,23 @@ Get-WinEvent -FilterHashtable @{
     LogName=$log
     ID=1,11
 } | Where-Object {
-    $_.Message -match 'a584806d-990f-689f-1002-000000006401|msedge\.dll|WinRAR\.exe'
+    $_.Message -match '<REDACTED_PROCESS_GUID>|msedge\.dll|WinRAR\.exe'
 } | Select-Object TimeCreated,Id,Message | Format-List
 ```
 
-**13. Check the known DLL location** — The initial check on the previous VM returned False; after connecting to Stewart the correct artifact was recovered.
+**13. Check the known DLL location** — The initial check on the previous VM returned False; after connecting to the affected workstation the correct artifact was recovered.
 
 ```powershell
-Test-Path -LiteralPath 'C:\Users\LetsDefend\AppData\Local\Temp\msedge.dll'
+Test-Path -LiteralPath '<REDACTED_DLL_PATH>'
 ```
 
 **14. Set the DLL evidence path** — Store the exact path from the alert for subsequent read-only checks.
 
 ```powershell
-$file = 'C:\Users\LetsDefend\AppData\Local\Temp\msedge.dll'
+$file = '<REDACTED_DLL_PATH>'
 ```
 
-**15. Confirm whether the DLL exists** — On Stewart the initial check returned True.
+**15. Confirm whether the DLL exists** — On the affected workstation the initial check returned True.
 
 ```powershell
 Test-Path -LiteralPath $file
@@ -287,7 +287,7 @@ Get-WinEvent -FilterHashtable @{
     LogName=$log
     ID=11
 } | Where-Object {
-    $_.Message -match 'a584806d-990f-689f-1002-000000006401'
+    $_.Message -match '<REDACTED_PROCESS_GUID>'
 } | Format-List TimeCreated,Id,Message
 ```
 
@@ -298,20 +298,20 @@ Get-WinEvent -FilterHashtable @{
     LogName=$log
     ID=1
 } | Where-Object {
-    $_.Message -match 'a584806d-990f-689f-1002-000000006401'
+    $_.Message -match '<REDACTED_PROCESS_GUID>'
 } | Format-List TimeCreated,Id,Message
 ```
 
 **20. Set the recovered archive path** — Record the exact confirmed malicious archive location.
 
 ```powershell
-$archive = 'C:\Users\LetsDefend\Downloads\eli-rosenfeld-cv2-copy-10.rar'
+$archive = '<REDACTED_ARCHIVE_PATH>'
 ```
 
 **21. Set the suspicious shortcut path** — Record the exact confirmed malicious Startup shortcut location.
 
 ```powershell
-$shortcut = 'C:\Users\LetsDefend\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Updater.lnk'
+$shortcut = '<REDACTED_STARTUP_SHORTCUT_PATH>'
 ```
 
 **22. Inspect the archive and shortcut metadata** — Record their names, sizes and timestamps without launching either file.
@@ -359,13 +359,13 @@ Get-MpComputerStatus |
 **27. Attempt a targeted scan of the DLL** — The scan returned 0x80070002; the original file path was no longer present.
 
 ```powershell
-Start-MpScan -ScanType CustomScan -ScanPath 'C:\Users\LetsDefend\AppData\Local\Temp\msedge.dll'
+Start-MpScan -ScanType CustomScan -ScanPath '<REDACTED_DLL_PATH>'
 ```
 
 **28. Attempt a targeted scan of the shortcut** — The scan returned without an error; this did not establish successful removal.
 
 ```powershell
-Start-MpScan -ScanType CustomScan -ScanPath 'C:\Users\LetsDefend\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Updater.lnk'
+Start-MpScan -ScanType CustomScan -ScanPath '<REDACTED_STARTUP_SHORTCUT_PATH>'
 ```
 
 **29. Review recorded Defender detections** — No detections were returned; automated quarantine was not verified.
@@ -389,7 +389,7 @@ Test-Path -LiteralPath $archive
 
 ### Targeted eradication and verification
 
-> **Important:** The following destructive actions were performed only on the identified, contained Stewart lab VM after evidence was preserved, paths were verified, and the analyst confirmed removal. Do not repeat these changes blindly in production. Full endpoint recovery and malware scanning remain recommended.
+> **Important:** The following destructive actions were performed only on the identified, contained the affected workstation lab VM after evidence was preserved, paths were verified, and the analyst confirmed removal. Do not repeat these changes blindly in production. Full endpoint recovery and malware scanning remain recommended.
 
 **32. Remove the confirmed malicious shortcut** — Targeted manual removal in the contained lab VM, after evidence collection and confirmation.
 
@@ -406,7 +406,7 @@ Remove-Item -LiteralPath $archive -Confirm
 **34. Search for remaining DLL copies** — Read-only search of the relevant temporary directory. No matching files were returned.
 
 ```powershell
-Get-ChildItem -LiteralPath 'C:\Users\LetsDefend\AppData\Local\Temp' -Filter 'msedge.dll' -File -Recurse -ErrorAction SilentlyContinue |
+Get-ChildItem -LiteralPath '<REDACTED_TEMP_DIRECTORY>' -Filter 'msedge.dll' -File -Recurse -ErrorAction SilentlyContinue |
     Select-Object FullName,Length
 ```
 
@@ -431,20 +431,92 @@ Test-Path -LiteralPath $archive
 **38. Query the suspicious registry value** — Read-only query; the value referenced the suspicious DLL. Review and validate the affected key before remediation.
 
 ```powershell
-reg query "HKCU\SOFTWARE\Classes\CLSID\{1299CF18-C4F5-4B6A-BB0F-2299F0398E27}\InprocServer32" /ve
+reg query "<REDACTED_REGISTRY_KEY>" /ve
 ```
 
 **39. Clear the verified malicious default registry value** — Targeted removal of only the identified malicious value, not its entire registry branch, in the contained training VM. The analyst confirmed the action.
 
 ```powershell
-reg delete "HKCU\SOFTWARE\Classes\CLSID\{1299CF18-C4F5-4B6A-BB0F-2299F0398E27}\InprocServer32" /ve
+reg delete "<REDACTED_REGISTRY_KEY>" /ve
 ```
 
 **40. Verify the registry value is cleared** — The result reported (value not set), confirming the targeted value was removed.
 
 ```powershell
-reg query "HKCU\SOFTWARE\Classes\CLSID\{1299CF18-C4F5-4B6A-BB0F-2299F0398E27}\InprocServer32" /ve
+reg query "<REDACTED_REGISTRY_KEY>" /ve
 ```
+
+## Evidence screenshots (redacted)
+
+Seventeen analyst-captured screenshots are provided below. Opaque pixel redactions conceal account names, hostnames, private IP addresses, lab connection details, file paths, registry identifiers, GUIDs, and personal names embedded in the résumé-themed filenames. The original images remain private and unchanged. Hashes, event IDs, dates, detection counts and non-sensitive forensic results remain visible. The figure descriptions reflect the actual image content; the original filenames of figures 08–12 and 16 did not always describe the event shown.
+
+**Figure 01:** File metadata and SHA-256 match independently verified on the correct endpoint.
+
+![Figure 01 — File metadata and SHA-256 match independently verified on the correct endpoint.](screenshots/01_endpoint_file_metadata_and_hash_redacted.png)
+
+**Figure 02:** Sysmon Event ID 11: three file-creation events associated with process ID 4804.
+
+![Figure 02 — Sysmon Event ID 11: three file-creation events associated with process ID 4804.](screenshots/02_sysmon_file_creation_redacted.png)
+
+**Figure 03:** Sysmon Event ID 1: original WinRAR process creation and version 7.11.0.
+
+![Figure 03 — Sysmon Event ID 1: original WinRAR process creation and version 7.11.0.](screenshots/03_winrar_process_creation_redacted.png)
+
+**Figure 04:** Archive and Startup shortcut inventory, UTC timestamps and SHA-256 hashes.
+
+![Figure 04 — Archive and Startup shortcut inventory, UTC timestamps and SHA-256 hashes.](screenshots/04_archive_and_shortcut_hashes_redacted.png)
+
+**Figure 05:** VirusTotal archive reputation: 40/63 vendors flagged the exact file hash.
+
+![Figure 05 — VirusTotal archive reputation: 40/63 vendors flagged the exact file hash.](screenshots/05_archive_reputation_redacted.png)
+
+**Figure 06:** VirusTotal DLL reputation: 50/63 vendors flagged the exact file hash.
+
+![Figure 06 — VirusTotal DLL reputation: 50/63 vendors flagged the exact file hash.](screenshots/06_dll_reputation_redacted.png)
+
+**Figure 07:** VirusTotal shortcut reputation: 31/63 vendors flagged the exact file hash.
+
+![Figure 07 — VirusTotal shortcut reputation: 31/63 vendors flagged the exact file hash.](screenshots/07_shortcut_reputation_redacted.png)
+
+**Figure 08:** Later registry-related process creation on January 1, 2027 UTC; not evidence of DLL loading or independently established as part of the original incident.
+
+![Figure 08 — Later registry-related process creation on January 1, 2027 UTC; not evidence of DLL loading or independently established as part of the original incident.](screenshots/08_later_process_execution_review_redacted.png)
+
+**Figure 09:** Original incident Sysmon Event ID 13: successful registry-value modification at 20:36:26.573 UTC.
+
+![Figure 09 — Original incident Sysmon Event ID 13: successful registry-value modification at 20:36:26.573 UTC.](screenshots/09_registry_persistence_event_redacted.png)
+
+**Figure 10:** Original incident Sysmon Event ID 1: suspicious command shell activity at 20:36:25.602 UTC.
+
+![Figure 10 — Original incident Sysmon Event ID 1: suspicious command shell activity at 20:36:25.602 UTC.](screenshots/10_incident_process_execution_log_redacted.png)
+
+**Figure 11:** Sysmon Event ID 11: suspicious Startup shortcut creation at 20:31:28.355 UTC.
+
+![Figure 11 — Sysmon Event ID 11: suspicious Startup shortcut creation at 20:31:28.355 UTC.](screenshots/11_startup_file_creation_log_redacted.png)
+
+**Figure 12:** Sysmon Event ID 11: apparent résumé PDF creation; the recorded hash conflicts with the independently calculated archive hash.
+
+![Figure 12 — Sysmon Event ID 11: apparent résumé PDF creation; the recorded hash conflicts with the independently calculated archive hash.](screenshots/12_resume_file_creation_log_redacted.png)
+
+**Figure 13:** Sysmon Event ID 11: malicious DLL creation and SHA-256 matching the alert.
+
+![Figure 13 — Sysmon Event ID 11: malicious DLL creation and SHA-256 matching the alert.](screenshots/13_malicious_dll_creation_log_redacted.png)
+
+**Figure 14:** Log Management corroboration of the original WinRAR process opening the archive.
+
+![Figure 14 — Log Management corroboration of the original WinRAR process opening the archive.](screenshots/14_winrar_process_creation_log_redacted.png)
+
+**Figure 15:** Endpoint Security containment toggle verified enabled.
+
+![Figure 15 — Endpoint Security containment toggle verified enabled.](screenshots/15_endpoint_containment_redacted.png)
+
+**Figure 16:** Read-only registry query before targeted remediation; sensitive key and value are masked.
+
+![Figure 16 — Read-only registry query before targeted remediation; sensitive key and value are masked.](screenshots/16_registry_value_before_remediation_redacted.png)
+
+**Figure 17:** Targeted registry remediation completed successfully; the subsequent query reports the default value as not set.
+
+![Figure 17 — Targeted registry remediation completed successfully; the subsequent query reports the default value as not set.](screenshots/17_registry_persistence_remediation_redacted.png)
 
 ## References
 
