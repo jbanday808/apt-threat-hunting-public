@@ -10,6 +10,23 @@
 
 The SOC337 case was investigated using Email Security, Exchange, Windows Security logs, Sysmon, PowerShell and VirusTotal. Email delivery, malicious link access, download-process activity, archive extraction and malicious archive presence were verified. The phishing email was deleted and the workstation isolated. Six ATT&CK techniques are mapped, with evidence statuses retained rather than treating every mapping as confirmed adversary execution.
 
+### Investigation terms and tools
+
+**What is a phishing email?** A deceptive message designed to trick someone into clicking a link, opening an attachment or sharing sensitive information.  
+**Example:** SOC337 used a fake Coinbase job invitation to lure the recipient to a malicious website.
+
+**What are Windows Security logs?** Records of security-related activities on a Windows computer.  
+**Example:** An analyst can review recorded sign-in attempts or process creation, when the relevant auditing is enabled.
+
+**What is Sysmon?** A Windows monitoring tool that records detailed system activity for security investigations.  
+**Example:** Sysmon recorded suspicious process creation and file creation during the two cases.
+
+**What is PowerShell?** A Windows command-line and scripting tool used to manage computers and examine information.  
+**Example:** The analyst used PowerShell to calculate a suspicious file's SHA-256 hash.
+
+**What is VirusTotal?** A service that compares a file or website's reputation against multiple security vendors.  
+**Example:** VirusTotal reported 17/68 malicious detections for SOC337's archive. The result supported the investigation but did not prove execution.
+
 ## SOC337 technique mapping
 
 | Technique | Status | Supporting evidence |
@@ -36,7 +53,24 @@ SOC343 was validated using Sysmon, Windows PowerShell, HTB Log Management and Vi
 | [T1112 – Modify Registry](https://attack.mitre.org/techniques/T1112/) | Observed | Event ID 13 recorded successful suspicious registry-value modification. |
 | [T1546.015 – Component Object Model Hijacking](https://attack.mitre.org/techniques/T1546/015/) | Assessed | Registry evidence supports suspected COM-based persistence; successful DLL loading not confirmed. |
 
+### SOC343 investigation terms
+
+**What is WinRAR?** Software used to compress and extract files from archives.  
+**Example:** In SOC343, a vulnerable WinRAR version extracted a malicious résumé-themed archive.
+
+**What is a DLL?** A Dynamic Link Library is a file containing shared code that Windows programs can use.  
+**Example:** SOC343 identified a suspicious DLL named `msedge.dll`; successful loading was not independently confirmed.
+
+**What is C2?** Command and Control is a communication channel an attacker may use to remotely control compromised systems.  
+**Example:** A defender might look for suspicious connections to a known malicious server. SOC343 did not independently confirm such communication.
+
+**What is HTB Log Management?** A training platform tool for searching recorded system and network security events.  
+**Example:** The analyst used it to corroborate suspicious WinRAR file creation and a registry modification.
+
 ## Ready-to-use Navigator layers
+
+**What is MITRE ATT&CK Navigator?** A visual matrix that helps security teams organize and compare known attacker behaviors.  
+**Example:** T1204.002 (Malicious File) has a score of 20 because two reviewed investigations map to that technique. The score does not mean two compromises were confirmed.
 
 - [SOC337 individual layer](layers/soc337.json) — six techniques.
 - [SOC343 individual layer](layers/soc343.json) — six techniques.
@@ -54,6 +88,9 @@ SOC343 was validated using Sysmon, Windows PowerShell, HTB Log Management and Vi
 Scores represent **mapping frequency**: each reviewed investigation contributes ten points per technique. A score of 30 means three cases map the technique; it does not measure severity, detection coverage or confirmed execution. The highest overlap remains four investigations.
 
 ## Python automation
+
+**What is JSON?** JavaScript Object Notation is a text format that stores structured information so different programs can read it.  
+**Example:** A Navigator JSON file stores technique IDs, scores and evidence comments. In this project, Python generates the combined file and Navigator displays its scores as colored cells.
 
 Run each command individually in Kali Linux:
 
