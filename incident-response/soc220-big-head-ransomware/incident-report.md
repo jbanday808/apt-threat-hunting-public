@@ -12,7 +12,7 @@
 | Analyst | James Banday, Incident Responder |
 | Incident type | Ransomware |
 | Severity | Critical |
-| Category | CAT 0 – Training and Exercises |
+| Category | CAT 7 – Malicious Logic (scenario classification); CAT 0 – Training and Exercises (investigation context) |
 | Affected endpoint | One Windows lab workstation (identifier redacted) |
 | Simulated incident date | August 15, 2023 |
 | Investigation date | January 1, 2027 (HST) |
@@ -29,13 +29,13 @@ Big Head is a Windows ransomware family documented in 2023. Published research d
 
 ## Incident response summary
 
-**Summary:** On January 1, 2027 HST, the Cyber Threat Hunter investigated SOC220 using Email Security, Log Management, Sysmon, PowerShell, VirusTotal and Microsoft Defender. The evidence confirmed phishing delivery, malicious execution and Big Head ransomware activity. Evidence was preserved and hashed, identified Startup artifacts were removed, and the alert was classified Critical True Positive. **CAT 0 – Training and Exercises.**
+**Summary:** On January 1, 2027 HST, the Cyber Threat Hunter investigated SOC220 using Email Security, Log Management, Sysmon, PowerShell, VirusTotal and Microsoft Defender. The evidence confirmed phishing delivery, malicious execution and Big Head ransomware activity. Evidence was preserved and hashed, identified Startup artifacts were removed, and the alert was classified Critical True Positive. **CAT 7 – Malicious Logic (incident classification).**
 
 **What this means:** The user executed ransomware delivered through a phishing lure. Targeted eradication was verified; full scan results, complete recovery and data exfiltration remained unverified.
 
-**What is CAT 0 – Training and Exercises?** In the [DoD incident reporting framework](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf), CAT 0 identifies simulated training activity rather than an actual production incident.
+**What is CAT 7 – Malicious Logic?** In the [DoD incident reporting framework (CJCSM 6510.01B, Table B-A-2)](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf), CAT 7 describes unauthorized malicious software installation without remote interactive control of the affected system.
 
-**Example:** This HTB SOC Range exercise involved confirmed ransomware execution on one lab workstation.
+**Example:** Big Head ransomware executed and created unauthorized Startup artifacts. CAT 7 classifies the incident behavior; this analyst investigation was conducted in the HTB SOC Range training environment (CAT 0 context). Interactive remote control was not independently verified.
 
 ## The 5 Ws
 
