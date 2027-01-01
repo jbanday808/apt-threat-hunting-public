@@ -2,7 +2,7 @@
 
 [Incident response index](../README.md) · [Portfolio home](../../README.md) · [Incident report template](../../templates/incident-report.md)
 
-> **Training environment:** Hack The Box (HTB) SOC Range / LetsDefend. This report describes a simulated incident, not a compromise of a production environment. No credentials, raw logs, malware samples or executable commands are published. Indicators are defanged and the sender address and invitation token are redacted.
+> **Training environment:** Hack The Box (HTB) SOC Range / LetsDefend. This report describes a simulated incident, not a compromise of a production environment. No credentials, raw logs, malware samples or malware-execution commands are published. Indicators are defanged and the sender address and invitation token are redacted.
 
 ## Case details
 
@@ -179,6 +179,58 @@ Additional defensive controls:
 ## Disposition and handoff
 
 **True Positive, High severity.** The final reopened simulator report recorded a 100% success rate, score 25, 25 minutes of recorded investigation time, and correct playbook answers. Email removal and endpoint isolation were verified. Maintain containment pending further forensic validation, scope-wide IOC review and an approved recovery decision. Attribution and final recovery were not independently established.
+
+## Commands used during the investigation
+
+The following individual commands were recorded during the SOC337 investigation. All are read-only evidence checks; no recovered scripts were executed. Repeated checks are consolidated. Run only against an authorized lab endpoint.
+
+**1. Inspect the recovered archive** — Record the file's name, size, location and last modification time.
+
+```powershell
+Get-Item 'C:\Users\LetsDefend\nvidiaupdate.zip' | Select-Object Name,Length,FullName,LastWriteTime
+```
+
+**2. Calculate the SHA-256** — Verify the identity of the recovered archive.
+
+```powershell
+Get-FileHash 'C:\Users\LetsDefend\nvidiaupdate.zip' -Algorithm SHA256
+```
+
+**3. List extracted files** — Identify the five components without opening or executing them.
+
+```powershell
+Get-ChildItem 'C:\Users\LetsDefend\nvidiadrive' | Select-Object Name,Length,LastWriteTime
+```
+
+**4. Calculate the MD5** — Record a second file fingerprint for correlation.
+
+```powershell
+Get-FileHash 'C:\Users\LetsDefend\nvidiaupdate.zip' -Algorithm MD5
+```
+
+**5. Search Sysmon process creation** — Find process events mentioning the recovered archive.
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; ID=1} | Where-Object {$_.Message -match 'nvidiaupdate\.zip'} | Select-Object TimeCreated,Id,Message
+```
+
+**6. Expand the process event details** — Display the complete messages to review timestamps, process identities and parent relationships.
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-Sysmon/Operational'; ID=1} | Where-Object {$_.Message -match 'nvidiaupdate\.zip'} | Format-List TimeCreated,Id,Message
+```
+
+**7. Read the VBScript as text** — Inspect the recovered script without executing it.
+
+```powershell
+Get-Content -LiteralPath 'C:\Users\LetsDefend\nvidiadrive\update.vbs'
+```
+
+**8. Read the batch script as text** — Review its intended behavior without executing it.
+
+```powershell
+Get-Content -LiteralPath 'C:\Users\LetsDefend\nvidiadrive\gobatch.bat'
+```
 
 ## References
 
