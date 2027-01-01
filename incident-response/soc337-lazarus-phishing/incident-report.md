@@ -107,6 +107,20 @@ VirusTotal counts reflect the time of review and are not historical verdicts for
 
 The existing archive and extracted directory were inspected without executing any files. Five components were identified: `gobatch.bat`, `minictadriver.cat`, `MiniCtaDriver.inf`, `MiniCtaDriver.sys` and `update.vbs`. The batch and VBScript files use NVIDIA driver-update language and conditional downloader logic, with unresolved parameters in the recovered text. No driver installation or downstream script execution was established.
 
+#### What are the five extracted files?
+
+| File | What is it? | Simple example / case relevance |
+|---|---|---|
+| `gobatch.bat` | A Windows batch script: a text file containing a sequence of commands for automating tasks. | A legitimate batch script might organize backup files. In this case, static review showed an NVIDIA-themed update prompt and conditional download logic with unresolved parameters. |
+| `minictadriver.cat` | A driver-package catalog file, normally used to help Windows verify the identity and integrity of the driver package. | A printer driver may include a signed catalog containing fingerprints of its files. The recovered catalog's signature and authenticity were not independently validated. |
+| `MiniCtaDriver.inf` | A driver setup information file: text that tells Windows what driver files and installation settings belong to a package. | A legitimate network adapter's INF file describes the driver and which devices it supports. This recovered INF was inventoried, not installed or fully analyzed. |
+| `MiniCtaDriver.sys` | A file with the Windows driver extension, which typically contains compiled code used by a device or system component. | A legitimate graphics driver helps Windows communicate with a graphics card. This recovered file's functionality, signature and loading were not independently confirmed. |
+| `update.vbs` | A Visual Basic Script (VBScript) file: a text-based script for automating Windows tasks. | A legitimate script might display an update reminder. In this case, static review showed a driver-update prompt and conditional download logic using placeholder values. |
+
+**What this means:** These file types can also appear in legitimate software packages. Their presence in the malicious archive is a reason to investigate them; it does not establish that every component is malicious, authentic, installed or executed. The recovered scripts were viewed as text only.
+
+**References:** [Microsoft Windows commands and batch files](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands) · [Components of a Windows driver package](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/components-of-a-driver-package) · [Windows Script Host and VBScript](https://learn.microsoft.com/en-us/windows/win32/com/using-com-objects-in-windows-script-host).
+
 ## MITRE ATT&CK mapping
 
 **What is MITRE ATT&CK mapping?** It matches observed or suspected behavior to a common set of names and technique IDs, allowing security teams to compare investigations.
