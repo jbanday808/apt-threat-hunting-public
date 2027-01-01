@@ -6,6 +6,7 @@ Practical cybersecurity investigations, detection validation and evidence-based 
 
 | Case | Key finding |
 |---|---|
+| [SOC337 – Lazarus phishing investigation](incident-response/soc337-lazarus-phishing/incident-report.md) | HTB SOC Range; True Positive, 100% simulator success, malicious archive verified; email deleted and endpoint contained. |
 | [Case 5 – Suspicious Activity](incident-response/defender-suspicious-endpoint-activity/incident-report.md) | Two High alerts resolved; Benign Positive – Security Testing. |
 | [Case 4 – Attack Disruption](incident-response/defender-attack-disruption/incident-report.md) | Confirmed automatic isolation; two resolved High alerts; classification Not Set. |
 | [Case 3 – Multiple Threat Families](incident-response/defender-lab-alert-triage/incident-report.md) | 40 alerts, 69 prevented evidence entries, one verified quarantine. |
