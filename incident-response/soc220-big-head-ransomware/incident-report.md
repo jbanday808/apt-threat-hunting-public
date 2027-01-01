@@ -29,11 +29,13 @@ Big Head is a Windows ransomware family documented in 2023. Published research d
 
 ## Incident response summary
 
-**Summary:** On January 1, 2027 HST, the Cyber Threat Hunter investigated SOC220 using Email Security, Endpoint Security, Log Management, Sysmon, PowerShell, threat intelligence and Microsoft Defender. The alert's SHA-256 matched the executed file in Sysmon and published Big Head research. The email and endpoint records confirmed phishing delivery, download, extraction and malicious execution. Multiple ransom notes and encoded filenames corroborated ransomware-family identification. Four evidence artifacts were staged and hashed. The identified Startup files were absent after targeted remediation. The alert was classified True Positive at Critical severity. Final full scan results, successful containment status, secure off-host evidence transfer, content encryption and exfiltration were not independently verified.
+**Summary:** On January 1, 2027 HST, the Cyber Threat Hunter investigated SOC220 using Email Security, Log Management, Sysmon, PowerShell, VirusTotal and Microsoft Defender. The evidence confirmed phishing delivery, malicious execution and Big Head ransomware activity. Evidence was preserved and hashed, identified Startup artifacts were removed, and the alert was classified Critical True Positive. **CAT 0 – Training and Exercises.**
 
-**What this means:** An apparently attractive offer deceived the user into downloading and executing malware. The analyst corroborated the initial access route and documented a targeted response with clear recovery limitations.
+**What this means:** The user executed ransomware delivered through a phishing lure. Targeted eradication was verified; full scan results, complete recovery and data exfiltration remained unverified.
 
-**What is CAT 0 – Training and Exercises?** In the DoD incident reporting framework, this classification identifies training activity. It is not a formal declaration of a production incident. See the [DoD incident reporting framework](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf).
+**What is CAT 0 – Training and Exercises?** In the [DoD incident reporting framework](https://www.jcs.mil/Portals/36/Documents/Library/Manuals/m651001.pdf), CAT 0 identifies simulated training activity rather than an actual production incident.
+
+**Example:** This HTB SOC Range exercise involved confirmed ransomware execution on one lab workstation.
 
 ## The 5 Ws
 
