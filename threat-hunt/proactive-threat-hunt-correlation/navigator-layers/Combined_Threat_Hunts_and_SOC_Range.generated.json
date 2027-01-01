@@ -1,0 +1,1453 @@
+{
+  "name": "Combined threat hunts and SOC Range — 11 investigations",
+  "domain": "enterprise-attack",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.3.2",
+    "layer": "4.5"
+  },
+  "description": "10 points per mapped investigation. SOC Range is simulated incident response; read the evidence status in each case comment. Frequency is not severity, detection coverage, or proof of compromise.",
+  "sorting": 3,
+  "techniques": [
+    {
+      "techniqueID": "T1014",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "RKPRootkit: RKPRootkit — Not assessed or insufficient evidence: Rootkit context only; no scoped driver load or concealment established.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1014/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Defender reported detection and quarantine of the Downloads copy.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/screenshots/32_defender_detection_and_quarantine.png"
+        },
+        {
+          "label": "Evidence: Exact native Defender records absent from indexed results.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/screenshots/44_splunk_defender_records_not_found.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1036",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "SOC337 – Recruitment-themed phishing (HTB SOC Range): [Assessed] Recovered components presented an NVIDIA driver-update theme; deceptive naming is an assessed masquerading behavior, not confirmed installation or execution.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1036/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1041",
+      "score": 30,
+      "enabled": true,
+      "color": "#f4df6c",
+      "comment": "ClearFake ClickFix / ACR-Amatera: ClearFake ClickFix / ACR-Amatera — Not assessed or insufficient evidence: No stolen data established in encrypted exchanges.\nMacFinger / DownTheDRAIN: MacFinger / DownTheDRAIN — Hunt hypothesis or planned check: Analyst-derived investigative hypothesis; POST paths do not prove stolen data.\nnjRAT: njRAT — Not assessed or insufficient evidence: Family context only; no evidence of data leaving through C2.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "3"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1041/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/README.md"
+        },
+        {
+          "label": "Evidence: Correlated file and WebSocket metadata; execution not shown.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/screenshots/08_file_and_websocket_metadata.png"
+        },
+        {
+          "label": "Evidence: HTTP 101 confirms protocol upgrade, not external control.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/screenshots/10_websocket_upgrade_response.png"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/njrat/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: No exact sample match in 11,540 SHA-256-bearing process records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/10_splunk_sha256_hunt_redacted.png"
+        },
+        {
+          "label": "Evidence: One benign Event 3 delivery validated; not historical network coverage.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/14_splunk_event3_delivery_verified_redacted.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 20,
+      "enabled": true,
+      "color": "#ffb75f",
+      "comment": "Patchwork / QuasarRAT: Patchwork / QuasarRAT — Partial corroboration, full technique not established: Defender reported a related task; registration and successful execution not independently verified.\nRandApp / DotNetAgent: RandApp / DotNetAgent — Reported context / capability, not confirmed locally: Analyst-derived: reported scheduled task; no local verification.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "2"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1053/005/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Authorized sample launch and related file activity.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/screenshots/27_noriben_quasarrat_execution_timeline.png"
+        },
+        {
+          "label": "Evidence: Defender-reported threat removal; persistence execution unverified.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/screenshots/31_defender_backdoor_persistence_removed.png"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/randapp/README.md"
+        },
+        {
+          "label": "Evidence: Published file reputation reference; not a local detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/randapp/screenshots/06_virustotal_randapp_arm64.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 30,
+      "enabled": true,
+      "color": "#f4df6c",
+      "comment": "ClearFake ClickFix / ACR-Amatera: ClearFake ClickFix / ACR-Amatera — Partial corroboration, full technique not established: PowerShell user-agent is a clue, not process evidence.\nnjRAT: njRAT — Not observed in scoped records or benign exercise: Family context; PowerShell records were benign controls, not malicious activity.\nSOC337 – Recruitment-themed phishing (HTB SOC Range): [Observed] Sysmon Event ID 1 recorded PowerShell archive extraction (PID 3592); this is recorded shell activity, not proof that extracted scripts executed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "3"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/njrat/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: No exact sample match in 11,540 SHA-256-bearing process records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/10_splunk_sha256_hunt_redacted.png"
+        },
+        {
+          "label": "Evidence: One benign Event 3 delivery validated; not historical network coverage.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/14_splunk_event3_delivery_verified_redacted.png"
+        },
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1068",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "RKPRootkit: RKPRootkit — Not assessed or insufficient evidence: Privilege escalation or driver abuse not assessed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1068/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Defender reported detection and quarantine of the Downloads copy.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/screenshots/32_defender_detection_and_quarantine.png"
+        },
+        {
+          "label": "Evidence: Exact native Defender records absent from indexed results.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/screenshots/44_splunk_defender_records_not_found.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1069.003",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "Storm-3429 / Ivanti ITSM: Storm-3429 / Ivanti ITSM — Reported context / capability, not confirmed locally: Graph group/role requests reviewed; unauthorized discovery not confirmed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1069/003/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: No exact matches for 26 IP IOCs in the reviewed Graph records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/16_graph_ioc_results.png"
+        },
+        {
+          "label": "Evidence: Application sign-in IP coverage gap.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/12_application_ip_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1071.001",
+      "score": 40,
+      "enabled": true,
+      "color": "#8bd36c",
+      "comment": "ClearFake ClickFix / ACR-Amatera: ClearFake ClickFix / ACR-Amatera — Partial corroboration, full technique not established: TLS infrastructure contact seen; C2 messages unverified.\nHashWhisker: HashWhisker — Reported context / capability, not confirmed locally: Reported capability, not observed; usable network records absent.\nMacFinger / DownTheDRAIN: MacFinger / DownTheDRAIN — Partial corroboration, full technique not established: Analyst-derived: HTTP/WebSocket communication seen; C2 purpose unverified.\nnjRAT: njRAT — Hunt hypothesis or planned check: Family HTTP behavior and static hostname leads; historical connections unassessed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "4"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1071/001/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/hashwhisker/README.md"
+        },
+        {
+          "label": "Evidence: Exact hash search: zero matches in reviewed process starts.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/hashwhisker/screenshots/43_splunk_exact_hash_search.png"
+        },
+        {
+          "label": "Evidence: Network-coverage gap; historical connections not assessed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/hashwhisker/screenshots/46_splunk_event3_coverage.png"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/README.md"
+        },
+        {
+          "label": "Evidence: Correlated file and WebSocket metadata; execution not shown.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/screenshots/08_file_and_websocket_metadata.png"
+        },
+        {
+          "label": "Evidence: HTTP 101 confirms protocol upgrade, not external control.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/screenshots/10_websocket_upgrade_response.png"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/njrat/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: No exact sample match in 11,540 SHA-256-bearing process records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/10_splunk_sha256_hunt_redacted.png"
+        },
+        {
+          "label": "Evidence: One benign Event 3 delivery validated; not historical network coverage.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/14_splunk_event3_delivery_verified_redacted.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1078.004",
+      "score": 30,
+      "enabled": true,
+      "color": "#f4df6c",
+      "comment": "APT29 / Midnight Blizzard: APT29 / Midnight Blizzard — Reported context / capability, not confirmed locally: CaptiveCrunch: legitimate account abuse considered; no local unauthorized use established.\nO-UNC-103 / ARTEX: O-UNC-103 / ARTEX — Reported context / capability, not confirmed locally: Campaign-reported; sign-in review did not confirm unauthorized use.\nStorm-3429 / Ivanti ITSM: Storm-3429 / Ivanti ITSM — Reported context / capability, not confirmed locally: Application sign-ins and IOC checks; unauthorized use not confirmed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "3"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1078/004/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/reference/mitre-attack-mapping.md"
+        },
+        {
+          "label": "Evidence: Intelligence record for AndroSnitch; not a device detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png"
+        },
+        {
+          "label": "Evidence: Three-row hostname control passed; not historical mobile telemetry.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/24_galaxy-dns-exact-match-test.png"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Grouped sign-ins; unauthorized access not confirmed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/06_sign_in_result_counts.png"
+        },
+        {
+          "label": "Evidence: Zero Office activity records; mailbox collection not assessed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/11_office_activity_coverage.png"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: No exact matches for 26 IP IOCs in the reviewed Graph records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/16_graph_ioc_results.png"
+        },
+        {
+          "label": "Evidence: Application sign-in IP coverage gap.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/12_application_ip_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1087.004",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "Storm-3429 / Ivanti ITSM: Storm-3429 / Ivanti ITSM — Reported context / capability, not confirmed locally: Graph directory requests reviewed; unauthorized discovery not confirmed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1087/004/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: No exact matches for 26 IP IOCs in the reviewed Graph records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/16_graph_ioc_results.png"
+        },
+        {
+          "label": "Evidence: Application sign-in IP coverage gap.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/12_application_ip_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.001",
+      "score": 30,
+      "enabled": true,
+      "color": "#f4df6c",
+      "comment": "APT29 / Midnight Blizzard: APT29 / Midnight Blizzard — Reported context / capability, not confirmed locally: Historical APT29 group behavior; distinct from CaptiveCrunch and Poisoned Source.\nO-UNC-103 / ARTEX: O-UNC-103 / ARTEX — Hunt hypothesis or planned check: Potential additional credentials; ordinary-looking updates require validation.\nStorm-3429 / Ivanti ITSM: Storm-3429 / Ivanti ITSM — Reported context / capability, not confirmed locally: Audit operations reviewed; no unauthorized credentials confirmed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "3"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1098/001/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/reference/mitre-attack-mapping.md"
+        },
+        {
+          "label": "Evidence: Intelligence record for AndroSnitch; not a device detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png"
+        },
+        {
+          "label": "Evidence: Three-row hostname control passed; not historical mobile telemetry.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/24_galaxy-dns-exact-match-test.png"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Grouped sign-ins; unauthorized access not confirmed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/06_sign_in_result_counts.png"
+        },
+        {
+          "label": "Evidence: Zero Office activity records; mailbox collection not assessed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/11_office_activity_coverage.png"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: No exact matches for 26 IP IOCs in the reviewed Graph records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/16_graph_ioc_results.png"
+        },
+        {
+          "label": "Evidence: Application sign-in IP coverage gap.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/12_application_ip_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.003",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "O-UNC-103 / ARTEX: O-UNC-103 / ARTEX — Hunt hypothesis or planned check: Potential unauthorized cloud roles; not established.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1098/003/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Grouped sign-ins; unauthorized access not confirmed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/06_sign_in_result_counts.png"
+        },
+        {
+          "label": "Evidence: Zero Office activity records; mailbox collection not assessed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/11_office_activity_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.005",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "APT29 / Midnight Blizzard: APT29 / Midnight Blizzard — Reported context / capability, not confirmed locally: Reported device registration; approved enrollment must be excluded.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1098/005/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/reference/mitre-attack-mapping.md"
+        },
+        {
+          "label": "Evidence: Intelligence record for AndroSnitch; not a device detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png"
+        },
+        {
+          "label": "Evidence: Three-row hostname control passed; not historical mobile telemetry.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/24_galaxy-dns-exact-match-test.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1102.001",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "ClearFake ClickFix / ACR-Amatera: ClearFake ClickFix / ACR-Amatera — Reported context / capability, not confirmed locally: GitLab redirect observed; dead-drop content or use not established.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1102/001/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 30,
+      "enabled": true,
+      "color": "#f4df6c",
+      "comment": "ClearFake ClickFix / ACR-Amatera: ClearFake ClickFix / ACR-Amatera — Partial corroboration, full technique not established: Inbound bytes consistent with transfer; actual tool identity unknown.\nMacFinger / DownTheDRAIN: MacFinger / DownTheDRAIN — Partial corroboration, full technique not established: Analyst-derived: captured file transfer metadata; execution unverified.\nSOC337 – Recruitment-themed phishing (HTB SOC Range): [Supported] Download process creation and a locally verified malicious ZIP support payload transfer/staging; two download attempts used the same path and final source was not independently established.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "3"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/README.md"
+        },
+        {
+          "label": "Evidence: Correlated file and WebSocket metadata; execution not shown.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/screenshots/08_file_and_websocket_metadata.png"
+        },
+        {
+          "label": "Evidence: HTTP 101 confirms protocol upgrade, not external control.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/screenshots/10_websocket_upgrade_response.png"
+        },
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1114.002",
+      "score": 30,
+      "enabled": true,
+      "color": "#f4df6c",
+      "comment": "APT29 / Midnight Blizzard: APT29 / Midnight Blizzard — Reported context / capability, not confirmed locally: Historical remote mailbox collection; local audit validation pending.\nO-UNC-103 / ARTEX: O-UNC-103 / ARTEX — Not assessed or insufficient evidence: Potential email collection; mailbox audit unavailable.\nStorm-3429 / Ivanti ITSM: Storm-3429 / Ivanti ITSM — Reported context / capability, not confirmed locally: Mailbox GETs reviewed; authorization not established.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "3"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1114/002/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/reference/mitre-attack-mapping.md"
+        },
+        {
+          "label": "Evidence: Intelligence record for AndroSnitch; not a device detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png"
+        },
+        {
+          "label": "Evidence: Three-row hostname control passed; not historical mobile telemetry.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/24_galaxy-dns-exact-match-test.png"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Grouped sign-ins; unauthorized access not confirmed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/06_sign_in_result_counts.png"
+        },
+        {
+          "label": "Evidence: Zero Office activity records; mailbox collection not assessed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/11_office_activity_coverage.png"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: No exact matches for 26 IP IOCs in the reviewed Graph records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/16_graph_ioc_results.png"
+        },
+        {
+          "label": "Evidence: Application sign-in IP coverage gap.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/12_application_ip_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1119",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "Storm-3429 / Ivanti ITSM: Storm-3429 / Ivanti ITSM — Reported context / capability, not confirmed locally: Graph grouping considered; unauthorized automated collection not confirmed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1119/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: No exact matches for 26 IP IOCs in the reviewed Graph records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/16_graph_ioc_results.png"
+        },
+        {
+          "label": "Evidence: Application sign-in IP coverage gap.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/12_application_ip_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1140",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "SOC337 – Recruitment-themed phishing (HTB SOC Range): [Supported] Recorded archive extraction and five recovered components support the decompression mapping; no additional obfuscation or downstream execution was established.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1140/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1189",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "APT29 / Midnight Blizzard: APT29 / Midnight Blizzard — Reported context / capability, not confirmed locally: Poisoned Source website delivery reported; local mobile exposure unassessed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1189/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/reference/mitre-attack-mapping.md"
+        },
+        {
+          "label": "Evidence: Intelligence record for AndroSnitch; not a device detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png"
+        },
+        {
+          "label": "Evidence: Three-row hostname control passed; not historical mobile telemetry.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/24_galaxy-dns-exact-match-test.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1199",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "Storm-3429 / Ivanti ITSM: Storm-3429 / Ivanti ITSM — Reported context / capability, not confirmed locally: Reported vendor integration exposure; no named integration confirmed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1199/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: No exact matches for 26 IP IOCs in the reviewed Graph records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/16_graph_ioc_results.png"
+        },
+        {
+          "label": "Evidence: Application sign-in IP coverage gap.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/12_application_ip_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1204.001",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "SOC337 – Recruitment-themed phishing (HTB SOC Range): [Observed] Browser history recorded the user opening the phishing invitation. Downstream causality was not independently established.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1204/001/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1204.002",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "Patchwork / QuasarRAT: Patchwork / QuasarRAT — Observed authorized lab behavior, not a production intrusion: Authorized lab launch recorded in Noriben; not an unauthorized intrusion.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1204/002/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Authorized sample launch and related file activity.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/screenshots/27_noriben_quasarrat_execution_timeline.png"
+        },
+        {
+          "label": "Evidence: Defender-reported threat removal; persistence execution unverified.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/screenshots/31_defender_backdoor_persistence_removed.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1204.004",
+      "score": 30,
+      "enabled": true,
+      "color": "#f4df6c",
+      "comment": "ClearFake ClickFix / ACR-Amatera: ClearFake ClickFix / ACR-Amatera — Reported context / capability, not confirmed locally: ClickFix reported; capture cannot show paste or execution.\nMacFinger / DownTheDRAIN: MacFinger / DownTheDRAIN — Reported context / capability, not confirmed locally: Analyst-derived from reported ClickFix lure; user paste/execution unobserved.\nRandApp / DotNetAgent: RandApp / DotNetAgent — Hunt hypothesis or planned check: Analyst-derived: fake verification instructions as user-execution hunt candidate; no lab result.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "3"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1204/004/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/reports/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Six TLS sessions to five reported hostnames; no C2 content confirmation.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/11_follow_on_tls_matches.png"
+        },
+        {
+          "label": "Evidence: Seven positive replay alerts; matches case-specific network indicators.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/clearfake-amatera/screenshots/17_suricata_positive_alert_counts.png"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/README.md"
+        },
+        {
+          "label": "Evidence: Correlated file and WebSocket metadata; execution not shown.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/screenshots/08_file_and_websocket_metadata.png"
+        },
+        {
+          "label": "Evidence: HTTP 101 confirms protocol upgrade, not external control.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/macfinger-down-the-drain/screenshots/10_websocket_upgrade_response.png"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/randapp/README.md"
+        },
+        {
+          "label": "Evidence: Published file reputation reference; not a local detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/randapp/screenshots/06_virustotal_randapp_arm64.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1528",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "APT29 / Midnight Blizzard: APT29 / Midnight Blizzard — Reported context / capability, not confirmed locally: Device-code/OAuth phishing reported; token acquisition not verified.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1528/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/reference/mitre-attack-mapping.md"
+        },
+        {
+          "label": "Evidence: Intelligence record for AndroSnitch; not a device detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png"
+        },
+        {
+          "label": "Evidence: Three-row hostname control passed; not historical mobile telemetry.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/24_galaxy-dns-exact-match-test.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1539",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "APT29 / Midnight Blizzard: APT29 / Midnight Blizzard — Reported context / capability, not confirmed locally: Reported cookie-targeting payload capability; no local theft established.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1539/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/reference/mitre-attack-mapping.md"
+        },
+        {
+          "label": "Evidence: Intelligence record for AndroSnitch; not a device detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png"
+        },
+        {
+          "label": "Evidence: Three-row hostname control passed; not historical mobile telemetry.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/24_galaxy-dns-exact-match-test.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1543.001",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "RandApp / DotNetAgent: RandApp / DotNetAgent — Reported context / capability, not confirmed locally: Analyst-derived: reported macOS LaunchAgent; local persistence not assessed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1543/001/"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/randapp/README.md"
+        },
+        {
+          "label": "Evidence: Published file reputation reference; not a local detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/randapp/screenshots/06_virustotal_randapp_arm64.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "RKPRootkit: RKPRootkit — Not observed in scoped records or benign exercise: No scoped System 7045 events; cannot exclude existing-service changes.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1543/003/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: Defender reported detection and quarantine of the Downloads copy.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/screenshots/32_defender_detection_and_quarantine.png"
+        },
+        {
+          "label": "Evidence: Exact native Defender records absent from indexed results.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/rkprootkit/screenshots/44_splunk_defender_records_not_found.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "njRAT: njRAT — Reported context / capability, not confirmed locally: Family context; no linked complete startup path or registry write established.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1547/001/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/njrat/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/mitre-attack.md"
+        },
+        {
+          "label": "Evidence: No exact sample match in 11,540 SHA-256-bearing process records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/10_splunk_sha256_hunt_redacted.png"
+        },
+        {
+          "label": "Evidence: One benign Event 3 delivery validated; not historical network coverage.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/14_splunk_event3_delivery_verified_redacted.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1550.001",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "O-UNC-103 / ARTEX: O-UNC-103 / ARTEX — Reported context / capability, not confirmed locally: Campaign-reported token abuse; no local token theft established.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1550/001/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: Grouped sign-ins; unauthorized access not confirmed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/06_sign_in_result_counts.png"
+        },
+        {
+          "label": "Evidence: Zero Office activity records; mailbox collection not assessed.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/o-unc-103/screenshots/11_office_activity_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1550.004",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "APT29 / Midnight Blizzard: APT29 / Midnight Blizzard — Hunt hypothesis or planned check: Follow-on cookie reuse hypothesis only.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1550/004/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/reference/mitre-attack-mapping.md"
+        },
+        {
+          "label": "Evidence: Intelligence record for AndroSnitch; not a device detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/32_sentinel-androsnitch-indicator-query.png"
+        },
+        {
+          "label": "Evidence: Three-row hostname control passed; not historical mobile telemetry.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/APT29/assets/defender/24_galaxy-dns-exact-match-test.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1552.008",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "Storm-3429 / Ivanti ITSM: Storm-3429 / Ivanti ITSM — Not assessed or insufficient evidence: Campaign-reported chat secrets; chat content not assessed.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1552/008/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: No exact matches for 26 IP IOCs in the reviewed Graph records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/16_graph_ioc_results.png"
+        },
+        {
+          "label": "Evidence: Application sign-in IP coverage gap.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/12_application_ip_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1555.006",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "Storm-3429 / Ivanti ITSM: Storm-3429 / Ivanti ITSM — Not assessed or insufficient evidence: Campaign-reported secrets access; Key Vault audit unavailable.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1555/006/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: No exact matches for 26 IP IOCs in the reviewed Graph records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/16_graph_ioc_results.png"
+        },
+        {
+          "label": "Evidence: Application sign-in IP coverage gap.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/12_application_ip_coverage.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.002",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "SOC337 – Recruitment-themed phishing (HTB SOC Range): [Observed] Recruitment-themed phishing email with malicious link was delivered; Email Security and Exchange correlated sender, recipient and SMTP source.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1566/002/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1574.001",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "RandApp / DotNetAgent: RandApp / DotNetAgent — Hunt hypothesis or planned check: Analyst-derived: potential DLL hijack/side-loading; publisher did not confirm side-loading.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1574/001/"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/randapp/README.md"
+        },
+        {
+          "label": "Evidence: Published file reputation reference; not a local detection.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/randapp/screenshots/06_virustotal_randapp_arm64.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1580",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "Storm-3429 / Ivanti ITSM: Storm-3429 / Ivanti ITSM — Not assessed or insufficient evidence: Campaign-reported infrastructure discovery; Azure logs limited.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1580/"
+        },
+        {
+          "label": "Hunt walkthrough",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/README.md"
+        },
+        {
+          "label": "Technique mapping / source",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/mitre-attack/README.md"
+        },
+        {
+          "label": "Evidence: No exact matches for 26 IP IOCs in the reviewed Graph records.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/16_graph_ioc_results.png"
+        },
+        {
+          "label": "Evidence: Application sign-in IP coverage gap.",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/storm-3429/screenshots/12_application_ip_coverage.png"
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true,
+    "expandedSubtechniques": "annotated",
+    "showAggregateScores": false
+  },
+  "legendItems": [
+    {
+      "label": "10: 1 case",
+      "color": "#f16b6b"
+    },
+    {
+      "label": "20: 2 cases",
+      "color": "#ffb75f"
+    },
+    {
+      "label": "30: 3 cases",
+      "color": "#f4df6c"
+    },
+    {
+      "label": "40+: 4 or more cases",
+      "color": "#8bd36c"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Included investigations",
+      "value": "APT29 / Midnight Blizzard, ClearFake ClickFix / ACR-Amatera, HashWhisker, MacFinger / DownTheDRAIN, njRAT, O-UNC-103 / ARTEX, Patchwork / QuasarRAT, RandApp / DotNetAgent, RKPRootkit, Storm-3429 / Ivanti ITSM, SOC337 – Recruitment-themed phishing (HTB SOC Range)"
+    },
+    {
+      "name": "Proactive hunts",
+      "value": "10"
+    },
+    {
+      "name": "SOC Range case(s)",
+      "value": "SOC337 – Recruitment-themed phishing (HTB SOC Range)"
+    },
+    {
+      "name": "Scope",
+      "value": "Simulated response mappings and proactive hunt references; no production compromise claim"
+    }
+  ]
+}
