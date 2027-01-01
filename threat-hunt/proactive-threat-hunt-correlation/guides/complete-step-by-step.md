@@ -162,7 +162,7 @@ python3 correlate_hunts.py --soc-cases
 
 The original ten-hunt layer and Defender case review remain unchanged. The new layer mixes proactive hunt references with two explicitly labelled simulated incidents; scores represent investigation mapping frequency, not confirmed adversary execution, severity or detection coverage.
 
-**Validation:** Python tests reproduced the original ten-hunt scores and exact Defender review, verified all six SOC343 contributions and unchanged scores elsewhere, and rejected conflicting command modes. The earlier Kali run confirmed the SOC337-only comparison (11 investigations, 35 techniques). Updated output: 12 investigations, 39 techniques, maximum overlap four; visual Navigator verification pending.
+**Validation:** Python tests reproduced the original ten-hunt scores and exact Defender review, verified all six SOC343 contributions and unchanged scores elsewhere, and rejected conflicting command modes. The earlier Kali run confirmed the SOC337-only comparison (11 investigations, 35 techniques). The analyst's subsequent Kali run confirmed 12 investigations, 39 techniques and maximum overlap four; the supplied Navigator screenshot confirms T1204.002 at 20.
 
 ### Verify the updated score in Navigator
 
@@ -174,6 +174,11 @@ The original ten-hunt layer and Defender case review remain unchanged. The new l
 ![Figure 13: Score control and T1105 score of 30 highlighted in red](../screenshots/12_soc337_navigator_score_30_annotated.png)
 
 **Figure 13 (earlier SOC337 example; score unchanged):** The red outlines identify the Score icon and the score field showing 30. This is an annotated visual illustration of the analyst's capture; the [unmodified original screenshot](../screenshots/12_soc337_navigator_score_30_original.png) is the evidence source. A score of 30 means that three investigations map this technique, not that three compromises or attacks were confirmed.
+
+
+![Figure 14: T1204.002 Malicious File score of 20 highlighted in red](../screenshots/13_soc343_navigator_score_20_annotated.png)
+
+**Figure 14:** The red outline highlights the score field showing 20 for T1204.002. This is an annotated visual illustration; [view the unmodified original screenshot](../screenshots/13_soc343_navigator_score_20_original.png) as the primary evidence. Twenty points means two mapped investigations, not two confirmed attacks.
 
 **Simple example:** T1204.002 – Malicious File previously appeared in one investigation (10 points). SOC343 adds one mapping (10 points), producing 20. Select T1204.002 under Execution and verify 20 using the Score control. The same change applies to T1547.001 under Persistence. T1105 remains at 30. Use the cell comments and report links to review the evidence.
 

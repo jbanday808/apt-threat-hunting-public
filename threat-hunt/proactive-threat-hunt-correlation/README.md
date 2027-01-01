@@ -47,7 +47,7 @@ git pull --ff-only
 python3 correlate_hunts.py --soc-cases
 ```
 
-**Expected output (verified with local Python):**
+**Verified Kali output:**
 
 ```text
 12 investigations | 39 unique techniques
@@ -57,6 +57,10 @@ Highest overlap: 4 investigations
 **Step 2 – Upload the layer:** Open [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/), select **Open Existing Layer → Upload from local**, and open `navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json`.
 
 **Step 3 – Verify SOC343's contribution:** Under **Execution**, select **T1204.002 – Malicious File**. Click **Technique Controls → Score** (bar-chart icon) and verify `20`. Under **Persistence**, T1547.001 also has a score of `20`. Do not change the scores.
+
+![Figure 14: T1204.002 Malicious File score of 20 highlighted in red](screenshots/13_soc343_navigator_score_20_annotated.png)
+
+**Figure 14:** The red outline highlights the score field showing 20 for T1204.002. This is an annotated visual illustration; [view the unmodified original screenshot](screenshots/13_soc343_navigator_score_20_original.png) as the primary evidence. Twenty points means two mapped investigations, not two confirmed attacks.
 
 ![Figure 13: T1105 score field and Score tool outlined in red](screenshots/12_soc337_navigator_score_30_annotated.png)
 
@@ -74,7 +78,7 @@ Highest overlap: 4 investigations
 - [Original baseline CSV and evidence manifest](data/)
 - [Incident Response index](../../incident-response/README.md)
 
-**Validation:** Local Python reproduced baseline scores and exact Defender review JSON, then verified all six SOC343 contributions and unchanged scores for all other techniques. The earlier Kali run and Navigator screenshot confirmed the SOC337-only dataset. The updated 12-investigation layer has not yet been visually verified in Navigator.
+**Validation:** Local Python reproduced baseline scores and exact Defender review JSON, then verified all six SOC343 contributions and unchanged scores for all other techniques. The earlier Kali run and Navigator screenshot confirmed the SOC337-only dataset. The analyst's live Kali run confirmed 12 investigations, 39 techniques and maximum overlap four; the original SOC343 Navigator screenshot confirms T1204.002 at 20.
 
 ## References
 
