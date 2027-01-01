@@ -1,0 +1,180 @@
+{
+  "name": "SOC337 – Recruitment-themed phishing (HTB SOC Range)",
+  "domain": "enterprise-attack",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.3.2",
+    "layer": "4.5"
+  },
+  "description": "Authorized simulated incident response. Six reviewed mappings; 10 points per mapped technique, not severity, attribution or execution count. Comments distinguish observed activity, supported assessments and suspected behavior.",
+  "sorting": 3,
+  "techniques": [
+    {
+      "techniqueID": "T1036",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "[Assessed] Recovered components presented an NVIDIA driver-update theme; deceptive naming is an assessed masquerading behavior, not confirmed installation or execution.",
+      "metadata": [
+        {
+          "name": "Evidence status",
+          "value": "Assessed"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1036/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "[Observed] Sysmon Event ID 1 recorded PowerShell archive extraction (PID 3592); this is recorded shell activity, not proof that extracted scripts executed.",
+      "metadata": [
+        {
+          "name": "Evidence status",
+          "value": "Observed"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1059/001/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "[Supported] Download process creation and a locally verified malicious ZIP support payload transfer/staging; two download attempts used the same path and final source was not independently established.",
+      "metadata": [
+        {
+          "name": "Evidence status",
+          "value": "Supported"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1105/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1140",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "[Supported] Recorded archive extraction and five recovered components support the decompression mapping; no additional obfuscation or downstream execution was established.",
+      "metadata": [
+        {
+          "name": "Evidence status",
+          "value": "Supported"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1140/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1204.001",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "[Observed] Browser history recorded the user opening the phishing invitation. Downstream causality was not independently established.",
+      "metadata": [
+        {
+          "name": "Evidence status",
+          "value": "Observed"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1204/001/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.002",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "[Observed] Recruitment-themed phishing email with malicious link was delivered; Email Security and Exchange correlated sender, recipient and SMTP source.",
+      "metadata": [
+        {
+          "name": "Evidence status",
+          "value": "Observed"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1566/002/"
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true,
+    "expandedSubtechniques": "annotated",
+    "showAggregateScores": false
+  },
+  "legendItems": [
+    {
+      "label": "10: mapped in one simulated incident",
+      "color": "#f16b6b"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Lab classification",
+      "value": "True Positive; CAT 7 – Malicious Logic (simulated training label)"
+    },
+    {
+      "name": "Evidence scope",
+      "value": "Observed, supported, and assessed mappings; not proof of named-actor attribution"
+    }
+  ],
+  "links": [
+    {
+      "label": "SOC337 incident report",
+      "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+    }
+  ]
+}
