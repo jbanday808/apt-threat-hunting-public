@@ -108,14 +108,15 @@ Mapping documents observed behavior and assessed technique relationships; it doe
 
 ## Incident response and recommended mitigation
 
-| Phase | Action / status |
+| Step / Phase | Action / status |
 |---|---|
-| Identification | Validated the alert and correlated email, network and endpoint evidence. |
-| Analysis | Verified file metadata, hashes, reputation, process creation and extracted-file inventory. |
-| Containment | **Completed:** email deletion and endpoint isolation verified. |
-| Eradication | **Recommended:** preserve evidence, quarantine malicious artifacts, inspect unauthorized services/drivers and check for persistence. |
-| Recovery | **Recommended:** assess credential exposure, validate endpoint integrity and obtain approval before releasing containment. |
-| Lessons learned | Reputation is supporting evidence, not a substitute for native telemetry and file verification. Phishing links can lead to malicious payload staging without an attachment. |
+| Step 1 – Preparation | Reviewed the alert, established the authorized lab scope and identified relevant evidence sources. |
+| Step 2 – Identification | Validated the alert and correlated email, network and endpoint evidence. |
+| Step 3 – Analysis | Verified file metadata, hashes, reputation, process creation and extracted-file inventory. |
+| Step 4 – Containment | **Completed:** Email deletion and endpoint isolation verified. |
+| Step 5 – Eradication | **Recommended:** Preserve evidence, quarantine malicious artifacts, inspect unauthorized services/drivers and check for persistence. |
+| Step 6 – Recovery | **Recommended:** Assess credential exposure, validate endpoint integrity and obtain approval before releasing containment. |
+| Step 7 – Lessons Learned | Reputation supplements native telemetry and file verification; phishing links can lead to malicious downloads without attachments. |
 
 Additional defensive controls:
 
