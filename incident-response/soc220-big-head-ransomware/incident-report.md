@@ -135,6 +135,8 @@ VirusTotal's December 29, 2026 analysis showed 55 of 69 security vendors flaggin
 | T1547.001 – Registry Run Keys / Startup Folder | Confirmed Startup file placement and execution; persistence across reboot unverified. |
 | T1486 – Data Encrypted for Impact | Candidate mapping supported by ransom note and filename changes; file contents were not independently verified. |
 
+[SOC220 ATT&CK Navigator layer](../../threat-hunt/proactive-threat-hunt-correlation/soc-range/layers/soc220.json) · [Combined defensive correlation and automation](../../threat-hunt/proactive-threat-hunt-correlation/README.md) — three observed mappings and one assessed mapping. Scores measure mapped investigations, not confirmed impact.
+
 ## Scope and impact
 
 - **Confirmed:** One affected lab workstation; phishing delivery, archive download and extraction, malicious execution, ransomware family identification and Startup artifact placement.

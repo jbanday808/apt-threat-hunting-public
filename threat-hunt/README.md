@@ -6,7 +6,7 @@
 
 | Guide | Focus |
 |---|---|
-| [MITRE ATT&CK correlation](proactive-threat-hunt-correlation/README.md) | 39 unique techniques across 12 investigations (10 hunts and 2 simulated SOC Range cases); original baseline: 31 across 10 hunts |
+| [MITRE ATT&CK correlation](proactive-threat-hunt-correlation/README.md) | 40 unique techniques across 13 investigations (10 hunts and 3 simulated SOC Range cases); original baseline: 31 across 10 hunts |
 | [eCrime intelligence practice](ecrime-threat-intelligence-practice/README.md) | Jupyter, SQL, regex, and tactical and strategic intelligence (synthetic) |
 | [Synthetic SOC escalation](soc-escalation/README.md) | Beginner evidence review and handoff |
 | [ClearFake / ACR-Amatera](clearfake-amatera/README.md) | Recorded packet evidence |
