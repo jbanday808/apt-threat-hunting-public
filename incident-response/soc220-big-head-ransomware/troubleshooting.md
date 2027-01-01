@@ -75,7 +75,7 @@ $hashes | Export-Csv "$evidence\SHA256.csv" -NoTypeInformation
 
 **Fix:** Separate filename anomalies, actual file-type identification criteria, and independent file-content verification. Document the grading outcome separately from observed evidence.
 
-**Result:** The recorded overall simulator score was 86% (six of seven playbook questions correct), with True Positive classification correct.
+**Result:** The analyst subsequently reported 100% final simulator success, with True Positive classification.
 
 ## 9. Evidence limitations
 
