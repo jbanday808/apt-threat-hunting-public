@@ -109,17 +109,24 @@ The existing archive and extracted directory were inspected without executing an
 
 #### What are the five extracted files?
 
-| File | What is it? | Simple example / case relevance |
-|---|---|---|
-| `gobatch.bat` | A Windows batch script: a text file containing a sequence of commands for automating tasks. | A legitimate batch script might organize backup files. In this case, static review showed an NVIDIA-themed update prompt and conditional download logic with unresolved parameters. |
-| `minictadriver.cat` | A driver-package catalog file, normally used to help Windows verify the identity and integrity of the driver package. | A printer driver may include a signed catalog containing fingerprints of its files. The recovered catalog's signature and authenticity were not independently validated. |
-| `MiniCtaDriver.inf` | A driver setup information file: text that tells Windows what driver files and installation settings belong to a package. | A legitimate network adapter's INF file describes the driver and which devices it supports. This recovered INF was inventoried, not installed or fully analyzed. |
-| `MiniCtaDriver.sys` | A file with the Windows driver extension, which typically contains compiled code used by a device or system component. | A legitimate graphics driver helps Windows communicate with a graphics card. This recovered file's functionality, signature and loading were not independently confirmed. |
-| `update.vbs` | A Visual Basic Script (VBScript) file: a text-based script for automating Windows tasks. | A legitimate script might display an update reminder. In this case, static review showed a driver-update prompt and conditional download logic using placeholder values. |
+**What is `gobatch.bat`?** A batch file is a list of instructions that Windows can run automatically.  
+**Example:** It can automate a backup. In this case, it appeared to offer a driver update.
 
-**What this means:** These file types can also appear in legitimate software packages. Their presence in the malicious archive is a reason to investigate them; it does not establish that every component is malicious, authentic, installed or executed. The recovered scripts were viewed as text only.
+**What is `minictadriver.cat`?** A catalog file helps Windows check that driver files have not been altered.  
+**Example:** A printer driver may include a catalog file to help Windows verify its files.
 
-**References:** [Microsoft Windows commands and batch files](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands) · [Components of a Windows driver package](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/components-of-a-driver-package) · [Windows Script Host and VBScript](https://learn.microsoft.com/en-us/windows/win32/com/using-com-objects-in-windows-script-host).
+**What is `MiniCtaDriver.inf`?** An information file tells Windows how a driver should be installed.  
+**Example:** It can tell Windows which files belong to a network adapter driver.
+
+**What is `MiniCtaDriver.sys`?** A system driver file typically helps Windows communicate with hardware or another system component.  
+**Example:** A graphics driver helps Windows use a graphics card.
+
+**What is `update.vbs`?** A VBScript file contains instructions that automate Windows tasks.  
+**Example:** It can display an update reminder. The recovered script appeared to offer a driver download.
+
+**What this means:** All five files were found inside the suspicious archive. Their individual authenticity, installation and execution were not confirmed.
+
+**References:** [Microsoft Windows commands and batch files](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands) · [Windows driver package components](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/components-of-a-driver-package) · [Windows Script Host and VBScript](https://learn.microsoft.com/en-us/windows/win32/com/using-com-objects-in-windows-script-host).
 
 ## MITRE ATT&CK mapping
 
