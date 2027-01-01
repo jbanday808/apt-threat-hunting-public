@@ -1,7 +1,5 @@
 # Cybersecurity Portfolio | Threat Hunting, DFIR & Malware Analysis
 
-**James Banday** · Detection Engineer | Senior SOC Analyst | Threat Hunter | Incident Response Analyst | Cloud Security | Reverse Engineer
-
 Practical cybersecurity investigations, detection validation and evidence-based reporting using authorized labs and public research.
 
 ## Latest investigations
