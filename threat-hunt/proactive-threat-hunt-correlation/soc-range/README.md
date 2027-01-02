@@ -153,7 +153,7 @@ The optional mode reads the original proactive layers and the separately stored 
 
 Open [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/), choose **Open Existing Layer → Upload from local**, and select the combined JSON file. Use cell comments and links to inspect the evidence behind each mapping. The standalone SOC337, SOC343 and SOC220 layers can also be imported individually.
 
-**Validation (Python):** Regenerated the combined layer, verified all four SOC220 score changes and unchanged entries elsewhere, and reproduced the ten-hunt baseline and Defender review byte-for-byte. The [original SOC343 Navigator screenshot](../screenshots/13_soc343_navigator_score_20_original.png) historically records T1204.002 at 20 before SOC220; the latest generated layer shows 30. Current Navigator GUI verification is pending.
+**Validation (Python):** Regenerated the combined layer, verified all four SOC220 score changes and unchanged entries elsewhere, and reproduced the ten-hunt baseline and Defender review byte-for-byte. The [original SOC343 Navigator screenshot](../screenshots/13_soc343_navigator_score_20_original.png) historically records T1204.002 at 20 before SOC220; the latest generated layer shows 30. The analyst's [SOC220 Navigator screenshot](../screenshots/14_soc220_navigator_score_30_original.png) confirms T1204.002 at 30; [annotated copy](../screenshots/14_soc220_navigator_score_30_annotated.png).
 
 ## Troubleshooting errors and fixes
 
