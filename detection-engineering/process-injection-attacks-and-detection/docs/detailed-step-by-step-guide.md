@@ -2,11 +2,11 @@
 
 [Module overview](../README.md) | [Detection Engineering](../../README.md) | [Portfolio home](../../../README.md)
 
-**Status: In progress — 96.77% (30 of 31 sections, January 1, 2027 HST)**  
+**Status: Completed — 100% (31 of 31 sections, January 1, 2027 HST)**  
 **Training:** Hack The Box Academy, Detection Engineer learning path  
 **Professional development:** 8 hours on December 30, 2026 (HST)  
 **Environment:** Authorized HTB Windows lab, accessed from a Kali Linux VM  
-**Current section:** Skills Assessment (Section 31, in progress)
+**Final section:** Skills Assessment (Section 31, completed)
 
 ## Guide navigation
 
@@ -27,6 +27,9 @@
 - [15. PE injection](#step-15--understand-portable-executable-injection-t1055002)
 - [16. Process hollowing](#step-16--understand-process-hollowing-t1055012)
 - [17. Reflective code loading](#step-17--understand-reflective-code-loading-t1620)
+
+- [Final assessment: defensive investigation workflow](skills-assessment-defensive-workflow.md)
+- [Troubleshooting and fixes](../troubleshooting/errors-and-fixes.md)
 
 ## Expanded study reference
 
@@ -51,7 +54,7 @@ Process injection is a technique that causes an existing program to run unwanted
 
 This guide documents my defensive investigation and training progress. It does not provide injection implementations, payloads, credentials, or lab answer keys.
 
-## 2. My progress so far
+## 2. Module completion and accomplishments
 
 | HTB section | Status | Accomplishment |
 |---|---|---|
@@ -61,9 +64,9 @@ This guide documents my defensive investigation and training progress. It does n
 | APC and TLS callback detection | Completed | Reviewed process, scheduling, PE metadata and existing risk indicators. |
 | Section View Mapping, PE Injection, Process Hollowing | Completed | Studied ETW-TI, JonMon, memory scanners and process tampering telemetry. |
 | Reflective Code Injection and Detections | Completed | Reviewed Ghidra static analysis and Get-InjectedThread detection evidence. |
-| Skills Assessment (Section 31) | In progress | Final assessment not yet completed. |
+| Skills Assessment (Section 31) | Completed | Correlated endpoint and DNS telemetry, reviewed file-creation artifacts, and validated the final assessment through HTB Academy. |
 
-The course dashboard displayed **96.77% (30 of 31 sections)** on January 1, 2027 HST. Overall module completion has not yet been claimed. Earlier rows above reflect the initial study checkpoint and the newer rows reflect the updated module coverage.
+The course completion screen verified successful module completion on January 1, 2027 HST and displayed a +200 reward. All 31 sections, including the final skills assessment, were completed. The [final assessment workflow](skills-assessment-defensive-workflow.md) and [troubleshooting record](../troubleshooting/errors-and-fixes.md) document the defensive process and lessons learned.
 
 ## 3. Tools and evidence sources
 
@@ -486,6 +489,9 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 | Sysmon Event 1 | Process-creation evidence reviewed as a correlation source | Helps build a timeline. |
 | Sealighter/Operational | 2,071 records at inventory time | Threat-intelligence telemetry was available. |
 | Memory-related event | Commitment-size field identified | Relevant memory clue, not independent proof of injection. |
+| Final assessment process telemetry | 118 filtered Sysmon events: IDs 1 (20), 8 (12), 10 (86), 25 (0) | Event counts support correlation; they are not counts of injection techniques. |
+| DNS activity | DNS query records correlated with associated program names | Suspicious network activity requires additional context and corroboration. |
+| File creation records | 301 reviewed Event ID 11 records in the scoped window | Relevant artifacts were identified and inspected without executing them. |
 
 **Evidence limitations:** This is a controlled training environment. Findings reflect the specific lab evidence reviewed, not proof of a real-world incident, validated production detection rules, or live production monitoring.
 
@@ -515,11 +521,13 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 - Thread execution hijacking and APC injection concepts from a defensive perspective.
 - Evidence documentation, attack-technique classification, and detection coverage assessment.
 
-## 9. Next steps
+## 9. Final assessment and completion
 
-- Continue the final Skills Assessment (Section 31).
-- Record additional verified findings and sanitized evidence; do not publish assessment solutions or answer keys.
-- Update the module status after confirming completion.
+- [Completed practical assessment: 10-step defensive investigation workflow](skills-assessment-defensive-workflow.md)
+- [Troubleshooting: observed errors, causes, and fixes](../troubleshooting/errors-and-fixes.md)
+- [Sanitized findings and screenshot inventory](../evidence/lab-findings.md)
+
+The module completion was verified through the course completion screen. Preserve original evidence privately, and continue applying the defensive investigation workflow to authorized training and SOC work.
 
 ## References
 
