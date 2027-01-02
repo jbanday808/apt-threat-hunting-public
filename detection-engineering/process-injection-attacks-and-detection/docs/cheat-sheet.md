@@ -2,7 +2,7 @@
 
 **Author:** James Banday  
 **Purpose:** Study and SOC investigation reference  
-**Progress:** 96.77% on January 1, 2027 HST; final skills assessment in progress.
+**Progress:** 100% (31/31 sections), completed January 1, 2027 HST.
 
 ## Step 1 — Understand process injection (Introduction, sections 1–4)
 
@@ -154,9 +154,9 @@ A familiar filename is not proof that its current memory is trustworthy.
 
 The LoadLibrary section demonstrated ordinary DLL loading and image-load telemetry. The reflective-loader section explored alternatives to the ordinary loading path at a conceptual level. Absence of an image-load event is not proof of reflective loading.
 
-## Step 11 — Skills assessment (section 31; in progress)
+## Step 11 — Skills assessment (section 31; completed)
 
-The practical assessment asks me to analyze and classify a suspected injection incident. My defensive plan:
+The practical assessment required analysis and classification of simulated suspicious injection activity. My defensive workflow:
 
 1. **Scope:** Identify the training host, sample identity and time window. Preserve the initial state.
 2. **Collect:** Capture existing process and thread information, event logs and approved scanner results.
@@ -166,7 +166,7 @@ The practical assessment asks me to analyze and classify a suspected injection i
 6. **Report:** Summarize effect, evidence, confidence, gaps and defensive recommendations.
 7. **Preserve:** Save screenshots and sanitized notes; retain originals separately.
 
-**Outcome:** Not claimed complete. The training challenge is still in progress. No flags or assessment solutions are published here.
+**Outcome:** The module and final skills assessment were completed. The completion screen displayed a +200 reward. See [assessment workflow](skills-assessment-defensive-workflow.md) and [troubleshooting and fixes](../troubleshooting/errors-and-fixes.md). No flags or assessment solutions are published here.
 
 ## Easy recall
 
