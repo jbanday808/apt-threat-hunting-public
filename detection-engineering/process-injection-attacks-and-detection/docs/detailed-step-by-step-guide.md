@@ -8,6 +8,26 @@
 **Environment:** Authorized HTB Windows lab, accessed from a Kali Linux VM  
 **Current section:** Skills Assessment (Section 31, in progress)
 
+## Guide navigation
+
+- [1. Lab artifacts](#step-1--identify-the-lab-artifacts)
+- [2. Process inventory](#step-2--review-the-process-inventory)
+- [3. Account creation](#step-3--review-account-creation-records)
+- [4. Group membership](#step-4--review-local-group-membership-changes)
+- [5. Account state](#step-5--verify-account-state)
+- [6. Process telemetry](#step-6--correlate-recorded-process-activity)
+- [7. Sealighter telemetry](#step-7--locate-sealighter-telemetry)
+- [8. Memory evidence](#step-8--interpret-existing-memory-evidence)
+- [9. APC injection](#step-9--understand-apc-injection-from-a-defenders-perspective)
+- [10. Local injection](#step-10--understand-local-self-process-injection)
+- [11. Remote DLL injection](#step-11--understand-remote-dll-injection-t1055001)
+- [12. Thread execution hijacking](#step-12--understand-thread-execution-hijacking-t1055003)
+- [13. TLS callback injection](#step-13--understand-tls-callback-injection-t1055005)
+- [14. Section view mapping](#step-14--understand-section-view-mapping-injection)
+- [15. PE injection](#step-15--understand-portable-executable-injection-t1055002)
+- [16. Process hollowing](#step-16--understand-process-hollowing-t1055012)
+- [17. Reflective code loading](#step-17--understand-reflective-code-loading-t1620)
+
 ## Expanded study reference
 
 A consolidated beginner-friendly reference now covers all 11 module topics, preserving the defensive emphasis of this portfolio.
