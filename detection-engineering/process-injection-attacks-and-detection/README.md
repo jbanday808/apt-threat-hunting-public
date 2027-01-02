@@ -6,6 +6,10 @@
 **Achievement:** Skills Assessment completed; module completion screen displayed +200 reward.  
 **Environment:** Authorized Windows lab accessed from Kali Linux.
 
+[![HTB Academy — Process Injection Attacks and Detection module completed](evidence/29_htb_academy_module_completion.png)](https://academy.hackthebox.com/app/module/266)
+
+*Click the completion screenshot to open the [official HTB Academy module](https://academy.hackthebox.com/app/module/266).*
+
 Studied Windows injection techniques and defensive analysis using Sysmon, ETW-TI, Ghidra, x64dbg and Get-InjectedThread. Correlate process, memory and thread evidence before classifying activity; preserve sanitized findings for review.
 
 ## Detailed, Complete, Step-by-Step Guide

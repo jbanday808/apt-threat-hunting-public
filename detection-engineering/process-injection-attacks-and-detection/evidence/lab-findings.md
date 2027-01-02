@@ -59,7 +59,8 @@ These are filenames confirmed from the study conversation; the actual images rem
 | 26_hidden_artifact_hex_analysis.png | Read-only byte-level inspection of an authorized evidence artifact. |
 | 27_flag_fragment_decoding_and_discovery.png | Encoded-data observation and decoding; screenshot contains assessment material and is retained privately. |
 | 28_base64_flag_fragment_decoding.png | Decoding and review of encoded training data; screenshot retained privately. |
+| [29_htb_academy_module_completion.png](29_htb_academy_module_completion.png) | Official completion screen, published with the author's approval; [HTB Academy module](https://academy.hackthebox.com/app/module/266). |
 
-The above names are documentation labels, not public image attachments. The module completion screenshot is also retained privately.
+Earlier screenshot labels refer to private evidence. The approved module completion screenshot is available in this repository.
 
 For future evidence, save originals separately and label any annotations. Review screenshots for credentials, active lab IP addresses, personal identifiers, flags, proprietary course content and live memory data before publishing. Never include runnable payloads or raw memory dumps in a portfolio repository.
