@@ -51,6 +51,6 @@ Highest overlap: 4 investigations
 
 **Fix:** Open the current combined JSON through **Open Existing Layer → Upload from local**, select the technique, and use **Technique Controls → Score** (bar-chart icon). Inspect the field without changing it.
 
-**Result:** The new combined JSON has T1204.002 at 30, meaning three mapped investigations. The [original SOC343 screenshot](../screenshots/13_soc343_navigator_score_20_original.png) historically showed 20 before SOC220; current GUI verification is pending.
+**Result:** The new combined JSON has T1204.002 at 30, meaning three mapped investigations. The [original SOC343 screenshot](../screenshots/13_soc343_navigator_score_20_original.png) historically showed 20 before SOC220; the analyst's [SOC220 screenshot](../screenshots/14_soc220_navigator_score_30_original.png) confirms the current value of 30.
 
 [Return to the SOC Range correlation guide](README.md).
