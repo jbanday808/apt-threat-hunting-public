@@ -29,7 +29,7 @@ Validate telemetry → choose a detection → review results → document limita
 | Guide | Focus |
 |---|---|
 | [Intro to Dynamic Analysis with WinDbg (HTB)](intro-to-dynamic-analysis-windbg/README.md) | Windows debugging, TTD replay, memory investigation, and evidence correlation |
-| [Process Injection Attacks and Detection (HTB, in progress)](process-injection-attacks-and-detection/README.md) | Defensive Windows telemetry, thread execution hijacking evidence, and APC injection concepts |
+| [Process Injection Attacks and Detection (HTB, 31/31 completed)](process-injection-attacks-and-detection/README.md) | Windows process and memory telemetry, defensive investigation, final skills assessment, and troubleshooting |
 | [Patchwork / QuasarRAT](patchwork/README.md) | YARA and Defender KQL |
 | [WannaCry](wannacry/README.md) | YARA and SPL |
 | [BLINDINGCAN](blindingcan/README.md) | Published-research indicators |
