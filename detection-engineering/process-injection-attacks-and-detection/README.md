@@ -2,8 +2,8 @@
 
 [Detection Engineering](../README.md) | [Portfolio home](../../README.md)
 
-**Progress:** 96.77% (30/31 sections, January 1, 2027 HST)  
-**Current section:** Skills Assessment  
+**Progress:** 100% (31/31 sections) — Completed January 1, 2027 HST  
+**Achievement:** Skills Assessment completed; module completion screen displayed +200 reward.  
 **Environment:** Authorized Windows lab accessed from Kali Linux.
 
 Studied Windows injection techniques and defensive analysis using Sysmon, ETW-TI, Ghidra, x64dbg and Get-InjectedThread. Correlate process, memory and thread evidence before classifying activity; preserve sanitized findings for review.
@@ -25,6 +25,15 @@ Studied Windows injection techniques and defensive analysis using Sysmon, ETW-TI
 | 16 | **[Process hollowing](docs/detailed-step-by-step-guide.md#step-16--understand-process-hollowing-t1055012)** | Mismatch between a process's disk image and memory. |
 | 17 | **[Reflective code loading](docs/detailed-step-by-step-guide.md#step-17--understand-reflective-code-loading-t1620)** | Unusual in-memory code; examine private executable regions. |
 
+## Completion and accomplishments
+
+- Completed all 31 sections and the final practical skills assessment.
+- Correlated process creation, remote-thread, process access, DNS, and file-creation telemetry; reviewed 118 process-related events and 301 file-creation records in the recorded investigation windows.
+- Practiced Windows memory and PE concepts, static evidence review, defensive detection, artifact verification, and incident reporting.
+- Documented collection and analysis errors, corrective actions, and evidence limitations.
+
+**[Final skills assessment — step-by-step defensive workflow](docs/skills-assessment-defensive-workflow.md)** | **[Troubleshooting and fixes](troubleshooting/errors-and-fixes.md)**
+
 ## Study resources
 
 - [Quick-reference cheat sheet](docs/cheat-sheet.md)
@@ -34,4 +43,4 @@ Studied Windows injection techniques and defensive analysis using Sysmon, ETW-TI
 - [Sanitized lab findings and screenshots index](evidence/lab-findings.md)
 - [References and scope](docs/references.md)
 
-**Scope:** Defensive training and evidence analysis; final assessment in progress.
+**Scope:** Completed defensive training and evidence analysis in an authorized lab. Assessment answers, flags, credentials, and raw sensitive artifacts are not published.
