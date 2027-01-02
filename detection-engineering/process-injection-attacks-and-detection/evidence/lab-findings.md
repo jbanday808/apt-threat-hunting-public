@@ -26,7 +26,23 @@ The user's captured detection output reported an existing Notepad thread with:
 
 **Assessment:** A committed private executable region associated with the thread is a suspicious observation. The result strengthens the lab detection hypothesis, but does not independently establish a production compromise. Confirm with existing process, memory and event evidence. The tool's command line, account SID, host identifiers, memory bytes, and addresses are intentionally omitted here.
 
-## 4. Screenshot inventory
+## 4. Final skills assessment — sanitized results
+
+The module completion screen confirmed all sections completed on January 1, 2027 HST.
+
+| Evidence source | Recorded observation | Limitation |
+|---|---|---|
+| Sysmon 1 | 20 process-creation records in the scoped process export | Repeated executions can generate repeated records. |
+| Sysmon 8 | 12 remote-thread creation records | Does not independently classify every technique. |
+| Sysmon 10 | 86 process-access records | Access alone is not proof of code injection. |
+| Sysmon 25 | No process-tampering records in the scoped export | Does not rule out unobserved tampering. |
+| Sysmon 22 | Candidate DNS queries correlated with requesting processes | A query alone does not establish successful execution, connection, or origin in a particular function. |
+| Sysmon 11 | 301 file-creation records reviewed | Findings included relevant artifacts and ordinary background system activity. |
+| Filesystem inspection | Hidden attributes, ordinary stream metadata and encoded non-executable data observed | Names, encoded fragments, and exercise responses are retained privately. |
+
+The scoped process-event export contained 118 records. The data supported a defensive correlation exercise and demonstrated the importance of separating observed behavior from inferred classification. See the [assessment workflow](../docs/skills-assessment-defensive-workflow.md) and [troubleshooting notes](../troubleshooting/errors-and-fixes.md).
+
+## 5. Screenshot inventory
 
 These are filenames confirmed from the study conversation; the actual images remain in the user's local evidence folder unless separately approved and reviewed for inclusion.
 
@@ -37,5 +53,13 @@ These are filenames confirmed from the study conversation; the actual images rem
 | 20_Ghidra_DLL-Memory-Map.png | PE memory map showing code and data section permissions. |
 | 21_Ghidra_LoadLibraryA-Hash.png | Red-annotated static evidence of the observed hardcoded hexadecimal constant. |
 | 22_Get-InjectedThread_Detection.png | Suggested filename for the captured detection output; screenshot file not independently verified. |
+| 23_project_execution_timestamps.png | Recorded execution timestamps establish a VM-local investigation window. |
+| 24_dns_domain_process_correlation.png | DNS query, UTC time and requesting program correlation. |
+| 25_alternate_data_stream_verification.png | Verified ordinary primary stream; no additional streams observed. |
+| 26_hidden_artifact_hex_analysis.png | Read-only byte-level inspection of an authorized evidence artifact. |
+| 27_flag_fragment_decoding_and_discovery.png | Encoded-data observation and decoding; screenshot contains assessment material and is retained privately. |
+| 28_base64_flag_fragment_decoding.png | Decoding and review of encoded training data; screenshot retained privately. |
+
+The above names are documentation labels, not public image attachments. The module completion screenshot is also retained privately.
 
 For future evidence, save originals separately and label any annotations. Review screenshots for credentials, active lab IP addresses, personal identifiers, flags, proprietary course content and live memory data before publishing. Never include runnable payloads or raw memory dumps in a portfolio repository.
