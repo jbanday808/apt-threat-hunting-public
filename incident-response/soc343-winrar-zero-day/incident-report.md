@@ -110,22 +110,7 @@ Sysmon Event ID 11 linked all three extracted files to WinRAR process ID 4804. E
 
 ## MITRE ATT&CK mapping
 
-[View the SOC343 Navigator correlation and evidence status](../../threat-hunt/proactive-threat-hunt-correlation/soc-range/README.md#soc343-technique-mapping) · [Individual case layer](../../threat-hunt/proactive-threat-hunt-correlation/soc-range/layers/soc343.json).
-
-**What is MITRE ATT&CK mapping?** Matching security evidence to standardized descriptions of attacker behavior.
-
-**Example:** Opening a malicious archive is [User Execution: Malicious File (T1204.002)](https://attack.mitre.org/techniques/T1204/002/), which helps security teams recognize user-driven malware delivery.
-
-| Technique | Evidence / assessment |
-|---|---|
-| T1566.001 – Spearphishing Attachment | Simulator-confirmed initial access; original email independently unverified. |
-| T1204.002 – Malicious File | User opened the archive; accepted HTB execution answer. |
-| T1059.003 – Windows Command Shell | Suspicious command execution recorded by Sysmon. |
-| T1547.001 – Registry Run Keys / Startup Folder | Malicious shortcut created in the Startup folder. |
-| T1112 – Modify Registry | Successful suspicious registry value modification confirmed. |
-| T1546.015 – Component Object Model Hijacking | Registry evidence supports suspected COM-based persistence; DLL loading unconfirmed. |
-
-CVE-2025-8088 is the vulnerability involved; exploitation is consistent with the evidence, but **User Execution** was the accepted playbook execution technique.
+[**MITRE ATT&CK mapping**](mitre-attack-mapping.md) — six reviewed techniques, evidence status and Navigator correlation references.
 
 ## Scope and impact
 
@@ -137,21 +122,7 @@ CVE-2025-8088 is the vulnerability involved; exploitation is consistent with the
 
 ## Incident response and recommended mitigation
 
-**What is the 7-Step Incident Response process?** A structured approach to preparing for, identifying, analyzing, containing, removing, recovering from and learning from a security incident.
-
-**Example:** The analyst validated the suspicious archive, isolated the affected workstation, removed identified malicious artifacts and recommended further recovery checks.
-
-| Step / Phase | Action / status |
-|---|---|
-| Step 1 – Preparation | Reviewed the alert and established authorized lab access. |
-| Step 2 – Identification | Verified the affected endpoint, vulnerable software and suspicious files. |
-| Step 3 – Analysis | Correlated Sysmon and Log Management evidence; verified three file hashes and VirusTotal reputation. |
-| Step 4 – Containment | **Completed:** Affected workstation isolated and containment status verified. |
-| Step 5 – Eradication | **Completed for identified artifacts:** Removed archive and shortcut, verified original DLL path absent and cleared the malicious registry value. |
-| Step 6 – Recovery | **Recommended:** Patch WinRAR, restore approved endpoint protection, conduct comprehensive scans and validate endpoint integrity before releasing containment. |
-| Step 7 – Lessons learned | Improve attachment screening, patch management, endpoint monitoring and detection of unexpected Startup and registry changes. |
-
-Additional mitigation: Search authorized endpoint records for the three verified hashes, update vulnerable WinRAR installations, review antivirus policy and investigate suspicious outbound activity.
+[**Seven-step incident response and recommended mitigation**](incident-response-and-mitigation.md) — response actions, status, recommended controls and recovery considerations.
 
 ## Disposition and handoff
 

@@ -130,22 +130,7 @@ The existing archive and extracted directory were inspected without executing an
 
 ## MITRE ATT&CK mapping
 
-**What is MITRE ATT&CK mapping?** It matches observed or suspected behavior to a common set of names and technique IDs, allowing security teams to compare investigations.
-
-**Example:** A malicious link delivered by email maps to [T1566.002 – Spearphishing Link](https://attack.mitre.org/techniques/T1566/002/).
-
-[View the SOC337 Navigator correlation and evidence status](../../threat-hunt/proactive-threat-hunt-correlation/soc-range/README.md).
-
-| Technique | Evidence / assessment |
-|---|---|
-| T1566.002 – Spearphishing Link | Delivered recruitment-themed message with a malicious link. |
-| T1204.001 – Malicious Link | Browser history recorded user interaction. |
-| T1059.001 – PowerShell | Native process-creation telemetry recorded archive extraction. |
-| T1105 – Ingress Tool Transfer | Download activity and recovered malicious ZIP support payload staging. |
-| T1140 – Deobfuscate/Decode Files or Information | Archive extraction and recovered contents. |
-| T1036 – Masquerading | Suspected deceptive driver-update theme in the extracted scripts. |
-
-Mapping documents observed behavior and assessed technique relationships; it does not establish that a named actor executed the activity.
+[**MITRE ATT&CK mapping**](mitre-attack-mapping.md) — six reviewed techniques, evidence status and Navigator correlation references.
 
 ## Scope and impact
 
@@ -155,26 +140,7 @@ Mapping documents observed behavior and assessed technique relationships; it doe
 
 ## Incident response and recommended mitigation
 
-**What is the 7-step incident response process?** A practical sequence for preparing, identifying, analyzing, containing, removing, recovering from and learning from a security incident; organizations may group these activities differently.
-
-**Example:** Here, the analyst identified and investigated a phishing email, isolated the affected computer, and recommended cleanup and recovery after validating the evidence.
-
-| Step / Phase | Action / status |
-|---|---|
-| Step 1 – Preparation | Reviewed the alert, established the authorized lab scope and identified relevant evidence sources. |
-| Step 2 – Identification | Validated the alert and correlated email, network and endpoint evidence. |
-| Step 3 – Analysis | Verified file metadata, hashes, reputation, process creation and extracted-file inventory. |
-| Step 4 – Containment | **Completed:** Email deletion and endpoint isolation verified. |
-| Step 5 – Eradication | **Recommended:** Preserve evidence, quarantine malicious artifacts, inspect unauthorized services/drivers and check for persistence. |
-| Step 6 – Recovery | **Recommended:** Assess credential exposure, validate endpoint integrity and obtain approval before releasing containment. |
-| Step 7 – Lessons Learned | Reputation supplements native telemetry and file verification; phishing links can lead to malicious downloads without attachments. |
-
-Additional defensive controls:
-
-- Block confirmed malicious domains, URLs and hashes through approved email, DNS, web and endpoint controls.
-- Hunt for similar messages, matching hashes and correlated unusual browser/curl/PowerShell activity in authorized telemetry.
-- Review authentication logs for suspicious access; rotate exposed credentials if justified.
-- Strengthen phishing-resistant MFA, application controls, email filtering and endpoint monitoring.
+[**Seven-step incident response and recommended mitigation**](incident-response-and-mitigation.md) — response actions, status, recommended controls and recovery considerations.
 
 ## Disposition and handoff
 
