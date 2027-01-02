@@ -241,6 +241,12 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 
 #### Remote Dynamic-link Library Injection – Complete Step-by-Step Explanation
 
+**MITRE ATT&CK:** [T1055.001 – Remote DLL Injection](https://attack.mitre.org/techniques/T1055/001/)
+
+**What is Remote DLL Injection?** A technique in which code from a DLL is made to run inside another process.
+
+**Example:** A normally trusted Notepad process is found using an unexpected library. An analyst reviews the library's origin and process activity.
+
 **Malicious Intent Overview:** Unexpected interaction between programs → Suspicious library activity → Potential unauthorized code execution.
 
 1. **Normal Program and Shared Libraries:** Windows programs commonly use DLLs to perform everyday functions.
@@ -270,6 +276,12 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 
 #### Thread Execution Hijacking (TEH) – Complete Step-by-Step Explanation
 
+**MITRE ATT&CK:** [T1055.003 – Thread Execution Hijacking](https://attack.mitre.org/techniques/T1055/003/)
+
+**What is Thread Execution Hijacking?** Misuse of an existing thread so it performs unauthorized work instead of its normal task.
+
+**Example:** A thread in a trusted application shows unusual execution activity unrelated to its normal purpose.
+
 **Malicious Intent Overview:** Unexpected thread behavior → Altered execution state → Potential unauthorized work.
 
 1. **Normal Windows Thread:** Threads carry out program instructions and keep applications running.
@@ -298,6 +310,12 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 ### Step 13 – Understand TLS Callback Injection (T1055.005)
 
 #### Thread Local Storage (TLS) Callback Injection – Complete Step-by-Step Explanation
+
+**MITRE ATT&CK:** [T1055.005 – TLS Callback Injection](https://attack.mitre.org/techniques/T1055/005/)
+
+**What is TLS Callback Injection?** Misuse of a Windows initialization feature that can cause unexpected code to run as a program starts or its threads initialize.
+
+**Example:** Static analysis reveals an unexpected TLS callback in a modified executable; the analyst corroborates it with other evidence.
 
 **Malicious Intent Overview:** Unexpected executable metadata or initialization behavior → Potential unauthorized work.
 
@@ -357,6 +375,12 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 
 #### Portable Executable (PE) Injection – Complete Step-by-Step Explanation
 
+**MITRE ATT&CK:** [T1055.002 – Portable Executable Injection](https://attack.mitre.org/techniques/T1055/002/)
+
+**What is Portable Executable Injection?** A technique in which unexpected executable-format content is made to run inside another process.
+
+**Example:** A memory scanner identifies an unexpected PE-format image in a running application.
+
 **Malicious Intent Overview:** Unexpected executable content in a running process → Image or memory anomaly → Potential unauthorized execution.
 
 1. **Normal Windows Executable:** Windows uses the PE file structure for programs and libraries.
@@ -386,6 +410,12 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 
 #### Process Hollowing – Complete Step-by-Step Explanation
 
+**MITRE ATT&CK:** [T1055.012 – Process Hollowing](https://attack.mitre.org/techniques/T1055/012/)
+
+**What is Process Hollowing?** A technique where a legitimate-looking program contains altered executable content in memory.
+
+**Example:** A process appears to be a trusted Windows application, but its memory image does not match the expected executable on disk.
+
 **Malicious Intent Overview:** Legitimate-looking process → Inconsistent executable image → Potential unauthorized behavior.
 
 1. **Normal Process Identity:** A process usually corresponds to a known executable on disk.
@@ -414,6 +444,12 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 ### Step 17 – Understand Reflective Code Loading (T1620)
 
 #### Reflective Code Loading and Reflective DLL Injection – Complete Step-by-Step Explanation
+
+**MITRE ATT&CK:** [T1620 – Reflective Code Loading](https://attack.mitre.org/techniques/T1620/)
+
+**What is Reflective Code Loading?** Loading code directly into process memory instead of relying solely on normal file-backed module loading.
+
+**Example:** An analyst observes unusual executable private memory and investigates whether it is associated with reflective loading.
 
 **Malicious Intent Overview:** Unexpected code in process memory → Abnormal region or thread evidence → Potential concealed execution.
 
