@@ -4,8 +4,8 @@
 
 **Author:** James Banday  
 **Original baseline:** December 27, 2026 (HST)  
-**Updated:** December 31, 2026 (HST)  
-**Outcome:** 39 unique techniques mapped across 12 investigations (10 proactive threat hunts, SOC337 and SOC343). The original 10-hunt baseline remains available with 31 techniques.
+**Updated:** January 1, 2027 (HST)\
+**Outcome:** 40 unique techniques mapped across 13 investigations (10 proactive threat hunts, SOC337, SOC343 and SOC220). The original 10-hunt baseline remains available with 31 techniques.
 
 This investigation compares previous threat hunts to identify common attacker behaviors and help prioritize security monitoring. It does not establish a confirmed compromise.
 
@@ -21,7 +21,7 @@ An interactive, color-coded map of known attacker behaviors. For example, if fou
 
 ### Analysis objective
 
-Compare the ten proactive threat hunts, SOC337 and SOC343 in one matrix to identify shared techniques, while preserving the original ten-hunt baseline and the separate Defender review.
+Compare the ten proactive threat hunts, SOC337, SOC343 and SOC220 in one matrix to identify shared techniques, while preserving the original ten-hunt baseline and the separate Defender review.
 
 ## Project folders
 
@@ -33,7 +33,7 @@ Compare the ten proactive threat hunts, SOC337 and SOC343 in one matrix to ident
 | [Data](../data/) | Correlation matrix and evidence manifest. |
 | [Screenshots](../screenshots/) | Matrix previews and practice screenshots. |
 | [Defender Cases 2–5](../defender-cases-2-5/) | Separate incident review and Navigator layer. |
-| [SOC Range incidents](../soc-range/README.md) | Reviewed SOC337 and SOC343 mappings and optional combined 12-investigation layer. |
+| [SOC Range incidents](../soc-range/README.md) | Reviewed SOC337, SOC343 and SOC220 mappings and optional combined 13-investigation layer. |
 
 ## Tools and software used
 
@@ -49,7 +49,7 @@ Compare the ten proactive threat hunts, SOC337 and SOC343 in one matrix to ident
 
 The combined layer includes four named actor or cluster hunts: [APT29](../../APT29/README.md), [O-UNC-103](../../o-unc-103/README.md), [Storm-3429](../../storm-3429/README.md) and [Patchwork](../../patchwork/README.md), plus six campaign or malware cases: [ClearFake](../../clearfake-amatera/README.md), [MacFinger](../../macfinger-down-the-drain/README.md), [RandApp](../../randapp/README.md), [HashWhisker](../../hashwhisker/README.md), [RKPRootkit](../../rkprootkit/README.md) and [njRAT](../../njrat/README.md).
 
-The latest combined view adds [SOC337 – Lazarus phishing investigation](../../../incident-response/soc337-lazarus-phishing/incident-report.md), and [SOC343 – WinRAR zero-day investigation](../../../incident-response/soc343-winrar-zero-day/incident-report.md), simulated True Positive incidents with six reviewed mappings each.
+The latest combined view adds [SOC337 – Lazarus phishing investigation](../../../incident-response/soc337-lazarus-phishing/incident-report.md), [SOC343 – WinRAR zero-day investigation](../../../incident-response/soc343-winrar-zero-day/incident-report.md), and [SOC220 – Big Head ransomware](../../../incident-response/soc220-big-head-ransomware/incident-report.md), simulated True Positive incidents with six, six and four reviewed mappings respectively.
 
 ### Step 2 – Download the ready-made layer
 
@@ -57,7 +57,7 @@ The latest combined view adds [SOC337 – Lazarus phishing investigation](../../
 2. Click GitHub's **Download raw file** button (download icon).
 3. Save the `.json` file in your Downloads folder.
 
-**Overview:** The latest layer contains 39 mapped techniques, scores and evidence links for 12 investigations. For the earlier ten proactive hunts alone, use [Combined_All_Threat_Hunts.json](../navigator-layers/Combined_All_Threat_Hunts.json) (31 techniques).
+**Overview:** The latest layer contains 40 mapped techniques, scores and evidence links for 13 investigations. For the earlier ten proactive hunts alone, use [Combined_All_Threat_Hunts.json](../navigator-layers/Combined_All_Threat_Hunts.json) (31 techniques).
 
 ### Step 3 – Open MITRE ATT&CK Enterprise Navigator
 
@@ -74,9 +74,9 @@ xdg-open https://mitre-attack.github.io/attack-navigator/
 1. Select **Open Existing Layer**. If another layer is open, click **+** to open a new tab.
 2. Click **Upload from local**.
 3. Select `Combined_Threat_Hunts_and_SOC_Range.generated.json` from Downloads and click **Open**.
-4. Confirm the tab is named **Combined threat hunts and SOC Range — 12 investigations** and the Enterprise matrix is displayed.
+4. Confirm the tab is named **Combined threat hunts and SOC Range — 13 investigations** and the Enterprise matrix is displayed.
 
-**Overview:** Loads the 12 investigations into a single layer with scores already calculated. No manual scoring or merging is required.
+**Overview:** Loads the 13 investigations into a single layer with scores already calculated. No manual scoring or merging is required.
 
 #### Optional baseline method: Open all 10 proactive-hunt layers at once
 
@@ -150,23 +150,23 @@ python3 correlate_hunts.py --defender-cases
 
 **Overview:** Generates a separate [Navigator review layer](../defender-cases-2-5/Combined_Defender_Review.generated.json) using sanitized case summaries. Scores measure case-reference frequency, not confirmed attacks.
 
-## SOC Range incident correlation (SOC337 and SOC343)
+## SOC Range incident correlation (SOC337, SOC343 and SOC220)
 
-[Separate SOC Range case review](../soc-range/README.md) documents six mappings each from SOC337 and SOC343. Use the [individual SOC337 layer](../soc-range/layers/soc337.json) or [individual SOC343 layer](../soc-range/layers/soc343.json) for case-specific evidence, or generate a separate combined comparison with the ten proactive hunts:
+[Separate SOC Range case review](../soc-range/README.md) documents six mappings each from SOC337 and SOC343, and four from SOC220. Use the [individual SOC337 layer](../soc-range/layers/soc337.json), [individual SOC343 layer](../soc-range/layers/soc343.json) or [individual SOC220 layer](../soc-range/layers/soc220.json) for case-specific evidence, or generate a separate combined comparison with the ten proactive hunts:
 
 ```bash
 python3 correlate_hunts.py --soc-cases
 ```
 
-**Expected output:** 12 investigations, 39 unique techniques, highest overlap four investigations. Malicious File (T1204.002) and Startup Folder (T1547.001) increase from 10 to 20 points with SOC343; T1059.001 and T1105 remain at 30. [Download the combined Navigator JSON](../navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json).
+**Expected output:** 13 investigations, 40 unique techniques, highest overlap four investigations. With SOC220, Malicious File (T1204.002) and Startup Folder (T1547.001) increase from 20 to 30; Spearphishing Link (T1566.002) increases from 10 to 20; Data Encrypted for Impact (T1486) is newly assessed at 10. T1059.001 and T1105 remain at 30. [Download the combined Navigator JSON](../navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json).
 
-The original ten-hunt layer and Defender case review remain unchanged. The new layer mixes proactive hunt references with two explicitly labelled simulated incidents; scores represent investigation mapping frequency, not confirmed adversary execution, severity or detection coverage.
+The original ten-hunt layer and Defender case review remain unchanged. The new layer mixes proactive hunt references with three explicitly labelled simulated incidents; scores represent investigation mapping frequency, not confirmed adversary execution, severity or detection coverage.
 
-**Validation:** Python tests reproduced the original ten-hunt scores and exact Defender review, verified all six SOC343 contributions and unchanged scores elsewhere, and rejected conflicting command modes. The earlier Kali run confirmed the SOC337-only comparison (11 investigations, 35 techniques). The analyst's subsequent Kali run confirmed 12 investigations, 39 techniques and maximum overlap four; the supplied Navigator screenshot confirms T1204.002 at 20.
+**Validation:** Python generated the current 13-investigation, 40-technique combined layer and verified all four SOC220 contributions with all other technique entries unchanged. The baseline and Defender review outputs remained byte-identical. The analyst's current Navigator screenshot confirms T1204.002 at 30; previous screenshots remain historical.
 
 ### Verify the updated score in Navigator
 
-1. Open the [12-investigation combined layer](../navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json).
+1. Open the [13-investigation combined layer](../navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json).
 2. Under **Command and Control**, left-click the yellow **T1105 – Ingress Tool Transfer** cell.
 3. Select **Technique Controls** and click the **Score** (bar-chart icon).
 4. Verify that the score field displays `30`. Do not modify the value.
@@ -178,9 +178,13 @@ The original ten-hunt layer and Defender case review remain unchanged. The new l
 
 ![Figure 14: T1204.002 Malicious File score of 20 highlighted in red](../screenshots/13_soc343_navigator_score_20_annotated.png)
 
-**Figure 14:** The red outline highlights the score field showing 20 for T1204.002. This is an annotated visual illustration; [view the unmodified original screenshot](../screenshots/13_soc343_navigator_score_20_original.png) as the primary evidence. Twenty points means two mapped investigations, not two confirmed attacks.
+**Figure 14 (historical SOC343 capture, current T1204.002 score is 30):** The red outline highlights the score field showing 20 for T1204.002. This is an annotated visual illustration; [view the unmodified original screenshot](../screenshots/13_soc343_navigator_score_20_original.png) as the primary evidence. Twenty points means two mapped investigations, not two confirmed attacks.
 
-**Simple example:** T1204.002 – Malicious File previously appeared in one investigation (10 points). SOC343 adds one mapping (10 points), producing 20. Select T1204.002 under Execution and verify 20 using the Score control. The same change applies to T1547.001 under Persistence. T1105 remains at 30. Use the cell comments and report links to review the evidence.
+![Figure 15: Big Head Malicious File score of 30 outlined in red](../screenshots/14_soc220_navigator_score_30_annotated.png)
+
+**Figure 15:** The highlighted score field confirms T1204.002 at 30 after SOC220. [Original, unmodified screenshot](../screenshots/14_soc220_navigator_score_30_original.png). Three mappings do not establish three confirmed compromises.
+
+**Simple example:** T1204.002 – Malicious File previously appeared in one investigation (10 points). SOC343 added a second mapping (20); SOC220 adds a third (30). Select T1204.002 under Execution and verify 30 using the Score control. T1547.001 also increases to 30; T1105 remains at 30. Use the cell comments and report links to review the evidence.
 
 ## Automated correlation for future hunts
 
@@ -271,7 +275,7 @@ python3 correlate_hunts.py
 Highest overlap: 4 hunts
 ```
 
-To include the SOC337 and SOC343 incidents in a separate combined layer, update your existing checkout and run:
+To include the SOC337, SOC343 and SOC220 incidents in a separate combined layer, update your existing checkout and run:
 
 ```bash
 git pull --ff-only
@@ -281,7 +285,7 @@ python3 correlate_hunts.py --soc-cases
 **Latest combined output:**
 
 ```text
-12 investigations | 39 unique techniques
+13 investigations | 40 unique techniques
 Highest overlap: 4 investigations
 ```
 
@@ -331,7 +335,7 @@ python3 correlate_hunts.py --add "Example Future Hunt" T1071.001 T1059.001
 
 1. Open [ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
 2. Select **Open Existing Layer → Upload from local**.
-3. Open `navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json` for the latest 12-investigation comparison, or `navigator-layers/Combined_Threat_Hunts.generated.json` for the original proactive baseline. Sort by descending score.
+3. Open `navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json` for the latest 13-investigation comparison, or `navigator-layers/Combined_Threat_Hunts.generated.json` for the original proactive baseline. Sort by descending score.
 
 **Overview:** Green indicates a technique mapped in four or more investigations. The score divided by ten is the number of mapped cases. Scores indicate overlap, not attack severity, detection coverage or confirmed compromise. For the current score of 30, see [Figure 13 and score instructions](#verify-the-updated-score-in-navigator).
 
@@ -357,7 +361,7 @@ jq '.techniques[] | select(.score == 50) | {techniqueID, score}' navigator-layer
 
 ## Summary of Findings
 
-The latest combined investigation maps 39 unique techniques across 12 investigations, while the original ten-hunt baseline contains 31 unique techniques.
+The latest combined investigation maps 40 unique techniques across 13 investigations, while the original ten-hunt baseline contains 31 unique techniques.
 
 | Shared technique | Combined score | Meaning |
 |---|---:|---|
@@ -367,15 +371,17 @@ The latest combined investigation maps 39 unique techniques across 12 investigat
 | T1114.002 – Remote Email Collection | 30 | Unauthorized email access considered in three hunts. |
 | T1059.001 – PowerShell | 30 | Script-related activity mapped in three investigations, including SOC337. |
 | T1105 – Ingress Tool Transfer | 30 | File-transfer-related activity mapped in three investigations, including SOC337. |
-| T1204.002 – Malicious File | 20 | User interaction mapped in two investigations, including SOC343. |
-| T1547.001 – Registry Run Keys / Startup Folder | 20 | Startup/persistence-related activity mapped in two investigations, including SOC343. |
+| T1204.002 – Malicious File | 30 | User interaction mapped in three investigations, including SOC220. |
+| T1547.001 – Registry Run Keys / Startup Folder | 30 | Startup-related activity mapped in three investigations, including SOC220. |
+| T1566.002 – Spearphishing Link | 20 | Mapped in SOC337 and SOC220. |
+| T1486 – Data Encrypted for Impact | 10 | Assessed SOC220 mapping; content encryption unverified. |
 
 **Why it matters:** Shared techniques help analysts prioritize monitoring. Scores indicate common hunt topics, not attack severity or confirmed compromise.
 
 ## Supporting material
 
 - [Automated correlation script](../correlate_hunts.py) · [Automation instructions](#automated-correlation-for-future-hunts).
-- [Latest 12-investigation combined layer](../navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json) · [SOC337 individual layer](../soc-range/layers/soc337.json) · [SOC343 individual layer](../soc-range/layers/soc343.json) · [SOC Range case review](../soc-range/README.md).
+- [Latest 13-investigation combined layer](../navigator-layers/Combined_Threat_Hunts_and_SOC_Range.generated.json) · [SOC337 individual layer](../soc-range/layers/soc337.json) · [SOC343 individual layer](../soc-range/layers/soc343.json) · [SOC220 individual layer](../soc-range/layers/soc220.json) · [SOC Range case review](../soc-range/README.md).
 - [Original ten-hunt combined layer](../navigator-layers/Combined_All_Threat_Hunts.json) · [All 10 individual proactive layers in one file](../navigator-layers/All_10_Individual_Layers.json) · [Separate layer files](../layers/).
 - [Manual ten-layer correlation walkthrough](../guides/manual-correlation.md) — create and combine individual layers from scratch.
 - [20 evidence screenshots](../guides/detailed-correlation.md#5-evidence-screenshots).

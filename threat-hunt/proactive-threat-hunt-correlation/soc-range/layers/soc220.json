@@ -1,0 +1,138 @@
+{
+  "name": "SOC220 – Big Head ransomware (HTB SOC Range)",
+  "domain": "enterprise-attack",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.3.2",
+    "layer": "4.5"
+  },
+  "description": "Authorized SOC Range incident response. Four reviewed mappings at ten points each: three observed and one assessed. This is mapping frequency, not attack severity, coverage or confirmed production compromise.",
+  "sorting": 3,
+  "techniques": [
+    {
+      "techniqueID": "T1204.002",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "[Observed] Sysmon Event ID 1 corroborated malicious executable launch via Windows Explorer; the sample SHA-256 matched the alert.",
+      "metadata": [
+        {
+          "name": "Evidence status",
+          "value": "Observed"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC220 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc220-big-head-ransomware/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1204/002/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1486",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "[Assessed] Big Head ransom notes and Base64-looking filename changes support an encryption-for-impact mapping; file-content encryption and the claimed data leakage were not independently verified.",
+      "metadata": [
+        {
+          "name": "Evidence status",
+          "value": "Assessed"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC220 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc220-big-head-ransomware/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1486/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "[Observed] Sysmon Event IDs 11 and 1 corroborated malicious Startup executable placement and execution; persistence across reboot was not independently verified. The identified Startup artifacts were absent after targeted removal.",
+      "metadata": [
+        {
+          "name": "Evidence status",
+          "value": "Observed"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC220 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc220-big-head-ransomware/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1547/001/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.002",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "[Observed] Email Security recorded delivery and allowed action for a deceptive membership-offer email containing an archive download link; endpoint evidence corroborated subsequent download and execution.",
+      "metadata": [
+        {
+          "name": "Evidence status",
+          "value": "Observed"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC220 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc220-big-head-ransomware/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1566/002/"
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "layout": "side",
+    "showID": true,
+    "showName": true,
+    "expandedSubtechniques": "annotated",
+    "showAggregateScores": false
+  },
+  "legendItems": [
+    {
+      "label": "10: mapped in one simulated incident",
+      "color": "#f16b6b"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Lab classification",
+      "value": "Critical True Positive; CAT 7 – Malicious Logic (scenario classification); CAT 0 training context"
+    },
+    {
+      "name": "Simulator result",
+      "value": "100% success (analyst-reported final result)"
+    },
+    {
+      "name": "Evidence scope",
+      "value": "Three observed and one assessed mapping; full scan, file-content encryption, remote control, lateral movement and exfiltration not independently verified."
+    }
+  ],
+  "links": [
+    {
+      "label": "SOC220 incident report",
+      "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc220-big-head-ransomware/incident-report.md"
+    }
+  ]
+}

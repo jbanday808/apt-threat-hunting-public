@@ -1,5 +1,5 @@
 {
-  "name": "Combined threat hunts and SOC Range — 12 investigations",
+  "name": "Combined threat hunts and SOC Range — 13 investigations",
   "domain": "enterprise-attack",
   "versions": {
     "attack": "20",
@@ -972,14 +972,14 @@
     },
     {
       "techniqueID": "T1204.002",
-      "score": 20,
+      "score": 30,
       "enabled": true,
-      "color": "#ffb75f",
-      "comment": "Patchwork / QuasarRAT: Patchwork / QuasarRAT — Observed authorized lab behavior, not a production intrusion: Authorized lab launch recorded in Noriben; not an unauthorized intrusion.\nSOC343 – WinRAR zero-day (HTB SOC Range): [Observed] Sysmon Event ID 1 recorded WinRAR 7.11.0 opening the malicious archive; User Execution was the accepted HTB playbook answer.",
+      "color": "#f4df6c",
+      "comment": "Patchwork / QuasarRAT: Patchwork / QuasarRAT — Observed authorized lab behavior, not a production intrusion: Authorized lab launch recorded in Noriben; not an unauthorized intrusion.\nSOC220 – Big Head ransomware (HTB SOC Range): [Observed] Sysmon Event ID 1 corroborated malicious executable launch via Windows Explorer; the sample SHA-256 matched the alert.\nSOC343 – WinRAR zero-day (HTB SOC Range): [Observed] Sysmon Event ID 1 recorded WinRAR 7.11.0 opening the malicious archive; User Execution was the accepted HTB playbook answer.",
       "metadata": [
         {
           "name": "Mapped investigations",
-          "value": "2"
+          "value": "3"
         }
       ],
       "links": [
@@ -1004,12 +1004,16 @@
           "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/patchwork/screenshots/31_defender_backdoor_persistence_removed.png"
         },
         {
-          "label": "SOC343 incident report",
-          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc343-winrar-zero-day/incident-report.md"
+          "label": "SOC220 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc220-big-head-ransomware/incident-report.md"
         },
         {
           "label": "MITRE ATT&CK reference",
           "url": "https://attack.mitre.org/techniques/T1204/002/"
+        },
+        {
+          "label": "SOC343 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc343-winrar-zero-day/incident-report.md"
         }
       ]
     },
@@ -1065,6 +1069,29 @@
         {
           "label": "Evidence: Published file reputation reference; not a local detection.",
           "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/threat-hunt/randapp/screenshots/06_virustotal_randapp_arm64.png"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1486",
+      "score": 10,
+      "enabled": true,
+      "color": "#f16b6b",
+      "comment": "SOC220 – Big Head ransomware (HTB SOC Range): [Assessed] Big Head ransom notes and Base64-looking filename changes support an encryption-for-impact mapping; file-content encryption and the claimed data leakage were not independently verified.",
+      "metadata": [
+        {
+          "name": "Mapped investigations",
+          "value": "1"
+        }
+      ],
+      "links": [
+        {
+          "label": "SOC220 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc220-big-head-ransomware/incident-report.md"
+        },
+        {
+          "label": "MITRE ATT&CK reference",
+          "url": "https://attack.mitre.org/techniques/T1486/"
         }
       ]
     },
@@ -1225,14 +1252,14 @@
     },
     {
       "techniqueID": "T1547.001",
-      "score": 20,
+      "score": 30,
       "enabled": true,
-      "color": "#ffb75f",
-      "comment": "njRAT: njRAT — Reported context / capability, not confirmed locally: Family context; no linked complete startup path or registry write established.\nSOC343 – WinRAR zero-day (HTB SOC Range): [Observed] Sysmon Event ID 11 recorded WinRAR creating a malicious Startup shortcut; actual shortcut launch was not independently established.",
+      "color": "#f4df6c",
+      "comment": "njRAT: njRAT — Reported context / capability, not confirmed locally: Family context; no linked complete startup path or registry write established.\nSOC220 – Big Head ransomware (HTB SOC Range): [Observed] Sysmon Event IDs 11 and 1 corroborated malicious Startup executable placement and execution; persistence across reboot was not independently verified. The identified Startup artifacts were absent after targeted removal.\nSOC343 – WinRAR zero-day (HTB SOC Range): [Observed] Sysmon Event ID 11 recorded WinRAR creating a malicious Startup shortcut; actual shortcut launch was not independently established.",
       "metadata": [
         {
           "name": "Mapped investigations",
-          "value": "2"
+          "value": "3"
         }
       ],
       "links": [
@@ -1257,12 +1284,16 @@
           "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/malware/njrat-incident-response/assets/14_splunk_event3_delivery_verified_redacted.png"
         },
         {
-          "label": "SOC343 incident report",
-          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc343-winrar-zero-day/incident-report.md"
+          "label": "SOC220 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc220-big-head-ransomware/incident-report.md"
         },
         {
           "label": "MITRE ATT&CK reference",
           "url": "https://attack.mitre.org/techniques/T1547/001/"
+        },
+        {
+          "label": "SOC343 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc343-winrar-zero-day/incident-report.md"
         }
       ]
     },
@@ -1431,24 +1462,28 @@
     },
     {
       "techniqueID": "T1566.002",
-      "score": 10,
+      "score": 20,
       "enabled": true,
-      "color": "#f16b6b",
-      "comment": "SOC337 – Recruitment-themed phishing (HTB SOC Range): [Observed] Recruitment-themed phishing email with malicious link was delivered; Email Security and Exchange correlated sender, recipient and SMTP source.",
+      "color": "#ffb75f",
+      "comment": "SOC220 – Big Head ransomware (HTB SOC Range): [Observed] Email Security recorded delivery and allowed action for a deceptive membership-offer email containing an archive download link; endpoint evidence corroborated subsequent download and execution.\nSOC337 – Recruitment-themed phishing (HTB SOC Range): [Observed] Recruitment-themed phishing email with malicious link was delivered; Email Security and Exchange correlated sender, recipient and SMTP source.",
       "metadata": [
         {
           "name": "Mapped investigations",
-          "value": "1"
+          "value": "2"
         }
       ],
       "links": [
         {
-          "label": "SOC337 incident report",
-          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
+          "label": "SOC220 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc220-big-head-ransomware/incident-report.md"
         },
         {
           "label": "MITRE ATT&CK reference",
           "url": "https://attack.mitre.org/techniques/T1566/002/"
+        },
+        {
+          "label": "SOC337 incident report",
+          "url": "https://github.com/jbanday808/apt-threat-hunting-public/blob/main/incident-response/soc337-lazarus-phishing/incident-report.md"
         }
       ]
     },
@@ -1543,7 +1578,7 @@
   "metadata": [
     {
       "name": "Included investigations",
-      "value": "APT29 / Midnight Blizzard, ClearFake ClickFix / ACR-Amatera, HashWhisker, MacFinger / DownTheDRAIN, njRAT, O-UNC-103 / ARTEX, Patchwork / QuasarRAT, RandApp / DotNetAgent, RKPRootkit, Storm-3429 / Ivanti ITSM, SOC337 – Recruitment-themed phishing (HTB SOC Range), SOC343 – WinRAR zero-day (HTB SOC Range)"
+      "value": "APT29 / Midnight Blizzard, ClearFake ClickFix / ACR-Amatera, HashWhisker, MacFinger / DownTheDRAIN, njRAT, O-UNC-103 / ARTEX, Patchwork / QuasarRAT, RandApp / DotNetAgent, RKPRootkit, Storm-3429 / Ivanti ITSM, SOC220 – Big Head ransomware (HTB SOC Range), SOC337 – Recruitment-themed phishing (HTB SOC Range), SOC343 – WinRAR zero-day (HTB SOC Range)"
     },
     {
       "name": "Proactive hunts",
@@ -1551,7 +1586,7 @@
     },
     {
       "name": "SOC Range case(s)",
-      "value": "SOC337 – Recruitment-themed phishing (HTB SOC Range), SOC343 – WinRAR zero-day (HTB SOC Range)"
+      "value": "SOC220 – Big Head ransomware (HTB SOC Range), SOC337 – Recruitment-themed phishing (HTB SOC Range), SOC343 – WinRAR zero-day (HTB SOC Range)"
     },
     {
       "name": "Scope",
