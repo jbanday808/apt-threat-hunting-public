@@ -2,11 +2,24 @@
 
 [Detection Engineering](../README.md) | [Portfolio home](../../README.md)
 
-**Status: In progress**  
+**Status: In progress — 96.77% (30 of 31 sections, January 1, 2027 HST)**  
 **Training:** Hack The Box Academy, Detection Engineer learning path  
 **Professional development:** 8 hours on December 30, 2026 (HST)  
 **Environment:** Authorized HTB Windows lab, accessed from a Kali Linux VM  
-**Current section:** Intro to APC Injection
+**Current section:** Skills Assessment (Section 31, in progress)
+
+## Expanded study reference
+
+A consolidated beginner-friendly reference now covers all 11 module topics, preserving the defensive emphasis of this portfolio.
+
+| Document | What it covers |
+|---|---|
+| [Step-by-step cheat sheet](docs/cheat-sheet.md) | Process injection concepts, memory, detection workflows and assessment preparation |
+| [Defensive command reference](docs/detection-commands.md) | Individual commands with plain-language explanations |
+| [Windows and API vocabulary](docs/vocabulary.md) | Glossary of process, thread, memory and API terminology |
+| [Detection and MITRE ATT&CK mapping](docs/detection-mapping.md) | Event IDs, telemetry, and evidence-supported technique classification |
+| [Sanitized lab findings](evidence/lab-findings.md) | Debugger, static analysis and memory-detection observations |
+| [References and scope](docs/references.md) | Sources, coverage and evidence limitations |
 
 ## 1. What is process injection?
 
@@ -23,10 +36,14 @@ This guide documents my defensive investigation and training progress. It does n
 | HTB section | Status | Accomplishment |
 |---|---|---|
 | TEH – Implementation and Debugging | Completed | Examined lab artifacts and correlated recorded Windows account, group, and process evidence. |
-| TEH – Detection Opportunities | In progress | Identified the Sealighter log and reviewed a memory-related event; the first detection exercise was verified. |
-| Intro to APC Injection | Studying | Learned how misuse of Windows scheduling can lead to unexpected program behavior and what defenders should investigate. |
+| TEH – Detection Opportunities | Completed | Identified the Sealighter log and reviewed a memory-related event; the first detection exercise was verified. |
+| Intro to APC Injection | Completed | Learned how misuse of Windows scheduling can lead to unexpected program behavior and what defenders should investigate. |
+| APC and TLS callback detection | Completed | Reviewed process, scheduling, PE metadata and existing risk indicators. |
+| Section View Mapping, PE Injection, Process Hollowing | Completed | Studied ETW-TI, JonMon, memory scanners and process tampering telemetry. |
+| Reflective Code Injection and Detections | Completed | Reviewed Ghidra static analysis and Get-InjectedThread detection evidence. |
+| Skills Assessment (Section 31) | In progress | Final assessment not yet completed. |
 
-Overall module completion has not yet been claimed.
+The course dashboard displayed **96.77% (30 of 31 sections)** on January 1, 2027 HST. Overall module completion has not yet been claimed. Earlier rows above reflect the initial study checkpoint and the newer rows reflect the updated module coverage.
 
 ## 3. Tools and evidence sources
 
@@ -212,9 +229,9 @@ Normal scheduling is part of legitimate Windows operation. If that behavior is m
 
 ## 9. Next steps
 
-- Continue Intro to APC Injection and the remaining defensive detection exercises.
-- Record additional verified findings and sanitized evidence.
-- Update this guide and its status after completing the module.
+- Continue the final Skills Assessment (Section 31).
+- Record additional verified findings and sanitized evidence; do not publish assessment solutions or answer keys.
+- Update the module status after confirming completion.
 
 ## References
 
