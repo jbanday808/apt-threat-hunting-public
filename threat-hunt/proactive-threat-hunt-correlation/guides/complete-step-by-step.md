@@ -162,7 +162,7 @@ python3 correlate_hunts.py --soc-cases
 
 The original ten-hunt layer and Defender case review remain unchanged. The new layer mixes proactive hunt references with three explicitly labelled simulated incidents; scores represent investigation mapping frequency, not confirmed adversary execution, severity or detection coverage.
 
-**Validation:** Python generated the current 13-investigation, 40-technique combined layer and verified all four SOC220 contributions with all other technique entries unchanged. The baseline and Defender review outputs remained byte-identical. Previous Kali and Navigator captures are historical; new GUI verification is pending.
+**Validation:** Python generated the current 13-investigation, 40-technique combined layer and verified all four SOC220 contributions with all other technique entries unchanged. The baseline and Defender review outputs remained byte-identical. The analyst's current Navigator screenshot confirms T1204.002 at 30; previous screenshots remain historical.
 
 ### Verify the updated score in Navigator
 
@@ -179,6 +179,10 @@ The original ten-hunt layer and Defender case review remain unchanged. The new l
 ![Figure 14: T1204.002 Malicious File score of 20 highlighted in red](../screenshots/13_soc343_navigator_score_20_annotated.png)
 
 **Figure 14 (historical SOC343 capture, current T1204.002 score is 30):** The red outline highlights the score field showing 20 for T1204.002. This is an annotated visual illustration; [view the unmodified original screenshot](../screenshots/13_soc343_navigator_score_20_original.png) as the primary evidence. Twenty points means two mapped investigations, not two confirmed attacks.
+
+![Figure 15: Big Head Malicious File score of 30 outlined in red](../screenshots/14_soc220_navigator_score_30_annotated.png)
+
+**Figure 15:** The highlighted score field confirms T1204.002 at 30 after SOC220. [Original, unmodified screenshot](../screenshots/14_soc220_navigator_score_30_original.png). Three mappings do not establish three confirmed compromises.
 
 **Simple example:** T1204.002 – Malicious File previously appeared in one investigation (10 points). SOC343 added a second mapping (20); SOC220 adds a third (30). Select T1204.002 under Execution and verify 30 using the Score control. T1547.001 also increases to 30; T1105 remains at 30. Use the cell comments and report links to review the evidence.
 
