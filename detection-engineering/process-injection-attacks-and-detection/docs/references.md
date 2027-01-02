@@ -2,9 +2,9 @@
 
 ## Training material
 
-- HTB Academy module: **Process Injection Attacks and Detection**, user-provided excerpts and progress display.
-- Course sections represented by supplied text: 1–2, 4–30. Section 3 (Detections Primer) was represented by the course table of contents, not its complete text; the cheat sheet gives a general defensive overview. The section 31 assessment is in progress.
-- Lab evidence: user-provided reflective-loader decompiler excerpt, screenshots, and Get-InjectedThread output. The repository contains original explanations and sanitized observations, not reproduced course lessons, assessment secrets or code samples.
+- HTB Academy module: **Process Injection Attacks and Detection**, user-provided excerpts, progress display and module completion screen (January 1, 2027 HST).
+- Course sections represented by supplied text: 1–2, 4–30. Section 3 (Detections Primer) was represented by the course table of contents, not its complete text; the cheat sheet gives a general defensive overview. Section 31 was completed; its defensive workflow and sanitized findings are documented separately.
+- Lab evidence: user-provided reflective-loader decompiler excerpt, screenshots, Get-InjectedThread output, Sysmon process and DNS event summaries, file creation observations, and completion confirmation. The repository contains original explanations and sanitized observations, not reproduced course lessons, assessment secrets or code samples.
 
 ## Primary sources
 
