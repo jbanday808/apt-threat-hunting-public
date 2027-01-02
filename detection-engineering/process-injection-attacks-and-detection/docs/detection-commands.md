@@ -2,6 +2,8 @@
 
 Run only in an authorized training or investigation environment. Examples use an already-running lab process or previously collected data. Replace placeholders with an observed PID or path. Do not run injection samples or change security settings merely to produce an event. Commands that build, deploy, execute or conceal injection payloads are intentionally not reproduced.
 
+**Completed-module supplement:** [Skills assessment evidence-collection workflow](skills-assessment-defensive-workflow.md) and [troubleshooting commands and fixes](../troubleshooting/errors-and-fixes.md).
+
 ## A. Navigate and identify evidence (Windows PowerShell)
 
 ### 1. Locate the lab tools folder
