@@ -124,18 +124,7 @@ VirusTotal's December 29, 2026 analysis showed 55 of 69 security vendors flaggin
 
 ## MITRE ATT&CK mapping
 
-**What is MITRE ATT&CK mapping?** Matching observed security evidence to standardized descriptions of attacker behavior.
-
-**Example:** A malicious executable launched by a user is consistent with [User Execution: Malicious File (T1204.002)](https://attack.mitre.org/techniques/T1204/002/).
-
-| Technique | Evidence / assessment |
-|---|---|
-| T1566.002 – Spearphishing Link | Confirmed email containing a deceptive download link; correlated origin metadata. |
-| T1204.002 – Malicious File | Confirmed execution through Windows Explorer. |
-| T1547.001 – Registry Run Keys / Startup Folder | Confirmed Startup file placement and execution; persistence across reboot unverified. |
-| T1486 – Data Encrypted for Impact | Candidate mapping supported by ransom note and filename changes; file contents were not independently verified. |
-
-[SOC220 ATT&CK Navigator layer](../../threat-hunt/proactive-threat-hunt-correlation/soc-range/layers/soc220.json) · [Combined defensive correlation and automation](../../threat-hunt/proactive-threat-hunt-correlation/README.md) — three observed mappings and one assessed mapping. Scores measure mapped investigations, not confirmed impact.
+[**MITRE ATT&CK mapping**](mitre-attack-mapping.md) — four reviewed techniques, evidence status, and links to the automated Navigator correlation.
 
 ## Scope and impact
 
