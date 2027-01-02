@@ -70,9 +70,9 @@ Highest overlap: 4 investigations
 
 **Step 3 – Verify the score:** Select the Malicious File cell (T1204.002), open **Technique Controls → Score**, and confirm the current value is 30. Do not change the scores.
 
-![Historical SOC343 Navigator score of 20](screenshots/13_soc343_navigator_score_20_annotated.png)
+![SOC220 Navigator score of 30 outlined in red](screenshots/14_soc220_navigator_score_30_annotated.png)
 
-**Example:** The historical SOC343 screenshot shows a score of 20 (two investigations). Big Head adds a third mapping, raising the current score to 30. [View the original screenshot](screenshots/13_soc343_navigator_score_20_original.png).
+**Example:** The highlighted score of 30 confirms three mapped investigations, including Big Head. [View the original screenshot](screenshots/14_soc220_navigator_score_30_original.png).
 
 ## Supporting material
 
@@ -82,6 +82,6 @@ Highest overlap: 4 investigations
 - [Detailed correlation evidence](guides/detailed-correlation.md) · [Manual correlation guide](guides/manual-correlation.md)
 - [Original baseline data](data/) · [Separate Defender review](defender-cases-2-5/README.md)
 
-**Validation:** Python verified all four Big Head score changes and 40 unique techniques across 13 investigations. The original ten-hunt baseline and separate Defender review remained unchanged. Navigator visual verification of the updated score is pending.
+**Validation:** Python verified all four Big Head score changes and 40 unique techniques across 13 investigations. The original ten-hunt baseline and separate Defender review remained unchanged. The analyst's Navigator screenshot independently confirms T1204.002 at 30.
 
 [Threat Hunt index](../README.md) · [Repository home](../../README.md)
